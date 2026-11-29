@@ -26,8 +26,8 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-11-29T08:55:32.868828+00:00",
-   "note": "mode incremental; arm batch None (None)",
+   "as_of": "2026-11-29T11:29:02.432997+00:00",
+   "note": "mode incremental; arm batch 3pl-installation-batch-2026-11-27 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
   },
@@ -51,7 +51,7 @@
   "generated_at": "2026-11-29T10:43:20Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "f7f57c4ee8b5bb6c9a00a1716f5f1161357402291b17dd383f2221105296a3b7",
+  "snapshot_id": "1ba463d01d67612e73f5a863ee33380ef71570ca8ed8c43a3346b2bd85f45a1c",
   "version": 1
  },
  "geo": {
@@ -288,7 +288,7 @@
   {
    "item": "Winchester Saturday-hours fix",
    "src": "the-flat-rate-machine/out/seal-state/supervisor-arm.json + the-flat-rate-machine/out/seal-state/seal-state.json",
-   "state": "IN FLIGHT \u2014 arm ?, seal sealing since 2026-11-29T08:55Z"
+   "state": "IN FLIGHT \u2014 arm running, seal sealing since 2026-11-29T11:29Z"
   },
   {
    "item": "3PL + Installation build (service #36) + MCP rider",
