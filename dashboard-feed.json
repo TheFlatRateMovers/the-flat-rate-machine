@@ -48,10 +48,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-11-30T13:46:47Z",
+  "generated_at": "2026-11-30T15:48:40Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "8465c3548138fd30ee341afb3e1eb06a5bc21294978d1b796c265045b6fa19c2",
+  "snapshot_id": "00d2677ca3664269021b47b43fc0bf266640133272e6a2c9ab0a9df32e826e83",
   "version": 1
  },
  "geo": {
@@ -342,7 +342,7 @@
   }
  ],
  "rankings": {
-  "as_of": "2026-11-24T21:36:30Z",
+  "as_of": "2026-11-30T15:48:40Z",
   "date": "2026-11-24",
   "s187": "every term above stays OPEN while its pack is rival-held \u2014 0 of 6 terms fully closed this read; 3 of 6 won organic + AIO.",
   "src": "theflatratemovers/retrieval-machine/aio-reprobe-log.md",
@@ -375,6 +375,46 @@
    {
     "term": "gun safe installation near Berkeley County WV",
     "verdict": "STILL ABSENT \u2014 unchanged from the 2026-11-23 loss read (AIO + organic #5 \u2192 absent). Row remains OPEN as attack item #1 with its designed fix live in this batch (Berkeley installation content on /gun-safe-movers-martinsburg-wv/, served-proof confirmed). Re-reads booked: GSC pass 2026-11-25 carries the re-crawl asks; weekly re-probe Monday.",
+    "won": false
+   },
+   {
+    "term": "transloading services Winchester VA",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "transloading services martinsburg wv",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "gun safe installation near berkeley county wv",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "ocean container rework near front royal va",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "ocean container rework near martinsburg west virginia",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "vaulted storage Winchester VA",
+    "verdict": "OPEN \u2014 organic #1 held by Flat Rate but with the WRONG-CITY (Fredericksburg) page for the Winchester term; no AIO, pack rival-held (Commonwealth Vault #1). First proof read, days after publish \u2014 crawl-clock / binding state recorded as such, not a failure verdict.",
+    "won": false
+   },
+   {
+    "term": "vaulted storage Martinsburg WV",
+    "verdict": "OPEN \u2014 organic #1 with the correct page; AIO absent (failed to generate) and pack rival-held (Valley Storage). Stays OPEN per \u00a718.",
+    "won": false
+   },
+   {
+    "term": "wooden storage vaults Winchester VA",
+    "verdict": "OPEN \u2014 absent everywhere on page 1; holders Valley Structures (organic + pack #1). First proof read \u2014 crawl-clock state recorded, not a failure verdict.",
     "won": false
    }
   ]
