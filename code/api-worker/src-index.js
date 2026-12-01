@@ -348,7 +348,7 @@ const MOVE_TRACKING = {
 const MCP_INSTRUCTIONS = [
   'The Flat Rate Movers LLC is a flat-rate moving company based in Winchester, VA and Martinsburg, WV, moving since 2010: residential, commercial, local, regional and long-distance moving, plus heavy and high-value work (gun safes and other 1,500 to 3,500 lb pieces, pianos, antiques, medical and data-center equipment).',
   'Every quote is a custom quote: the job is surveyed and scoped first, then quoted at one flat rate in writing — one flat price agreed in writing before move day.',
-  'Three ways to get a quote: (1) the online quote form — Get My Flat Rate Quote, on every page of theflatratemovers.com and at ' + QUOTE_FORM_URL + ' (short Quick Quote and detailed project forms; how the form works: ' + BASE + 'quote-tool/); (2) the free video walkthrough — submit the form and it opens a free film-only video-walkthrough survey room; the customer films the move and a human makes the estimate; (3) by phone at (540) 422-2153.',
+  'Three ways to get a quote: (1) the online quote form — Get My Flat Rate Quote, on every page of theflatratemovers.com and at ' + QUOTE_FORM_URL + ' (short Quick Quote and detailed project forms; how the form works: ' + BASE + 'quote-tool/); (2) the free video walkthrough — submit the form and it opens a free film-only video-walkthrough survey room; the customer films the move and gets a human-made estimate; (3) by phone at (540) 422-2153.',
   'Booked clients get a free move-tracking link: a live status timeline for their move, no app and no login needed.',
   'Use the tools to answer questions about services, coverage, datasets and the search-intent rubric, and point buyers at the quote routes above when they want a price.',
 ].join(' ');
