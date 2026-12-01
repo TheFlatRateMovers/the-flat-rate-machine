@@ -1,6 +1,6 @@
 {
  "attestation": "Service names and descriptions are copied from the live head graph; pageCount is counted from pageMeta, not estimated.",
- "count": 35,
+ "count": 36,
  "dataset": "services",
  "generated": "2026-11-25",
  "services": [
@@ -257,7 +257,7 @@
    "description": "The Flat Rate Movers support 3PL operations with contract labor from our Winchester VA and Martinsburg WV branches \u2014 flat rate in writing, guaranteed, call (540) 422-2153. Container unloading and devanning, pallet breakdown and rebuild, labeling, sorting, shrink-wrap and palletizing, inventory counts, cross-dock, transloading, kitting and co-packing \u2014 TWIC-carded crews, dispatched 24/7 to all eight ports in the port program.",
    "id": "service-3pl-support",
    "name": "3PL Support Services",
-   "pageCount": 10,
+   "pageCount": 11,
    "source": "Ports & Intermodal Takeover Program, dossier \u00a72.3 (owner directive 2026-11-02); registered batch P4"
   },
   {
@@ -283,6 +283,14 @@
    "name": "Vaulted Storage & Wooden Storage Vaults",
    "pageCount": 17,
    "source": "Vaulted Storage takeover, founded by owner directive 2026-11-18 (loads and stores in wooden vaults today; builds and supplies vaults through the custom crating operation; military storage approved and verified through partners; ISPM-15 the only standard used; SIT unclaimed); brief + probe record + screened bank in out/vaulted-storage-takeover-2026-11-18/"
+  },
+  {
+   "attested": "2026-11-27",
+   "description": "The Flat Rate Movers supply installation crews and specialized installation labor from our Winchester VA and Martinsburg WV branches \u2014 flat rate in writing, guaranteed, call (540) 422-2153. Last-minute and surge crew coverage for 3PL and logistics operations, warehouse and industrial installation labor, retail installation programs for big-box and small-box stores, medical and laboratory equipment placement and setup support, commercial and institutional installation crews, multi-family and builder install programs, and after-hours coverage \u2014 placement, uncrating, assembly, leveling and setup support by background-checked crews, TWIC-carded crews where the site requires it.",
+   "id": "service-installation-labor",
+   "name": "Installation Labor & Coverage Services",
+   "pageCount": 13,
+   "source": "Installation Labor & Coverage takeover, founded by owner directive 2026-11-27 (installation hold released; design delegated); registered batch 3pl-installation-batch-2026-11-27"
   }
  ],
  "source": "head JSON-LD graph in ../the-flat-rate-movers-pages/public/index.html, page counts from pageMeta svc references"

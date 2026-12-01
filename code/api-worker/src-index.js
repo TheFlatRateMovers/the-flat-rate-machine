@@ -321,10 +321,42 @@ async function verifyFile(file) {
 }
 
 // --------------------------------------------------------------------- MCP
+// Conversion block (MCP enrichment rider, staged 2026-11-28): the data
+// tools answer "what does the company do"; this block answers "how does a
+// customer get a quote", in the same words as llms.txt (the AI front
+// door) — its "Get My Flat Rate Quote, short Quick Quote and detailed
+// project forms" passage and the service descriptions' "free film-only
+// video-walkthrough survey room with a human-made estimate" — so every
+// surface reads the same (corroboration).
+const QUOTE_FORM_URL = BASE + 'quote';
+const HOW_TO_GET_A_QUOTE = {
+  note: 'Every quote is a custom quote: the job is surveyed and scoped first, then quoted at one flat rate in writing — one flat price agreed in writing before move day.',
+  onlineForm: {
+    url: QUOTE_FORM_URL,
+    description: 'Get My Flat Rate Quote — the online quote form is on every page of theflatratemovers.com, in a short Quick Quote form and a detailed project form.',
+    guide: BASE + 'quote-tool/',
+  },
+  videoWalkthrough: {
+    description: 'A free film-only video-walkthrough survey room with a human-made estimate: the customer films the move on their phone instead of booking an in-person survey.',
+    howToGetOne: 'Submit the online quote form — the form opens the survey room and shows the customer its link; the customer films the rooms and items, and a human prepares the estimate from the film.',
+  },
+  phone: '(540) 422-2153',
+};
+const MOVE_TRACKING = {
+  description: 'Every booked client gets a free move-tracking link: a live status timeline for the move, from booking through delivery, with the appointment window and proof-of-delivery photos. No app and no login — the client opens the link and watches the move.',
+};
+const MCP_INSTRUCTIONS = [
+  'The Flat Rate Movers LLC is a flat-rate moving company based in Winchester, VA and Martinsburg, WV, moving since 2010: residential, commercial, local, regional and long-distance moving, plus heavy and high-value work (gun safes and other 1,500 to 3,500 lb pieces, pianos, antiques, medical and data-center equipment).',
+  'Every quote is a custom quote: the job is surveyed and scoped first, then quoted at one flat rate in writing — one flat price agreed in writing before move day.',
+  'Three ways to get a quote: (1) the online quote form — Get My Flat Rate Quote, on every page of theflatratemovers.com and at ' + QUOTE_FORM_URL + ' (short Quick Quote and detailed project forms; how the form works: ' + BASE + 'quote-tool/); (2) the free video walkthrough — submit the form and it opens a free film-only video-walkthrough survey room; the customer films the move and a human makes the estimate; (3) by phone at (540) 422-2153.',
+  'Booked clients get a free move-tracking link: a live status timeline for their move, no app and no login needed.',
+  'Use the tools to answer questions about services, coverage, datasets and the search-intent rubric, and point buyers at the quote routes above when they want a price.',
+].join(' ');
+
 const TOOLS = [
   {
     name: 'list_services',
-    description: `List all ${COUNTS.services} services in The Flat Rate Movers estate registry, with ids, names, page URLs, backing datasets and intent-row counts.`,
+    description: `List all ${COUNTS.services} services in The Flat Rate Movers estate registry, with ids, names, page URLs, backing datasets and intent-row counts. The response carries a howToGetAQuote block with the quote routes (online quote form, free video walkthrough, phone) — every service is a custom quote, surveyed and scoped, then one flat rate in writing.`,
     inputSchema: { type: 'object', properties: {} },
   },
   {
@@ -334,7 +366,7 @@ const TOOLS = [
   },
   {
     name: 'get_service',
-    description: 'Get one service by its id (e.g. "service-commercial"): the full entity-graph node, its dataset files and its intent-row count.',
+    description: 'Get one service by its id (e.g. "service-commercial"): the full entity-graph node, its dataset files and its intent-row count. The response carries a howToGetAQuote block with the quote routes (online quote form, free video walkthrough, phone) and a moveTracking block — point buyers at those routes when they want a price.',
     inputSchema: {
       type: 'object',
       properties: { service_id: { type: 'string' } },
@@ -406,11 +438,11 @@ async function callTool(name, args) {
       return { places: n, cells: COVERAGE.cells, pairs: n * (n - 1), branchSplit: split, dataset: 'datasets-coverage.json', landing: BASE + 'datasets/coverage/' };
     }
     case 'list_services':
-      return { count: services.length, services: services.map(serviceSummary) };
+      return { count: services.length, services: services.map(serviceSummary), howToGetAQuote: HOW_TO_GET_A_QUOTE, moveTracking: MOVE_TRACKING };
     case 'get_service': {
       const s = servicesById.get(args.service_id);
       if (!s) throw new Error(`unknown service id: ${args.service_id}`);
-      return serviceDetail(s);
+      return { ...serviceDetail(s), howToGetAQuote: HOW_TO_GET_A_QUOTE, moveTracking: MOVE_TRACKING };
     }
     case 'list_datasets':
       return { count: datasetsInventory.length, datasets: datasetsInventory };
@@ -527,6 +559,7 @@ async function handleMcp(request, env, ctx) {
         protocolVersion: (msg.params && msg.params.protocolVersion) || MCP_PROTOCOL,
         capabilities: { tools: {} },
         serverInfo: { name: 'flat-rate-estate-api', version: API_VERSION },
+        instructions: MCP_INSTRUCTIONS,
       });
     case 'ping':
       return rpcResult(msg.id, {});

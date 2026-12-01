@@ -71,10 +71,10 @@ const placesFull = () => ([
 // Standing distribution shape (precedent): the file's own download carries
 // NO self-digest; the four shared seats carry pinned SHA-256 digests.
 const PINNED_SHA256 = {
-  'ai-sitemap.json': 'a650669825b4d7364bb2d6f378473748781dfd56f42fcac109c0abf27d7385fe',
-  'service-area.geojson': '3d581242c6ac04b4b32961fed45d23bddf108912782dc9a8ffb01d414fdbde23',
-  'entity-graph.json': '9b3c2d13cc0d4b19a4ae84cb9c288082bc3866141af72424cc7d6452c70282ac',
-  'best-json-entity-graph.json': '5613debf77af659eefd5c7653bef743a838122870a50568bfe682bd9b0996d87',
+  'ai-sitemap.json': '0d2d8af08108f1998bdee40fa8969a298c50b441314fcf2ee73d30c49d4117e0',
+  'service-area.geojson': '52ac37626bde3b6457ebd5ed2b75b9858c1be4436d11081eaf869d2573236b0c',
+  'entity-graph.json': '62ddb5b5fab30621a95b6f026a7fa3a31535516c0b6d031f5d79f7700fce8930',
+  'best-json-entity-graph.json': 'f08517c1bcd38fc0a5225e67f63ef268d288d05efdc04f757b23384d2b129cf0',
 };
 const distFor = (fileUrl) => ([
   { '@type': 'DataDownload', contentUrl: fileUrl, encodingFormat: 'application/json' },

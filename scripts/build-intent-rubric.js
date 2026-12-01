@@ -278,6 +278,7 @@ const HUB = {
   'service-vault-door': 'vault-doors', // Vault V1 (Wave 1) 2026-11-04 — service #33
   'service-hoarding-cleanup': 'hoarding-cleanup', // Hoarding V1 2026-11-05 — service #34
   'service-vaulted-storage': 'vaulted-storage', // Vaulted Storage 2026-11-25 — service #35
+  'service-installation-labor': 'installation-services', // Installation Labor 2026-11-28 — service #36
 };
 // Query phrase per service (the string customers type), as a lowercase
 // noun phrase; plural=true selects "do" in the cost template.
@@ -317,6 +318,7 @@ const PHRASE = {
   'service-vault-door': ['vault door movers', true], // Vault V1 2026-11-04
   'service-hoarding-cleanup': ['hoarding cleanup', false], // Hoarding V1 2026-11-05
   'service-vaulted-storage': ['vaulted storage', false], // Vaulted Storage 2026-11-25
+  'service-installation-labor': ['installation labor', false], // Installation Labor 2026-11-28
 };
 // Backing dataset file(s) per service (the estate's D1-D8 files at the
 // site root). Validated: file exists in public/ AND is a distribution
@@ -357,6 +359,7 @@ const DATASETS = {
   'service-vault-door': ['datasets-vault-security.json', 'datasets-vault-doors.json', 'datasets-gun-safe.json'], // Vault V1 2026-11-04
   'service-hoarding-cleanup': ['datasets-hoarding-cleanup.json', 'datasets-junk-removal.json'], // Hoarding V1 2026-11-05
   'service-vaulted-storage': ['datasets-vaulted-storage.json'], // Vaulted Storage 2026-11-25
+  'service-installation-labor': ['datasets-installation-labor.json'], // Installation Labor 2026-11-28
 };
 // GeoJSON capability slug -> registry service id (the geojson uses a
 // capability vocabulary; services not reachable from it fall back to
@@ -415,6 +418,7 @@ const GEO_MAP = {
   'white-glove': 'service-white-glove',
   'hoarding-cleanup': 'service-hoarding-cleanup',
   'vaulted-storage': 'service-vaulted-storage', // Vaulted Storage 2026-11-25
+  'installation-labor': 'service-installation-labor', // Installation Labor 2026-11-28
 };
 // Services with no GeoJSON capability mapping: NONE since the
 // 2026-11-05 territory upgrade — every service carries a capability
@@ -2362,6 +2366,8 @@ const BRANCH = {
   // Vaulted Storage (2026-11-25): branch pages ship WITH the hub
   // (/vaulted-storage-movers-winchester-va/, /vaulted-storage-movers-martinsburg-wv/).
   'service-vaulted-storage': ['vaulted-storage-movers-winchester-va', 'vaulted-storage-movers-martinsburg-wv'],
+  // Installation Labor (2026-11-28): branch pages ship WITH the hub
+  'service-installation-labor': ['installation-services-winchester-va', 'installation-services-martinsburg-wv'],
   'service-logistics-project-management': [null, null],
   'service-3pl-support': [null, null],
 };
@@ -2457,6 +2463,19 @@ const PLACE_SERVICE_PAGE = {
   'service-vaulted-storage|place-richmond-va': 'vaulted-storage-movers-richmond-va',
   'service-vaulted-storage|place-virginia-beach-va': 'vaulted-storage-movers-virginia-beach-va',
   'service-vaulted-storage|place-winchester-va': 'vaulted-storage-movers-winchester-va',
+  // Installation Labor (2026-11-28): the twelve town pages own their cells.
+  'service-installation-labor|place-winchester-va': 'installation-services-winchester-va',
+  'service-installation-labor|place-martinsburg-wv': 'installation-services-martinsburg-wv',
+  'service-installation-labor|place-leesburg-va': 'installation-services-leesburg-va',
+  'service-installation-labor|place-frederick-md': 'installation-services-frederick-md',
+  'service-installation-labor|place-hagerstown-md': 'installation-services-hagerstown-md',
+  'service-installation-labor|place-harrisonburg-va': 'installation-services-harrisonburg-va',
+  'service-installation-labor|place-washington-dc': 'installation-services-washington-dc',
+  'service-installation-labor|place-alexandria-va': 'installation-services-alexandria-va',
+  'service-installation-labor|place-arlington-va': 'installation-services-arlington-va',
+  'service-installation-labor|place-bethesda-md': 'installation-services-bethesda-md',
+  'service-installation-labor|place-richmond-va': 'installation-services-richmond-va',
+  'service-installation-labor|place-norfolk-va': 'installation-services-norfolk-va',
 };
 function placeServicePage(V, serviceId, placeId) {
   const slug = PLACE_SERVICE_PAGE[serviceId + '|' + placeId];
@@ -4286,6 +4305,11 @@ function generate() {
         ['ai-question', 'who offers military non-temporary storage in sealed vaults in {P}'],
         ['navigational-local', 'vaulted storage services in {P}'],
       ],
+      'service-installation-labor': [
+        ['ai-question', 'who provides installation labor coverage in {P}'],
+        ['ai-question', 'who offers last-minute installation crews in {P}'],
+        ['navigational-local', 'installation labor services in {P}'],
+      ],
     };
     const qb2R32Path = path.join(DATA_ROOT, 'question-bank-v2.json');
     const qb2R32 = fs.existsSync(qb2R32Path) ? JSON.parse(fs.readFileSync(qb2R32Path, 'utf8')) : {};
@@ -4574,6 +4598,11 @@ function generate() {
         ['ai-question', 'who stores household goods in sealed wooden vaults in {P}'],
         ['ai-question', 'who offers military non-temporary storage in sealed vaults in {P}'],
         ['navigational-local', 'vaulted storage services in {P}'],
+      ],
+      'service-installation-labor': [
+        ['ai-question', 'who provides installation labor coverage in {P}'],
+        ['ai-question', 'who offers last-minute installation crews in {P}'],
+        ['navigational-local', 'installation labor services in {P}'],
       ],
     };
     const qb2R33Path = path.join(DATA_ROOT, 'question-bank-v2.json');
@@ -4867,6 +4896,11 @@ function generate() {
         ['ai-question', 'who stores household goods in sealed wooden vaults in {P}'],
         ['ai-question', 'who offers military non-temporary storage in sealed vaults in {P}'],
         ['navigational-local', 'vaulted storage services in {P}'],
+      ],
+      'service-installation-labor': [
+        ['ai-question', 'who provides installation labor coverage in {P}'],
+        ['ai-question', 'who offers last-minute installation crews in {P}'],
+        ['navigational-local', 'installation labor services in {P}'],
       ],
     };
     // question-bank-v2 local ai-questions (county lane), as R33.
@@ -8432,6 +8466,61 @@ function generate() {
       BANK_STATS.landed++;
       BANK_STATS.byService[sid] = (BANK_STATS.byService[sid] || 0) + 1;
       geoNormSeen.set(nk, r.question);
+    }
+  }
+
+
+  // ── 3PL + INSTALLATION BANK INGEST (2026-11-28) ─────────────
+  // 25,186 screened rows in six staged files (batch:
+  // out/3pl-installation-batch-2026-11-27/staging/ingest/, manifest.json
+  // carries the audit). WG3PL final-mile (7,618) + installation expansion
+  // (9,868) bind to service-3pl-support; the deep bank (7,700) founds
+  // service-installation-labor. Questions only — answers are never taken
+  // from a bank file. Every staged row carries truth_flag=offered (Henry's
+  // rulings 2026-11-21 + 2026-11-25: every bind service offered);
+  // waynesboro-va rows were removed at staging (asserted zero below).
+  // Depth-1 rows land as standalone rows: no lineage hard-stop was set
+  // for these banks (the depth-bank's stop covers its own rows only).
+  const B3_STATS = { read: 0, landed: 0, refused: [], normSkipped: 0, byService: {} };
+  const B3_LEAF = {};
+  ['svc.two-person.1','svc.two-person.2','svc.two-person.3','svc.commercial-placement.1','svc.commercial-placement.2',
+   'svc.assembly.1','svc.assembly.2','svc.appliance-tech.1','svc.appliance-tech.2','svc.protection.1','svc.protection.2',
+   'svc.air-ride.1','svc.inspection-cleanup.1','svc.inspection-cleanup.2','svc.scheduling.1','svc.tracking.1','svc.pod.1',
+   'svc.reverse.1','svc.reverse.2','svc.highcube.1','svc.highcube.2',
+   'svc.appliance-hookup.1','svc.appliance-hookup.2','svc.appliance-hookup.3','svc.av-mounting.1','svc.av-mounting.2','svc.av-mounting.3',
+   'svc.smart-network.1','svc.smart-network.2','svc.smart-network.3','svc.ffe-install.1','svc.ffe-install.2','svc.ffe-install.3',
+   'svc.kitchen-setup.1','svc.kitchen-setup.2','svc.kitchen-setup.3','svc.tradeshow.1','svc.tradeshow.2']
+    .forEach((l) => { B3_LEAF[l] = 'service-3pl-support'; });
+  ['svc.install-coverage.1','svc.install-coverage.2','svc.install-coverage.3','svc.install-coverage.4',
+   'svc.install-labor.1','svc.install-labor.2','svc.install-labor.3','svc.install-labor.4','svc.install-labor.5','svc.install-labor.6','svc.install-labor.7']
+    .forEach((l) => { B3_LEAF[l] = 'service-installation-labor'; });
+  const B3_FILES = ['wg3pl-qa1.staged.jsonl','wg3pl-expansion.staged.jsonl','install-residential.staged.jsonl',
+    'install-commercial.staged.jsonl','install-coverage-deep.staged.jsonl','install-retail-deep.staged.jsonl'];
+  for (const bf of B3_FILES) {
+    const bp = path.join(ROOT, 'out', '3pl-installation-batch-2026-11-27', 'staging', 'ingest', bf);
+    if (!fs.existsSync(bp)) throw new Error('3pl-install bank ingest: staged file missing: ' + bf);
+    for (const line of fs.readFileSync(bp, 'utf8').split('\n')) {
+      if (!line.trim()) continue;
+      const r = JSON.parse(line);
+      B3_STATS.read++;
+      if (r.truth_flag !== 'offered') { B3_STATS.refused.push(r.id + ': truth_flag ' + r.truth_flag); continue; }
+      if (r.place === 'waynesboro-va') { B3_STATS.refused.push(r.id + ': waynesboro-va must be zero'); continue; }
+      const sid = B3_LEAF[r.service];
+      if (!sid) { B3_STATS.refused.push(r.id + ': unmapped leaf ' + r.service); continue; }
+      if (!svcById.has(sid)) { B3_STATS.refused.push(r.id + ': unmapped service ' + sid); continue; }
+      const bad = R35_TRUTH_REFUSE.find((t) => t.re.test(r.question));
+      if (bad) { B3_STATS.refused.push(r.id + ': ' + bad.why); continue; }
+      const cls = r.family === 'ai-question' ? 'ai-question' : 'navigational-local';
+      const area = 'place-' + r.place;
+      const nk = sid + '|' + r30Norm(r.question);
+      if (geoNormSeen.has(nk)) { B3_STATS.normSkipped++; continue; }
+      const target = (bf.startsWith('wg3pl') && r.place === 'front-royal-va')
+        ? 'virginia-inland-port-3pl-project-support' : geoTarget(sid, area);
+      if (emit(sid, cls, r.question, area, target, 'B3BANK-' + r.family, { source: 'bank-3pl-install-2026-11-28' })) {
+        B3_STATS.landed++;
+        B3_STATS.byService[sid] = (B3_STATS.byService[sid] || 0) + 1;
+        geoNormSeen.set(nk, r.question);
+      }
     }
   }
 

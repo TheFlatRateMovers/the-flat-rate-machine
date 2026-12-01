@@ -132,19 +132,19 @@
      "scripts/build-intent-rubric.js",
      "repo-dir/build-intent-rubric.js"
     ],
-    "sha256": "ea0668a3673173d1a116f67b517b214fcaaa324748ef28bc41abfb4a67c18203"
+    "sha256": "d557ce3d47890c92b7276eb2563a2312307873acadef751109cb940bae0a711e"
    },
    "driver": "build-intent-rubric.js (coverage seat, sliced internally)",
    "governs": "the phase-1 coverage seat ONLY: the coverage document's (datasets-intent-coverage.json) per-service aggregates become per-service slices — fingerprint = the service's rows digest (A5 hex-dump aggregate over intent_query + intent_row_outcome, windowed, no row materialization) + the cited dataset digests (hub jf + DATASETS[service]) + the builder hash; cached per-service aggregate values splice into the coverage document; output byte-identical. The DB write path (writeDb .sql, rows file, intent parts) stays A6-windowed-full, untouched. Slicing lives INSIDE the governed builder — there is no separate sliced driver file and no seal command re-point; the seal marker is the A4-SLICED coverage note at the settle_intent invocation",
    "id": "build-intent-rubric-coverage",
    "proof": {
-    "date": "2026-11-27",
-    "driver_sha256": "ea0668a3673173d1a116f67b517b214fcaaa324748ef28bc41abfb4a67c18203",
+    "date": "2026-11-28",
+    "driver_sha256": "d557ce3d47890c92b7276eb2563a2312307873acadef751109cb940bae0a711e",
     "outputs_byte_identical": {
-     "datasets-intent-coverage.json": "220e3ba1ff8c0c55dda6cc1bd2dd82e8021f6dcf8268ecf23ab7f4f15b3357c1"
+     "datasets-intent-coverage.json": "70d8cd7228a274175e6ac939e1246e0bd291ecfb8adf7711451299454f1ad1dc"
     },
-    "record": "out/vaulted-storage-batch-2026-11-25/INTENT-AREA-REPROOF.md",
-    "rig": "Vault close fix cycle 2026-11-27 — rowsByArea zeroed on fully-cached runs (cached-slice area merge sat inside the pending block in coverageSlices); merge hoisted to run unconditionally, both seats; patched builder work output reconciles 21/21 against rubric.db: rowsByArea 510,525 + rowsByNonFeatureArea 19,182 = 529,707 area-tagged rows, 533,927 total rows, 43 graph nodes (full reconciliation: out/vaulted-storage-batch-2026-11-25/i9-reconciliation-2026-11-27.md)"
+    "record": "out/3pl-installation-batch-2026-11-27/INTENT-REPROOF.md",
+    "rig": "3PL + Installation batch 2026-11-28 — content edit only (new-service registry seats + 25,186-row bank ingest); windowed/sliced machinery byte-untouched. Rig run 1 exposed 0 rows for the new service (graph-node-missing: no Service node in best-json-entity-graph.json); node authored into all four graph seats + dataset citizenship sync, rig run 2 reconciles: 572,128 rows, service-installation-labor 20,714, service-3pl-support 32,214, 36 services."
    },
    "seal_markers": {
     "markers": [
@@ -156,7 +156,8 @@
    "seats": [
     "scripts/build-intent-rubric.js",
     "repo-dir/build-intent-rubric.js"
-   ]
+   ],
+   "sha256": "d557ce3d47890c92b7276eb2563a2312307873acadef751109cb940bae0a711e"
   }
  ],
  "gate": "predict.py check A1.8 (batch step 0 + publish step 0 backstop)",

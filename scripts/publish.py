@@ -89,6 +89,13 @@ sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import close_state  # VF6 gate: shared close-state + lane-lock
 
+# Push transport (built 2026-11-28, Henry's order): the runtime guard strips
+# core.sshCommand from the mirror clones' .git/config on every git run, so
+# the SSH route must ride the environment. Set it here so every git
+# subprocess this tool spawns (its own ls-remote probe + push-mirrors)
+# carries it automatically. An explicit caller value wins (setdefault).
+os.environ.setdefault("GIT_SSH_COMMAND", "ssh -F /home/hatch/.ssh/config")
+
 
 def cf_env():
     from dynamic_credentials import dynamic_credential_entry

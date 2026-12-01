@@ -47,23 +47,23 @@
     "windowed_measured": 2.74
    },
    "proof": {
-    "builder_sha256": "ea0668a3673173d1a116f67b517b214fcaaa324748ef28bc41abfb4a67c18203",
+    "builder_sha256": "d557ce3d47890c92b7276eb2563a2312307873acadef751109cb940bae0a711e",
     "classic_sha256": "569c894fb1740c3b6a21dd7070d12952820ffc47394283f9cabaf1f661c47940",
     "control_builder_sha256": "569c894fb1740c3b6a21dd7070d12952820ffc47394283f9cabaf1f661c47940",
     "control_seat": "scripts/build-intent-rubric-classic.js",
-    "date": "2026-11-27",
+    "date": "2026-11-28",
     "db_meta_equal": {
-     "outcome_digest": "084d45e01c1f758c504832ed1c70f73de8e075d1ef1f768306ee3aa858713c0a",
-     "row_count": 533927,
-     "rows_digest": "f7c240e41e05ff9bfcaeca2ecef6510fa65f34034d7e3cdbb130fb5f01bd6cab"
+     "outcome_digest": "ee7f2bedba8a73946653d9c87e23498237695ab3872f6c1284a8e9be313fdf10",
+     "row_count": 572128,
+     "rows_digest": "af12faf1bf1d0808b40ba6e55d1cc8a53c9665ab463ba443800d10256ea27aa2"
     },
     "outputs_byte_identical": {
-     "datasets-intent-coverage.json": "220e3ba1ff8c0c55dda6cc1bd2dd82e8021f6dcf8268ecf23ab7f4f15b3357c1",
-     "intent-rows.json": "350d75fcd0b47da80928009190553324b77a79c3edd659436befbe89020d0ae7",
-     "intent-rubric.sql": "83d2e73d16dfed31b659ac833f6177ee9facd0fd4f4e34c2dfeb1f0a1f6f8989"
+     "datasets-intent-coverage.json": "70d8cd7228a274175e6ac939e1246e0bd291ecfb8adf7711451299454f1ad1dc",
+     "intent-rows.json": "d6c744dedd988690851df4c19c39058ac7f7e0150f4154f0f700c8d7aa6520b8",
+     "intent-rubric.sql": "88dad1ccc3fd8c8917918c53fe51a82aff09134274717bde68afbbbbeea34f1f"
     },
-    "record": "out/vaulted-storage-batch-2026-11-25/INTENT-AREA-REPROOF.md",
-    "rig": "Vault close fix cycle 2026-11-27 — patch scope is the coverageSlices() cached-area merge ONLY (hoisted out of the pending block; windowed emit path, streamed writes, canonical digests and all A6 markers byte-untouched). Windowed outputs unchanged in kind: db_meta_equal re-verified against the live rubric.db 2026-11-27 (row_count 533,927, outcome_digest 084d45e01c1f758c… unchanged); the one output that moved is datasets-intent-coverage.json, whose rowsByArea now reconciles 21/21 with the DB (510,525 + 19,182 = 529,707 area-tagged rows) — the fix the windowed builder's own classic control always produced. Record: out/vaulted-storage-batch-2026-11-25/INTENT-AREA-REPROOF.md"
+    "record": "out/3pl-installation-batch-2026-11-27/INTENT-REPROOF.md",
+    "rig": "3PL + Installation batch 2026-11-28 — content edit only (new-service registry seats + 25,186-row bank ingest); windowed/sliced machinery byte-untouched. Rig run 1 exposed 0 rows for the new service (graph-node-missing: no Service node in best-json-entity-graph.json); node authored into all four graph seats + dataset citizenship sync, rig run 2 reconciles: 572,128 rows, service-installation-labor 20,714, service-3pl-support 32,214, 36 services."
    },
    "seats": [
     "scripts/build-intent-rubric.js",
