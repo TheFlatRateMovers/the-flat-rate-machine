@@ -27,7 +27,7 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-02T01:40:56.041058+00:00",
+   "as_of": "2026-12-02T03:40:56.457570+00:00",
    "note": "mode incremental; arm batch dulles-greenway-2026-11-23 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
@@ -52,7 +52,7 @@
   "generated_at": "2026-12-01T21:14:12Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "ebffc5ee9f5d8647c6a97df59616c0fa627f01e295d4539b6b9c1c7ebc4f129e",
+  "snapshot_id": "652529d2024f0c7e7a84c1c86999f1dd9d4b74f3cec24c3c232a437391ba2347",
   "version": 1
  },
  "geo": {
@@ -289,7 +289,7 @@
   {
    "item": "Winchester Saturday-hours fix",
    "src": "the-flat-rate-machine/out/seal-state/supervisor-arm.json + the-flat-rate-machine/out/seal-state/seal-state.json",
-   "state": "IN FLIGHT \u2014 arm running, seal sealing since 2026-12-02T01:40Z"
+   "state": "IN FLIGHT \u2014 arm running, seal sealing since 2026-12-02T03:40Z"
   },
   {
    "item": "3PL + Installation build (service #36) + MCP rider",
