@@ -14,7 +14,7 @@
   "services": 36
  },
  "census": {
-  "as_of": "2026-12-01T21:14:12Z",
+  "as_of": "2026-12-02T09:36:54Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -27,7 +27,7 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-02T07:55:54.910586+00:00",
+   "as_of": "2026-12-02T09:41:24.338831+00:00",
    "note": "mode incremental; arm batch dulles-greenway-2026-11-23 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
@@ -49,10 +49,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-01T21:14:12Z",
+  "generated_at": "2026-12-02T09:36:54Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "52e5de9045a46e4284befc23e85fdd06bb71318005f482624f0e7fa3cd8f3452",
+  "snapshot_id": "00b8cfc2e5cc810ec5d77eb76201e3d52518e2a789910f83a9f55a050afca05e",
   "version": 1
  },
  "geo": {
@@ -133,12 +133,12 @@
    "value": 36
   },
   "datasets": {
-   "as_of": "2026-12-01T21:14:12Z",
+   "as_of": "2026-12-02T09:36:54Z",
    "source": "the-flat-rate-movers-pages/public/datasets-*.json",
    "value": 94
   },
   "distributions": {
-   "as_of": "2026-12-01T21:14:12Z",
+   "as_of": "2026-12-02T09:36:54Z",
    "source": "the-flat-rate-movers-pages/public/ai-master-index.json",
    "value": 1851
   },
@@ -148,7 +148,7 @@
    "value": 335
   },
   "geo_features_covered": {
-   "as_of": "2026-12-01T21:14:12Z",
+   "as_of": "2026-12-02T09:36:54Z",
    "note": "of 335 geo features: (place areas 316 \u2212 1 rubric seat) + 12 counties + 3 landmark seats, uniform per service; the 4 held-out features are region/corridor landmarks carried as scope areas (reconciliation 2026-11-28)",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json + the-flat-rate-machine/out/money-slice-advantage-2026-11-28/COVERAGE-RECONCILIATION.md",
    "value": 330
@@ -170,7 +170,7 @@
    "value": 369
   },
   "intent_questions": {
-   "as_of": "2026-12-01T21:14:12Z",
+   "as_of": "2026-12-02T09:36:54Z",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (\u03a3 agg.count)",
    "value": 577370
   },
@@ -187,17 +187,17 @@
    "value": 55
   },
   "pages": {
-   "as_of": "2026-12-01T21:14:12Z",
+   "as_of": "2026-12-02T09:36:54Z",
    "source": "the-flat-rate-machine/data/pages.json",
    "value": 438
   },
   "services": {
-   "as_of": "2026-12-01T21:14:12Z",
+   "as_of": "2026-12-02T09:36:54Z",
    "source": "the-flat-rate-machine/data/services.json",
    "value": 37
   },
   "states_worked": {
-   "as_of": "2026-12-01T21:14:12Z",
+   "as_of": "2026-12-02T09:36:54Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -289,7 +289,7 @@
   {
    "item": "Winchester Saturday-hours fix",
    "src": "the-flat-rate-machine/out/seal-state/supervisor-arm.json + the-flat-rate-machine/out/seal-state/seal-state.json",
-   "state": "IN FLIGHT \u2014 arm running, seal sealing since 2026-12-02T07:55Z"
+   "state": "IN FLIGHT \u2014 arm running, seal sealing since 2026-12-02T09:41Z"
   },
   {
    "item": "3PL + Installation build (service #36) + MCP rider",
