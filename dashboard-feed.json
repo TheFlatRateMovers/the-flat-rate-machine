@@ -1,17 +1,17 @@
 {
  "api": {
-  "datasets": 93,
+  "datasets": 94,
   "fetched_date": "2026-12-02",
   "mcp_callers": {
    "anthropic": 1,
    "browser": 14,
-   "other": 9
+   "other": 11
   },
   "mcp_counting": "live",
-  "mcp_days": 4,
-  "mcp_total_calls": 24,
+  "mcp_days": 5,
+  "mcp_total_calls": 26,
   "mode": "live node fetch",
-  "services": 36
+  "services": 37
  },
  "census": {
   "as_of": "2026-12-02T13:03:20Z",
@@ -49,10 +49,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-02T13:03:20Z",
+  "generated_at": "2026-12-02T16:00:44Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "b0e48a72bed4c494484425c0600a3a17aae89fa35108364e1d2105e6adb0f4d2",
+  "snapshot_id": "a60f7703d603e085d83ff1f83bee0400a0bb3ccc153d82b7a394bc87a618c09d",
   "version": 1
  },
  "geo": {
@@ -78,59 +78,59 @@
   }
  },
  "indexing": {
-  "as_of": "2026-11-27T15:45:11Z",
+  "as_of": "2026-12-02T16:00:44Z",
   "crawled_not_indexed": {
-   "as_of": "2026-11-27",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-11-27.md",
-   "value": 54
+   "as_of": "2026-12-02",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-02.md",
+   "value": 52
   },
   "delta_from": {
-   "as_of": "2026-11-27",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-11-27.md",
-   "value": 294
+   "as_of": "2026-12-02",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-02.md",
+   "value": 303
   },
   "discovered_not_indexed": {
-   "as_of": "2026-11-27",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-11-27.md",
-   "value": 12
+   "as_of": "2026-12-02",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-02.md",
+   "value": 30
   },
   "indexed": {
-   "as_of": "2026-11-27",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-11-27.md",
-   "value": 296
+   "as_of": "2026-12-02",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-02.md",
+   "value": 304
   },
   "inspected": {
-   "as_of": "2026-11-27",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-11-27.md",
-   "value": 369
+   "as_of": "2026-12-02",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-02.md",
+   "value": 438
   },
   "noindex": {
-   "as_of": "2026-11-27",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-11-27.md",
+   "as_of": "2026-12-02",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-02.md",
    "value": 1
   },
-  "pass_date": "2026-11-27",
+  "pass_date": "2026-12-02",
   "undone": {
-   "as_of": "2026-11-27",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-11-27-undone.txt",
-   "value": 53
+   "as_of": "2026-12-02",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-12-02-undone.txt",
+   "value": 102
   },
   "unknown": {
-   "as_of": "2026-11-27",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-11-27.md",
-   "value": 6
+   "as_of": "2026-12-02",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-02.md",
+   "value": 51
   }
  },
  "metrics": {
   "api_datasets": {
    "as_of": "2026-12-02",
    "source": "live API via node fetch (live node fetch)",
-   "value": 93
+   "value": 94
   },
   "api_services": {
    "as_of": "2026-12-02",
    "source": "live API via node fetch (live node fetch)",
-   "value": 36
+   "value": 37
   },
   "datasets": {
    "as_of": "2026-12-02T13:03:20Z",
@@ -154,20 +154,20 @@
    "value": 330
   },
   "indexed": {
-   "as_of": "2026-11-27",
-   "note": "of 369 inspected in the 2026-11-27 pass",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-11-27.md",
-   "value": 296
+   "as_of": "2026-12-02",
+   "note": "of 438 inspected in the 2026-12-02 pass",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-02.md",
+   "value": 304
   },
   "indexing_undone": {
-   "as_of": "2026-11-27",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-11-27-undone.txt",
-   "value": 53
+   "as_of": "2026-12-02",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-12-02-undone.txt",
+   "value": 102
   },
   "inspected": {
-   "as_of": "2026-11-27",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-11-27.md",
-   "value": 369
+   "as_of": "2026-12-02",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-02.md",
+   "value": 438
   },
   "intent_questions": {
    "as_of": "2026-12-02T13:03:20Z",
@@ -176,9 +176,9 @@
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-02",
-   "note": "counting live; callers {'browser': 14, 'other': 9, 'anthropic': 1}; 4 days in window",
+   "note": "counting live; callers {'other': 11, 'browser': 14, 'anthropic': 1}; 5 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 24
+   "value": 26
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -221,11 +221,11 @@
    "verified": true
   },
   {
-   "date": "2026-11-26 / 2026-11-28",
+   "date": "2026-11-26 \u2192 rider live 2026-12-01",
    "name": "MCP CLEANUP",
-   "proof": "coverage-slug resolver in the worker (3 seats) \u00b7 call-counting live \u00b7 enrichment rider staged + proven (proof file present) \u2014 rides the 3PL publish",
+   "proof": "coverage-slug resolver in the worker (3 seats) \u00b7 call-counting live \u00b7 enrichment rider proven (proof file present) and LIVE on the API since the 3PL publish (2026-12-01)",
    "source": "theflatratemovers/api-worker/src/index.js + out/3pl-installation-batch-2026-11-27/mcp-enrichment/PROOF.md",
-   "state": "FIX LIVE \u00b7 RIDER STAGED",
+   "state": "LIVE",
    "verified": true
   },
   {
@@ -253,12 +253,20 @@
    "verified": true
   },
   {
-   "date": "spec 2026-11-27",
+   "date": "installed 2026-12-01",
    "name": "SPEED \u00b7 SEAL CHECKPOINT FIX",
-   "proof": "SPEC.md written (per-step journal, byte-exact trust on relaunch); no journal code in seal.py yet \u2014 build + kill-test still owed",
+   "proof": "per-step journal in seal.py (finished steps trusted byte-for-byte on relaunch; digest/sign/proof steps never journaled); kill-test CLOSED in production 2026-12-01 \u2014 finished steps survive restarts",
    "source": "the-flat-rate-machine/out/seal-checkpoint-fix-2026-11-27/SPEC.md",
-   "state": "SPEC ONLY \u2014 PENDING",
-   "verified": false
+   "state": "INSTALLED + PROVEN",
+   "verified": true
+  },
+  {
+   "date": "2026-12-02",
+   "name": "SPEED \u00b7 INTENT STEP SPLIT",
+   "proof": "per-service DB writes with a progress table + manifest-verified --check in the builder; seal.py journals intent sub-steps \u2014 re-checks verify by digest reads instead of the ~25-minute regeneration; rig A/B + kill-test proof run on the first batch after install",
+   "source": "the-flat-rate-machine/scripts/seal.py + the-flat-rate-machine/scripts/build-intent-rubric.js",
+   "state": "INSTALLED",
+   "verified": true
   },
   {
    "date": "2026-11-25",
@@ -289,12 +297,12 @@
   {
    "item": "Winchester Saturday-hours fix",
    "src": "the-flat-rate-machine/out/seal-state/supervisor-arm.json + the-flat-rate-machine/out/seal-state/seal-state.json",
-   "state": "IN FLIGHT \u2014 arm complete, seal sealed since Z"
+   "state": "CLOSED LIVE \u2014 2026-12-01 (39 live URLs re-read, 0 stale)"
   },
   {
    "item": "3PL + Installation build (service #36) + MCP rider",
    "src": "the-flat-rate-machine/out/3pl-installation-batch-2026-11-27",
-   "state": "STAGED \u2014 gated on the hours close; rider staged + proven"
+   "state": "CLOSED LIVE \u2014 2026-12-01"
   },
   {
    "item": "Signal summaries \u2014 Google review with Henry",
@@ -309,7 +317,17 @@
   {
    "item": "Dulles Greenway (service #37)",
    "src": "the-flat-rate-machine/out/dulles-greenway-2026-11-23",
-   "state": "STAGED COMPLETE"
+   "state": "CLOSED LIVE \u2014 2026-12-02"
+  },
+  {
+   "item": "NY/NJ container rework (7 pages, no new service)",
+   "src": "the-flat-rate-machine/out/nynj-rework-2026-12-01",
+   "state": "STAGED COMPLETE \u2014 bank screened, page plan written"
+  },
+  {
+   "item": "Decommissioning (service #38)",
+   "src": "the-flat-rate-machine/out/decom-build-2026-11-28",
+   "state": "STAGED COMPLETE \u2014 banks screened"
   },
   {
    "item": "Bethesda takeover",
