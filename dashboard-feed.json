@@ -1,7 +1,7 @@
 {
  "api": {
   "datasets": 93,
-  "fetched_date": "2026-12-01",
+  "fetched_date": "2026-12-02",
   "mcp_callers": {
    "anthropic": 1,
    "browser": 14,
@@ -27,7 +27,7 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-01T22:01:00.932321+00:00",
+   "as_of": "2026-12-01T23:42:18.931895+00:00",
    "note": "mode incremental; arm batch dulles-greenway-2026-11-23 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
@@ -52,7 +52,7 @@
   "generated_at": "2026-12-01T21:14:12Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "08585d45b46ba265a3bac4606d46fa915bafdc9e2618f1afb867b4f52c1362fc",
+  "snapshot_id": "f3dfdc706070cf39df9aee6614fe0a3f246a8e470442def942de61fdd9caa110",
   "version": 1
  },
  "geo": {
@@ -123,12 +123,12 @@
  },
  "metrics": {
   "api_datasets": {
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "source": "live API via node fetch (live node fetch)",
    "value": 93
   },
   "api_services": {
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "source": "live API via node fetch (live node fetch)",
    "value": 36
   },
@@ -175,7 +175,7 @@
    "value": 577370
   },
   "mcp_calls_30d": {
-   "as_of": "2026-12-01",
+   "as_of": "2026-12-02",
    "note": "counting live; callers {'browser': 14, 'other': 9, 'anthropic': 1}; 4 days in window",
    "source": "/v1/mcp-stats via node fetch",
    "value": 24
@@ -289,7 +289,7 @@
   {
    "item": "Winchester Saturday-hours fix",
    "src": "the-flat-rate-machine/out/seal-state/supervisor-arm.json + the-flat-rate-machine/out/seal-state/seal-state.json",
-   "state": "IN FLIGHT \u2014 arm running, seal sealing since 2026-12-01T22:01Z"
+   "state": "IN FLIGHT \u2014 arm running, seal sealing since 2026-12-01T23:42Z"
   },
   {
    "item": "3PL + Installation build (service #36) + MCP rider",
