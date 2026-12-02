@@ -132,19 +132,19 @@
      "scripts/build-intent-rubric.js",
      "repo-dir/build-intent-rubric.js"
     ],
-    "sha256": "d557ce3d47890c92b7276eb2563a2312307873acadef751109cb940bae0a711e"
+    "sha256": "954e7b728e8f5f3c126439cc5b21e0f10d476d17b1cce84a6419f01bdcb75127"
    },
    "driver": "build-intent-rubric.js (coverage seat, sliced internally)",
    "governs": "the phase-1 coverage seat ONLY: the coverage document's (datasets-intent-coverage.json) per-service aggregates become per-service slices — fingerprint = the service's rows digest (A5 hex-dump aggregate over intent_query + intent_row_outcome, windowed, no row materialization) + the cited dataset digests (hub jf + DATASETS[service]) + the builder hash; cached per-service aggregate values splice into the coverage document; output byte-identical. The DB write path (writeDb .sql, rows file, intent parts) stays A6-windowed-full, untouched. Slicing lives INSIDE the governed builder — there is no separate sliced driver file and no seal command re-point; the seal marker is the A4-SLICED coverage note at the settle_intent invocation",
    "id": "build-intent-rubric-coverage",
    "proof": {
-    "date": "2026-11-28",
-    "driver_sha256": "d557ce3d47890c92b7276eb2563a2312307873acadef751109cb940bae0a711e",
+    "date": "2026-12-01",
+    "driver_sha256": "954e7b728e8f5f3c126439cc5b21e0f10d476d17b1cce84a6419f01bdcb75127",
     "outputs_byte_identical": {
-     "datasets-intent-coverage.json": "70d8cd7228a274175e6ac939e1246e0bd291ecfb8adf7711451299454f1ad1dc"
+     "datasets-intent-coverage.json": "d48353297b229320cfa7839aa679125c128ee67cb673c61f15cd4b76a0f8f126"
     },
-    "record": "out/3pl-installation-batch-2026-11-27/INTENT-REPROOF.md",
-    "rig": "3PL + Installation batch 2026-11-28 — content edit only (new-service registry seats + 25,186-row bank ingest); windowed/sliced machinery byte-untouched. Rig run 1 exposed 0 rows for the new service (graph-node-missing: no Service node in best-json-entity-graph.json); node authored into all four graph seats + dataset citizenship sync, rig run 2 reconciles: 572,128 rows, service-installation-labor 20,714, service-3pl-support 32,214, 36 services."
+    "record": "out/dulles-greenway-2026-11-23/INTENT-REPROOF.md",
+    "rig": "Dulles Greenway batch 2026-12-01 — content edit only (corridor service registry seats: HUB/PHRASE/DATASETS maps, modal overrides, GEO_MAP token 'dulles-greenway', BRANCH [null,null], plus the Blocks A-D plan ingest, 1,148 rows); windowed/sliced machinery byte-untouched. Staging had missed three seats the rig exposed in order: the corridor Service node in the entity graphs (authored into all four seats in the peer shape), the GEO_MAP capability token (stamped onto the 5 corridor place features in both geojson seats), and the BRANCH entry. Rig A (windowed) and rig B (A4_CLASSIC=1) on identical inputs reconcile byte-for-byte: 577,370 rows (572,128 + 5,242: 1,148 plan rows + the corridor service's standard generation across its 5-place footprint), rowsDigest a658028a, outcomeDigest 7403d8d4."
    },
    "seal_markers": {
     "markers": [

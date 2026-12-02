@@ -47,23 +47,23 @@
     "windowed_measured": 2.74
    },
    "proof": {
-    "builder_sha256": "d557ce3d47890c92b7276eb2563a2312307873acadef751109cb940bae0a711e",
+    "builder_sha256": "954e7b728e8f5f3c126439cc5b21e0f10d476d17b1cce84a6419f01bdcb75127",
     "classic_sha256": "569c894fb1740c3b6a21dd7070d12952820ffc47394283f9cabaf1f661c47940",
     "control_builder_sha256": "569c894fb1740c3b6a21dd7070d12952820ffc47394283f9cabaf1f661c47940",
     "control_seat": "scripts/build-intent-rubric-classic.js",
-    "date": "2026-11-28",
+    "date": "2026-12-01",
     "db_meta_equal": {
-     "outcome_digest": "ee7f2bedba8a73946653d9c87e23498237695ab3872f6c1284a8e9be313fdf10",
-     "row_count": 572128,
-     "rows_digest": "af12faf1bf1d0808b40ba6e55d1cc8a53c9665ab463ba443800d10256ea27aa2"
+     "row_count": 577370,
+     "rows_digest": "a658028a89aa13c8b52e95b8ea4e2da1ea0d567d448a73f577c2170b1d1e77",
+     "outcome_digest": "7403d8d475b6ccd3db4496f3bf8334ac6e2d9bb6c3bd946743b1626177499fe6"
     },
     "outputs_byte_identical": {
-     "datasets-intent-coverage.json": "70d8cd7228a274175e6ac939e1246e0bd291ecfb8adf7711451299454f1ad1dc",
-     "intent-rows.json": "d6c744dedd988690851df4c19c39058ac7f7e0150f4154f0f700c8d7aa6520b8",
-     "intent-rubric.sql": "88dad1ccc3fd8c8917918c53fe51a82aff09134274717bde68afbbbbeea34f1f"
+     "datasets-intent-coverage.json": "d48353297b229320cfa7839aa679125c128ee67cb673c61f15cd4b76a0f8f126",
+     "intent-rows.json": "5120bd8c0994e93b6b07973c3fde182dd6c45a3725efc8cc98354b8a0984d472",
+     "intent-rubric.sql": "cc5a6deb2610b3bdc6053eee1f0297ea70a7a8ff7fe96c3548dd1e36e61fdc3f"
     },
-    "record": "out/3pl-installation-batch-2026-11-27/INTENT-REPROOF.md",
-    "rig": "3PL + Installation batch 2026-11-28 — content edit only (new-service registry seats + 25,186-row bank ingest); windowed/sliced machinery byte-untouched. Rig run 1 exposed 0 rows for the new service (graph-node-missing: no Service node in best-json-entity-graph.json); node authored into all four graph seats + dataset citizenship sync, rig run 2 reconciles: 572,128 rows, service-installation-labor 20,714, service-3pl-support 32,214, 36 services."
+    "record": "out/dulles-greenway-2026-11-23/INTENT-REPROOF.md",
+    "rig": "Dulles Greenway batch 2026-12-01 — content edit only (corridor service registry seats: HUB/PHRASE/DATASETS maps, modal overrides, GEO_MAP token 'dulles-greenway', BRANCH [null,null], plus the Blocks A-D plan ingest, 1,148 rows); windowed/sliced machinery byte-untouched. Staging had missed three seats the rig exposed in order: the corridor Service node in the entity graphs (authored into all four seats in the peer shape), the GEO_MAP capability token (stamped onto the 5 corridor place features in both geojson seats), and the BRANCH entry. Rig A (windowed) and rig B (A4_CLASSIC=1) on identical inputs reconcile byte-for-byte: 577,370 rows (572,128 + 5,242: 1,148 plan rows + the corridor service's standard generation across its 5-place footprint), rowsDigest a658028a, outcomeDigest 7403d8d4."
    },
    "seats": [
     "scripts/build-intent-rubric.js",

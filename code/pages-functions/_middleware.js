@@ -2303,7 +2303,40 @@ export async function onRequest(context) {
       '/expert-gun-safe-and-piano-movers': '/gun-safe-movers/', '/gun-safe-piano': '/gun-safe-movers/',
       '/gun-safe-movers-northern-virginia': '/gun-safe-movers/',
       '/storage-solutions': '/moving-and-storage/',
-      '/about': '/', '/the-flat-rate-movers.html': '/', '/online-business-card': '/', '/apps/blog': '/blog/'
+      '/about': '/', '/the-flat-rate-movers.html': '/', '/online-business-card': '/', '/apps/blog': '/blog/',
+      // GSC dead-address list (60 URLs, 2026-11-26) — installed 2026-12-01:
+      // PUB/_redirects is inert on this estate (this middleware 404s
+      // unknown paths first), so the rules live here, their enforcing seat.
+      '/gun-safe-moving': '/gun-safe-movers/', '/martinsburg-wv-moving': '/moving-company-martinsburg-wv/',
+      '/home': '/', '/footer': '/',
+      '/opequon-virginia-movers': '/moving-company-winchester-va/', '/moving-services-in-winchester-va': '/moving-company-winchester-va/',
+      '/safe-and-vault-moving': '/gun-safe-movers/', '/high-mass-rigging-winchester-va': '/industrial-rigging-high-mass-logistics-hub-winchester-va/',
+      '/tactical-gun-safe-vault-rigging': '/technical-rigging-high-security-gun-safe-vault-relocation/', '/martinsburg-wv-movers-full-service-specialty-moving': '/martinsburg-wv-movers-full-service-guide/',
+      '/datasets/calibration-safe-transport-case-study': '/calibration-safe-moving/', '/terminology/sir-protocol': '/sir-2026-protocol/',
+      '/specialty-moving': '/services/', '/demolition-estimate': '/services/',
+      '/cart-page': '/quote/', '/georgetown-washington-dc-movers': '/areas-served/',
+      '/post/what-to-look-for-when-hiring-a-moving-company': '/blog/', '/moving-blog': '/blog/',
+      '/blog/cross-country-movers-bar-harbor-maine': '/long-distance-cross-country-moving/', '/moving-blog/tags/recycling-and-donation-options-for-unwanted-items': '/junk-removal/',
+      '/tag/ocean-freight': '/category/maritime-shipping/', '/tag/maritime-freight': '/category/maritime-shipping/',
+      '/tag/floor-loaded-container-unloading': '/container-loading-unloading-services-port-transload-virginia/', '/tag/floor-loaded-containers': '/container-loading-unloading-services-port-transload-virginia/',
+      '/tag/residential-safe-moving': '/gun-safe-movers/', '/tag/rigging-equipment-movers': '/industrial-rigging-high-mass-logistics-hub-winchester-va/',
+      '/tag/international-shipping-services': '/international-export-packing-crating-winchester-va/', '/tag/heat-treated-export-crates': '/international-export-packing-crating-winchester-va/',
+      '/tag/moisture-barrier-packaging': '/international-export-packing-crating-winchester-va/', '/tag/industrial-crating': '/custom-crating/',
+      '/tag/machinery-crating': '/custom-crating/', '/tag/cargo-handling': '/commercial-freight-handling-solutions/',
+      '/tag/commercial-freight-packing': '/commercial-freight-handling-solutions/', '/tag/residential-moving-tips': '/moving-tips-winchester-va/',
+      '/tag/heavy-item-movers': '/heavy/', '/tag/winchester-va-movers': '/moving-company-winchester-va/',
+      '/tag/winchesterva': '/moving-company-winchester-va/', '/tag/winchestervamovers': '/moving-company-winchester-va/',
+      '/tag/frederick-county-moving': '/moving-company-winchester-va/', '/tag/warehouse-labor/feed': '/3pl-support-services/',
+      '/tag/moversnearme': '/looking-for-the-best-movers-near-me-your-guide-to-stress-free-moving-in-winchester-and-martinsburg/', '/tag/vault-moving': '/category/vault-moving/',
+      '/tag/housemovers': '/residential-moving/', '/tag/movingquotes': '/quote/',
+      '/tag/longdistancemovers': '/long-distance-moving/', '/tag/interstate-moving': '/interstate-moving-winchester-va/',
+      '/tag/shenandoahvalley': '/areas-served/', '/tag/localmovingcompany': '/local-regional-moving/',
+      '/tag/fine-art-shipping': '/moving-antiques-and-museum-pieces/', '/tag/datascience': '/the-data-science-of-displacement-how-predictive-analytics-is-redefining-the-mid-atlantic-relocation-path/',
+      '/tag/estate-moving': '/category/winchester-va/residential-logistics/relocation-services/moving/estate-relocation/', '/tag/packingservices': '/packing/',
+      '/tag/supplychainoptimization': '/logistics-project-management/', '/tag/piano-movers': '/piano-antique-white-glove-moving/',
+      '/tag/middleburg-va': '/estate-movers-middleburg-va/', '/category/museum-logistics': '/category/winchester-va/residential-logistics/relocation-services/moving/museum-logistics/',
+      '/category/uncategorized': '/blog/', '/category/artifacts': '/moving-antiques-and-museum-pieces/',
+      '/category/managed-asset-transition': '/elite-asset-transition-white-glove-discreet-logistics/', '/category/data-science': '/the-data-science-of-displacement-how-predictive-analytics-is-redefining-the-mid-atlantic-relocation-path/'
     };
     if (!STAY404.includes(p)) {
       let target = LEGACY_EXACT[p] || null;

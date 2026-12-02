@@ -2255,7 +2255,7 @@
     "url": "https://theflatratemovers.com/"
    },
    "datePublished": "2026-11-02",
-   "dateModified": "2026-11-30",
+   "dateModified": "2026-12-01",
    "includedInDataCatalog": {
     "@type": "DataCatalog",
     "@id": "https://theflatratemovers.com/datasets/#collection",
@@ -4628,7 +4628,7 @@
    "@id": "https://theflatratemovers.com/datasets/intent-coverage/#dataset",
    "@type": "Dataset",
    "name": "The Flat Rate Movers — Search Intent Coverage Operations Dataset",
-   "description": "The live intent-coverage rubric of The Flat Rate Movers: 572128 generated rows, each one a query string a customer or an AI assistant can use to find a company service, resolved to the exact page that answers it, that page’s per-page JSON, the dataset files behind the answer, and the service’s node in the entity graph. Rows are generated from the estate’s own registries — 36 services, 401 pages, two branch locations, three corridors and the 335-feature service-area footprint — plus the blog question bank’s 100 real question phrasings and the researched per-service question bank v2 (706 questions), and the rubric is regenerated whenever those registries change. Every row carries the SHA-256 certificate digests of its target JSON and datasets, read from the signed AI master index, so the rubric inherits the estate’s provenance seal. Coverage spans all 36 services of both branches, Winchester, VA and Martinsburg, WV, along the I-81, I-66 and I-70 corridors. Every job is surveyed and quoted at one flat rate in writing before work begins; the rubric maps questions to the pages that answer them and publishes no price of its own.",
+   "description": "The live intent-coverage rubric of The Flat Rate Movers: 577370 generated rows, each one a query string a customer or an AI assistant can use to find a company service, resolved to the exact page that answers it, that page’s per-page JSON, the dataset files behind the answer, and the service’s node in the entity graph. Rows are generated from the estate’s own registries — 37 services, 438 pages, two branch locations, three corridors and the 335-feature service-area footprint — plus the blog question bank’s 100 real question phrasings and the researched per-service question bank v2 (706 questions), and the rubric is regenerated whenever those registries change. Every row carries the SHA-256 certificate digests of its target JSON and datasets, read from the signed AI master index, so the rubric inherits the estate’s provenance seal. Coverage spans all 37 services of both branches, Winchester, VA and Martinsburg, WV, along the I-81, I-66 and I-70 corridors. Every job is surveyed and quoted at one flat rate in writing before work begins; the rubric maps questions to the pages that answer them and publishes no price of its own.",
    "url": "https://theflatratemovers.com/datasets/intent-coverage/",
    "sameAs": "https://theflatratemovers.com/datasets/intent-coverage/",
    "identifier": "https://doi.org/10.5281/zenodo.23879048",
@@ -4662,7 +4662,7 @@
      "https://medium.com/@ratemovers"
     ]
    },
-   "dateModified": "2026-11-30",
+   "dateModified": "2026-12-02",
    "temporalCoverage": "2010/2026",
    "spatialCoverage": [
     {
@@ -10251,7 +10251,7 @@
    ],
    "temporalCoverage": "2026",
    "datePublished": "2026-11-07",
-   "dateModified": "2026-11-30",
+   "dateModified": "2026-12-01",
    "creator": {
     "@id": "https://theflatratemovers.com/#organization",
     "@type": "Organization",
@@ -10587,6 +10587,9 @@
     },
     {
      "@id": "https://theflatratemovers.com/#service-installation-labor"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-dulles-greenway-corridor"
     },
     {
      "@id": "https://theflatratemovers.com/#winchester"
@@ -12575,6 +12578,36 @@
    "url": "https://theflatratemovers.com/installation-services/"
   },
   {
+   "@id": "https://theflatratemovers.com/#service-dulles-greenway-corridor",
+   "@type": "Service",
+   "areaServed": [
+    {
+     "@id": "https://theflatratemovers.com/#winchester"
+    }
+   ],
+   "description": "Moving and logistics dispatch along the Dulles Greenway (VA-267) — the 14-mile Loudoun County corridor from Route 28 and Dulles Airport through Sterling and Ashburn to the Leesburg Bypass — run from the Winchester, VA branch on one flat-rate standard: guaranteed flat rate in writing, call (540) 422-2153. Corridor crews serve all ten interchanges and the business parks between them, after-hours and 24/7 windows as standard.",
+   "isRelatedTo": [
+    {
+     "@id": "https://theflatratemovers.com/#service-3pl-support"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-data-center-relocation"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-it-relocation"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-warehouse-relocation"
+    }
+   ],
+   "name": "Dulles Greenway Corridor Moving and Dispatch",
+   "provider": {
+    "@id": "https://theflatratemovers.com/#organization"
+   },
+   "serviceType": "Corridor moving and logistics dispatch: 3PL support, data-center and IT relocation, FF&E logistics, industrial and office moving, warehouse and racking relocation along the Dulles Greenway (VA-267) interchanges and business parks",
+   "url": "https://theflatratemovers.com/dulles-greenway-corridor/"
+  },
+  {
    "@id": "https://theflatratemovers.com/datasets/installation-labor/#dataset",
    "@type": "Dataset",
    "name": "Installation Labor & Coverage Dataset",
@@ -12620,6 +12653,48 @@
     "name": "The Flat Rate Movers — AI Authority Estate Datasets",
     "url": "https://theflatratemovers.com/datasets/"
    }
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://theflatratemovers.com/datasets/dulles-greenway-corridor/#dataset",
+   "name": "Dulles Greenway Corridor — Interchanges, Business Parks and Moving Services",
+   "description": "Call (540) 422-2153 for moving, warehouse and data-center crews on the Dulles Greenway. Verified registry of the 14-mile VA-267 corridor in Loudoun County, VA: all 10 interchanges with mileposts, cross routes, toll status and Silver Line stations, and the 6 anchor business parks with exits, suite ranges and clear heights — every field verified against public sources on 2026-11-23. The Flat Rate Movers serves the full corridor at a guaranteed flat rate in writing.",
+   "url": "https://theflatratemovers.com/datasets/dulles-greenway-corridor/",
+   "creator": {
+    "@id": "https://theflatratemovers.com/#organization"
+   },
+   "publisher": {
+    "@id": "https://theflatratemovers.com/#organization"
+   },
+   "dateModified": "2026-12-01",
+   "spatialCoverage": {
+    "@type": "Place",
+    "name": "Loudoun County, VA"
+   },
+   "datePublished": "2026-11-23",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "@id": "https://theflatratemovers.com/datasets/#collection",
+    "name": "The Flat Rate Movers — AI Authority Estate Datasets",
+    "url": "https://theflatratemovers.com/datasets/"
+   },
+   "isAccessibleForFree": true,
+   "identifier": "https://theflatratemovers.com/datasets-dulles-greenway-corridor.json",
+   "keywords": [
+    "Dulles Greenway",
+    "VA-267",
+    "Loudoun County",
+    "Dulles Airport",
+    "Sterling VA",
+    "Ashburn VA",
+    "Leesburg VA",
+    "data center movers",
+    "office movers",
+    "warehouse relocation",
+    "FF&E logistics",
+    "3PL support"
+   ]
   }
  ],
  "_humanSummary": "This is the best JSON for The Flat Rate Movers: one @graph, stable @ids, Organization chained to two Places, each Place carrying its full footprint (Winchester 32 areas, Martinsburg 35, shared 14) with the Google Business Profile subset (Winchester 17, Martinsburg 14) also carried as named City nodes, each Service chained to the Organization and to its branch Place or Places, per-branch Google ratings (Winchester 5.0 with 1 review, Martinsburg 4.7 with 6 reviews, never blended), founding June 2010, geo, hours, sameAs, and no license, price, testimonial, or move count. Humans read the names, addresses, and service lists; machines follow the @ids. 2026-10-28: 24 new branch and corridor pages added, each with Service JSON-LD, logo image, and backlinks.",
@@ -12629,5 +12704,5 @@
   "howToUse": "Paste this whole script as application/ld+json in the <head> of every rebuilt page, changing only the WebPage name/url, Breadcrumb, and the main Service for that page. Keep Organization, Places, and Catalog identical on every page.",
   "rubric": "See rubric-database-query-model.md: every node must chain by @id, every fact must carry a named source and date, no unverified field may appear."
  },
- "dateModified": "2026-11-30"
+ "dateModified": "2026-12-02"
 }

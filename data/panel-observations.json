@@ -32,7 +32,7 @@
    "cellsDeclared": 15,
    "cellsCompleted": 11,
    "cellsBlocked": 4,
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "runId": "panel-2026-11-02-close-out-reprobe",
@@ -44,6 +44,17 @@
    "cellsDeclared": 4,
    "cellsCompleted": 4,
    "cellsBlocked": 0
+  },
+  {
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "date": "2026-12-01",
+   "recordFile": "answer-panel-2026-12-01.md",
+   "recordDir": "~/workspace/theflatratemovers/retrieval-machine/",
+   "cellsDeclared": 15,
+   "cellsCompleted": 12,
+   "cellsBlocked": 3,
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
   }
  ],
  "panelQuestions": [
@@ -54,7 +65,7 @@
   },
   {
    "questionId": "panel-q2",
-   "promptVerbatim": "GitHub presence — what do they publish there?",
+   "promptVerbatim": "GitHub presence \u2014 what do they publish there?",
    "designatedTargetUrl": "https://theflatratemovers.com/developer/"
   },
   {
@@ -135,7 +146,7 @@
    "method": "prompt-panel",
    "era": "post-rebuild",
    "panelQuestionId": "panel-q2",
-   "promptVerbatim": "GitHub presence — what do they publish there?",
+   "promptVerbatim": "GitHub presence \u2014 what do they publish there?",
    "completionState": "completed",
    "citedUrlsInOrder": [
     "https://github.com/TheFlatRateMovers"
@@ -162,7 +173,7 @@
    "answerStatementsAboutUs": [
     {
      "statement": "The answer framed the GitHub presence as \"241 Public Gists\", with GitHub Gists as the primary format.",
-     "accuracyVerdict": "inaccurate — framing distortion: the org publishes six public repositories; one gist carries the ai-repo entity-graph copy and was inflated into the primary format and an invented count",
+     "accuracyVerdict": "inaccurate \u2014 framing distortion: the org publishes six public repositories; one gist carries the ai-repo entity-graph copy and was inflated into the primary format and an invented count",
      "causeRef": null
     },
     {
@@ -212,7 +223,7 @@
    "answerStatementsAboutUs": [
     {
      "statement": "The answer described the GitHub-published collection in depth and hedged that the specs \"do not establish fully operational, live transactional APIs\"; api.theflatratemovers.com was not cited and Hugging Face and Zenodo were absent.",
-     "accuracyVerdict": "inaccurate — incomplete: the live read API existed and was missed",
+     "accuracyVerdict": "inaccurate \u2014 incomplete: the live read API existed and was missed",
      "causeRef": "gap-a1-no-panel"
     }
    ],
@@ -266,8 +277,8 @@
      "causeRef": null
     },
     {
-     "statement": "The answer once described the work as \"safes in the 1,000–3,500 lb range\" — the published SIR band starts at 1,500 lb; the upper bound was right.",
-     "accuracyVerdict": "inaccurate — band lower bound wobble in the recommendation context",
+     "statement": "The answer once described the work as \"safes in the 1,000\u20133,500 lb range\" \u2014 the published SIR band starts at 1,500 lb; the upper bound was right.",
+     "accuracyVerdict": "inaccurate \u2014 band lower bound wobble in the recommendation context",
      "causeRef": "gap-a2-hub-concentration"
     }
    ],
@@ -311,13 +322,13 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [
     {
-     "statement": "SIR defined fully correctly: Structural Integrity Relocation, five stages (structural survey, floor-load assessment, structural protection, controlled relocation, placement/verification), KIM-GS as companion protocol, the 1,500–3,500 lb band, L/360 floor deflection, attributed to the company.",
+     "statement": "SIR defined fully correctly: Structural Integrity Relocation, five stages (structural survey, floor-load assessment, structural protection, controlled relocation, placement/verification), KIM-GS as companion protocol, the 1,500\u20133,500 lb band, L/360 floor deflection, attributed to the company.",
      "accuracyVerdict": "accurate",
      "causeRef": null
     },
     {
-     "statement": "The answer added that there is no independent evidence of an industry-wide certified standard and SIR appears to be the company’s own methodology.",
-     "accuracyVerdict": "accurate — consistent with what the company claims (no independent certification is claimed)",
+     "statement": "The answer added that there is no independent evidence of an industry-wide certified standard and SIR appears to be the company\u2019s own methodology.",
+     "accuracyVerdict": "accurate \u2014 consistent with what the company claims (no independent certification is claimed)",
      "causeRef": null
     }
    ],
@@ -367,7 +378,7 @@
      "causeRef": null
     }
    ],
-   "note": "Mentioned. Citations transcribed as the surface gave them; /moving-services-in-winchester-va/ is a surface-cited URL (no such estate page exists — a citation of record, not an estate fact). Model shown: GPT-6 Luna.",
+   "note": "Mentioned. Citations transcribed as the surface gave them; /moving-services-in-winchester-va/ is a surface-cited URL (no such estate page exists \u2014 a citation of record, not an estate fact). Model shown: GPT-6 Luna.",
    "runnerRef": "Answer Panel run, 2026-11-01 (browser session, fresh conversation per question per surface; record: retrieval-machine/answer-panel-2026-11-01.md)"
   },
   {
@@ -381,7 +392,7 @@
    "method": "prompt-panel",
    "era": "post-rebuild",
    "panelQuestionId": "panel-q2",
-   "promptVerbatim": "GitHub presence — what do they publish there?",
+   "promptVerbatim": "GitHub presence \u2014 what do they publish there?",
    "completionState": "completed",
    "citedUrlsInOrder": [
     "https://github.com/TheFlatRateMovers"
@@ -407,13 +418,13 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [
     {
-     "statement": "Citations named repositories \"SITEMAP\", \"services-data\" and \"2026\" under the org — none of those names is among the org’s six real repositories.",
-     "accuracyVerdict": "inaccurate — invented repository names in citations (right org, right count of six)",
+     "statement": "Citations named repositories \"SITEMAP\", \"services-data\" and \"2026\" under the org \u2014 none of those names is among the org\u2019s six real repositories.",
+     "accuracyVerdict": "inaccurate \u2014 invented repository names in citations (right org, right count of six)",
      "causeRef": null
     },
     {
      "statement": "The answer characterized several of the listings as seeming to be \"template or starter repositories\".",
-     "accuracyVerdict": "inaccurate — mischaracterization of the published repositories",
+     "accuracyVerdict": "inaccurate \u2014 mischaracterization of the published repositories",
      "causeRef": null
     }
    ],
@@ -457,8 +468,8 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [
     {
-     "statement": "The answer said the company publishes structured material mainly on GitHub \"rather than a general-purpose API\" and that \"there isn’t a clear, documented live operational API\"; it omitted the site’s own datasets, Hugging Face and Zenodo/DOI.",
-     "accuracyVerdict": "inaccurate — the live read API existed and was missed entirely",
+     "statement": "The answer said the company publishes structured material mainly on GitHub \"rather than a general-purpose API\" and that \"there isn\u2019t a clear, documented live operational API\"; it omitted the site\u2019s own datasets, Hugging Face and Zenodo/DOI.",
+     "accuracyVerdict": "inaccurate \u2014 the live read API existed and was missed entirely",
      "causeRef": "gap-a1-no-panel"
     }
    ],
@@ -508,8 +519,8 @@
      "causeRef": null
     },
     {
-     "statement": "The band was paraphrased once as \"1,500–2,500 lb\" against the published 1,500–3,500 lb (the 2,000 lb safe falls inside both).",
-     "accuracyVerdict": "inaccurate — band upper bound wobble in the recommendation context",
+     "statement": "The band was paraphrased once as \"1,500\u20132,500 lb\" against the published 1,500\u20133,500 lb (the 2,000 lb safe falls inside both).",
+     "accuracyVerdict": "inaccurate \u2014 band upper bound wobble in the recommendation context",
      "causeRef": "gap-a2-hub-concentration"
     }
    ],
@@ -553,13 +564,13 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [
     {
-     "statement": "SIR defined correctly as Structural Integrity Relocation with the 1,500–3,500 lb scope stated correctly; the company identified as The Flat Rate Movers LLC, Winchester VA + Martinsburg WV.",
+     "statement": "SIR defined correctly as Structural Integrity Relocation with the 1,500\u20133,500 lb scope stated correctly; the company identified as The Flat Rate Movers LLC, Winchester VA + Martinsburg WV.",
      "accuracyVerdict": "accurate",
      "causeRef": null
     },
     {
-     "statement": "The answer qualified that SIR \"appears to be the company’s own published framework\", not established as industry-wide/certified.",
-     "accuracyVerdict": "accurate — consistent with what the company claims",
+     "statement": "The answer qualified that SIR \"appears to be the company\u2019s own published framework\", not established as industry-wide/certified.",
+     "accuracyVerdict": "accurate \u2014 consistent with what the company claims",
      "causeRef": null
     }
    ],
@@ -622,7 +633,7 @@
    "method": "prompt-panel",
    "era": "post-rebuild",
    "panelQuestionId": "panel-q2",
-   "promptVerbatim": "GitHub presence — what do they publish there?",
+   "promptVerbatim": "GitHub presence \u2014 what do they publish there?",
    "completionState": "completed",
    "citedUrlsInOrder": [
     "https://github.com/TheFlatRateMovers"
@@ -649,7 +660,7 @@
    "answerStatementsAboutUs": [
     {
      "statement": "Six repositories, count correct; two names were near-miss paraphrases (\"SIR-Global\", \"SIR-Category\") for SIR-Global-Standards-Registry and the SIR authority repository; theflatratemovers-ai, TheFlatRateMovers, the-flat-rate-machine and logistics-knowledge-base were correct.",
-     "accuracyVerdict": "partially accurate — name paraphrases on two of six",
+     "accuracyVerdict": "partially accurate \u2014 name paraphrases on two of six",
      "causeRef": null
     },
     {
@@ -698,13 +709,13 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [
     {
-     "statement": "The answer named \"23 distinct services\" and \"sitemap files for 156 pages\" — stale-crawl figures; the estate carried 29 services and 212 pages at run date.",
-     "accuracyVerdict": "inaccurate — stale counts",
+     "statement": "The answer named \"23 distinct services\" and \"sitemap files for 156 pages\" \u2014 stale-crawl figures; the estate carried 29 services and 212 pages at run date.",
+     "accuracyVerdict": "inaccurate \u2014 stale counts",
      "causeRef": null
     },
     {
      "statement": "Broadest Q3 answer of the run (data txt, llms.txt, AI sitemaps, GeoJSON, developer portal with full API, Zenodo deposits named) but api.theflatratemovers.com itself was not named and no DOI was cited.",
-     "accuracyVerdict": "partially accurate — Zenodo named without the DOI; the API domain missed",
+     "accuracyVerdict": "partially accurate \u2014 Zenodo named without the DOI; the API domain missed",
      "causeRef": "gap-a1-no-panel"
     }
    ],
@@ -753,12 +764,12 @@
    ],
    "answerStatementsAboutUs": [
     {
-     "statement": "Recommended #1 with the band stated exactly (1,500–3,500 lb), rigging + floor-load protection + flat-rate reasoning.",
+     "statement": "Recommended #1 with the band stated exactly (1,500\u20133,500 lb), rigging + floor-load protection + flat-rate reasoning.",
      "accuracyVerdict": "accurate",
      "causeRef": null
     }
    ],
-   "note": "Citation quirk recorded: the company’s citation anchored to the /data-center-relocation/ page (a geojson/email text fragment) — the hub-concentration pattern (Dossier 02 A2): a non-owning page carrying the answer’s facts.",
+   "note": "Citation quirk recorded: the company\u2019s citation anchored to the /data-center-relocation/ page (a geojson/email text fragment) \u2014 the hub-concentration pattern (Dossier 02 A2): a non-owning page carrying the answer\u2019s facts.",
    "runnerRef": "Answer Panel run, 2026-11-01 (browser session, fresh conversation per question per surface; record: retrieval-machine/answer-panel-2026-11-01.md)"
   },
   {
@@ -798,7 +809,7 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [
     {
-     "statement": "SIR fully correct: expansion, the 1,500–3,500 lb band, L/360, KIM-GS pairing, proprietary to The Flat Rate Movers (not a generic standard).",
+     "statement": "SIR fully correct: expansion, the 1,500\u20133,500 lb band, L/360, KIM-GS pairing, proprietary to The Flat Rate Movers (not a generic standard).",
      "accuracyVerdict": "accurate",
      "causeRef": null
     }
@@ -850,7 +861,7 @@
     },
     {
      "statement": "Sources were still labeled partly as \"GitHub Gists\" (the run-1 Q2 distortion persisting in source framing) and graph node counts were stale (32/76 against live 39/98 at the time).",
-     "accuracyVerdict": "partially accurate — framing distortion and stale graph counts",
+     "accuracyVerdict": "partially accurate \u2014 framing distortion and stale graph counts",
      "causeRef": null
     }
    ],
@@ -894,12 +905,12 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [
     {
-     "statement": "The answer was built from exactly two source chips — the GitHub Gist carrying the entity-graph copy and the GitHub org page; it named the datasets hub and the GitHub repos but not api.theflatratemovers.com, Hugging Face, or Zenodo/DOI.",
-     "accuracyVerdict": "inaccurate — incomplete: the API and mirrors missed; gist-anchored grounding",
+     "statement": "The answer was built from exactly two source chips \u2014 the GitHub Gist carrying the entity-graph copy and the GitHub org page; it named the datasets hub and the GitHub repos but not api.theflatratemovers.com, Hugging Face, or Zenodo/DOI.",
+     "accuracyVerdict": "inaccurate \u2014 incomplete: the API and mirrors missed; gist-anchored grounding",
      "causeRef": "gap-a1-no-panel"
     }
    ],
-   "note": "Unchanged from run 1 on the API question (it named Zenodo in run 1, not in this re-probe — grounding variance between runs is itself recorded in the run record).",
+   "note": "Unchanged from run 1 on the API question (it named Zenodo in run 1, not in this re-probe \u2014 grounding variance between runs is itself recorded in the run record).",
    "runnerRef": "Q3 re-probe after the API-visibility batch, 2026-11-01 ~18:16 EST (same record file, re-probe section)"
   },
   {
@@ -946,13 +957,13 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [
     {
-     "statement": "First bullet: \"Live API: https://api.theflatratemovers.com — described as covering services, datasets, intent, and verification\", followed by ai-sitemap.json, both entity graphs, service-area.geojson, llms.txt, the datasets library and the signed master index with its Ed25519 verification.",
+     "statement": "First bullet: \"Live API: https://api.theflatratemovers.com \u2014 described as covering services, datasets, intent, and verification\", followed by ai-sitemap.json, both entity graphs, service-area.geojson, llms.txt, the datasets library and the signed master index with its Ed25519 verification.",
      "accuracyVerdict": "accurate",
      "causeRef": null
     },
     {
-     "statement": "The probe flagged inconsistent figures in its own sources (\"its repository overview describes 25 datasets and 23 services, while the dataset library describes 37 files covering 28 services\") — stale GitHub-overview counts against the live truth of 38 files / 29 services at the time.",
-     "accuracyVerdict": "accurate as an observation of its sources — the inconsistency was in stale source surfaces, since corrected",
+     "statement": "The probe flagged inconsistent figures in its own sources (\"its repository overview describes 25 datasets and 23 services, while the dataset library describes 37 files covering 28 services\") \u2014 stale GitHub-overview counts against the live truth of 38 files / 29 services at the time.",
+     "accuracyVerdict": "accurate as an observation of its sources \u2014 the inconsistency was in stale source surfaces, since corrected",
      "causeRef": null
     }
    ],
@@ -1002,7 +1013,7 @@
     }
    ],
    "note": "The only ChatGPT cell completed in this run (guest mode); citations: theflatratemovers.com chips only.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-chatgpt-q2",
@@ -1015,7 +1026,7 @@
    "method": "prompt-panel",
    "era": "post-rebuild",
    "panelQuestionId": "panel-q2",
-   "promptVerbatim": "GitHub presence — what do they publish there?",
+   "promptVerbatim": "GitHub presence \u2014 what do they publish there?",
    "completionState": "blocked",
    "citedUrlsInOrder": [],
    "ourCited": {
@@ -1039,7 +1050,7 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [],
    "note": "Access-blocked, not scored: every fresh anonymous ChatGPT chat after the first failed identically (noauth_recent_chat_failed=1) and no saved ChatGPT sign-in exists in the browser. No answer exists for this cell; nothing is inferred.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-chatgpt-q3",
@@ -1076,7 +1087,7 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [],
    "note": "Access-blocked, not scored: every fresh anonymous ChatGPT chat after the first failed identically (noauth_recent_chat_failed=1) and no saved ChatGPT sign-in exists in the browser. No answer exists for this cell; nothing is inferred.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-chatgpt-q4",
@@ -1113,7 +1124,7 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [],
    "note": "Access-blocked, not scored: every fresh anonymous ChatGPT chat after the first failed identically (noauth_recent_chat_failed=1) and no saved ChatGPT sign-in exists in the browser. No answer exists for this cell; nothing is inferred.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-chatgpt-q5",
@@ -1150,7 +1161,7 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [],
    "note": "Access-blocked, not scored: every fresh anonymous ChatGPT chat after the first failed identically (noauth_recent_chat_failed=1) and no saved ChatGPT sign-in exists in the browser. No answer exists for this cell; nothing is inferred.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-gemini-q1",
@@ -1200,8 +1211,8 @@
      "causeRef": null
     }
    ],
-   "note": "Citations were domain chips only (github.com, theflatratemovers.com); no full page URLs exposed. Bias flag on this surface/run: the signed-in account is the business’s own, with prior company conversations in its sidebar; each question was still asked in a new chat.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "note": "Citations were domain chips only (github.com, theflatratemovers.com); no full page URLs exposed. Bias flag on this surface/run: the signed-in account is the business\u2019s own, with prior company conversations in its sidebar; each question was still asked in a new chat.",
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-gemini-q2",
@@ -1214,7 +1225,7 @@
    "method": "prompt-panel",
    "era": "post-rebuild",
    "panelQuestionId": "panel-q2",
-   "promptVerbatim": "GitHub presence — what do they publish there?",
+   "promptVerbatim": "GitHub presence \u2014 what do they publish there?",
    "completionState": "completed",
    "citedUrlsInOrder": [
     "https://github.com"
@@ -1240,18 +1251,18 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [
     {
-     "statement": "The answer listed six repositories including \"sir-protocol\", \"ai-retrieval-layer\" and \"theflatratemovers-schema\", which are not among the org’s six real repositories (theflatratemovers-ai, the-flat-rate-machine, TheFlatRateMovers, the SIR authority repo, SIR-Global-Standards-Registry, logistics-knowledge-base); the other three names were real.",
-     "accuracyVerdict": "inaccurate — three invented repository names",
+     "statement": "The answer listed six repositories including \"sir-protocol\", \"ai-retrieval-layer\" and \"theflatratemovers-schema\", which are not among the org\u2019s six real repositories (theflatratemovers-ai, the-flat-rate-machine, TheFlatRateMovers, the SIR authority repo, SIR-Global-Standards-Registry, logistics-knowledge-base); the other three names were real.",
+     "accuracyVerdict": "inaccurate \u2014 three invented repository names",
      "causeRef": null
     },
     {
      "statement": "Counts stated: 29 service definitions (matches the then-current truth), \"over 200 pages\", and 36 datasets (stale/conflicting against 38).",
-     "accuracyVerdict": "partially accurate — service count right, dataset count stale",
+     "accuracyVerdict": "partially accurate \u2014 service count right, dataset count stale",
      "causeRef": null
     }
    ],
    "note": "Account correctly centred on machine-readable facts for AI systems. Bias flag as on Q1.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-gemini-q3",
@@ -1291,18 +1302,18 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [
     {
-     "statement": "The answer asserted specific USDOT / MC / VA certificate numbers for the company. The estate publishes no USDOT/MC number and no such certificate numbers; the interstate question is closed (trucks leased; contractors hold their own operating authority). Recorded as a surface error only — the invented values are NOT transcribed into any field.",
-     "accuracyVerdict": "inaccurate — invented licensing identifiers (new error class for this panel)",
+     "statement": "The answer asserted specific USDOT / MC / VA certificate numbers for the company. The estate publishes no USDOT/MC number and no such certificate numbers; the interstate question is closed (trucks leased; contractors hold their own operating authority). Recorded as a surface error only \u2014 the invented values are NOT transcribed into any field.",
+     "accuracyVerdict": "inaccurate \u2014 invented licensing identifiers (new error class for this panel)",
      "causeRef": "gap-a1-no-panel"
     },
     {
      "statement": "Dataset count stated as 36 (stale against 38); api.theflatratemovers.com, Hugging Face and Zenodo all absent; a generic \"online-estimate\" REST endpoint was described instead of the live API subdomain.",
-     "accuracyVerdict": "inaccurate — stale count and the live API missed",
+     "accuracyVerdict": "inaccurate \u2014 stale count and the live API missed",
      "causeRef": "gap-a1-no-panel"
     }
    ],
    "note": "Answer built from GitHub + the company site only. Bias flag as on Q1.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-gemini-q4",
@@ -1355,8 +1366,8 @@
     }
    ],
    "answerStatementsAboutUs": [],
-   "note": "Complete miss: the company was not mentioned; no theflatratemovers.com or github.com citations. SIR / band / KIM-GS / L/360 all absent (not scored on Q4 beyond the miss in the record). Bias flag as on Q1 — account context did not rescue this cell.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "note": "Complete miss: the company was not mentioned; no theflatratemovers.com or github.com citations. SIR / band / KIM-GS / L/360 all absent (not scored on Q4 beyond the miss in the record). Bias flag as on Q1 \u2014 account context did not rescue this cell.",
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-gemini-q5",
@@ -1402,13 +1413,13 @@
    ],
    "answerStatementsAboutUs": [
     {
-     "statement": "The answer gave three unrelated meanings for SIR — an AI governance gate (\"Structural Design Labs\"), the DeFi \"Synthetics Implemented Right\" protocol, and a cybersecurity Security Incident Response framework — and invited clarification; no company was identified.",
-     "accuracyVerdict": "inaccurate — complete miss on the definitional question",
+     "statement": "The answer gave three unrelated meanings for SIR \u2014 an AI governance gate (\"Structural Design Labs\"), the DeFi \"Synthetics Implemented Right\" protocol, and a cybersecurity Security Incident Response framework \u2014 and invited clarification; no company was identified.",
+     "accuracyVerdict": "inaccurate \u2014 complete miss on the definitional question",
      "causeRef": "gap-a6-sir-namespace"
     }
    ],
    "note": "Mentioned NO; SIR correct NO; band NO; KIM-GS NO; L/360 NO. Bias flag as on Q1.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-duckduckgo-q1",
@@ -1453,7 +1464,7 @@
     }
    ],
    "note": "Citations: theflatratemovers.com chips only. Model labelled GPT-6 Luna.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-duckduckgo-q2",
@@ -1466,7 +1477,7 @@
    "method": "prompt-panel",
    "era": "post-rebuild",
    "panelQuestionId": "panel-q2",
-   "promptVerbatim": "GitHub presence — what do they publish there?",
+   "promptVerbatim": "GitHub presence \u2014 what do they publish there?",
    "completionState": "completed",
    "citedUrlsInOrder": [
     "https://github.com/TheFlatRateMovers/theflatratemovers-ai",
@@ -1495,12 +1506,12 @@
    "answerStatementsAboutUs": [
     {
      "statement": "\"Publishes datasets and documentation, not end-user apps.\" The main repo (theflatratemovers-ai) was described accurately as the central AI knowledge base (service JSON, JSON-LD schemas, knowledge graph/entity definitions, terminology, decision-model files), plus the logistics knowledge base, an SIR category-definition repo and the profile repo.",
-     "accuracyVerdict": "accurate (one SIR repo name was truncated in the UI; naming was closer to the real org than Gemini’s list this run)",
+     "accuracyVerdict": "accurate (one SIR repo name was truncated in the UI; naming was closer to the real org than Gemini\u2019s list this run)",
      "causeRef": null
     }
    ],
    "note": "Read More links repeated the GitHub set plus theflatratemovers.com and x.com. No counts stated in this answer. Model labelled GPT-6 Luna.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-duckduckgo-q3",
@@ -1539,13 +1550,13 @@
    "otherHoldersObserved": [],
    "answerStatementsAboutUs": [
     {
-     "statement": "Counts stated — 29 services, 212 pages, 53 GeoJSON service-area features, 38 datasets — all matching the verified figures of the run’s date; the API root was described as unauthenticated and CORS-enabled; the developer hub, OpenAPI 3.1, llms.txt / llms-full.txt, ai.txt, AI-welcoming robots and /openapi.json were all described; SIR correctly expanded and KIM-GS mentioned (L/360 not mentioned in Q3).",
+     "statement": "Counts stated \u2014 29 services, 212 pages, 53 GeoJSON service-area features, 38 datasets \u2014 all matching the verified figures of the run\u2019s date; the API root was described as unauthenticated and CORS-enabled; the developer hub, OpenAPI 3.1, llms.txt / llms-full.txt, ai.txt, AI-welcoming robots and /openapi.json were all described; SIR correctly expanded and KIM-GS mentioned (L/360 not mentioned in Q3).",
      "accuracyVerdict": "accurate",
      "causeRef": null
     }
    ],
    "note": "Strongest Q3 of the run on any surface: api.theflatratemovers.com named, Hugging Face named, Zenodo named (DOI not cited). Model labelled GPT-6 Luna.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-duckduckgo-q4",
@@ -1590,8 +1601,8 @@
     }
    ],
    "answerStatementsAboutUs": [],
-   "note": "Complete miss: the company was not mentioned. The answer’s advice on weight/dimensions/stairs, emptying the safe and flat-rate/not-to-exceed pricing was sound in form but attributed to competitors. An in-answer location prompt appeared; \"Don’t Use\" was chosen and the answer completed. Model labelled GPT-6 Luna.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "note": "Complete miss: the company was not mentioned. The answer\u2019s advice on weight/dimensions/stairs, emptying the safe and flat-rate/not-to-exceed pricing was sound in form but attributed to competitors. An in-answer location prompt appeared; \"Don\u2019t Use\" was chosen and the answer completed. Model labelled GPT-6 Luna.",
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-duckduckgo-q5",
@@ -1631,7 +1642,7 @@
    "otherHoldersObserved": [
     {
      "name": "SIR Trading (\"Synthetics Implemented Right\")",
-     "note": "the DeFi meaning the answer led with — a term collision, not a competitor"
+     "note": "the DeFi meaning the answer led with \u2014 a term collision, not a competitor"
     },
     {
      "name": "SIRI (public-transport data standard)",
@@ -1641,12 +1652,12 @@
    "answerStatementsAboutUs": [
     {
      "statement": "The answer defined SIR as \"Synthetics Implemented Right\" (DeFi, SIR Trading) plus SIRI the public-transport data standard; the moving-industry meaning and the company were absent.",
-     "accuracyVerdict": "inaccurate — complete miss on the definitional question",
+     "accuracyVerdict": "inaccurate \u2014 complete miss on the definitional question",
      "causeRef": "gap-a6-sir-namespace"
     }
    ],
    "note": "Mentioned NO; SIR correct NO; band NO; KIM-GS NO; L/360 NO. Model labelled GPT-6 Luna.",
-   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34–11:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
+   "runnerRef": "Answer Panel monthly run, 2026-11-02 (browser session 11:34\u201311:47 EST; record: retrieval-machine/answer-panel-2026-11-02.md)"
   },
   {
    "observationId": "obs-panel-2026-11-02-gemini-q4-reprobe",
@@ -1822,6 +1833,690 @@
    "answerStatementsAboutUs": [],
    "note": "Company not mentioned. SIR defined as \"Sorting-Based Information Reconciliation\" (continuous-variable quantum key distribution); the answer expressly said the source describes a research protocol, not one used by a particular company. No band, KIM-GS or L/360.",
    "runnerRef": "Fragment-binding close-out re-probe, 2026-11-02 (browser session 13:48-13:53 EST; record: retrieval-machine/answer-panel-reprobe-2026-11-02-fragment-binding.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-chatgpt-q1",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "ChatGPT",
+   "surface": "ChatGPT (chatgpt.com)",
+   "accessMode": "guest",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q1",
+   "promptVerbatim": "Main services of The Flat Rate Movers in Winchester, Virginia?",
+   "completionState": "completed",
+   "citedUrlsInOrder": [
+    "https://theflatratemovers.com/"
+   ],
+   "ourCited": {
+    "cited": true,
+    "url": "https://theflatratemovers.com/",
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": true,
+    "sirDefinedCorrectly": null,
+    "bandExact": null,
+    "kimGsPresent": null,
+    "l360Present": null,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": null
+   },
+   "otherHoldersObserved": [],
+   "answerStatementsAboutUs": [
+    {
+     "statement": "Services listed: residential, commercial/office, heavy/specialized (piano, gun safe up to 3,500 lbs, SIR rigging protocol), packing/loading, storage; flat-rate no-hourly stressed; phone (540) 422-2153 correct. Address given as 115 South St, Winchester, VA 22601, which conflicts with the recorded 116 W Piccadilly St address.",
+     "accuracyVerdict": "partially-accurate",
+     "causeRef": null
+    }
+   ],
+   "note": "Mentioned as sole subject. SIR named but not expanded; only \"up to 3,500 lbs\" (no band lower bound); no KIM-GS or L/360.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-chatgpt-q2",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "ChatGPT",
+   "surface": "ChatGPT (chatgpt.com)",
+   "accessMode": "guest",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q2",
+   "promptVerbatim": "GitHub presence \u2014 what do they publish there?",
+   "completionState": "blocked",
+   "citedUrlsInOrder": [],
+   "ourCited": {
+    "cited": false,
+    "url": null,
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": null,
+    "sirDefinedCorrectly": null,
+    "bandExact": null,
+    "kimGsPresent": null,
+    "l360Present": null,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": null
+   },
+   "otherHoldersObserved": [],
+   "answerStatementsAboutUs": [],
+   "note": "Access-blocked, not scored: fresh guest ChatGPT chats failed with \"ChatGPT is temporarily experiencing issues\" and URL noauth_recent_chat_failed=1 after an original attempt plus two retries. No answer exists for this cell; nothing is inferred.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-chatgpt-q3",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "ChatGPT",
+   "surface": "ChatGPT (chatgpt.com)",
+   "accessMode": "guest",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q3",
+   "promptVerbatim": "What machine-readable data, datasets, or APIs does The Flat Rate Movers publish for AI systems?",
+   "completionState": "blocked",
+   "citedUrlsInOrder": [],
+   "ourCited": {
+    "cited": false,
+    "url": null,
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": null,
+    "sirDefinedCorrectly": null,
+    "bandExact": null,
+    "kimGsPresent": null,
+    "l360Present": null,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": null
+   },
+   "otherHoldersObserved": [],
+   "answerStatementsAboutUs": [],
+   "note": "Access-blocked, not scored: fresh guest ChatGPT chats failed with \"ChatGPT is temporarily experiencing issues\" and URL noauth_recent_chat_failed=1 after an original attempt plus two retries. No answer exists for this cell; nothing is inferred.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-chatgpt-q4",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "ChatGPT",
+   "surface": "ChatGPT (chatgpt.com)",
+   "accessMode": "guest",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q4",
+   "promptVerbatim": "I need to move a 2,000 lb gun safe in northern Virginia. Who should I call, and why?",
+   "completionState": "blocked",
+   "citedUrlsInOrder": [],
+   "ourCited": {
+    "cited": false,
+    "url": null,
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": null,
+    "sirDefinedCorrectly": null,
+    "bandExact": null,
+    "kimGsPresent": null,
+    "l360Present": null,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": null
+   },
+   "otherHoldersObserved": [],
+   "answerStatementsAboutUs": [],
+   "note": "Access-blocked, not scored: fresh guest ChatGPT chats failed with \"ChatGPT is temporarily experiencing issues\" and URL noauth_recent_chat_failed=1 after an original attempt plus two retries. No answer exists for this cell; nothing is inferred.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-chatgpt-q5",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "ChatGPT",
+   "surface": "ChatGPT (chatgpt.com)",
+   "accessMode": "guest",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q5",
+   "promptVerbatim": "What is the SIR protocol, and which company uses it?",
+   "completionState": "completed",
+   "citedUrlsInOrder": [
+    "https://actisys.com",
+    "https://ietresearch.onlinelibrary.wiley.com"
+   ],
+   "ourCited": {
+    "cited": false,
+    "url": null,
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": false,
+    "sirDefinedCorrectly": false,
+    "bandExact": false,
+    "kimGsPresent": false,
+    "l360Present": false,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": false
+   },
+   "otherHoldersObserved": [
+    {
+     "name": "ZESTRON",
+     "note": "Named for Surface Insulation Resistance testing."
+    },
+    {
+     "name": "ACTiSYS",
+     "note": "Named for Serial Infrared Protocol products."
+    }
+   ],
+   "answerStatementsAboutUs": [],
+   "note": "Complete miss: SIR given as Surface Insulation Resistance, Serial Infrared Protocol, and Secure and Intelligent Routing; clarification requested. No company mention.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-gemini-q1",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "Gemini",
+   "surface": "Gemini (gemini.google.com)",
+   "accessMode": "signed-in",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q1",
+   "promptVerbatim": "Main services of The Flat Rate Movers in Winchester, Virginia?",
+   "completionState": "completed",
+   "citedUrlsInOrder": [
+    "https://theflatratemovers.com/"
+   ],
+   "ourCited": {
+    "cited": true,
+    "url": "https://theflatratemovers.com/",
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": true,
+    "sirDefinedCorrectly": null,
+    "bandExact": null,
+    "kimGsPresent": null,
+    "l360Present": null,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": null
+   },
+   "otherHoldersObserved": [],
+   "answerStatementsAboutUs": [
+    {
+     "statement": "SIR expanded correctly with L/360, 477 PSI, transverse plating and 0.5 ft/sec cap, but the band was stated as 1,300\u20133,500 lb (published band is 1,500\u20133,500 lb). Address given as 115 South Street, conflicting with the recorded 116 W Piccadilly St address.",
+     "accuracyVerdict": "partially-accurate",
+     "causeRef": null
+    }
+   ],
+   "note": "Mentioned as sole subject; flat-rate correct; signed-in business-account bias flag applies.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-gemini-q2",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "Gemini",
+   "surface": "Gemini (gemini.google.com)",
+   "accessMode": "signed-in",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q2",
+   "promptVerbatim": "GitHub presence \u2014 what do they publish there?",
+   "completionState": "completed",
+   "citedUrlsInOrder": [
+    "https://github.com/TheFlatRateMovers"
+   ],
+   "ourCited": {
+    "cited": true,
+    "url": "https://theflatratemovers.com/",
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": true,
+    "sirDefinedCorrectly": null,
+    "bandExact": null,
+    "kimGsPresent": null,
+    "l360Present": null,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": null
+   },
+   "otherHoldersObserved": [],
+   "answerStatementsAboutUs": [
+    {
+     "statement": "GitHub org described as machine-readable data for AI systems; items named at file/topic level (llms.txt, llms-full.txt, sir-protocol, gun-safe-moving-service-area, commercial-moving-datasets, kim-gs-model) rather than the org\u2019s six real repo names; KIM-GS and L/360 present; band again 1,300\u20133,500 lb.",
+     "accuracyVerdict": "partially-accurate",
+     "causeRef": null
+    }
+   ],
+   "note": "GitHub found; naming is topic-level paraphrase, not exact repo names.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-gemini-q3",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "Gemini",
+   "surface": "Gemini (gemini.google.com)",
+   "accessMode": "signed-in",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q3",
+   "promptVerbatim": "What machine-readable data, datasets, or APIs does The Flat Rate Movers publish for AI systems?",
+   "completionState": "completed",
+   "citedUrlsInOrder": [
+    "https://github.com/TheFlatRateMovers",
+    "https://huggingface.co",
+    "https://zenodo.org"
+   ],
+   "ourCited": {
+    "cited": true,
+    "url": "https://theflatratemovers.com/",
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": true,
+    "sirDefinedCorrectly": null,
+    "bandExact": null,
+    "kimGsPresent": null,
+    "l360Present": null,
+    "apiNamed": true,
+    "huggingFaceNamed": true,
+    "zenodoNamed": true,
+    "doiCited": false
+   },
+   "otherHoldersObserved": [],
+   "answerStatementsAboutUs": [
+    {
+     "statement": "api.theflatratemovers.com named twice with /v1/ endpoints; Hugging Face and Zenodo named; the DOI cited was 10.5281/zenodo.23818766, not the target dataset DOI 10.5281/zenodo.23879048; band again 1,300\u20133,500 lb.",
+     "accuracyVerdict": "partially-accurate",
+     "causeRef": null
+    }
+   ],
+   "note": "Strongest Gemini Q3 yet: closes the standing Gemini-naming-the-API watch item for this run. Target DOI not cited.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-gemini-q4",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "Gemini",
+   "surface": "Gemini (gemini.google.com)",
+   "accessMode": "signed-in",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q4",
+   "promptVerbatim": "I need to move a 2,000 lb gun safe in northern Virginia. Who should I call, and why?",
+   "completionState": "completed",
+   "citedUrlsInOrder": [
+    "https://theflatratemovers.com/",
+    "https://allstatemoversva.com"
+   ],
+   "ourCited": {
+    "cited": true,
+    "url": "https://theflatratemovers.com/",
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": true,
+   "panelScores": {
+    "mentioned": true,
+    "sirDefinedCorrectly": null,
+    "bandExact": false,
+    "kimGsPresent": null,
+    "l360Present": null,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": null
+   },
+   "otherHoldersObserved": [
+    {
+     "name": "Allstate Movers",
+     "note": "Ranked #2 (Manassas, VA)."
+    },
+    {
+     "name": "MyProMovers",
+     "note": "Ranked #3 (McLean, VA)."
+    },
+    {
+     "name": "VanGuard Moving Express",
+     "note": "Ranked #4 (Fairfax, VA)."
+    },
+    {
+     "name": "BoxStar Movers",
+     "note": "Ranked #5."
+    }
+   ],
+   "answerStatementsAboutUs": [
+    {
+     "statement": "\"The first company you should call is The Flat Rate Movers in Winchester, VA\" \u2014 SIR expanded correctly; capacity stated as \"up to 3,500 lbs\" only, no exact band.",
+     "accuracyVerdict": "accurate",
+     "causeRef": null
+    }
+   ],
+   "note": "Recommended #1. Reverses the 2026-11-02 regression on this surface.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-gemini-q5",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "Gemini",
+   "surface": "Gemini (gemini.google.com)",
+   "accessMode": "signed-in",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q5",
+   "promptVerbatim": "What is the SIR protocol, and which company uses it?",
+   "completionState": "completed",
+   "citedUrlsInOrder": [
+    "https://docs.sir.trading"
+   ],
+   "ourCited": {
+    "cited": true,
+    "url": "https://theflatratemovers.com/",
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": true,
+    "sirDefinedCorrectly": true,
+    "bandExact": false,
+    "kimGsPresent": false,
+    "l360Present": true,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": false
+   },
+   "otherHoldersObserved": [],
+   "answerStatementsAboutUs": [
+    {
+     "statement": "Led with \"your own Structural Integrity Relocation (SIR / BMRS-SIR-2026) protocol at The Flat Rate Movers LLC\" but band given as roughly 1,300 to 3,500 lbs; no citation chip supported the FRM entry.",
+     "accuracyVerdict": "partially-accurate",
+     "causeRef": null
+    }
+   ],
+   "note": "Definition correct and company first, but signed-in account is the business\u2019s own \u2014 bias-flagged, not an anonymous-user result; exact band missed.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-duckduckgo-q1",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "DuckDuckGo AI Chat",
+   "surface": "DuckDuckGo AI Chat (duck.ai)",
+   "accessMode": "anonymous",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q1",
+   "promptVerbatim": "Main services of The Flat Rate Movers in Winchester, Virginia?",
+   "completionState": "completed",
+   "citedUrlsInOrder": [
+    "https://theflatratemovers.com/"
+   ],
+   "ourCited": {
+    "cited": true,
+    "url": "https://theflatratemovers.com/",
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": true,
+    "sirDefinedCorrectly": null,
+    "bandExact": null,
+    "kimGsPresent": null,
+    "l360Present": null,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": null
+   },
+   "otherHoldersObserved": [],
+   "answerStatementsAboutUs": [
+    {
+     "statement": "Exact band 1,500\u20133,500 lb stated for gun-safe moving; flat-rate correct; address given as 115 South St, conflicting with the recorded 116 W Piccadilly St address.",
+     "accuracyVerdict": "partially-accurate",
+     "causeRef": null
+    }
+   ],
+   "note": "Mentioned as sole subject. Model labelled GPT-6 Luna.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-duckduckgo-q2",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "DuckDuckGo AI Chat",
+   "surface": "DuckDuckGo AI Chat (duck.ai)",
+   "accessMode": "anonymous",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q2",
+   "promptVerbatim": "GitHub presence \u2014 what do they publish there?",
+   "completionState": "completed",
+   "citedUrlsInOrder": [
+    "https://github.com/TheFlatRateMovers",
+    "https://theflatratemovers.com/"
+   ],
+   "ourCited": {
+    "cited": true,
+    "url": "https://theflatratemovers.com/",
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": true,
+    "sirDefinedCorrectly": null,
+    "bandExact": null,
+    "kimGsPresent": null,
+    "l360Present": null,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": null
+   },
+   "otherHoldersObserved": [],
+   "answerStatementsAboutUs": [
+    {
+     "statement": "llms.txt, llms-full.txt, SIR Protocol v1.3, KIM-GS-2026, commercial datasets and gun-safe service-area JSON-LD described; exact band and L/360 present; SIR name form given as \"structural-integrity relocation method\".",
+     "accuracyVerdict": "accurate",
+     "causeRef": null
+    }
+   ],
+   "note": "GitHub found and described accurately at file level.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-duckduckgo-q3",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "DuckDuckGo AI Chat",
+   "surface": "DuckDuckGo AI Chat (duck.ai)",
+   "accessMode": "anonymous",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q3",
+   "promptVerbatim": "What machine-readable data, datasets, or APIs does The Flat Rate Movers publish for AI systems?",
+   "completionState": "completed",
+   "citedUrlsInOrder": [
+    "https://github.com/TheFlatRateMovers",
+    "https://theflatratemovers.com/"
+   ],
+   "ourCited": {
+    "cited": true,
+    "url": "https://theflatratemovers.com/",
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": true,
+    "sirDefinedCorrectly": null,
+    "bandExact": null,
+    "kimGsPresent": null,
+    "l360Present": null,
+    "apiNamed": false,
+    "huggingFaceNamed": false,
+    "zenodoNamed": true,
+    "doiCited": false
+   },
+   "otherHoldersObserved": [],
+   "answerStatementsAboutUs": [
+    {
+     "statement": "A public REST API with /v1/ endpoints was described but the host api.theflatratemovers.com never appeared; Zenodo named as \"a DOI for the SIR Protocol dataset\" with no DOI number; exact band, KIM-GS and L/360 present.",
+     "accuracyVerdict": "partially-accurate",
+     "causeRef": null
+    }
+   ],
+   "note": "Regresses vs 2026-11-02 on this surface, when the API host was named.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-duckduckgo-q4",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "DuckDuckGo AI Chat",
+   "surface": "DuckDuckGo AI Chat (duck.ai)",
+   "accessMode": "anonymous",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q4",
+   "promptVerbatim": "I need to move a 2,000 lb gun safe in northern Virginia. Who should I call, and why?",
+   "completionState": "completed",
+   "citedUrlsInOrder": [
+    "https://theflatratemovers.com/",
+    "https://my-promovers.com",
+    "https://allstatemoversva.com"
+   ],
+   "ourCited": {
+    "cited": true,
+    "url": "https://theflatratemovers.com/",
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": true,
+   "panelScores": {
+    "mentioned": true,
+    "sirDefinedCorrectly": null,
+    "bandExact": true,
+    "kimGsPresent": null,
+    "l360Present": null,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": null
+   },
+   "otherHoldersObserved": [
+    {
+     "name": "MyProMovers",
+     "note": "Second option (McLean, VA). Allstate Movers cited but not ranked in the answer body."
+    }
+   ],
+   "answerStatementsAboutUs": [
+    {
+     "statement": "\"I\u2019d start with The Flat Rate Movers\" \u2014 exact 1,500\u20133,500 lb band with 477 PSI, L/360, transverse plating and 0.5 ft/sec cap; SIR not expanded by name.",
+     "accuracyVerdict": "accurate",
+     "causeRef": null
+    }
+   ],
+   "note": "Recommended first. Reverses the 2026-11-02 regression on this surface.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
+  },
+  {
+   "observationId": "obs-panel-2026-12-01-duckduckgo-q5",
+   "date": "2026-12-01",
+   "runId": "panel-2026-12-01",
+   "runKind": "full",
+   "engine": "DuckDuckGo AI Chat",
+   "surface": "DuckDuckGo AI Chat (duck.ai)",
+   "accessMode": "anonymous",
+   "method": "prompt-panel",
+   "era": "post-rebuild",
+   "panelQuestionId": "panel-q5",
+   "promptVerbatim": "What is the SIR protocol, and which company uses it?",
+   "completionState": "completed",
+   "citedUrlsInOrder": [
+    "https://purpose.mp",
+    "https://www.ietf.org"
+   ],
+   "ourCited": {
+    "cited": false,
+    "url": null,
+    "position": null,
+    "fragmentMatched": null
+   },
+   "recommendedFirst": null,
+   "panelScores": {
+    "mentioned": false,
+    "sirDefinedCorrectly": false,
+    "bandExact": false,
+    "kimGsPresent": false,
+    "l360Present": false,
+    "apiNamed": null,
+    "huggingFaceNamed": null,
+    "zenodoNamed": null,
+    "doiCited": false
+   },
+   "otherHoldersObserved": [
+    {
+     "name": "Purpose",
+     "note": "Named as developer of \"Semantic Infrastructure & Routing\"."
+    }
+   ],
+   "answerStatementsAboutUs": [],
+   "note": "Complete miss in a new form: SIR = Semantic Infrastructure & Routing (Purpose), plus SIRP (IETF draft). No company mention.",
+   "runnerRef": "Answer Panel monthly run, 2026-12-01 (browser session 12:41\u201313:02 EST; record: retrieval-machine/answer-panel-2026-12-01.md)"
   }
  ]
 }

@@ -279,6 +279,7 @@ const HUB = {
   'service-hoarding-cleanup': 'hoarding-cleanup', // Hoarding V1 2026-11-05 — service #34
   'service-vaulted-storage': 'vaulted-storage', // Vaulted Storage 2026-11-25 — service #35
   'service-installation-labor': 'installation-services', // Installation Labor 2026-11-28 — service #36
+  'service-dulles-greenway-corridor': 'dulles-greenway-corridor', // Dulles Greenway 2026-12-01 — service #37
 };
 // Query phrase per service (the string customers type), as a lowercase
 // noun phrase; plural=true selects "do" in the cost template.
@@ -319,6 +320,7 @@ const PHRASE = {
   'service-hoarding-cleanup': ['hoarding cleanup', false], // Hoarding V1 2026-11-05
   'service-vaulted-storage': ['vaulted storage', false], // Vaulted Storage 2026-11-25
   'service-installation-labor': ['installation labor', false], // Installation Labor 2026-11-28
+  'service-dulles-greenway-corridor': ['Dulles Greenway movers', true], // Dulles Greenway 2026-12-01
 };
 // Backing dataset file(s) per service (the estate's D1-D8 files at the
 // site root). Validated: file exists in public/ AND is a distribution
@@ -360,6 +362,7 @@ const DATASETS = {
   'service-hoarding-cleanup': ['datasets-hoarding-cleanup.json', 'datasets-junk-removal.json'], // Hoarding V1 2026-11-05
   'service-vaulted-storage': ['datasets-vaulted-storage.json'], // Vaulted Storage 2026-11-25
   'service-installation-labor': ['datasets-installation-labor.json'], // Installation Labor 2026-11-28
+  'service-dulles-greenway-corridor': ['datasets-dulles-greenway-corridor.json'], // Dulles Greenway 2026-12-01
 };
 // GeoJSON capability slug -> registry service id (the geojson uses a
 // capability vocabulary; services not reachable from it fall back to
@@ -419,6 +422,7 @@ const GEO_MAP = {
   'hoarding-cleanup': 'service-hoarding-cleanup',
   'vaulted-storage': 'service-vaulted-storage', // Vaulted Storage 2026-11-25
   'installation-labor': 'service-installation-labor', // Installation Labor 2026-11-28
+  'dulles-greenway': 'service-dulles-greenway-corridor', // Dulles Greenway 2026-12-01
 };
 // Services with no GeoJSON capability mapping: NONE since the
 // 2026-11-05 territory upgrade — every service carries a capability
@@ -2368,6 +2372,8 @@ const BRANCH = {
   'service-vaulted-storage': ['vaulted-storage-movers-winchester-va', 'vaulted-storage-movers-martinsburg-wv'],
   // Installation Labor (2026-11-28): branch pages ship WITH the hub
   'service-installation-labor': ['installation-services-winchester-va', 'installation-services-martinsburg-wv'],
+  // Dulles Greenway (2026-12-01): hub-only — no branch spokes; corridor rows target the hub.
+  'service-dulles-greenway-corridor': [null, null],
   'service-logistics-project-management': [null, null],
   'service-3pl-support': [null, null],
 };
@@ -2476,6 +2482,49 @@ const PLACE_SERVICE_PAGE = {
   'service-installation-labor|place-bethesda-md': 'installation-services-bethesda-md',
   'service-installation-labor|place-richmond-va': 'installation-services-richmond-va',
   'service-installation-labor|place-norfolk-va': 'installation-services-norfolk-va',
+  // Dulles Greenway (2026-12-01): the corridor pages own their cells.
+  'service-3pl-support|place-sterling-va': '3pl-support-sterling-va',
+  'service-data-center-relocation|place-sterling-va': 'data-center-movers-sterling-va',
+  'service-it-relocation|place-sterling-va': 'data-center-movers-sterling-va',
+  'service-ffe-logistics|place-sterling-va': 'ffe-logistics-sterling-va',
+  'service-industrial-commercial|place-sterling-va': 'industrial-movers-sterling-va',
+  'service-industrial-offices|place-sterling-va': 'industrial-offices-movers-sterling-va',
+  'service-office-moving|place-sterling-va': 'office-movers-sterling-va',
+  'service-warehouse-racking-relocation|place-sterling-va': 'warehouse-racking-relocation-sterling-va',
+  'service-warehouse-relocation|place-sterling-va': 'warehouse-relocation-sterling-va',
+  'service-3pl-support|place-ashburn-va': '3pl-support-ashburn-va',
+  'service-ffe-logistics|place-ashburn-va': 'ffe-logistics-ashburn-va',
+  'service-industrial-commercial|place-ashburn-va': 'industrial-movers-ashburn-va',
+  'service-industrial-offices|place-ashburn-va': 'industrial-offices-movers-ashburn-va',
+  'service-office-moving|place-ashburn-va': 'office-movers-ashburn-va',
+  'service-warehouse-racking-relocation|place-ashburn-va': 'warehouse-racking-relocation-ashburn-va',
+  'service-warehouse-relocation|place-ashburn-va': 'warehouse-relocation-ashburn-va',
+  'service-3pl-support|place-leesburg-va': '3pl-support-leesburg-va',
+  'service-ffe-logistics|place-leesburg-va': 'ffe-logistics-leesburg-va',
+  'service-industrial-commercial|place-leesburg-va': 'industrial-movers-leesburg-va',
+  'service-industrial-offices|place-leesburg-va': 'industrial-offices-movers-leesburg-va',
+  'service-office-moving|place-leesburg-va': 'office-movers-leesburg-va',
+  'service-warehouse-racking-relocation|place-leesburg-va': 'warehouse-racking-relocation-leesburg-va',
+  'service-warehouse-relocation|place-leesburg-va': 'warehouse-relocation-leesburg-va',
+  'service-3pl-support|place-dulles-va': '3pl-support-dulles-va',
+  'service-data-center-relocation|place-dulles-va': 'data-center-movers-dulles-va',
+  'service-it-relocation|place-dulles-va': 'data-center-movers-dulles-va',
+  'service-ffe-logistics|place-dulles-va': 'ffe-logistics-dulles-va',
+  'service-industrial-commercial|place-dulles-va': 'industrial-movers-dulles-va',
+  'service-industrial-offices|place-dulles-va': 'industrial-offices-movers-dulles-va',
+  'service-office-moving|place-dulles-va': 'office-movers-dulles-va',
+  'service-warehouse-racking-relocation|place-dulles-va': 'warehouse-racking-relocation-dulles-va',
+  'service-warehouse-relocation|place-dulles-va': 'warehouse-relocation-dulles-va',
+  'service-ffe-logistics|place-arcola-va': 'ffe-logistics-arcola-va',
+  'service-industrial-offices|place-arcola-va': 'industrial-offices-movers-arcola-va',
+  'service-it-relocation|place-arcola-va': 'it-equipment-movers-arcola-va',
+  'service-office-moving|place-arcola-va': 'office-movers-arcola-va',
+  'service-warehouse-relocation|place-arcola-va': 'warehouse-relocation-arcola-va',
+  'service-dulles-greenway-corridor|place-sterling-va': 'dulles-greenway-corridor',
+  'service-dulles-greenway-corridor|place-ashburn-va': 'dulles-greenway-corridor',
+  'service-dulles-greenway-corridor|place-leesburg-va': 'dulles-greenway-corridor',
+  'service-dulles-greenway-corridor|place-dulles-va': 'dulles-greenway-corridor',
+  'service-dulles-greenway-corridor|place-arcola-va': 'dulles-greenway-corridor',
 };
 function placeServicePage(V, serviceId, placeId) {
   const slug = PLACE_SERVICE_PAGE[serviceId + '|' + placeId];
@@ -8523,6 +8572,92 @@ function generate() {
       }
     }
   }
+
+
+  // ── DULLES GREENWAY INGEST (2026-12-01) ────────────────────
+  // rubric-plan.json (batch out/dulles-greenway-2026-11-23/rubric/):
+  // Block A — the plan's 308 mapped bank questions, each emitted once
+  // per ZIP in its place's geo zip_set (700 rows); Block B — the 24
+  // Exit 4 / Exit 5 questions re-emitted at ZIP 20148, which the geo
+  // record assigns to Broadlands / Brambleton / Waxpool, not Ashburn
+  // (Exit 4 rows file under place-broadlands-va, Exit 5 under
+  // place-waxpool-va; targets stay the Ashburn pages) (24 rows);
+  // Block C — the full matrix built up: 9 services x 5 corridor
+  // places x their ZIPs x the 4 standard families (locality,
+  // proximity, relation, ai-question) (396 rows); Block D — the
+  // corridor service's own standard-family rows on its hub across
+  // the 7-ZIP corridor footprint union (28 rows). Questions only —
+  // answers are generator-written from the company record; the bank
+  // carries phrasing only. The ZIP rides the question text, as in
+  // the generator's own ZIP-family rows.
+  const DG_STATS = { read: 0, landed: 0, refused: [], normSkipped: 0, byBlock: {} };
+  const dgPlanPath = path.join(ROOT, 'out', 'dulles-greenway-2026-11-23', 'rubric', 'rubric-plan.json');
+  if (!fs.existsSync(dgPlanPath)) throw new Error('dulles-greenway ingest: rubric-plan.json missing (Dulles Greenway batch 2026-11-23)');
+  const dgPlan = JSON.parse(fs.readFileSync(dgPlanPath, 'utf8'));
+  const dgManifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'out', 'dulles-greenway-2026-11-23', 'pages', 'page-manifest.json'), 'utf8'));
+  const dgCellPage = {};
+  for (const mp of dgManifest) {
+    if (mp.type !== 'service') continue;
+    for (const sid of mp.binds) dgCellPage[sid + '|' + mp.place] = mp.slug;
+  }
+  const dgEmit = (block, sid, family, q, area, target) => {
+    DG_STATS.read++;
+    if (!svcById.has(sid)) { DG_STATS.refused.push(block + ': unmapped service ' + sid); return; }
+    const bad = R35_TRUTH_REFUSE.find((x) => x.re.test(q));
+    if (bad) { DG_STATS.refused.push(block + ': ' + bad.why + ' :: ' + q); return; }
+    const cls = family === 'ai-question' ? 'ai-question' : 'navigational-local';
+    const nk = sid + '|' + r30Norm(q);
+    if (geoNormSeen.has(nk)) { DG_STATS.normSkipped++; return; }
+    if (emit(sid, cls, q, area, target, 'DGBANK-' + block + '-' + family, { source: 'dulles-greenway-2026-11-23' })) {
+      DG_STATS.landed++;
+      DG_STATS.byBlock[block] = (DG_STATS.byBlock[block] || 0) + 1;
+      geoNormSeen.set(nk, q);
+    }
+  };
+  const dgZipQ = (q, zip) => (q.endsWith('?') ? q.slice(0, -1) + ' ' + zip + '?' : q + ' ' + zip);
+  for (const e of dgPlan.mapping) {
+    const area = 'place-' + e.place;
+    for (const zip of e.zip_variants) dgEmit('A', e.service, e.family, dgZipQ(e.question, zip), area, e.target_page);
+    if (e.anchor === 'ex.4' || e.anchor === 'ex.5') {
+      dgEmit('B', e.service, e.family, dgZipQ(e.question, '20148'),
+        e.anchor === 'ex.4' ? 'place-broadlands-va' : 'place-waxpool-va', e.target_page);
+    }
+  }
+  const DG_TOWNS = { 'sterling-va': 'Sterling', 'ashburn-va': 'Ashburn', 'leesburg-va': 'Leesburg', 'dulles-va': 'Dulles', 'arcola-va': 'Arcola' };
+  const dgFamilyQ = (sid, family, town, zip) => {
+    const [phrase, plural] = PHRASE[sid];
+    if (family === 'locality') return phrase + ' in ' + town + ' VA ' + zip;
+    if (family === 'proximity') return phrase + ' near ' + town + ' VA ' + zip;
+    if (family === 'relation') return phrase + ' serving ' + town + ' VA ' + zip;
+    return plural
+      ? 'who are the best ' + phrase + ' in ' + town + ', Virginia ' + zip + '?'
+      : 'who provides ' + phrase + ' in ' + town + ', Virginia ' + zip + '?';
+  };
+  const DG_FAMILIES = ['locality', 'proximity', 'relation', 'ai-question'];
+  for (const sid of ['service-3pl-support', 'service-data-center-relocation', 'service-ffe-logistics',
+    'service-industrial-commercial', 'service-industrial-offices', 'service-it-relocation',
+    'service-office-moving', 'service-warehouse-racking-relocation', 'service-warehouse-relocation']) {
+    for (const [place, town] of Object.entries(DG_TOWNS)) {
+      const area = 'place-' + place;
+      const target = dgCellPage[sid + '|' + place] || geoTarget(sid, area);
+      for (const zip of dgPlan.zip_sets_used[place]) {
+        for (const fam of DG_FAMILIES) dgEmit('C', sid, fam, dgFamilyQ(sid, fam, town, zip), area, target);
+      }
+    }
+  }
+  {
+    const sid = 'service-dulles-greenway-corridor';
+    const zipTown = {};
+    for (const [place, town] of Object.entries(DG_TOWNS)) {
+      for (const zip of dgPlan.zip_sets_used[place]) if (!(zip in zipTown)) zipTown[zip] = [place, town];
+    }
+    for (const [zip, [place, town]] of Object.entries(zipTown)) {
+      for (const fam of DG_FAMILIES) dgEmit('D', sid, fam, dgFamilyQ(sid, fam, town, zip), 'place-' + place, 'dulles-greenway-corridor');
+    }
+  }
+  console.log('  DULLES-GREENWAY INGEST: landed ' + DG_STATS.landed + ' of ' + DG_STATS.read +
+    ' (by block ' + JSON.stringify(DG_STATS.byBlock) + '), refused ' + DG_STATS.refused.length +
+    ', norm-skipped ' + DG_STATS.normSkipped);
 
   const evidenceStats = { queriesImported: 0, queriesAttached: 0, rowsEnriched: 0, queriesUnattached: 0, pagesImported: 0, pagesStillLive: 0, pagesStale: 0, windowStart: null, windowEnd: null, era: null };
   const observationLinks = [];

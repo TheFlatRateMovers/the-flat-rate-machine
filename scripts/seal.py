@@ -1312,6 +1312,16 @@ class Incr:
             except Exception:
                 self.state = {}
         self.pending = dict(self.state.get("steps", {}))
+        # --- checkpoint journal (A2b): steps finished by a run that
+        # was killed before its proof round. Journaled records are
+        # claims, validated one by one in step() in execution order:
+        # a record counts only when its input fingerprint still
+        # matches AND every recorded output still matches byte for
+        # byte. The first mismatch voids that record and every later
+        # one. Digest / sign / proof steps are never journaled.
+        self.journal_path = os.path.join(WORK, "incr-journal.jsonl")
+        self.journaled = []
+        self._journal_load()
         self.hcache = {}
         if os.path.isfile(self.cache_path):
             try:
@@ -1500,6 +1510,51 @@ class Incr:
     def db_fp_gsc(self):
         return self._sqlite_dump_fp_hex(["gsc_observed_queries"])
 
+    # ---- checkpoint journal -----------------------------------
+    def _journal_load(self):
+        try:
+            with open(self.journal_path, encoding="utf-8") as f:
+                lines = [ln for ln in f if ln.strip()]
+        except OSError:
+            return
+        try:
+            head = json.loads(lines[0])
+            if head.get("kind") != "header" or \
+                    head.get("sealed_index") != \
+                    self.state.get("sealed_index"):
+                os.remove(self.journal_path)
+                return
+            self.journaled = [json.loads(ln) for ln in lines[1:]]
+            print(f"    [incr] journal: {len(self.journaled)} finished "
+                  f"step(s) claimed by an earlier killed run — each "
+                  f"is re-checked before it counts")
+        except Exception:
+            try:
+                os.remove(self.journal_path)
+            except OSError:
+                pass
+            self.journaled = []
+
+    def _journal_append(self, sid, rec):
+        try:
+            fresh = not os.path.exists(self.journal_path)
+            with open(self.journal_path, "a", encoding="utf-8") as f:
+                if fresh:
+                    f.write(json.dumps(
+                        {"kind": "header",
+                         "sealed_index": self.state.get("sealed_index"),
+                         "plan": PLAN_VERSION}) + "\n")
+                f.write(json.dumps({"kind": "step", "step": sid,
+                                    "fin": rec["fin"],
+                                    "outs": rec["outs"],
+                                    "ospecs": rec["ospecs"],
+                                    "ispecs": rec["ispecs"],
+                                    "env": rec["env"]}) + "\n")
+                f.flush()
+                os.fsync(f.fileno())
+        except OSError:
+            pass  # the journal is an accelerator, never a dependency
+
     # ---- the step runner --------------------------------------
     def env_fp(self, extra=""):
         return (f"plan={PLAN_VERSION}|sealpy="
@@ -1518,6 +1573,25 @@ class Incr:
                 ent["note"] = note
             self.graph[sid] = ent
         fin = self.fp_of(in_specs) + "|" + self.env_fp(env_extra)
+        if not always and self.journaled:
+            head = self.journaled[0]
+            if head.get("step") == sid and head.get("fin") == fin \
+                    and self.outs_of(out_specs) == head.get("outs"):
+                self.pending[sid] = {
+                    "fin": head["fin"], "outs": head["outs"],
+                    "ospecs": head["ospecs"], "ispecs": head["ispecs"],
+                    "env": head["env"]}
+                self.journaled.pop(0)
+                print(f"    [incr] journal claim for {sid} verified "
+                      f"against the tree — it counts")
+            else:
+                # first claim that no longer matches voids itself
+                # and everything after it (dependency order)
+                self.journaled = []
+                try:
+                    os.remove(self.journal_path)
+                except OSError:
+                    pass
         rec = self.pending.get(sid)
         if not always and rec and rec.get("fin") == fin:
             recorded = rec.get("outs") or {}
@@ -1541,6 +1615,8 @@ class Incr:
                              "ospecs": [list(s) for s in out_specs],
                              "ispecs": [list(s) for s in in_specs],
                              "env": env_extra}
+        if not always:
+            self._journal_append(sid, self.pending[sid])
         self.ran.append(sid)
         return True
 
@@ -1590,6 +1666,11 @@ class Incr:
         os.replace(tmp, self.cache_path)
         print(f"    [incr] state committed ({len(self.pending)} steps; "
               f"ran {len(self.ran)}, skipped {len(self.skipped)})")
+        try:
+            os.remove(self.journal_path)
+        except OSError:
+            pass
+        self.journaled = []
 
     # ---- audit-layer seal-state artifacts (Phase 2 handover,
     # 2026-11-18): persist what this path already computes, in

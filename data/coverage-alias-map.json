@@ -99,6 +99,11 @@
    "class": "alias",
    "registry": "service-warehouse-racking-relocation",
    "why": "Short form of the registry service name."
+  },
+  "dulles-greenway": {
+   "class": "alias",
+   "registry": "service-dulles-greenway-corridor",
+   "why": "Registry slug carries the corridor suffix (Dulles Greenway Corridor Moving and Dispatch)."
   }
  },
  "coverage_math": "2,769 geojson cells, all resolved: 1,437 strict-slug direct + 422 name-form alias cells (6 labels found by the production builder 2026-11-09: residential-moving 74, government-moving 74, military-moving 74, custom-crating 69, ispm15-export-packing 69, route-81 62) + 910 cells under the original 14 labels (5 alias, 8 work-type, 1 program). Map now carries 20 labels (11 alias, 8 work-type, 1 program) onto the 34-service registry; every feature's coverage fully counted, labels preserved. The P1 prototype's 1,859 \"direct\" figure = 1,437 strict + 422 name-form; its name-normalization matcher is retired — one reconciliation mechanism (this map) only.",

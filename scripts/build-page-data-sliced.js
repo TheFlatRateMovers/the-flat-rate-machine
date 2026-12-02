@@ -517,6 +517,7 @@ function computePageSlice(page) {
   }
   for (const sid of offeredServices) {
     const s = SERVICES.get(sid);
+    if (!s) continue; // primary may name a service the pool layer has not caught up with yet (e.g. a new service pre-pool-rebuild) — every other lookup in this function is has-guarded; this one was not (seal failure 2026-12-01, Dulles batch, phase 4.5)
     offered.push(s.name + ' — ' + firstSentence(s.description));
   }
   if (offered.length < 3) {

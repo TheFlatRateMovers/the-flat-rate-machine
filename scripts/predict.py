@@ -55,6 +55,24 @@ paid for (A-DESIGN §1):
                        the installed file, the seal markers present so
                        the seal invokes the sliced driver, and pass a
                        dry slice-map build (partition + coverage).
+  A1.9 new-service   — the new-service seats gate: for every service
+                       the batch spec DECLARES as new (spec.new_service
+                       / spec.new_services, id + geo token), the nine
+                       seats a new service must occupy before the
+                       first seal — GEO_MAP + BRANCH in both intent
+                       builder seats, the geojson capability stamp
+                       (data + PUB), the entity-graph Service node in
+                       every graph seat, the build-coverage registry
+                       pin vs services.json, the coverage alias map,
+                       the rubric.db registration rows (service + R8
+                       crawlability + R9 provenance claims, read-only),
+                       the copies registry for declared new builders,
+                       and the page-data pool's #services layer. Each
+                       missing seat cost a seal cycle on the Dulles
+                       batch (service #37, 2026-12-01); the pool seat
+                       is the ninth, learned the same day when the
+                       page-data builder scored the new dataset
+                       landing 83/100 and failed the seal at PG-4.
 
 Production seat (per A-DESIGN §1): scripts/predict.py, single seat.
 This rig build takes --root explicitly and loads audit-preflight.py
@@ -1083,6 +1101,345 @@ def check_slice_builds(root):
 
 
 # ------------------------------------------------------------------
+# A1.9 — new-service seats (spec: out/seal-checkpoint-fix-2026-11-27/
+# PREDICT-A19-SPEC.md, promised 2026-11-26; installed 2026-12-02).
+# A NEW service's generator seats are gated nowhere else: on the
+# Dulles batch (service #37) each missing seat surfaced as a seal
+# failure or a hand fix — the build-coverage T10 registry pin, the
+# coverage-alias-map entry, the GEO_MAP token + geojson stamp, the
+# BRANCH entry, the entity-graph Service node. The ninth seat (the
+# page-data pool's #services layer) was learned 2026-12-01, when
+# build-page-data-sliced.js could not link the new dataset landing
+# to its own service and PG-4 failed the seal at 83/100. Driven by
+# the batch spec's declared new services (spec.new_service, the
+# 3PL convention, or spec.new_services — a string id, or an object
+# {id, geo_token, new_builders}); no new service declared -> the
+# check passes trivially AND says so, never silently. The DB seat
+# is read-only and brief (service + attestation tables only):
+# predict runs before a seal, never during one.
+# ------------------------------------------------------------------
+
+def _declared_new_services(spec):
+    raw = []
+    for holder in (spec or {}, (spec or {}).get("spec") or {}):
+        for key in ("new_services", "new_service"):
+            v = holder.get(key)
+            if v is None:
+                continue
+            raw.extend(v if isinstance(v, list) else [v])
+    out = []
+    for e in raw:
+        if isinstance(e, str):
+            out.append({"id": e, "geo_token": None, "new_builders": []})
+        elif isinstance(e, dict):
+            sid = e.get("id") or e.get("service") or e.get("service_id")
+            if not sid:
+                continue
+            builders = e.get("new_builders") or e.get("builders") or []
+            out.append({"id": sid,
+                        "geo_token": e.get("geo_token") or e.get("token"),
+                        "new_builders": list(builders)})
+    return out
+
+
+def _read_text(path):
+    if not os.path.exists(path):
+        return None
+    return open(path, encoding="utf-8", errors="replace").read()
+
+
+def check_new_service_seats(ctx, root, pub, flat, spec):
+    decls = _declared_new_services(spec)
+    if not decls:
+        return ("pass", "no new service declared in the batch spec "
+                "(spec.new_service / spec.new_services) — A1.9 has "
+                "nothing to gate; a batch adding a service must "
+                "declare it, with its geo token", [])
+    failing = []
+    notes = []
+    builder_seats = [os.path.join(root, "scripts",
+                                  "build-intent-rubric.js"),
+                     os.path.join(root, "repo-dir",
+                                  "build-intent-rubric.js")]
+    builder_text = {p: _read_text(p) for p in builder_seats}
+    services_doc = json.load(open(os.path.join(root, "data",
+                                               "services.json"),
+                                  encoding="utf-8"))
+    services = {s.get("id"): s for s in services_doc.get("services", [])}
+    registry_count = len(services_doc.get("services", []))
+    alias_doc = json.load(open(os.path.join(root, "data",
+                                            "coverage-alias-map.json"),
+                               encoding="utf-8"))
+    aliases = alias_doc.get("aliases", {})
+    graph_seats = [os.path.join(root, "data", "entity-graph.json"),
+                   os.path.join(pub, "entity-graph.json"),
+                   os.path.join(flat, "entity-graph.json"),
+                   os.path.join(flat, "api-worker", "data", "bundle",
+                                "core", "entity-graph.json")]
+    geojson_seats = [os.path.join(root, "data", "service-area.geojson"),
+                     os.path.join(pub, "service-area.geojson")]
+    coverage_seats = [os.path.join(root, "scripts", "build-coverage.js"),
+                      os.path.join(root, "repo-dir", "build-coverage.js")]
+
+    def resolve_token(decl):
+        if decl["geo_token"]:
+            return decl["geo_token"]
+        sid = decl["id"]
+        for tok, entry in aliases.items():
+            if (entry or {}).get("registry") == sid:
+                return tok
+        for p, text in builder_text.items():
+            if text:
+                m = re.search(r"'([^']+)':\s*'" + re.escape(sid) + r"'",
+                              text)
+                if m:
+                    return m.group(1)
+        return None
+
+    for decl in decls:
+        sid = decl["id"]
+        slug = sid[len("service-"):] if sid.startswith("service-") \
+            else sid
+        token = resolve_token(decl)
+        seat6 = None
+        if token is None:
+            for seat in ("1 GEO_MAP", "2 geojson stamp",
+                         "6 coverage alias"):
+                failing.append(
+                    f"{sid} seat {seat}: no geo token declared for "
+                    f"the service and none resolves from the alias "
+                    f"map or GEO_MAP — declare geo_token in the "
+                    f"batch spec")
+        else:
+            # Seat 1: GEO_MAP '<token>' -> '<id>' in both builder seats.
+            pair = f"'{token}': '{sid}'"
+            missing = [os.path.relpath(p, root) for p, t
+                       in builder_text.items() if t is None
+                       or pair not in t]
+            if missing:
+                failing.append(
+                    f"{sid} seat 1 GEO_MAP: '{token}' -> '{sid}' "
+                    f"missing from {', '.join(missing)}")
+            else:
+                notes.append(f"{sid} seat 1 GEO_MAP ok "
+                             f"('{token}' -> '{sid}', both builder "
+                             f"seats)")
+            # Seat 2: geojson capability stamp, data + PUB seats.
+            stamp_bad = []
+            for gp in geojson_seats:
+                n = 0
+                if os.path.exists(gp):
+                    gj = json.load(open(gp, encoding="utf-8"))
+                    n = sum(1 for f in gj.get("features", [])
+                            if token in ((f.get("properties") or {})
+                                         .get("services") or []))
+                if n == 0:
+                    stamp_bad.append(os.path.relpath(gp, root))
+            if stamp_bad:
+                failing.append(
+                    f"{sid} seat 2 geojson stamp: token '{token}' "
+                    f"on 0 features in {', '.join(stamp_bad)}")
+            else:
+                notes.append(f"{sid} seat 2 geojson stamp ok "
+                             f"('{token}' on >=1 feature, data + PUB)")
+            # Seat 6: coverage alias — an explicit entry must be an
+            # alias to this service; no entry is fine only when the
+            # registry id is the default 'service-' + token form
+            # (build-coverage resolves that form without an entry).
+            # The verdict is buffered and reported after seat 5 so
+            # the report reads in seat order.
+            entry = aliases.get(token)
+            if entry is not None:
+                if entry.get("class") != "alias" or \
+                        entry.get("registry") != sid:
+                    seat6 = ("fail",
+                             f"{sid} seat 6 coverage alias: "
+                             f"coverage-alias-map['{token}'] is "
+                             f"{json.dumps(entry)}, expected class "
+                             f"'alias' + registry '{sid}'")
+                else:
+                    seat6 = ("note",
+                             f"{sid} seat 6 coverage alias ok "
+                             f"('{token}' -> '{sid}')")
+            elif sid == "service-" + token:
+                seat6 = ("note",
+                         f"{sid} seat 6 coverage alias ok "
+                         f"(default 'service-' + token resolution; "
+                         f"no alias entry required)")
+            else:
+                seat6 = ("fail",
+                         f"{sid} seat 6 coverage alias: no "
+                         f"coverage-alias-map entry for '{token}' and "
+                         f"'{sid}' is not the default 'service-{token}' "
+                         f"form — build-coverage cannot resolve the "
+                         f"token")
+        # Seat 3: BRANCH entry in both builder seats.
+        branch_bad = []
+        for p, text in builder_text.items():
+            ok = False
+            if text:
+                m = re.search(r"const BRANCH = \{(.*?)\n\};", text,
+                              re.S)
+                block = m.group(1) if m else ""
+                ok = re.search(r"'" + re.escape(sid) + r"':\s*\[",
+                               block) is not None
+            if not ok:
+                branch_bad.append(os.path.relpath(p, root))
+        if branch_bad:
+            failing.append(
+                f"{sid} seat 3 BRANCH: no '{sid}': [..] entry in "
+                f"{', '.join(branch_bad)}")
+        else:
+            notes.append(f"{sid} seat 3 BRANCH ok (both builder "
+                         f"seats)")
+        # Seat 4: entity-graph Service node in every graph seat.
+        needle = f'"@id": "{SITE}/#{sid}"'
+        graph_bad = [os.path.relpath(p, root) for p in graph_seats
+                     if needle not in (_read_text(p) or "")]
+        if graph_bad:
+            failing.append(
+                f"{sid} seat 4 entity graph: no Service node "
+                f"{SITE}/#{sid} in {', '.join(graph_bad)}")
+        else:
+            notes.append(f"{sid} seat 4 entity graph ok (Service "
+                         f"node in data + PUB + FLAT + API bundle "
+                         f"core)")
+        # Seat 5: build-coverage registry pin == services.json
+        # count, both seats (batch-level pin, read once per seat).
+        pin_bad = []
+        for cp in coverage_seats:
+            text = _read_text(cp)
+            pins = [int(x) for x in re.findall(
+                r"registry\.length === (\d+)", text or "")]
+            if not pins or any(v != registry_count for v in pins):
+                pin_bad.append(
+                    f"{os.path.relpath(cp, root)} (pins {pins}, "
+                    f"registry count {registry_count})")
+        if pin_bad:
+            failing.append(
+                f"{sid} seat 5 coverage pin: build-coverage registry "
+                f"pin disagrees with data/services.json count "
+                f"{registry_count} in {', '.join(pin_bad)}")
+        else:
+            notes.append(f"seat 5 coverage pin ok (registry.length "
+                         f"=== {registry_count} in both "
+                         f"build-coverage seats)")
+        if seat6 is not None:
+            (notes if seat6[0] == "note" else failing).append(seat6[1])
+        # Seat 7: rubric.db registration rows — service row + the
+        # R8 crawlability and R9 provenance attestation claims for
+        # this service. Read-only, two small tables, brief.
+        name = (services.get(sid) or {}).get("name", "")
+        if sid not in services:
+            failing.append(
+                f"{sid} seat 7 DB registration: '{sid}' is absent "
+                f"from data/services.json — a declared new service "
+                f"must be registered in the services registry")
+        db_path = os.path.join(flat, "rubric.db")
+        try:
+            import sqlite3
+            con = sqlite3.connect(f"file:{db_path}?mode=ro",
+                                  uri=True, timeout=2)
+            try:
+                cur = con.cursor()
+                cur.execute("SELECT COUNT(*) FROM service WHERE "
+                            "service_id = ?",
+                            (f"{SITE}/#{sid}",))
+                svc_rows = cur.fetchone()[0]
+
+                def gate_rows(prefix):
+                    if name:
+                        cur.execute(
+                            "SELECT COUNT(*) FROM attestation WHERE "
+                            "claim LIKE ? AND (claim LIKE ? OR "
+                            "evidence LIKE ?)",
+                            (prefix + "%", f"%{name}%", f"%{sid}%"))
+                    else:
+                        cur.execute(
+                            "SELECT COUNT(*) FROM attestation WHERE "
+                            "claim LIKE ? AND evidence LIKE ?",
+                            (prefix + "%", f"%{sid}%"))
+                    return cur.fetchone()[0]
+
+                r8 = gate_rows("Crawlability gate —")
+                r9 = gate_rows("Provenance & integrity gate —")
+            finally:
+                con.close()
+            db_missing = []
+            if svc_rows == 0:
+                db_missing.append("service row")
+            if r8 == 0:
+                db_missing.append("R8 crawlability attestation")
+            if r9 == 0:
+                db_missing.append("R9 provenance attestation")
+            if db_missing:
+                failing.append(
+                    f"{sid} seat 7 DB registration: rubric.db lacks "
+                    f"{', '.join(db_missing)} for {sid}")
+            else:
+                notes.append(f"{sid} seat 7 DB registration ok "
+                             f"(service row + R8 + R9 attestation "
+                             f"claims)")
+        except Exception as e:
+            failing.append(
+                f"{sid} seat 7 DB registration: rubric.db unreadable "
+                f"read-only ({e!r}) — the seat cannot be verified")
+        # Seat 8: copies registry — every builder the batch declares
+        # as new must be a registered producer seat.
+        if decl["new_builders"]:
+            reg = json.load(open(os.path.join(
+                root, "data", "copies-registry.json"),
+                encoding="utf-8"))
+            seat_names = set()
+            for cls in reg.get("classes", []):
+                for s in cls.get("seats", []):
+                    seat_names.add(s.split(":", 1)[-1])
+            unreg = [b for b in decl["new_builders"]
+                     if b not in seat_names]
+            if unreg:
+                failing.append(
+                    f"{sid} seat 8 copies registry: declared new "
+                    f"builder(s) {', '.join(unreg)} not registered "
+                    f"in data/copies-registry.json")
+            else:
+                notes.append(f"{sid} seat 8 copies registry ok "
+                             f"({len(decl['new_builders'])} declared "
+                             f"new builder(s) registered)")
+        else:
+            notes.append(f"{sid} seat 8 copies registry ok (no new "
+                         f"builders declared)")
+        # Seat 9: the page-data pool's #services layer (PUB seat) —
+        # build-page-data-sliced.js draws SERVICES from this layer;
+        # a service missing here leaves its dataset landing unable
+        # to link to its own service (PG-4, 2026-12-01).
+        pool_path = os.path.join(pub, "datasets-page-data-pool.json")
+        pool_ids = []
+        if os.path.exists(pool_path):
+            pool = json.load(open(pool_path, encoding="utf-8"))
+            for node in pool.get("@graph", []):
+                if str(node.get("@id", "")).endswith("#services"):
+                    pool_ids = [e.get("serviceId") for e
+                                in node.get("itemListElement", [])]
+        if sid not in pool_ids:
+            failing.append(
+                f"{sid} seat 9 pool #services: '{sid}' absent from "
+                f"the #services layer of "
+                f"datasets-page-data-pool.json ({len(pool_ids)} "
+                f"entries) — build-page-data cannot link the new "
+                f"service's pages to it")
+        else:
+            notes.append(f"{sid} seat 9 pool #services ok "
+                         f"({len(pool_ids)} entries)")
+    if failing:
+        shown, total = cap(failing)
+        return ("fail", f"{total} new-service seat violation(s) — "
+                f"a missing seat surfaces mid-seal; fill every seat "
+                f"before the first seal ({'; '.join(notes)})", shown)
+    return ("pass", f"{len(decls)} declared new service(s), all "
+            f"nine seats occupied ({'; '.join(notes)})", [])
+
+
+# ------------------------------------------------------------------
 
 def main():
     ap = argparse.ArgumentParser(
@@ -1186,6 +1543,10 @@ def main():
     run("slice-builds",
         "A1.8 Sliced builds (A4) — governed sliced builders proven + gated",
         lambda: check_slice_builds(root))
+    run("new-service-seats",
+        "A1.9 New-service seats — GEO_MAP/geojson/BRANCH/graph/"
+        "coverage pin/alias/DB/copies/pool per declared new service",
+        lambda: check_new_service_seats(ctx, root, pub, flat, spec))
 
     report = {
         "tool": "predict.py (Machine Software Suite, Component A1)",
