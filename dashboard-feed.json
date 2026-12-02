@@ -27,10 +27,10 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": null,
-   "note": "mode incremental; arm batch dulles-greenway-2026-11-23 (complete)",
+   "as_of": "2026-12-02T18:18:59.878603+00:00",
+   "note": "mode incremental; arm batch dulles-fix-2026-12-02 (aborted)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
-   "value": "sealed"
+   "value": "sealing"
   },
   "slice_services": 37,
   "sources": {
@@ -52,7 +52,7 @@
   "generated_at": "2026-12-02T17:06:20Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "fc0acb89f7c819d2054a629081ecb22569233092d04c59b0e7cc50341189795b",
+  "snapshot_id": "75ef9ce0d88d8019cbb6553a46f3e4327c45b2dfaf66b41a20585bc2ae6db3df",
   "version": 1
  },
  "geo": {
