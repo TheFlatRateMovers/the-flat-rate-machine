@@ -2,7 +2,7 @@
  "description": "Seal-maintained lastmod ledger: for every sitemap URL, the date of the last seal generation in which its own signed distribution changed. Seeded from the 2026-11-02 crawl-demand audit (doc-level digest history across 73 signed generations); maintained by seal.py phase 6b (diff-stamp vs the phase-0 prior index). build-sitemap.js reads this file for every sitemap <lastmod>.",
  "lastSeal": {
   "date": "2026-12-03",
-  "indexSha256": "9ca7bcb98aa0db0bc5e5fba82cffbd967ea55069b148157de5e4be839940007b"
+  "indexSha256": "fcb3021621325bb2b76c9cd006078d76fb6854ea8a45fcb9b347e48db63ddb26"
  },
  "seededFrom": "crawl-demand-audit-2026-11-02.csv",
  "urls": {
@@ -148,10 +148,10 @@
   "https://theflatratemovers.com/datasets-residential.json": "2026-12-03",
   "https://theflatratemovers.com/datasets-richmond-marine-terminal.json": "2026-11-20",
   "https://theflatratemovers.com/datasets-route81.json": "2026-12-03",
-  "https://theflatratemovers.com/datasets-search-index-clusters-2.json": "2026-12-02",
-  "https://theflatratemovers.com/datasets-search-index-clusters-3.json": "2026-12-02",
+  "https://theflatratemovers.com/datasets-search-index-clusters-2.json": "2026-12-03",
+  "https://theflatratemovers.com/datasets-search-index-clusters-3.json": "2026-12-03",
   "https://theflatratemovers.com/datasets-search-index-clusters-4.json": "2026-12-03",
-  "https://theflatratemovers.com/datasets-search-index-clusters.json": "2026-12-02",
+  "https://theflatratemovers.com/datasets-search-index-clusters.json": "2026-12-03",
   "https://theflatratemovers.com/datasets-search-index.json": "2026-12-03",
   "https://theflatratemovers.com/datasets-senior.json": "2026-12-03",
   "https://theflatratemovers.com/datasets-shepherdstown-wv.json": "2026-12-03",
