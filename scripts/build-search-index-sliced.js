@@ -1041,7 +1041,7 @@ const graph = [
 // queryClustersFiles and a DataDownload entry per part; verify SI-1
 // unions the parts. Below the cap the table stays inline (one file).
 const SI_PART_CAP = 20 * 1024 * 1024;
-const SI_PART_DATE = { 1: '2026-10-31', 2: '2026-11-17', 3: '2026-11-17' };
+const SI_PART_DATE = { 1: '2026-10-31', 2: '2026-11-17', 3: '2026-11-17', 4: '2026-11-29' }; // part 4 entry added 2026-12-02 (Dulles fix batch): clusters-4 was born in the 3PL + Installation batch without a map entry and fell back to FILE_DM, stamping the build date instead of its first publication 2026-11-29 (verify.js CV-6 DATES)
 const siClustersNode = graph.find((n) => n && n['@id'] === SITE + '/#dataset-search-index-clusters');
 const siAllClusters = siClustersNode.queryClusters;
 const siClusterBytes = siAllClusters.map((c) => Buffer.byteLength(JSON.stringify(c)) + 1);
