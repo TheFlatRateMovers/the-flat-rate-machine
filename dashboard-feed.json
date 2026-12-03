@@ -1,7 +1,7 @@
 {
  "api": {
   "datasets": 94,
-  "fetched_date": "2026-12-02",
+  "fetched_date": "2026-12-03",
   "mcp_callers": {
    "anthropic": 1,
    "browser": 14,
@@ -27,7 +27,7 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-02T23:14:14.111552+00:00",
+   "as_of": "2026-12-02T23:45:59.834329+00:00",
    "note": "mode incremental; arm batch dulles-fix-2026-12-02 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
@@ -52,7 +52,7 @@
   "generated_at": "2026-12-02T22:59:57Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "be7bd1bdcac5c9aa663f52b0a64c1682a981b07acd9c2b7726e14809c952be7d",
+  "snapshot_id": "622fb7771925ee89c269e33967a3d532705994ea52db850149ab18f25f3c8d4b",
   "version": 1
  },
  "geo": {
@@ -123,12 +123,12 @@
  },
  "metrics": {
   "api_datasets": {
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "source": "live API via node fetch (live node fetch)",
    "value": 94
   },
   "api_services": {
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "source": "live API via node fetch (live node fetch)",
    "value": 37
   },
@@ -175,7 +175,7 @@
    "value": 577370
   },
   "mcp_calls_30d": {
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "note": "counting live; callers {'other': 11, 'browser': 14, 'anthropic': 1}; 5 days in window",
    "source": "/v1/mcp-stats via node fetch",
    "value": 26
