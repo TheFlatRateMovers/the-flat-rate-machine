@@ -1375,7 +1375,13 @@ def check_new_service_seats(ctx, root, pub, flat, spec):
             if db_missing:
                 failing.append(
                     f"{sid} seat 7 DB registration: rubric.db lacks "
-                    f"{', '.join(db_missing)} for {sid}")
+                    f"{', '.join(db_missing)} for {sid} — registration "
+                    f"rows are BATCH STAGING work, written before the "
+                    f"seal, never during it: write them in staging, "
+                    f"shaped on the previous service's rows (1 service "
+                    f"row + the offered / Crawlability gate / "
+                    f"Provenance & integrity gate attestation rows), "
+                    f"then re-run predict")
             else:
                 notes.append(f"{sid} seat 7 DB registration ok "
                              f"(service row + R8 + R9 attestation "

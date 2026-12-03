@@ -231,11 +231,11 @@ def settle_intent(tag):
     not stable across identical rewrites (SQLite change counters) —
     measured in this batch's break tests; the generated dataset file
     is byte-stable and is covered by the digest pass."""
-    chk_env = {**os.environ, "RUBRIC_DATE": RUBRIC_DATE}
+    chk_env = {**os.environ, "RUBRIC_DATE": RUBRIC_DATE, "NODE_OPTIONS": "--max-old-space-size=4096"}  # intent builder only: at 6144 the kernel OOM-kills it on this box (measured 2026-12-02); 4096 lets GC work under the ~6 GB ceiling
     for attempt in (1, 2):
         # A4-SLICED: coverage - build-intent-rubric.js slices its coverage-document aggregates per service (A4_CLASSIC=1 = classic emit)
         run(["node", "scripts/build-intent-rubric.js"],
-            env_extra={"RUBRIC_DATE": RUBRIC_DATE})
+            env_extra={"RUBRIC_DATE": RUBRIC_DATE, "NODE_OPTIONS": "--max-old-space-size=4096"})
         install_intent()
         chk = subprocess.run(
             ["node", "scripts/build-intent-rubric.js", "--check"],
@@ -305,7 +305,7 @@ def settle_consumers(tag):
         os.path.join(PUB, "datasets-page-data-pool.json"),
         os.path.join(PUB, "catalog.json"),
     ]
-    chk_env = {**os.environ, "RUBRIC_DATE": RUBRIC_DATE}
+    chk_env = {**os.environ, "RUBRIC_DATE": RUBRIC_DATE, "NODE_OPTIONS": "--max-old-space-size=4096"}  # intent builder only: at 6144 the kernel OOM-kills it on this box (measured 2026-12-02); 4096 lets GC work under the ~6 GB ceiling
     for rnd in range(1, 11):
         settle_intent(f"{tag} round {rnd}")
         run(["node", "scripts/sync-dataset-graph-nodes.js",
@@ -656,7 +656,7 @@ def main():
     # moved nothing — the common case — this is a single no-op check.
     phase("4c. copy-integrity contingency (intent still settled "
           "after digest-refresh?)")
-    chk_env = {**os.environ, "RUBRIC_DATE": RUBRIC_DATE}
+    chk_env = {**os.environ, "RUBRIC_DATE": RUBRIC_DATE, "NODE_OPTIONS": "--max-old-space-size=4096"}  # intent builder only: at 6144 the kernel OOM-kills it on this box (measured 2026-12-02); 4096 lets GC work under the ~6 GB ceiling
     chk = subprocess.run(
         ["node", "scripts/build-intent-rubric.js", "--check"],
         cwd=ROOT, env=chk_env, capture_output=True, text=True)
@@ -2039,7 +2039,7 @@ def _intent_gate(ix, in_specs, out_specs, env_extra,
         return False  # the plain fingerprint skip governs
     if (rec.get("outs") or {}) != ix.outs_of(out_specs):
         return False  # installed artifacts moved: regenerate
-    chk_env = {**os.environ, "RUBRIC_DATE": RUBRIC_DATE}
+    chk_env = {**os.environ, "RUBRIC_DATE": RUBRIC_DATE, "NODE_OPTIONS": "--max-old-space-size=4096"}  # intent builder only: at 6144 the kernel OOM-kills it on this box (measured 2026-12-02); 4096 lets GC work under the ~6 GB ceiling
     chk = subprocess.run(
         ["node", "scripts/build-intent-rubric.js", "--check"],
         cwd=ROOT, env=chk_env, capture_output=True, text=True)
@@ -2065,6 +2065,83 @@ def _intent_gate(ix, in_specs, out_specs, env_extra,
             _rel(p) for p in sorted(ix.outs_of(out_specs))]
     return True
 
+
+
+def _intent_substeps(ix):
+    """Intent split (A6, INTENT-SPLIT-SPEC part B): translate the
+    builder's resume manifest into journal sub-steps — one
+    intent:db:<service> per service slice the split builder
+    wrote, intent:db:_meta for its global epilogue (intent_meta
+    + observation resolutions), and one intent:emit:<unit> per
+    journaled emit unit. The sub-steps carry the same fin/outs
+    journal shape as every other step, so a killed run's journal
+    shows exactly which slices the builder had committed, and a
+    later entry settles intent at sub-step granularity instead
+    of re-proving the monolith. The builder did the work inside
+    the intent step; a sub-step's fn VERIFIES the record (the
+    _meta rows_digest read back from the DB; each emit unit's
+    on-disk digests against the manifest) and fails the seal if
+    record and tree disagree. Per-service DB digests are the
+    builder's own --check work (its progress table + manifest
+    verification) — re-digesting 577k rows here would defeat
+    the split. Sub-step results never count toward the
+    cluster's gated total (verification is not generation).
+    Registration happens only when a split manifest exists and
+    the run is not A4_CLASSIC: classic runs keep the monolithic
+    intent record alone (rollback parity)."""
+    if A4_CLASSIC:
+        return
+    man_p = os.path.join(REG["rubric_work_dir"],
+                         "intent-manifest.json")
+    if not os.path.exists(man_p):
+        return
+    try:
+        with open(man_p, encoding="utf-8") as f:
+            man = json.load(f)
+    except Exception:
+        return
+    if not isinstance(man, dict) or man.get("version") != 1:
+        return
+    services = man.get("services") or {}
+    units = man.get("emit_units") or {}
+    man_spec = [("f", man_p)]
+    for svc_id in services:
+        rec = services[svc_id] or {}
+        env = (f"splitdb={rec.get('input_fingerprint')}:"
+               f"{rec.get('rows_digest')}:"
+               f"{rec.get('outcome_digest')}")
+        ix.step(f"intent:db:{svc_id}", man_spec, [],
+                lambda: None, env_extra=env)
+    meta = man.get("db_meta") or {}
+
+    def _meta():
+        got = ix._sqlite_scalar(
+            "SELECT value FROM intent_meta WHERE key = "
+            "'rows_digest';")
+        if (got or "").strip() != (meta.get("rows_digest")
+                                    or ""):
+            fail("intent split: intent_meta rows_digest "
+                 "disagrees with the builder manifest — the "
+                 "intent step's global epilogue did not land")
+
+    ix.step("intent:db:_meta", man_spec, [], _meta,
+            env_extra=(f"splitmeta={meta.get('rows_digest')}:"
+                       f"{meta.get('outcome_digest')}"))
+    for unit in units:
+        rec = units[unit] or {}
+        files = sorted((rec.get("files") or {}).keys())
+        specs = [("f", p) for p in files]
+
+        def _verify(rec=rec, unit=unit):
+            for p, want in (rec.get("files") or {}).items():
+                if not os.path.exists(p) or sha(p) != want:
+                    fail(f"intent split: emit unit {unit} "
+                         f"output {p} disagrees with the "
+                         f"builder manifest — re-running the "
+                         f"intent step is the remedy")
+
+        ix.step(f"intent:emit:{unit}", man_spec, specs, _verify,
+                env_extra=f"splitemit={rec.get('inputs_digest')}")
 
 def _incr_cluster(ix, tag, catalog_mode, check_gate=False):
     """One dependency-ordered pass structure over the coupled
@@ -2157,6 +2234,7 @@ def _incr_cluster(ix, tag, catalog_mode, check_gate=False):
             intent_ran = ix.step("intent", intent_in, intent_outs,
                                  _intent, env_extra=intent_env)
         gated += intent_ran
+        _intent_substeps(ix)
         gated += ix.step("graph-syncs", graph_in, graph_outs,
                          _graph_syncs_and_copies, embedding=True)
         gated += ix.step(

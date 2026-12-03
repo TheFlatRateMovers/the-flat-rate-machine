@@ -455,8 +455,8 @@ async function main() {
   check('pages.json slugs are unique', new Set(slugs).size === slugs.length);
   check('every page has title, lastmod, status live, source, attestation',
     pages.pages.every((p) => p.title && p.lastmod && p.status === 'live' && p.source && p.attested));
-  check('corridors.json has 3 corridors (I-81, I-66, I-70)',
-    corridors.corridors.length === 3, 'found ' + corridors.corridors.length);
+  check('corridors.json has 4 corridors (I-81, I-66, I-70, VA-267 Dulles Greenway)',
+    corridors.corridors.length === 4, 'found ' + corridors.corridors.length);
   const i81 = corridors.corridors.find((c) => c.id === 'i-81');
   const i66 = corridors.corridors.find((c) => c.id === 'i-66');
   const i70 = corridors.corridors.find((c) => c.id === 'i-70');
@@ -466,6 +466,9 @@ async function main() {
     !!(i66 && i66.page === 'interstate-66-corridor' && i66.status === 'live' && slugs.includes('interstate-66-corridor')));
   check('I-70 corridor page interstate-70-corridor exists in pages.json (gap closed 2026-10-28)',
     !!(i70 && i70.page === 'interstate-70-corridor' && i70.status === 'live' && slugs.includes('interstate-70-corridor')));
+  const va267 = corridors.corridors.find((c) => c.id === 'va-267-dulles-greenway');
+  check('VA-267 Dulles Greenway corridor page dulles-greenway-corridor exists in pages.json (gap closed 2026-12-01)',
+    !!(va267 && va267.page === 'dulles-greenway-corridor' && va267.status === 'live' && slugs.includes('dulles-greenway-corridor')));
 
   // --- 10. Phase A staged checks (out/phase-a/) ---
   // serviceType coverage: every Service node in both graphs must carry a

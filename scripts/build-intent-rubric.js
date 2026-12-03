@@ -2681,7 +2681,7 @@ function _sqlHexTableInfo(dbPath, table) {
 function sqlHex(dbPath, sql) {
   const m = /^\s*SELECT\s+(.+?)\s+FROM\s+([A-Za-z_][A-Za-z0-9_]*)\s*(.*?)\s*;?\s*$/is.exec(sql);
   if (!m) return null;
-  const listRaw = m[1], table = m[2], tail = m[3];
+  const listRaw = m[1].replace(/^\s*DISTINCT\s+/i, ''), table = m[2], tail = m[3];
   if (listRaw.indexOf('(') >= 0) return null;
   const info = _sqlHexTableInfo(dbPath, table);
   const items = [];
@@ -9624,9 +9624,999 @@ function checkAgainstDb(gen) {
   return { ok, dbDigest, dbCount: dbRows.length, meta };
 }
 
+
+// ── A6 intent split (seal-checkpoint-fix batch, INTENT-SPLIT-SPEC;
+// staged 2026-12-02, installs between batches): the intent step
+// stops being monolithic at every boundary except the in-memory
+// generation pass itself.
+//
+//   * Progress table: the DB write phase runs one transaction
+//     per service and commits a progress row (service_id,
+//     input_fingerprint, rows_digest, outcome_digest) into
+//     intent_build_progress in the same transaction as the
+//     service's rows. A later build skips a service whose
+//     progress row, input fingerprint and live DB digests all
+//     agree with the freshly generated rows — the write is then
+//     a verification, not a rewrite. Statement text in the split
+//     writer is copied verbatim from writeDb (keep in lockstep;
+//     the install A/B rig proves the equivalence), and inserts
+//     carry the same explicit id = row_no, so a partial rewrite
+//     leaves the DB content-identical to a classic full rewrite.
+//   * Manifest: every split build writes intent-manifest.json in
+//     the work dir — content-only fields, no timestamps, so its
+//     bytes are stable across verify-only runs. seal.py
+//     translates it into journal sub-steps (intent:db:<service>,
+//     intent:db:_meta, intent:emit:<unit>).
+//   * --check: when the manifest's inputs digest matches the
+//     current inputs and the recorded generation is a proven
+//     outcome fixpoint (priors consumed == outcomes written,
+//     full serialization), the check verifies the DB per service
+//     by digest reads and never regenerates. Any doubt falls
+//     back to the classic full-regeneration check, whose verdict
+//     rules exactly as before.
+//   * Generation spill: a fresh generation is spilled to
+//     split/generation-spill.jsonl BEFORE the DB write. A later
+//     build whose inputs digest AND current priors digest match
+//     the spill reloads the row set (re-proving both digests on
+//     the assembled rows) instead of regenerating. The spill is
+//     sound because generate()'s final row order is a sort by
+//     (service, class, query) over a per-service-deduped set:
+//     the row set is a pure function of the inputs + priors.
+//   * A4_CLASSIC=1 (or INTENT_SPLIT=0) restores the classic
+//     monolithic write + check verbatim; nothing in the split
+//     path runs.
+const SPLIT_ON = !A4_CLASSIC && process.env.INTENT_SPLIT !== '0';
+const SPLIT_DIR = path.join(WORK_DIR, 'split');
+const SPLIT_SQL_DIR = path.join(WORK_DIR, 'split-sql');
+const MANIFEST_PATH = path.join(WORK_DIR, 'intent-manifest.json');
+const SPILL_PATH = path.join(SPLIT_DIR, 'generation-spill.jsonl');
+let _splitPrevManifest = undefined;
+
+function splitSha(s) {
+  return crypto.createHash('sha256').update(s).digest('hex');
+}
+function splitFileSha(p) {
+  try {
+    return crypto.createHash('sha256').update(fs.readFileSync(p))
+      .digest('hex');
+  } catch (_) { return null; }
+}
+function splitWalkFiles(dir, base, out) {
+  let entries;
+  try { entries = fs.readdirSync(dir, { withFileTypes: true }); }
+  catch (_) { return out; }
+  entries.sort((a, b) => (a.name < b.name ? -1 : 1));
+  for (const e of entries) {
+    const p = path.join(dir, e.name);
+    const rel = base ? base + '/' + e.name : e.name;
+    if (e.isDirectory()) splitWalkFiles(p, rel, out);
+    else if (e.isFile()) out.push(rel);
+  }
+  return out;
+}
+// Windowed digest over a whole DB input table (the tables
+// generate() reads), in id order, over the loaders' own column
+// sets. Returns a sentinel when the DB or table is unreadable —
+// the sentinel is itself an input state (a DB appearing later
+// changes the digest and invalidates fast paths, never the
+// reverse).
+function splitDbTableDigest(table, cols) {
+  const h = crypto.createHash('sha256');
+  let lastId = 0;
+  for (;;) {
+    const rows = sqlHex(DB_PATH,
+      'SELECT id, ' + cols + ' FROM ' + table + ' WHERE id > ' +
+      lastId + ' ORDER BY id LIMIT 5000;');
+    if (rows === null) return 'UNREADABLE';
+    if (!rows.length) break;
+    for (const r of rows) {
+      h.update(JSON.stringify(cols.split(', ')
+        .map((c) => r[c.trim()])));
+      h.update('\n');
+      lastId = r.id;
+    }
+    if (rows.length < 5000) break;
+  }
+  return h.digest('hex');
+}
+function splitDbInputsDigest() {
+  if (!fs.existsSync(DB_PATH)) return 'NO-DB';
+  const h = crypto.createHash('sha256');
+  h.update('gscq ' + splitDbTableDigest('gsc_observed_queries',
+    'query_text_raw, query_text_normalized, linked_page_url, ' +
+    'link_method, clicks, impressions, ctr, avg_position, ' +
+    'window_start, window_end') + '\n');
+  h.update('gscp ' + splitDbTableDigest('gsc_observed_pages',
+    'page_url, clicks, impressions, ctr, avg_position, ' +
+    'window_start, window_end') + '\n');
+  h.update('evcount ' + loadEvidenceLogCount() + '\n');
+  return h.digest('hex');
+}
+// The cert set: every file a row can cite (each registry page's
+// per-page JSON + every service's dataset files), digested from
+// live bytes exactly as emit() digests them.
+function splitCertSetDigest(R) {
+  const pairs = [];
+  const seen = new Set();
+  const add = (url) => {
+    if (seen.has(url)) return;
+    seen.add(url);
+    pairs.push(url + '=' + (pubFileDigest(url) || 'MISSING'));
+  };
+  for (const p of R.pages.pages) {
+    const jf = resolveJsonFile(p);
+    if (jf) add(SITE + '/' + jf);
+  }
+  for (const files of Object.values(DATASETS)) {
+    for (const f of files) add(SITE + '/' + f);
+  }
+  pairs.sort();
+  return splitSha(pairs.join('\n'));
+}
+// The global inputs digest: everything generate() can read,
+// fingerprinted at the same breadth the seal fingerprints the
+// intent step (the whole data/ bundle included). The outcome
+// table is deliberately EXCLUDED — it is the fixpoint input,
+// handled by the priors condition in the check and the spill.
+function splitInputsDigest(R) {
+  const h = crypto.createHash('sha256');
+  h.update('intent-split-inputs v1\n');
+  h.update('builder ' + a4BuilderSha() + '\n');
+  h.update('generator ' + GENERATOR + ' v' + GENERATOR_VERSION +
+    '\n');
+  h.update('date ' + RUBRIC_DATE + '\n');
+  for (const rel of splitWalkFiles(DATA_ROOT, '', [])) {
+    h.update('data ' + rel + ' ' +
+      splitFileSha(path.join(DATA_ROOT, rel)) + '\n');
+  }
+  h.update('index ' +
+    splitFileSha(path.join(PUB, 'ai-master-index.json')) + '\n');
+  h.update('qb ' + splitFileSha(QB_PATH) + '\n');
+  for (const rel of [
+    'out/external-rubric-intake-2026-11-12/' +
+      'staging-external-rows.jsonl',
+    'out/external-rubric-intake-ports3pl-bridge-2026-11-14/' +
+      'staging-bridge-rows.jsonl',
+    'out/rubric-depth-bank-2026-11-21/staged-offered.jsonl',
+  ]) {
+    h.update('bank ' + rel + ' ' +
+      splitFileSha(path.join(ROOT, rel)) + '\n');
+  }
+  for (const dirRel of [
+    'out/batch-ports-full-2026-11-15',
+    'out/3pl-installation-batch-2026-11-27/staging/ingest',
+  ]) {
+    for (const rel of splitWalkFiles(path.join(ROOT, dirRel),
+        '', [])) {
+      h.update('bankdir ' + dirRel + '/' + rel + ' ' +
+        splitFileSha(path.join(ROOT, dirRel, rel)) + '\n');
+    }
+  }
+  h.update('certset ' + splitCertSetDigest(R) + '\n');
+  h.update('dbinputs ' + splitDbInputsDigest() + '\n');
+  return h.digest('hex');
+}
+function splitServiceInputsDigest(R, svcId, globalDigest) {
+  const svc = R.services.services.find((s) => s.id === svcId);
+  const h = crypto.createHash('sha256');
+  h.update('intent-split-service v1\n');
+  h.update('global ' + globalDigest + '\n');
+  h.update('svc ' + JSON.stringify(svc) + '\n');
+  h.update('datasets ' + JSON.stringify(
+    (DATASETS[svcId] || []).map((f) =>
+      [f, pubFileDigest(SITE + '/' + f)])) + '\n');
+  const hub = R.pages.pages.find((p) => p.slug === HUB[svcId]);
+  if (hub) h.update('hub ' + JSON.stringify(hub) + '\n');
+  return h.digest('hex');
+}
+
+// DB-side per-service digests, windowed by id (= row_no =
+// canonical position, so the within-service read order is the
+// canonical block order). The serializations are the exact ones
+// canonicalDigest / outcomeCanonicalDigest hash, fed from the
+// stored columns the way checkAgainstDb maps them — the two
+// sides must stay in lockstep (the install A/B rig proves it).
+function splitDbSvcRowsDigest(svcId) {
+  const h = crypto.createHash('sha256');
+  h.update('[');
+  let lastId = 0; let first = true;
+  for (;;) {
+    const rows = sqlHex(DB_PATH,
+      'SELECT id, query_text, intent_class, service_id, area, ' +
+      'target_url, target_json, dataset_ids, graph_node, ' +
+      'cert_target_json_sha256, cert_dataset_digests, ' +
+      'gate_page_in_registry, gate_target_in_signed_index, ' +
+      'gate_datasets_in_signed_index, source, observation_ids ' +
+      'FROM intent_query WHERE service_id = ' + sqlEsc(svcId) +
+      ' AND id > ' + lastId + ' ORDER BY id LIMIT 5000;');
+    if (rows === null) return null;
+    if (!rows.length) break;
+    for (const r of rows) {
+      if (!first) h.update(',');
+      first = false;
+      h.update(JSON.stringify([
+        r.query_text, r.intent_class, r.service_id, r.area,
+        r.target_url, r.target_json, JSON.parse(r.dataset_ids),
+        r.graph_node, r.cert_target_json_sha256,
+        JSON.parse(r.cert_dataset_digests),
+        r.gate_page_in_registry, r.gate_target_in_signed_index,
+        r.gate_datasets_in_signed_index,
+        r.source || 'generated',
+        JSON.parse(r.observation_ids || '[]'),
+      ]));
+      lastId = r.id;
+    }
+    if (rows.length < 5000) break;
+  }
+  h.update(']');
+  return h.digest('hex');
+}
+function splitDbSvcOutcomeDigest(svcId) {
+  const h = crypto.createHash('sha256');
+  h.update('[');
+  const gateCols = OUTCOME_GATES.map((g) => g + '_state')
+    .join(', ');
+  let lastId = 0; let first = true;
+  for (;;) {
+    const rows = sqlHex(DB_PATH,
+      'SELECT intent_query_id, query_text, service_id, ' +
+      gateCols + ', highest_gate_passed, outcome_status FROM ' +
+      'intent_row_outcome WHERE service_id = ' + sqlEsc(svcId) +
+      ' AND intent_query_id > ' + lastId +
+      ' ORDER BY intent_query_id LIMIT 5000;');
+    if (rows === null) return null;
+    if (!rows.length) break;
+    for (const r of rows) {
+      if (!first) h.update(',');
+      first = false;
+      h.update(JSON.stringify([r.query_text, r.service_id,
+        OUTCOME_GATES.map((g) => r[g + '_state']),
+        r.highest_gate_passed, r.outcome_status]));
+      lastId = r.intent_query_id;
+    }
+    if (rows.length < 5000) break;
+  }
+  h.update(']');
+  return h.digest('hex');
+}
+// Full-serialization digest over a prior-outcome map (the
+// loadPriorOutcomes shape) or, via splitPriorsDigestFromRows,
+// over the outcomes a generation wrote. Captures every field
+// the outcome-attachment pass reads (states, checked_at,
+// evidence sources, highest, status, basis, updated_at) — the
+// fixpoint proof needs the full shape, not the projection the
+// outcome digest hashes.
+function splitPriorsDigest(priorMap) {
+  const h = crypto.createHash('sha256');
+  h.update('[');
+  const keys = [...priorMap.keys()].sort();
+  keys.forEach((k, i) => {
+    const p = priorMap.get(k);
+    if (i) h.update(',');
+    h.update(JSON.stringify([p.query_text, p.service_id,
+      OUTCOME_GATES.map((g) => p[g + '_state'] || 'unknown'),
+      p.highest_gate_passed || 'none',
+      p.outcome_status || 'unknown',
+      OUTCOME_GATES.map((g) => p[g + '_checked_at'] || null),
+      OUTCOME_GATES.map((g) => p[g + '_evidence_source'] || null),
+      p.outcome_basis || null, p.updated_at || null]));
+  });
+  h.update(']');
+  return h.digest('hex');
+}
+function splitPriorsDigestFromRows(rows) {
+  const map = new Map();
+  for (const r of rows) {
+    const o = r.outcome || defaultOutcome();
+    map.set(r.query_text + '|' + r.service_id, {
+      query_text: r.query_text, service_id: r.service_id,
+      ...Object.fromEntries(OUTCOME_GATES.flatMap((g) => [
+        [g + '_state', o[g + '_state']],
+        [g + '_checked_at', o[g + '_checked_at']],
+        [g + '_evidence_source', o[g + '_evidence_source']],
+      ])),
+      highest_gate_passed: o.highest_gate_passed,
+      outcome_status: o.outcome_status,
+      outcome_basis: o.outcome_basis, updated_at: o.updated_at,
+    });
+  }
+  return splitPriorsDigest(map);
+}
+function splitReadManifest() {
+  if (_splitPrevManifest !== undefined) return _splitPrevManifest;
+  try {
+    const m = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+    _splitPrevManifest = (m && m.version === 1) ? m : null;
+  } catch (_) { _splitPrevManifest = null; }
+  return _splitPrevManifest;
+}
+function splitWriteManifest(m) {
+  fs.mkdirSync(WORK_DIR, { recursive: true });
+  const tmp = MANIFEST_PATH + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(m, null, 1) + '\n');
+  fs.renameSync(tmp, MANIFEST_PATH);
+  _splitPrevManifest = m;
+}
+function splitReadProgress() {
+  const map = new Map();
+  const rows = sqlHex(DB_PATH,
+    'SELECT service_id, input_fingerprint, rows_digest, ' +
+    'outcome_digest, rows FROM intent_build_progress;');
+  if (rows === null) return map;
+  for (const r of rows) map.set(r.service_id, r);
+  return map;
+}
+// The split --check verdict: true = the DB provably holds
+// exactly what a regeneration would produce; false = the DB
+// disagrees with the recorded generation while the inputs are
+// unchanged (a real fail, ruled by the caller); null = the fast
+// path cannot decide (no manifest, inputs moved, or the
+// recorded generation was not an outcome fixpoint) and the
+// classic full-regeneration check must rule.
+function splitCheckVerdict(R, inputsDigest) {
+  const m = splitReadManifest();
+  if (!m) return null;
+  if (m.builder_sha256 !== a4BuilderSha() ||
+      m.inputs_digest !== inputsDigest ||
+      m.rubric_date !== RUBRIC_DATE) return null;
+  // Fixpoint condition: the recorded generation consumed
+  // priors identical (full serialization) to the outcomes it
+  // wrote, and the DB still carries exactly those outcomes as
+  // its priors — only then is a regeneration the identity on
+  // the outcome feedback loop.
+  if (m.priors_digest !== m.outcome_priors_digest) return null;
+  if (splitPriorsDigest(loadPriorOutcomes()) !==
+      m.outcome_priors_digest) return null;
+  const meta = {};
+  const metaRows = sqlHex(DB_PATH,
+    'SELECT key, value FROM intent_meta;');
+  if (metaRows === null) return null;
+  for (const r of metaRows) meta[r.key] = r.value;
+  if (meta.rows_digest !== m.rows_digest ||
+      meta.outcome_digest !== m.outcome_digest) return false;
+  let total = 0;
+  for (const svc of R.services.services) {
+    const rec = (m.services || {})[svc.id];
+    if (!rec) return null;
+    if (splitDbSvcRowsDigest(svc.id) !== rec.rows_digest) {
+      return false;
+    }
+    if (splitDbSvcOutcomeDigest(svc.id) !==
+        rec.outcome_digest) return false;
+    total += rec.rows;
+  }
+  if (total !== m.row_count) return false;
+  return true;
+}
+
+const { StringDecoder } = require('string_decoder');
+function* splitReadLines(p) {
+  const fd = fs.openSync(p, 'r');
+  const dec = new StringDecoder('utf8');
+  const buf = Buffer.alloc(1 << 20);
+  let rest = '';
+  let n;
+  while ((n = fs.readSync(fd, buf, 0, buf.length, null)) > 0) {
+    rest += dec.write(buf.subarray(0, n));
+    let idx;
+    while ((idx = rest.indexOf('\n')) >= 0) {
+      yield rest.slice(0, idx);
+      rest = rest.slice(idx + 1);
+    }
+  }
+  fs.closeSync(fd);
+  if (rest) yield rest;
+}
+function splitWriteSpill(gen, header) {
+  fs.mkdirSync(SPLIT_DIR, { recursive: true });
+  const tmp = SPILL_PATH + '.tmp';
+  const fd = fs.openSync(tmp, 'w');
+  const stats = {
+    excluded: gen.excluded, qbParsed: gen.qbParsed,
+    qbTotal: gen.qbTotal, qb2Count: gen.qb2Count,
+    qb2Local: gen.qb2Local, evidenceStats: gen.evidenceStats,
+    pageDerivedStats: gen.pageDerivedStats,
+    rollupStats: gen.rollupStats,
+    evidenceLogCount: gen.evidenceLogCount,
+    observationLinks: gen.observationLinks,
+    observationResolutions: gen.observationResolutions,
+    bySource: gen.bySource, geoStats: gen.geoStats,
+    bankStats: gen.bankStats, lineage: gen.lineage,
+    existedInWindow: [...(gen.existedInWindow || [])],
+  };
+  fs.writeSync(fd, JSON.stringify({ t: 'header', ...header }) +
+    '\n');
+  fs.writeSync(fd, JSON.stringify({ t: 'stats', stats }) + '\n');
+  let buf = [];
+  for (const r of gen.rows) {
+    buf.push(JSON.stringify({ t: 'row', row: r }));
+    if (buf.length >= 4096) {
+      fs.writeSync(fd, buf.join('\n') + '\n');
+      buf = [];
+    }
+  }
+  if (buf.length) fs.writeSync(fd, buf.join('\n') + '\n');
+  fs.writeSync(fd, JSON.stringify({
+    t: 'end', rows: gen.rows.length, rows_digest: gen.digest,
+    outcome_digest: gen.outcomeDigest,
+  }) + '\n');
+  fs.closeSync(fd);
+  fs.renameSync(tmp, SPILL_PATH);
+}
+// Reload a spilled generation. Valid only when the spill's
+// recorded inputs digest and priors digest match the CURRENT
+// inputs and priors exactly; the assembled rows then re-prove
+// both digests before anything consumes them. Any doubt returns
+// null and the caller regenerates.
+function splitLoadSpill(inputsDigest, priorsDigestNow, R) {
+  let header = null; let stats = null; let end = null;
+  const rows = [];
+  try {
+    for (const line of splitReadLines(SPILL_PATH)) {
+      if (!line) continue;
+      const o = JSON.parse(line);
+      if (o.t === 'header') header = o;
+      else if (o.t === 'stats') stats = o.stats;
+      else if (o.t === 'row') rows.push(o.row);
+      else if (o.t === 'end') end = o;
+    }
+  } catch (_) { return null; }
+  if (!header || !stats || !end) return null;
+  if (header.inputs_digest !== inputsDigest ||
+      header.priors_digest !== priorsDigestNow ||
+      header.builder_sha256 !== a4BuilderSha() ||
+      header.rubric_date !== RUBRIC_DATE) return null;
+  if (end.rows !== rows.length) return null;
+  const digest = canonicalDigest(rows);
+  const outcomeDigest = outcomeCanonicalDigest(rows);
+  if (digest !== end.rows_digest ||
+      outcomeDigest !== end.outcome_digest ||
+      digest !== header.rows_digest ||
+      outcomeDigest !== header.outcome_digest) return null;
+  // Recomputable gen fields are recomputed from the rows (the
+  // same pure derivations generate() performs); the rest ride
+  // the spill's stats block verbatim.
+  const byClass = {}; const byService = {};
+  for (const r of rows) {
+    byClass[r.intent_class] = (byClass[r.intent_class] || 0) + 1;
+    byService[r.service_id] = (byService[r.service_id] || 0) + 1;
+  }
+  const outcomeGlobal = outcomeRollup(rows);
+  const outcomeByService = {};
+  for (const svc of R.services.services) {
+    outcomeByService[svc.id] =
+      outcomeRollup(rows.filter((r) => r.service_id === svc.id));
+  }
+  const targetedUrls = new Set(rows.map((r) => r.target_url));
+  const targetCoverage = {
+    targeted: R.pages.pages.filter(
+      (p) => targetedUrls.has(p.url)).length,
+    total: R.pages.pages.length,
+    uncovered: R.pages.pages.filter(
+      (p) => !targetedUrls.has(p.url)).map((p) => p.slug),
+  };
+  const patternByService = {};
+  for (const r of rows) {
+    const fam = r.pattern === 'R13-page-derived' ? 'pageDerived'
+      : r.pattern === 'R14-rollup' ? 'rollup' : 'v1Patterns';
+    patternByService[r.service_id] =
+      patternByService[r.service_id] ||
+      { v1Patterns: 0, pageDerived: 0, rollup: 0 };
+    patternByService[r.service_id][fam]++;
+  }
+  return {
+    R, rows, excluded: stats.excluded, byClass, byService,
+    digest, outcomeDigest,
+    qbParsed: stats.qbParsed, qbTotal: stats.qbTotal,
+    qb2Count: stats.qb2Count, qb2Local: stats.qb2Local,
+    footprint: new Map(), corridorServices: new Set(),
+    evidenceStats: stats.evidenceStats,
+    pageDerivedStats: stats.pageDerivedStats,
+    rollupStats: stats.rollupStats, targetCoverage,
+    patternByService, evidenceLogCount: stats.evidenceLogCount,
+    observationLinks: stats.observationLinks,
+    observationResolutions: stats.observationResolutions,
+    bySource: stats.bySource, outcomeGlobal, outcomeByService,
+    existedInWindow: new Set(stats.existedInWindow || []),
+    geoStats: stats.geoStats, bankStats: stats.bankStats,
+    lineage: stats.lineage,
+  };
+}
+// Streaming .sql writer + sqlite load, the writeDb transport
+// pattern, one file per split unit.
+function splitSqlWriter(name) {
+  fs.mkdirSync(SPLIT_SQL_DIR, { recursive: true });
+  const p = path.join(SPLIT_SQL_DIR, name + '.sql');
+  const fd = fs.openSync(p, 'w');
+  let buf = [];
+  return {
+    path: p,
+    emit(stmt) {
+      buf.push(stmt);
+      if (buf.length >= 8192) {
+        fs.writeSync(fd, buf.join('\n') + '\n');
+        buf = [];
+      }
+    },
+    load() {
+      if (buf.length) fs.writeSync(fd, buf.join('\n') + '\n');
+      fs.closeSync(fd);
+      const fdIn = fs.openSync(p, 'r');
+      const load = spawnSync('sqlite3', [DB_PATH],
+        { stdio: [fdIn, 'pipe', 'pipe'] });
+      fs.closeSync(fdIn);
+      if (load.status !== 0) {
+        throw new Error('sqlite3 load of ' + name +
+          '.sql failed: ' + (load.stderr || '').toString());
+      }
+    },
+  };
+}
+
+// The split DB write. Schema preamble first (idempotent — the
+// classic DROP+CREATE becomes CREATE IF NOT EXISTS with the
+// identical column shapes, plus the progress table), then one
+// transaction per service, then one global epilogue carrying
+// the observation resolutions and intent_meta, exactly the
+// statements writeDb issues, re-scoped. intent_outcome_evidence
+// is append-only (the verdict ingest owns it) and is never
+// deleted here, as in writeDb.
+function splitWriteDb(gen, servicesMeta, inputsDigest) {
+  const R = gen.R;
+  const registryIds = new Set(R.services.services
+    .map((s) => s.id));
+  const svcRows = new Map();
+  for (const r of gen.rows) {
+    if (!svcRows.has(r.service_id)) svcRows.set(r.service_id, []);
+    svcRows.get(r.service_id).push(r);
+  }
+  const rowService = new Map(gen.rows
+    .map((r) => [r.row_no, r.service_id]));
+  const obsById = new Map(loadObservedQueries()
+    .map((o) => [o.id, o]));
+  // --- schema preamble ---
+  {
+    const w = splitSqlWriter('_schema');
+    const gateCols = OUTCOME_GATES.map((g) =>
+      `  ${g}_state TEXT NOT NULL DEFAULT 'unknown',\n` +
+      `  ${g}_checked_at TEXT,\n  ${g}_evidence_source TEXT`)
+      .join(',\n');
+    w.emit(`CREATE TABLE IF NOT EXISTS intent_query (
+  id INTEGER PRIMARY KEY,
+  query_text TEXT NOT NULL,
+  intent_class TEXT NOT NULL,
+  service_id TEXT NOT NULL,
+  area TEXT,
+  target_url TEXT NOT NULL,
+  target_json TEXT NOT NULL,
+  dataset_ids TEXT NOT NULL,
+  graph_node TEXT NOT NULL,
+  cert_target_json_sha256 TEXT NOT NULL,
+  cert_dataset_digests TEXT NOT NULL,
+  gate_page_in_registry INTEGER NOT NULL,
+  gate_target_in_signed_index INTEGER NOT NULL,
+  gate_datasets_in_signed_index INTEGER NOT NULL,
+  generated_at TEXT NOT NULL,
+  generator_version TEXT NOT NULL,
+  source TEXT NOT NULL DEFAULT 'generated',
+  observation_ids TEXT NOT NULL DEFAULT '[]'
+);`);
+    w.emit('CREATE INDEX IF NOT EXISTS idx_query_service ON intent_query(service_id);');
+    w.emit('CREATE INDEX IF NOT EXISTS idx_query_target ON intent_query(target_url);');
+    w.emit(`CREATE TABLE IF NOT EXISTS intent_row_outcome (
+  intent_query_id INTEGER PRIMARY KEY,
+  query_text TEXT NOT NULL,
+  service_id TEXT NOT NULL,
+${gateCols},
+  highest_gate_passed TEXT NOT NULL DEFAULT 'none',
+  outcome_status TEXT NOT NULL DEFAULT 'unknown',
+  outcome_basis TEXT,
+  updated_at TEXT NOT NULL,
+  UNIQUE(query_text, service_id)
+);`);
+    w.emit('CREATE INDEX IF NOT EXISTS idx_outcome_service ON intent_row_outcome(service_id);');
+    w.emit(`CREATE TABLE IF NOT EXISTS intent_outcome_evidence (
+  id INTEGER PRIMARY KEY,
+  query_text TEXT NOT NULL,
+  service_id TEXT NOT NULL,
+  gate TEXT NOT NULL,
+  state TEXT NOT NULL,
+  evidence_source TEXT NOT NULL,
+  evidence_ref TEXT,
+  detail TEXT,
+  observed_at TEXT NOT NULL,
+  recorded_at TEXT NOT NULL
+);`);
+    w.emit(`CREATE TABLE IF NOT EXISTS gsc_observation_links (
+  observation_id INTEGER NOT NULL,
+  service_id TEXT NOT NULL,
+  query_text TEXT NOT NULL,
+  link_type TEXT NOT NULL,
+  exclusion_reason TEXT,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY(observation_id, service_id, query_text, link_type)
+);`);
+    w.emit(`CREATE TABLE IF NOT EXISTS intent_row_gsc_evidence (
+  query_text TEXT NOT NULL,
+  service_id TEXT NOT NULL,
+  observation_id INTEGER NOT NULL,
+  clicks INTEGER NOT NULL,
+  impressions INTEGER NOT NULL,
+  ctr REAL NOT NULL,
+  avg_position REAL NOT NULL,
+  window_start TEXT,
+  window_end TEXT,
+  era TEXT,
+  basis TEXT,
+  attached_at TEXT NOT NULL,
+  PRIMARY KEY(query_text, service_id, observation_id)
+);`);
+    w.emit(`CREATE TABLE IF NOT EXISTS intent_row_lineage (
+  row_no INTEGER PRIMARY KEY,
+  parent_row_no INTEGER,
+  bank_row_id TEXT,
+  parent_bank_row_id TEXT,
+  source TEXT NOT NULL DEFAULT 'depth-bank-2026-11-21'
+);`);
+    w.emit('CREATE TABLE IF NOT EXISTS intent_meta (key TEXT PRIMARY KEY, value TEXT);');
+    w.emit(`CREATE TABLE IF NOT EXISTS intent_build_progress (
+  service_id TEXT PRIMARY KEY,
+  input_fingerprint TEXT NOT NULL,
+  rows_digest TEXT NOT NULL,
+  outcome_digest TEXT NOT NULL,
+  rows INTEGER NOT NULL,
+  inputs_digest TEXT NOT NULL,
+  builder_sha256 TEXT NOT NULL,
+  rubric_date TEXT NOT NULL
+);`);
+    w.load();
+  }
+  const progress = splitReadProgress();
+  // --- purge services the registry no longer carries ---
+  const dbServices = new Set();
+  const dbSvcRows = sqlHex(DB_PATH,
+    'SELECT DISTINCT service_id FROM intent_query;');
+  if (dbSvcRows !== null) {
+    for (const r of dbSvcRows) dbServices.add(r.service_id);
+  }
+  for (const svcId of [...dbServices, ...progress.keys()]) {
+    if (registryIds.has(svcId)) continue;
+    const w = splitSqlWriter('purge-' + svcId);
+    w.emit('BEGIN TRANSACTION;');
+    w.emit('DELETE FROM intent_row_outcome WHERE service_id = ' + sqlEsc(svcId) + ';');
+    w.emit('DELETE FROM intent_row_lineage WHERE row_no IN (SELECT id FROM intent_query WHERE service_id = ' + sqlEsc(svcId) + ');');
+    w.emit('DELETE FROM intent_row_gsc_evidence WHERE service_id = ' + sqlEsc(svcId) + ';');
+    w.emit('DELETE FROM gsc_observation_links WHERE service_id = ' + sqlEsc(svcId) + ';');
+    w.emit('DELETE FROM intent_query WHERE service_id = ' + sqlEsc(svcId) + ';');
+    w.emit('DELETE FROM intent_build_progress WHERE service_id = ' + sqlEsc(svcId) + ';');
+    w.emit('COMMIT;');
+    w.load();
+    console.error('SPLIT-DB: purged retired service ' + svcId);
+  }
+  // --- one transaction per service ---
+  for (const svc of R.services.services) {
+    const meta = servicesMeta[svc.id];
+    const rec = progress.get(svc.id);
+    if (rec &&
+        rec.input_fingerprint === meta.input_fingerprint &&
+        rec.rows_digest === meta.rows_digest &&
+        rec.outcome_digest === meta.outcome_digest &&
+        splitDbSvcRowsDigest(svc.id) === meta.rows_digest &&
+        splitDbSvcOutcomeDigest(svc.id) ===
+          meta.outcome_digest) {
+      console.error('SPLIT-DB: skip ' + svc.id +
+        ' (progress record + DB digests verify, ' + meta.rows +
+        ' rows)');
+      continue;
+    }
+    const rows = svcRows.get(svc.id) || [];
+    const w = splitSqlWriter('svc-' + svc.id);
+    w.emit('BEGIN TRANSACTION;');
+    w.emit('DELETE FROM intent_row_outcome WHERE service_id = ' + sqlEsc(svc.id) + ';');
+    w.emit('DELETE FROM intent_row_lineage WHERE row_no IN (SELECT id FROM intent_query WHERE service_id = ' + sqlEsc(svc.id) + ');');
+    w.emit('DELETE FROM intent_row_gsc_evidence WHERE service_id = ' + sqlEsc(svc.id) + ';');
+    w.emit('DELETE FROM gsc_observation_links WHERE service_id = ' + sqlEsc(svc.id) + ';');
+    w.emit('DELETE FROM intent_query WHERE service_id = ' + sqlEsc(svc.id) + ';');
+    for (const r of rows) {
+      w.emit('INSERT INTO intent_query (id, query_text, intent_class, service_id, area, target_url, target_json, dataset_ids, graph_node, cert_target_json_sha256, cert_dataset_digests, gate_page_in_registry, gate_target_in_signed_index, gate_datasets_in_signed_index, generated_at, generator_version, source, observation_ids) VALUES (' +
+        [r.row_no, sqlEsc(r.query_text), sqlEsc(r.intent_class), sqlEsc(r.service_id), sqlEsc(r.area),
+         sqlEsc(r.target_url), sqlEsc(r.target_json), sqlEsc(JSON.stringify(r.dataset_ids)), sqlEsc(r.graph_node),
+         sqlEsc(r.cert_target_json_sha256), sqlEsc(JSON.stringify(r.cert_dataset_digests)),
+         r.gate_page_in_registry, r.gate_target_in_signed_index, r.gate_datasets_in_signed_index,
+         sqlEsc(RUBRIC_DATE), sqlEsc(GENERATOR_VERSION), sqlEsc(r.source || 'generated'),
+         sqlEsc(JSON.stringify(r.observation_ids || []))].join(', ') + ');');
+      const o = r.outcome || defaultOutcome();
+      const vals = [r.row_no, sqlEsc(r.query_text), sqlEsc(r.service_id)];
+      for (const g of OUTCOME_GATES) vals.push(sqlEsc(o[g + '_state']), sqlEsc(o[g + '_checked_at']), sqlEsc(o[g + '_evidence_source']));
+      vals.push(sqlEsc(o.highest_gate_passed), sqlEsc(o.outcome_status), sqlEsc(o.outcome_basis || null), sqlEsc(o.updated_at));
+      w.emit(`INSERT INTO intent_row_outcome (intent_query_id, query_text, service_id, ${OUTCOME_GATES.map((g) => `${g}_state, ${g}_checked_at, ${g}_evidence_source`).join(', ')}, highest_gate_passed, outcome_status, outcome_basis, updated_at) VALUES (${vals.join(', ')});`);
+    }
+    for (const l of (gen.observationLinks || [])) {
+      if (l.service_id !== svc.id) continue;
+      w.emit('INSERT OR IGNORE INTO gsc_observation_links (observation_id, service_id, query_text, link_type, exclusion_reason, created_at) VALUES (' +
+        [l.observation_id, sqlEsc(l.service_id), sqlEsc(l.query_text), sqlEsc(l.link_type), sqlEsc(l.exclusion_reason || null), sqlEsc(RUBRIC_DATE)].join(', ') + ');');
+    }
+    for (const l of (gen.lineage || [])) {
+      if (rowService.get(l.row_no) !== svc.id) continue;
+      w.emit('INSERT INTO intent_row_lineage (row_no, parent_row_no, bank_row_id, parent_bank_row_id) VALUES (' +
+        [l.row_no, l.parent_row_no, sqlEsc(l.bank_row_id), sqlEsc(l.parent_bank_row_id)].join(', ') + ');');
+    }
+    // GSC evidence projection rows for this service's rows —
+    // the writeDb evidence block, scoped to the service.
+    for (const r of rows) {
+      for (const oid of (r.observation_ids || [])) {
+        const o = obsById.get(oid);
+        if (!o) continue;
+        w.emit('INSERT OR IGNORE INTO intent_row_gsc_evidence (query_text, service_id, observation_id, clicks, impressions, ctr, avg_position, window_start, window_end, era, basis, attached_at) VALUES (' +
+          [sqlEsc(r.query_text), sqlEsc(r.service_id), oid, o.clicks || 0, o.impressions || 0, o.ctr || 0, o.avg_position || 0,
+           sqlEsc(o.window_start || null), sqlEsc(o.window_end || null), sqlEsc(eraForWindow(o.window_start, o.window_end)),
+           sqlEsc('query-text match; target page present in the export Pages aggregate (existed in window) and live in the current registry; metrics are historical evidence, era-tagged ' + eraForWindow(o.window_start, o.window_end) + ' from the import window against the 2026-10-29 rebuild cutover'),
+           sqlEsc(RUBRIC_DATE)].join(', ') + ');');
+      }
+    }
+    w.emit('INSERT OR REPLACE INTO intent_build_progress (service_id, input_fingerprint, rows_digest, outcome_digest, rows, inputs_digest, builder_sha256, rubric_date) VALUES (' +
+      [sqlEsc(svc.id), sqlEsc(meta.input_fingerprint), sqlEsc(meta.rows_digest), sqlEsc(meta.outcome_digest),
+       meta.rows, sqlEsc(inputsDigest), sqlEsc(a4BuilderSha()), sqlEsc(RUBRIC_DATE)].join(', ') + ');');
+    w.emit('COMMIT;');
+    w.load();
+    console.error('SPLIT-DB: wrote ' + svc.id + ' (' +
+      rows.length + ' rows)');
+  }
+  // --- global epilogue: resolutions + intent_meta ---
+  {
+    const w = splitSqlWriter('_meta');
+    w.emit('BEGIN TRANSACTION;');
+    for (const res of (gen.observationResolutions || [])) {
+      w.emit(`UPDATE gsc_observed_queries SET resolution_status = ${sqlEsc(res.status)}, resolution_reason = ${sqlEsc(res.reason || null)}, resolved_service_id = ${sqlEsc(res.service_id || null)}, resolved_target_url = ${sqlEsc(res.target_url || null)} WHERE id = ${res.id};`);
+    }
+    w.emit('DELETE FROM intent_meta;');
+    const meta = {
+      generator: GENERATOR, generator_version: GENERATOR_VERSION, generated_at: RUBRIC_DATE,
+      rows_digest: gen.digest, outcome_digest: gen.outcomeDigest, row_count: String(gen.rows.length),
+      excluded_count: String(gen.excluded.length),
+      class_counts: JSON.stringify(gen.byClass), service_counts: JSON.stringify(gen.byService),
+      qb_parsed: String(gen.qbParsed), qb_total: String(gen.qbTotal), qb2_count: String(gen.qb2Count),
+      evidence_links: String(gen.evidenceLogCount),
+      evidence_stats: JSON.stringify(gen.evidenceStats),
+      page_derived: JSON.stringify(gen.pageDerivedStats || {}),
+      rollup: JSON.stringify(gen.rollupStats || {}),
+      target_coverage: JSON.stringify(gen.targetCoverage || {}),
+      outcome_global: JSON.stringify(gen.outcomeGlobal || {}),
+      by_source: JSON.stringify(gen.bySource || {}),
+    };
+    for (const [k, v] of Object.entries(meta)) {
+      w.emit('INSERT INTO intent_meta (key, value) VALUES (' + sqlEsc(k) + ', ' + sqlEsc(v) + ');');
+    }
+    w.emit('COMMIT;');
+    w.load();
+  }
+  return SPLIT_SQL_DIR;
+}
+
+// Emit units: a unit is skipped when the previous manifest's
+// record for it carries the same inputs digest AND every
+// recorded output file still hashes to its recorded digest.
+// The unit functions are main()'s classic emit blocks, verbatim.
+function splitEmitUnit(name, inputsDigest, fn, listOutputs) {
+  const prev = (splitReadManifest() || {}).emit_units || {};
+  const rec = prev[name];
+  if (rec && rec.inputs_digest === inputsDigest && rec.files) {
+    let ok = true;
+    for (const [p, sha] of Object.entries(rec.files)) {
+      if (splitFileSha(p) !== sha) { ok = false; break; }
+    }
+    if (ok) {
+      console.error('SPLIT-EMIT: skip ' + name +
+        ' (recorded outputs verify)');
+      return rec;
+    }
+  }
+  fn();
+  const files = {};
+  for (const p of listOutputs()) files[p] = splitFileSha(p);
+  return { inputs_digest: inputsDigest, files };
+}
+function splitMain(check) {
+  const R = loadAll();
+  const inputsDigest = splitInputsDigest(R);
+  if (check) {
+    const verdict = splitCheckVerdict(R, inputsDigest);
+    if (verdict === true) {
+      const m = splitReadManifest();
+      console.log('SPLIT-CHECK: manifest verification — ' +
+        Object.keys(m.services).length +
+        ' services verified by per-service digest reads; ' +
+        '0 rows regenerated');
+      // Same final-line shape as the classic check: seal.py
+      // parses the digest out of it.
+      console.log('CHECK PASS — regenerated ' + m.row_count +
+        ' rows, digest ' + m.rows_digest + '; db ' + m.row_count +
+        ' rows, digest ' + m.rows_digest);
+      process.exit(0);
+    }
+    if (verdict === false) {
+      console.log('CHECK FAIL — split manifest verification: ' +
+        'the intent tables disagree with the recorded ' +
+        'generation while its inputs are unchanged');
+      process.exit(1);
+    }
+    // null: the fast path cannot decide — the classic
+    // full-regeneration check rules, exactly as before.
+    const gen = generate();
+    let res;
+    try { res = checkAgainstDb(gen); } catch (e) {
+      console.log('CHECK FAIL — rubric.db intent tables ' +
+        'unreadable: ' + e.message);
+      process.exit(1);
+    }
+    console.log((res.ok ? 'CHECK PASS' : 'CHECK FAIL') +
+      ' — regenerated ' + gen.rows.length + ' rows, digest ' +
+      gen.digest + '; db ' + res.dbCount + ' rows, digest ' +
+      res.dbDigest);
+    process.exit(res.ok ? 0 : 1);
+  }
+  // BUILD
+  fs.mkdirSync(WORK_DIR, { recursive: true });
+  const priorsNow = splitPriorsDigest(loadPriorOutcomes());
+  let gen = splitLoadSpill(inputsDigest, priorsNow, R);
+  const spilled = !!gen;
+  if (gen) {
+    console.error('SPLIT-BUILD: generation reloaded from ' +
+      'spill (inputs + priors digests match, row digests ' +
+      're-proved); 0 rows regenerated');
+  } else {
+    gen = generate();
+  }
+  const rowTotal = gen.rows.length;
+  const servicesMeta = {};
+  {
+    const bySvc = new Map();
+    for (const r of gen.rows) {
+      if (!bySvc.has(r.service_id)) bySvc.set(r.service_id, []);
+      bySvc.get(r.service_id).push(r);
+    }
+    for (const svc of R.services.services) {
+      const rows = bySvc.get(svc.id) || [];
+      servicesMeta[svc.id] = {
+        input_fingerprint: splitServiceInputsDigest(R, svc.id,
+          inputsDigest),
+        rows_digest: canonicalDigest(rows),
+        outcome_digest: outcomeCanonicalDigest(rows),
+        rows: rows.length,
+      };
+    }
+  }
+  const outcomePriorsDigest =
+    splitPriorsDigestFromRows(gen.rows);
+  if (!spilled) {
+    splitWriteSpill(gen, {
+      version: 1, inputs_digest: inputsDigest,
+      priors_digest: priorsNow,
+      builder_sha256: a4BuilderSha(), rubric_date: RUBRIC_DATE,
+      rows_digest: gen.digest, outcome_digest: gen.outcomeDigest,
+    });
+  }
+  const sqlPath = splitWriteDb(gen, servicesMeta, inputsDigest);
+  const units = {};
+  units.parts = splitEmitUnit('parts',
+    splitSha(gen.digest + '|' + gen.outcomeDigest + '|' +
+      splitFileSha(path.join(ROOT, 'scripts',
+        'pack-intent-parts.py')) + '|' + RUBRIC_DATE),
+    () => {
+      const pk = spawnSync('python3',
+        [path.join(ROOT, 'scripts', 'pack-intent-parts.py'),
+         '--db', DB_PATH, '--out-dir', PUB,
+         '--rubric-date', RUBRIC_DATE], { stdio: 'inherit' });
+      if (pk.status !== 0) {
+        throw new Error('pack-intent-parts.py failed with ' +
+          'status ' + pk.status);
+      }
+    },
+    () => fs.readdirSync(PUB)
+      .filter((f) => /^datasets-intent-rows.*\.json$/.test(f))
+      .map((f) => path.join(PUB, f)).sort());
+  const rowsPath = path.join(WORK_DIR, 'intent-rows.json');
+  units.rows_file = splitEmitUnit('rows_file',
+    splitSha(gen.digest + '|' + a4BuilderSha()),
+    () => {
+      const fd = fs.openSync(rowsPath, 'w');
+      if (!gen.rows.length) { fs.writeSync(fd, '[]\n'); }
+      else {
+        fs.writeSync(fd, '[');
+        gen.rows.forEach((r, i) => {
+          const s = JSON.stringify(r, null, 1).split('\n')
+            .map((l) => ' ' + l).join('\n');
+          fs.writeSync(fd, (i ? ',\n' : '\n') + s);
+        });
+        fs.writeSync(fd, '\n]\n');
+      }
+      fs.closeSync(fd);
+    },
+    () => [rowsPath]);
+  // The row set has been fully consumed (DB written, parts
+  // packed, rows file streamed) — release it before the dataset
+  // build, as the classic tail does.
+  gen.rows = null;
+  const datasetPath = path.join(WORK_DIR,
+    'datasets-intent-coverage.json');
+  const buildDatasetDoc = () => {
+    const cov = coverageSlices(gen);
+    gen.dsAgg = cov.dsAgg;
+    gen.outcomeByService = cov.outcomeByService;
+    return buildDataset(gen);
+  };
+  let dataset = null;
+  units.dataset = splitEmitUnit('dataset',
+    splitSha(gen.digest + '|' + gen.outcomeDigest + '|' +
+      inputsDigest),
+    () => {
+      dataset = buildDatasetDoc();
+      fs.writeFileSync(datasetPath,
+        JSON.stringify(dataset, null, 2) + '\n');
+    },
+    () => [datasetPath]);
+  if (!dataset) {
+    // The dataset unit was skipped: its recorded file stands.
+    // Rebuild the in-memory document for the summary exactly
+    // as a fresh emit computes it (aggregates read the DB;
+    // the rows are not needed).
+    dataset = buildDatasetDoc();
+  }
+  const summary = {
+    generator: GENERATOR + ' v' + GENERATOR_VERSION,
+    generated_at: RUBRIC_DATE,
+    rows: rowTotal,
+    bySource: gen.bySource,
+    evidence: gen.evidenceStats,
+    pageDerived: gen.pageDerivedStats,
+    rollup: gen.rollupStats,
+    geoPass: gen.geoStats,
+    depthBank: gen.bankStats,
+    targetCoverage: gen.targetCoverage,
+    patternByService: gen.patternByService,
+    outcome: gen.outcomeGlobal,
+    outcomeDigest: gen.outcomeDigest,
+    byClass: gen.byClass,
+    byService: gen.byService,
+    excluded: gen.excluded.length,
+    excludedByReason: gen.excluded.reduce((a, e) => {
+      a[e.reason] = (a[e.reason] || 0) + 1; return a;
+    }, {}),
+    questionBank: { parsed: gen.qbTotal, mapped: gen.qbParsed },
+    questionBankV2: { questions: gen.qb2Count, local: gen.qb2Local },
+    rowsDigest: gen.digest,
+    datasetNodes: dataset['@graph'].length,
+    sql: sqlPath, dataset: datasetPath, rowsFile: rowsPath,
+  };
+  units.summary = splitEmitUnit('summary',
+    splitSha(gen.digest + '|' + gen.outcomeDigest + '|' +
+      inputsDigest + '|' + units.parts.inputs_digest + '|' +
+      units.dataset.inputs_digest),
+    () => {
+      fs.writeFileSync(path.join(WORK_DIR,
+        'generation-summary.json'),
+        JSON.stringify(summary, null, 2) + '\n');
+    },
+    () => [path.join(WORK_DIR, 'generation-summary.json')]);
+  splitWriteManifest({
+    version: 1, generator: GENERATOR,
+    generator_version: GENERATOR_VERSION,
+    rubric_date: RUBRIC_DATE, builder_sha256: a4BuilderSha(),
+    inputs_digest: inputsDigest, priors_digest: priorsNow,
+    outcome_priors_digest: outcomePriorsDigest,
+    rows_digest: gen.digest, outcome_digest: gen.outcomeDigest,
+    row_count: rowTotal, services: servicesMeta,
+    db_meta: { rows_digest: gen.digest,
+      outcome_digest: gen.outcomeDigest },
+    emit_units: units,
+  });
+  console.log(JSON.stringify(summary, null, 2));
+}
+
 // --- CLI ---
 function main() {
   const check = process.argv.includes('--check');
+  if (SPLIT_ON) { splitMain(check); return; }
   const gen = generate();
   if (check) {
     let res;
