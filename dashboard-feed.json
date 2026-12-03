@@ -27,7 +27,7 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-03T19:58:19.707150+00:00",
+   "as_of": "2026-12-03T21:49:49.414017+00:00",
    "note": "mode incremental; arm batch dulles-fix-2026-12-02 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
@@ -52,7 +52,7 @@
   "generated_at": "2026-12-03T20:45:05Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "20dc5b18ffa10f05916493beba1e1486f2b62c86783344ffce7ef22a6e494ea5",
+  "snapshot_id": "6dec3d8c19db2ef430ead4f3ddd74337e81f898177e0996a9c957cc28612d9aa",
   "version": 1
  },
  "geo": {
@@ -525,27 +525,27 @@
   },
   "intent_rubric": {
    "evidence_era": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": "transition"
    },
    "evidence_queries_attached": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 112
    },
    "evidence_queries_imported": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 1322
    },
    "evidence_rows_enriched": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 699
    },
    "evidence_window": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "note": "[windowStart, windowEnd] of the GSC evidence span",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": [
@@ -554,7 +554,7 @@
     ]
    },
    "generator_version": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "3.2.0"
    },
@@ -585,43 +585,43 @@
     }
    ],
    "page_derived_rows": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 665
    },
    "rollup_rows": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 2225
    },
    "rows": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": 577370
    },
    "rows_digest": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "note": "first 12 characters of the manifest rows_digest",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
-    "value": "9f57483d78e4"
+    "value": "285b90d4cb7d"
    },
    "rubric_date": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "2026-12-03"
    },
    "target_pages_covered": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 438
    },
    "target_pages_total": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 438
    },
    "target_pages_uncovered": {
-    "as_of": "2026-12-03T21:25:49Z",
+    "as_of": "2026-12-03T22:24:23Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 0
    }
