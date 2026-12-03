@@ -4,17 +4,17 @@
   "fetched_date": "2026-12-03",
   "mcp_callers": {
    "anthropic": 1,
-   "browser": 14,
+   "browser": 16,
    "other": 11
   },
   "mcp_counting": "live",
-  "mcp_days": 5,
-  "mcp_total_calls": 26,
+  "mcp_days": 6,
+  "mcp_total_calls": 28,
   "mode": "live node fetch",
   "services": 37
  },
  "census": {
-  "as_of": "2026-12-03T05:30:03Z",
+  "as_of": "2026-12-03T15:27:45Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -27,7 +27,7 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-03T13:44:02.782760+00:00",
+   "as_of": "2026-12-03T15:57:14.287443+00:00",
    "note": "mode incremental; arm batch dulles-fix-2026-12-02 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
@@ -49,10 +49,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-03T15:19:53Z",
+  "generated_at": "2026-12-03T15:27:45Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "8157bc19d547bc584cc78ab034bb6927eb8076ab37de1df08bcb2b1dd7ddc20e",
+  "snapshot_id": "cf0aa3efd42ebc07c1b24124ad7ce7881bdf425b8dfcd39f7f7ae195d36c4ce3",
   "version": 1
  },
  "geo": {
@@ -133,12 +133,12 @@
    "value": 37
   },
   "datasets": {
-   "as_of": "2026-12-03T05:30:03Z",
+   "as_of": "2026-12-03T15:27:45Z",
    "source": "the-flat-rate-movers-pages/public/datasets-*.json",
    "value": 94
   },
   "distributions": {
-   "as_of": "2026-12-03T05:30:03Z",
+   "as_of": "2026-12-03T15:27:45Z",
    "source": "the-flat-rate-movers-pages/public/ai-master-index.json",
    "value": 1925
   },
@@ -148,7 +148,7 @@
    "value": 335
   },
   "geo_features_covered": {
-   "as_of": "2026-12-03T05:30:03Z",
+   "as_of": "2026-12-03T15:27:45Z",
    "note": "of 335 geo features: (place areas 316 \u2212 1 rubric seat) + 12 counties + 3 landmark seats, uniform per service; the 4 held-out features are region/corridor landmarks carried as scope areas (reconciliation 2026-11-28)",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json + the-flat-rate-machine/out/money-slice-advantage-2026-11-28/COVERAGE-RECONCILIATION.md",
    "value": 330
@@ -170,15 +170,15 @@
    "value": 438
   },
   "intent_questions": {
-   "as_of": "2026-12-03T05:30:03Z",
+   "as_of": "2026-12-03T15:27:45Z",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (\u03a3 agg.count)",
    "value": 577370
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-03",
-   "note": "counting live; callers {'other': 11, 'browser': 14, 'anthropic': 1}; 5 days in window",
+   "note": "counting live; callers {'browser': 16, 'other': 11, 'anthropic': 1}; 6 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 26
+   "value": 28
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -187,17 +187,17 @@
    "value": 55
   },
   "pages": {
-   "as_of": "2026-12-03T05:30:03Z",
+   "as_of": "2026-12-03T15:27:45Z",
    "source": "the-flat-rate-machine/data/pages.json",
    "value": 438
   },
   "services": {
-   "as_of": "2026-12-03T05:30:03Z",
+   "as_of": "2026-12-03T15:27:45Z",
    "source": "the-flat-rate-machine/data/services.json",
    "value": 37
   },
   "states_worked": {
-   "as_of": "2026-12-03T05:30:03Z",
+   "as_of": "2026-12-03T15:27:45Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -499,7 +499,7 @@
     "value": 335
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-03T05:30:03Z",
+    "as_of": "2026-12-03T15:27:45Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
