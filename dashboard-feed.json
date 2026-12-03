@@ -27,10 +27,10 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": null,
-   "note": "mode incremental; arm batch dulles-fix-2026-12-02 (complete)",
+   "as_of": "2026-12-03T10:10:20.628231+00:00",
+   "note": "mode incremental; arm batch dulles-fix-2026-12-02 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
-   "value": "sealed"
+   "value": "sealing"
   },
   "slice_services": 37,
   "sources": {
@@ -52,7 +52,7 @@
   "generated_at": "2026-12-03T05:30:03Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "0326e47ad5ec833307f759eabe6b52c8f5192cd1a2974a62c886e6b1ff74ed59",
+  "snapshot_id": "66ffb2e51c116f0bab136acb04521e1eb77c9406cbf2e173d6dd6ff0947d9ed9",
   "version": 1
  },
  "geo": {
@@ -437,6 +437,195 @@
     "won": false
    }
   ]
+ },
+ "rubrics": {
+  "corridor_bank": {
+   "cells": {
+    "as_of": "2026-12-03T09:23:22Z",
+    "note": "distinct place \u00d7 service pairs in the bank file",
+    "source": "the-flat-rate-machine/out/dulles-corridor-bank-2026-12-03/bank-union.jsonl",
+    "value": 182
+   },
+   "intent_mix": [
+    {
+     "count": 3285,
+     "name": "urgent_problem"
+    },
+    {
+     "count": 2938,
+     "name": "service_purchase"
+    },
+    {
+     "count": 1465,
+     "name": "research"
+    },
+    {
+     "count": 1291,
+     "name": "vendor_sourcing"
+    },
+    {
+     "count": 1283,
+     "name": "recurring_contract"
+    }
+   ],
+   "priority1_rows": {
+    "as_of": "2026-12-03T09:23:22Z",
+    "note": "rows with priority 1 (hire-now intent)",
+    "source": "the-flat-rate-machine/out/dulles-corridor-bank-2026-12-03/bank-union.jsonl",
+    "value": 5070
+   },
+   "rows": {
+    "as_of": "2026-12-03T09:23:22Z",
+    "source": "the-flat-rate-machine/out/dulles-corridor-bank-2026-12-03/bank-union.jsonl",
+    "value": 10262
+   },
+   "status": "screened clean \u2014 awaiting census + ingest"
+  },
+  "geo_rubric": {
+   "corridor_names": [
+    "Interstate 81",
+    "Interstate 66",
+    "Interstate 70",
+    "Dulles Greenway (VA-267)"
+   ],
+   "corridors": {
+    "as_of": "2026-12-01T11:17:41Z",
+    "source": "the-flat-rate-machine/data/corridors.json",
+    "value": 4
+   },
+   "features": {
+    "as_of": "2026-11-21T12:02:14Z",
+    "source": "the-flat-rate-machine/data/geo-enriched.json",
+    "value": 335
+   },
+   "place_areas_per_service": {
+    "as_of": "2026-12-03T05:30:03Z",
+    "note": "[min, max] across services, from the sealed coverage slices",
+    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
+    "value": [
+     316,
+     317
+    ]
+   },
+   "services": {
+    "as_of": "2026-11-21T12:02:14Z",
+    "source": "the-flat-rate-machine/data/services.json",
+    "value": 37
+   },
+   "zip_assignments": {
+    "as_of": "2026-11-21T12:02:14Z",
+    "source": "the-flat-rate-machine/data/geo-enriched.json",
+    "value": 730
+   },
+   "zip_distinct": {
+    "as_of": "2026-11-21T12:02:14Z",
+    "source": "the-flat-rate-machine/data/geo-enriched.json",
+    "value": 550
+   }
+  },
+  "intent_rubric": {
+   "evidence_era": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
+    "value": "transition"
+   },
+   "evidence_queries_attached": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
+    "value": 112
+   },
+   "evidence_queries_imported": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
+    "value": 1322
+   },
+   "evidence_rows_enriched": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
+    "value": 699
+   },
+   "evidence_window": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "note": "[windowStart, windowEnd] of the GSC evidence span",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
+    "value": [
+     "2026-07-29",
+     "2026-10-31"
+    ]
+   },
+   "generator_version": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
+    "value": "3.2.0"
+   },
+   "intent_classes": [
+    {
+     "count": 356939,
+     "name": "navigational-local"
+    },
+    {
+     "count": 135155,
+     "name": "ai-question"
+    },
+    {
+     "count": 32804,
+     "name": "best-choice"
+    },
+    {
+     "count": 31200,
+     "name": "cost"
+    },
+    {
+     "count": 21252,
+     "name": "how-process"
+    },
+    {
+     "count": 20,
+     "name": "research"
+    }
+   ],
+   "page_derived_rows": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
+    "value": 665
+   },
+   "rollup_rows": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
+    "value": 2225
+   },
+   "rows": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
+    "value": 577370
+   },
+   "rows_digest": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "note": "first 12 characters of the manifest rows_digest",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
+    "value": "cad2352c4808"
+   },
+   "rubric_date": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
+    "value": "2026-12-02"
+   },
+   "target_pages_covered": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
+    "value": 438
+   },
+   "target_pages_total": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
+    "value": 438
+   },
+   "target_pages_uncovered": {
+    "as_of": "2026-12-03T09:45:04Z",
+    "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
+    "value": 0
+   }
+  }
  },
  "scorecard": {
   "as_of": "2026-11-26T14:42:47Z",
