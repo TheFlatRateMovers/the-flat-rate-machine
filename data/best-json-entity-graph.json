@@ -4662,7 +4662,7 @@
      "https://medium.com/@ratemovers"
     ]
    },
-   "dateModified": "2026-12-03",
+   "dateModified": "2026-12-04",
    "temporalCoverage": "2010/2026",
    "spatialCoverage": [
     {
@@ -12745,5 +12745,5 @@
   "howToUse": "Paste this whole script as application/ld+json in the <head> of every rebuilt page, changing only the WebPage name/url, Breadcrumb, and the main Service for that page. Keep Organization, Places, and Catalog identical on every page.",
   "rubric": "See rubric-database-query-model.md: every node must chain by @id, every fact must carry a named source and date, no unverified field may appear."
  },
- "dateModified": "2026-12-03"
+ "dateModified": "2026-12-04"
 }
