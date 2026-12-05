@@ -2,7 +2,7 @@
  "description": "Seal-maintained lastmod ledger: for every sitemap URL, the date of the last seal generation in which its own signed distribution changed. Seeded from the 2026-11-02 crawl-demand audit (doc-level digest history across 73 signed generations); maintained by seal.py phase 6b (diff-stamp vs the phase-0 prior index). build-sitemap.js reads this file for every sitemap <lastmod>.",
  "lastSeal": {
   "date": "2026-12-05",
-  "indexSha256": "67e3cb0edcfbf056b2b69f69dd1b25a5a1fb945d627386a60ae9cbee933fa314"
+  "indexSha256": "7bdcb79c2489791f30579ff445bee4dbc4ba1b81f519dc868eea8f780d69efb5"
  },
  "seededFrom": "crawl-demand-audit-2026-11-02.csv",
  "urls": {
@@ -111,7 +111,7 @@
   "https://theflatratemovers.com/datasets-industrial-commercial.json": "2026-12-05",
   "https://theflatratemovers.com/datasets-industrial-offices.json": "2026-12-05",
   "https://theflatratemovers.com/datasets-installation-labor.json": "2026-12-05",
-  "https://theflatratemovers.com/datasets-intent-coverage.json": "2026-12-04",
+  "https://theflatratemovers.com/datasets-intent-coverage.json": "2026-12-05",
   "https://theflatratemovers.com/datasets-intent-rows-2.json": "2026-12-05",
   "https://theflatratemovers.com/datasets-intent-rows-3.json": "2026-12-05",
   "https://theflatratemovers.com/datasets-intent-rows-4.json": "2026-12-05",
