@@ -27,8 +27,8 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-05T04:19:16.627057+00:00",
-   "note": "mode incremental; arm batch dulles-corridor-ingest-2026-12-04 (gave-up)",
+   "as_of": "2026-12-05T04:50:26.177379+00:00",
+   "note": "mode incremental; arm batch dulles-corridor-ingest-2026-12-04 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
   },
@@ -52,7 +52,7 @@
   "generated_at": "2026-12-04T20:57:22Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "29690f514a94b313368b03f2b93f3cbb66fc24be87af5e5c8a927946e7bb4f85",
+  "snapshot_id": "52ccdab331caf4bb0c1d78e8e43dc68d7477c275652cbc5adf909d1cc4bbac09",
   "version": 1
  },
  "geo": {
@@ -525,27 +525,27 @@
   },
   "intent_rubric": {
    "evidence_era": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-05T05:12:19Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": "transition"
    },
    "evidence_queries_attached": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-05T05:12:19Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 112
    },
    "evidence_queries_imported": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-05T05:12:19Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 1322
    },
    "evidence_rows_enriched": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-05T05:12:19Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 699
    },
    "evidence_window": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-05T05:12:19Z",
     "note": "[windowStart, windowEnd] of the GSC evidence span",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": [
@@ -560,11 +560,11 @@
    },
    "intent_classes": [
     {
-     "count": 356939,
+     "count": 360021,
      "name": "navigational-local"
     },
     {
-     "count": 135155,
+     "count": 142335,
      "name": "ai-question"
     },
     {
@@ -585,12 +585,12 @@
     }
    ],
    "page_derived_rows": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-05T05:12:19Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 665
    },
    "rollup_rows": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-05T05:12:19Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 2225
    },
@@ -611,17 +611,17 @@
     "value": "2026-12-04"
    },
    "target_pages_covered": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-05T05:12:19Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 438
    },
    "target_pages_total": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-05T05:12:19Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 438
    },
    "target_pages_uncovered": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-05T05:12:19Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 0
    }
