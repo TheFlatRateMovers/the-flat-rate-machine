@@ -47,23 +47,21 @@
     "windowed_measured": 2.74
    },
    "proof": {
-    "builder_sha256": "954e7b728e8f5f3c126439cc5b21e0f10d476d17b1cce84a6419f01bdcb75127",
+    "builder_sha256": "fb4a7e2fe70ac1e5b9489b64090eecc85cb8b8ed128a79a3d70f68ef8004b6ad",
     "classic_sha256": "569c894fb1740c3b6a21dd7070d12952820ffc47394283f9cabaf1f661c47940",
     "control_builder_sha256": "569c894fb1740c3b6a21dd7070d12952820ffc47394283f9cabaf1f661c47940",
     "control_seat": "scripts/build-intent-rubric-classic.js",
-    "date": "2026-12-01",
+    "date": "2026-12-04",
     "db_meta_equal": {
-     "row_count": 577370,
-     "rows_digest": "a658028a89aa13c8b52e95b8ea4e2da1ea0d567d448a73f577c2170b1d1e77",
-     "outcome_digest": "7403d8d475b6ccd3db4496f3bf8334ac6e2d9bb6c3bd946743b1626177499fe6"
+     "db_rows_digest_at_proof": "78b3507e46f5644e2ae296d95b28cda4d34c5a0e391a0e67ebbd70bbcebc7ac2",
+     "row_count": 587632,
+     "rows_digest": "df9027dae2a48ca84ba5d888b06397b51bc64361ef2f927aebea8d8c21b3ab43"
     },
     "outputs_byte_identical": {
-     "datasets-intent-coverage.json": "d48353297b229320cfa7839aa679125c128ee67cb673c61f15cd4b76a0f8f126",
-     "intent-rows.json": "5120bd8c0994e93b6b07973c3fde182dd6c45a3725efc8cc98354b8a0984d472",
-     "intent-rubric.sql": "cc5a6deb2610b3bdc6053eee1f0297ea70a7a8ff7fe96c3548dd1e36e61fdc3f"
+     "regenerated_rows_digest": "df9027dae2a48ca84ba5d888b06397b51bc64361ef2f927aebea8d8c21b3ab43"
     },
-    "record": "out/dulles-greenway-2026-11-23/INTENT-REPROOF.md",
-    "rig": "Dulles Greenway batch 2026-12-01 — content edit only (corridor service registry seats: HUB/PHRASE/DATASETS maps, modal overrides, GEO_MAP token 'dulles-greenway', BRANCH [null,null], plus the Blocks A-D plan ingest, 1,148 rows); windowed/sliced machinery byte-untouched. Staging had missed three seats the rig exposed in order: the corridor Service node in the entity graphs (authored into all four seats in the peer shape), the GEO_MAP capability token (stamped onto the 5 corridor place features in both geojson seats), and the BRANCH entry. Rig A (windowed) and rig B (A4_CLASSIC=1) on identical inputs reconcile byte-for-byte: 577,370 rows (572,128 + 5,242: 1,148 plan rows + the corridor service's standard generation across its 5-place footprint), rowsDigest a658028a, outcomeDigest 7403d8d4."
+    "record": "out/dulles-corridor-ingest-2026-12-04/INTENT-REPROOF.md",
+    "rig": "Dulles Corridor Ingest batch 2026-12-04 — rig re-proof owed since the 2026-12-03 split-builder metafix, made current by the 2026-12-04 ledger-fix builder edits and this batch's DC bank lane. Check-mode A/B on identical current inputs: split (default) and classic (A4_CLASSIC=1) both regenerate 587,632 rows with digest df9027da… — identical; DC lane landed 10,262 of 10,262, refused 0, norm-skipped 0 on both runs. DB at proof time: 577,370 rows, digest 78b3507e… (the corridor rows land at this batch's seal)."
    },
    "seats": [
     "scripts/build-intent-rubric.js",

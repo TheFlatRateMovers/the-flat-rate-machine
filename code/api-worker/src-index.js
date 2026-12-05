@@ -537,6 +537,36 @@ async function mcpStats(env, daysWanted) {
   return { counting: 'live', days };
 }
 
+// ---------------------------------------------------------------- server card
+// SEP-2127 MCP Server Card (static discovery document). Served at
+// GET /mcp/server-card (and the legacy /.well-known/mcp-server-card.json
+// alias) with content type application/mcp-server-card+json. Per SEP-2127
+// the card carries identity, transport and protocol versions ONLY — it
+// never enumerates tools/resources/prompts; clients list those at runtime.
+const SERVER_CARD = {
+ "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+ "name": "com.theflatratemovers/estate-api",
+ "title": "The Flat Rate Movers — Verified Data API",
+ "description": "Verified data for The Flat Rate Movers: services, coverage, datasets, intent rubric.",
+ "version": "1.0.0",
+ "websiteUrl": "https://theflatratemovers.com/developer/",
+ "icons": [
+  {
+   "src": "https://theflatratemovers.com/assets/img-01-9c77693ba66b.webp",
+   "mimeType": "image/webp"
+  }
+ ],
+ "remotes": [
+  {
+   "type": "streamable-http",
+   "url": "https://api.theflatratemovers.com/mcp",
+   "supportedProtocolVersions": [
+    "2025-03-26"
+   ]
+  }
+ ]
+};
+
 async function handleMcp(request, env, ctx) {
   let msg;
   try {
@@ -926,6 +956,20 @@ export default {
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: { ...CORS } });
+    }
+
+    if (path === '/mcp/server-card' || path === '/.well-known/mcp-server-card.json') {
+      if (request.method !== 'GET') {
+        return errorJson('MCP server card accepts GET.', 405);
+      }
+      return new Response(JSON.stringify(SERVER_CARD, null, 1), {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/mcp-server-card+json',
+          'Cache-Control': 'public, max-age=3600',
+          ...CORS,
+        },
+      });
     }
 
     if (path === '/mcp') {

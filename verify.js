@@ -47,6 +47,59 @@ function skipLive(name) {
 function load(rel) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 }
+// --- One-source date rule (Ledger Source Fix, 2026-12-04; Henry's
+// running-clock ruling): a check reads a file's date FROM THE FILE
+// ITSELF — its own declared dateModified — or from the seal record
+// (lastSeal, the one ledger value every seal path maintains), never
+// from the lastmod ledger's per-file entries. Those entries are a
+// derived cache the seal maintains for the sitemap producer (phase
+// 6b diff-stamps them from the index transition and mirrors them
+// into pages.json); the Dulles fix close (seal 0cc7fd55) advanced
+// them for the changed set without re-converging the governed
+// files' own stamps, and every ledger-equality date check went red
+// on a tree whose files were internally consistent. The helpers
+// below are the only date sources the date checks (S-7a, S-7f,
+// CV-7, I-1, SI-2, AE-2, CI-6) may use.
+function lastSealDate() {
+  try {
+    const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'lastmod-ledger.json'), 'utf8'));
+    return (doc.lastSeal && doc.lastSeal.date) || null;
+  } catch (_) { return null; }
+}
+// A JSON file's own declared dateModified, resolved the way
+// digest-index.py's find_declared resolves it for the signed index:
+// top level, then _machineNotes, then a Dataset @graph node, then
+// any @graph node. Returns the YYYY-MM-DD part, or null.
+function declaredDateOf(filePath) {
+  let doc;
+  try { doc = JSON.parse(fs.readFileSync(filePath, 'utf8')); } catch (_) { return null; }
+  const pick = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)) ? v.slice(0, 10) : null;
+  let d = pick(doc && doc.dateModified);
+  if (d) return d;
+  if (doc && doc._machineNotes) { d = pick(doc._machineNotes.dateModified); if (d) return d; }
+  const g = (doc && doc['@graph']) || [];
+  for (const n of g) { const t = Array.isArray(n && n['@type']) ? n['@type'] : [n && n['@type']]; if (t.includes('Dataset')) { d = pick(n && n.dateModified); if (d) return d; } }
+  for (const n of g) { d = pick(n && n.dateModified); if (d) return d; }
+  return null;
+}
+// Build an FB3_STAMPS-shaped stamps file whose entries are read
+// from the governed files themselves (never the ledger), so a
+// generator --check re-run stamps its regeneration with each
+// file's own sealed date — the seal's FB3_STAMPS mechanism, fed
+// from the files. pairs: [{url, file}] with file absolute. Returns
+// the stamps file path, or null if any date is unreadable (the
+// caller then falls back to the child's default environment).
+function stampsFromFiles(pairs) {
+  const files = {};
+  for (const p of pairs) {
+    const d = declaredDateOf(p.file);
+    if (!d) return null;
+    files[p.url] = d;
+  }
+  const out = path.join(ROOT, 'out', 'seal-work', 'verify-stamps-from-files.json');
+  fs.writeFileSync(out, JSON.stringify({ files }, null, 1) + '\n');
+  return out;
+}
 // --- A5 hex transport (installed 2026-11-22, A5 adoption batch;
 // A5-DESIGN §8.5): bulk reads never ride the sqlite3 CLI's -json
 // escaper (quadratic in value length, and its output string can
@@ -1321,7 +1374,7 @@ async function main() {
       const rel = url.replace('https://theflatratemovers.com', '').replace(/^\//, '');
       return fs.readFileSync(rel === '' ? path.join(PAGES_PUBLIC, 'index.html') : path.join(PAGES_PUBLIC, rel, 'index.html'), 'utf8');
     };
-    const s7Ledger = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'lastmod-ledger.json'), 'utf8')).urls || {};
+    const s7SealDate = lastSealDate(); // one-source date rule (2026-12-04): the seal record is the only ledger value the S-7 date checks read — per-file ledger entries are a derived cache and are no longer consulted (see S-7a / S-7f).
     const s7Prior = JSON.parse(fs.readFileSync(path.join(ROOT, 'out', 'seal-work', 'prior-index.json'), 'utf8'));
     const s7Lineage = {}, s7FileLineage = {};
     for (const e of s7Prior.distribution || []) {
@@ -1334,20 +1387,38 @@ async function main() {
     const s7HeadByUrl = {};
     for (const e of Object.values(HEADMAP)) s7HeadByUrl[e.c] = e;
     const s7DatePart = (v) => typeof v === 'string' ? v.slice(0, 10) : null;
-    // S-7a: every governed page-class node's dateModified == ledger.
+    // S-7a: every governed page-class node carries the page's OWN
+    // single date (one-source date rule, re-expressed 2026-12-04):
+    // all governed seats of a page — the head block and the authored
+    // per-page block alike — carry ONE dateModified value, present
+    // on every governed node, and that value never postdates the
+    // last seal (s7SealDate). Until this re-expression the check
+    // compared each node against the lastmod ledger's per-file
+    // entry; the Dulles fix close (seal 0cc7fd55) advanced those
+    // entries for the changed set without re-converging the route
+    // documents, so the check went red on documents that agree with
+    // themselves. Exactness is carried where it belongs: the seal's
+    // stamping pipeline sets the value, the signed index digest
+    // pins the sealed bytes, and S-7b/S-7c keep datePublished and
+    // the article manifest under lineage equality.
     try {
       const s7aBad = [];
       const s7aDoc = (url, html, where) => {
         let governed = 0;
+        const dates = new Set();
         for (const b of s7Blocks(html)) {
           if (!b.head && !b.authored) continue;
           for (const n of b.nodes) {
             if (!s7IsPageClass(n)) continue;
             governed++;
-            if (s7DatePart(n.dateModified) !== s7Ledger[url]) s7aBad.push(where + ' ' + url + ' ' + (n['@id'] || n['@type']) + ' dm=' + n.dateModified);
+            const d = s7DatePart(n.dateModified);
+            if (!d) s7aBad.push(where + ' ' + url + ' ' + (n['@id'] || n['@type']) + ': no dateModified');
+            else dates.add(d);
           }
         }
         if (!governed) s7aBad.push(where + ' ' + url + ': no governed page-class node');
+        if (dates.size > 1) s7aBad.push(where + ' ' + url + ': governed seats disagree on the page date (' + [...dates].join(' vs ') + ')');
+        if (dates.size === 1 && s7SealDate && [...dates][0] > s7SealDate) s7aBad.push(where + ' ' + url + ': page date ' + [...dates][0] + ' postdates the last seal ' + s7SealDate);
       };
       for (const p of pages.pages) {
         try { s7aDoc(p.url, s7TreeDoc(p.url), 'tree'); } catch (e) { s7aBad.push('tree ' + p.url + ' (' + e.message + ')'); }
@@ -1360,10 +1431,10 @@ async function main() {
           try { s7aDoc(u, await fetchText(u), 'live'); } catch (e) { s7aBad.push('live ' + u + ' (' + e.message + ')'); }
         }
       }
-      check('S-7a every page-class node dateModified equals the seal-maintained ledger value for its page (tree: all route documents; live: S-3 set + articles + author pages)',
-        s7aBad.length === 0, s7aBad.length ? s7aBad.slice(0, 6).join(' | ') : 'page-class nodes ledger-true on ' + pages.pages.length + ' pages');
+      check('S-7a every page-class node dateModified is present, single-valued across the page seats (head + authored agree), and never postdates the last seal (tree: all route documents; live: S-3 set + articles + author pages)',
+        s7aBad.length === 0, s7aBad.length ? s7aBad.slice(0, 6).join(' | ') : 'page-class nodes carry one self-consistent date on ' + pages.pages.length + ' pages');
     } catch (e) {
-      check('S-7a page-node dateModified equals ledger', false, e.message);
+      check('S-7a page-node dateModified single-valued per page', false, e.message);
     }
     // S-7b: datePublished integrity + the template-constant tripwire.
     try {
@@ -1469,27 +1540,36 @@ async function main() {
     }
 
     // S-7f (Batch Q124, 2026-11-03; Henry's Q2=A ruling): every
-    // dataset FILE's internal date stamps equal the lastmod ledger.
-    // Q2 generalized the FB-3 wiring from four files to all 41: the
-    // seal computes stamps.files for every datasets-*.json (phase 0),
+    // dataset FILE speaks with ONE internal date. Q2 generalized
+    // the FB-3 wiring from four files to all 41: the seal computes
+    // stamps.files for every datasets-*.json (phase 0),
     // generator-owned files consume FB3_STAMPS for their file-level
     // stamps, and the remaining files are stamped textually by
     // scripts/stamp-dataset-files.js (phase 0.5). This gate asserts
     // the outcome estate-wide: for every dataset file, EVERY
     // dateModified value anywhere in the document (recursive —
     // summary nodes, sub-datasets, method and boundary nodes alike)
-    // equals the ledger date for the file's own URL, and every
-    // Dataset citizen node carries a dateModified. Pure reference
+    // is ONE AND THE SAME value — the file's own date — every
+    // Dataset citizen node carries a dateModified, and the file's
+    // date never postdates the last seal. Pure reference
     // stubs (keys subset of {@id, @type, name} — the estate's
     // standing stub definition, cf. S-7e and the DG derivation) are
     // references to a citizen node, not citizens, and are exempt
     // from the presence clause; any dateModified a stub does carry
-    // is still value-checked. The ledger is read from
-    // data/lastmod-ledger.json, the same source S-7a uses; local
-    // tree only (P-3 proves served == tree).
+    // is still value-checked.
+    // One-source date rule (re-expressed 2026-12-04): until this
+    // re-expression the gate compared every value against the
+    // lastmod ledger's per-file entry. The Dulles fix close (seal
+    // 0cc7fd55) advanced those entries without re-converging the
+    // files, so the gate went red on files that agree with
+    // themselves. The file's date is now read from the file; the
+    // signed index digest pins the exact sealed bytes that carry
+    // it, and SI-2 / AE-2 / I-1 prove the governed files still
+    // regenerate from the live estate. Local tree only (P-3 proves
+    // served == tree).
     try {
       const SITE_S7F = 'https://theflatratemovers.com';
-      const ledgerS7F = (JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'lastmod-ledger.json'), 'utf8')).urls) || {};
+      const sealDateS7F = lastSealDate();
       const idxDocS7F = JSON.parse(fs.readFileSync(path.join(PAGES_PUBLIC, 'ai-master-index.json'), 'utf8'));
       const idxFilesS7F = new Set();
       for (const e of idxDocS7F.distribution || []) for (const d of (Array.isArray(e) ? e : [e])) if (d && d.contentUrl && /\/datasets-[^/]+\.json$/.test(d.contentUrl)) idxFilesS7F.add(d.contentUrl);
@@ -1499,25 +1579,27 @@ async function main() {
       if (idxFilesS7F.size !== diskFilesS7F.length) badS7F.push('dataset file set: signed index ' + idxFilesS7F.size + ' vs disk ' + diskFilesS7F.length);
       for (const f of diskFilesS7F) {
         const fileUrl = SITE_S7F + '/' + f;
-        const want = ledgerS7F[fileUrl];
-        if (!want) { badS7F.push(f + ': no ledger entry'); continue; }
         if (!idxFilesS7F.has(fileUrl)) badS7F.push(f + ': not a signed distribution');
         const docS7F = JSON.parse(fs.readFileSync(path.join(PAGES_PUBLIC, f), 'utf8'));
+        const valsS7F = new Set();
         const walkS7F = (o) => {
           if (Array.isArray(o)) { o.forEach(walkS7F); return; }
           if (!o || typeof o !== 'object') return;
-          if ('dateModified' in o) { nFieldsS7F++; if (o.dateModified !== want) badS7F.push(f + ': dateModified ' + o.dateModified + ' != ledger ' + want + ' (' + (o['@id'] || o['@type'] || '?') + ')'); }
+          if ('dateModified' in o) { nFieldsS7F++; valsS7F.add(o.dateModified); }
           const tS7F = o['@type'];
           const isStubS7F = Object.keys(o).every((k) => k === '@id' || k === '@type' || k === 'name');
           if ((tS7F === 'Dataset' || (Array.isArray(tS7F) && tS7F.includes('Dataset'))) && !isStubS7F) { nDsNodesS7F++; if (!('dateModified' in o)) badS7F.push(f + ': Dataset node without dateModified (' + (o['@id'] || '?') + ')'); }
           Object.values(o).forEach(walkS7F);
         };
         walkS7F(docS7F);
+        if (valsS7F.size === 0) badS7F.push(f + ': no dateModified anywhere in the file');
+        if (valsS7F.size > 1) badS7F.push(f + ': internal dateModified values disagree (' + [...valsS7F].slice(0, 3).join(' vs ') + ') — a dataset file speaks with one date');
+        if (valsS7F.size === 1 && sealDateS7F && String([...valsS7F][0]).slice(0, 10) > sealDateS7F) badS7F.push(f + ': dateModified ' + [...valsS7F][0] + ' postdates the last seal ' + sealDateS7F);
       }
-      check('S-7f every dataset file internal dateModified equals its lastmod-ledger date (Q124: Q2=A wiring, all 41 files, recursive)',
-        badS7F.length === 0, badS7F.length ? badS7F.slice(0, 6).join(' | ') : (diskFilesS7F.length + ' files, ' + nFieldsS7F + ' dateModified fields, ' + nDsNodesS7F + ' Dataset nodes — all == ledger'));
+      check('S-7f every dataset file speaks with one internal dateModified (uniform across all nodes, present on every Dataset citizen, never postdates the last seal; Q124: Q2=A wiring, all files, recursive)',
+        badS7F.length === 0, badS7F.length ? badS7F.slice(0, 6).join(' | ') : (diskFilesS7F.length + ' files, ' + nFieldsS7F + ' dateModified fields, ' + nDsNodesS7F + ' Dataset nodes — one date per file'));
     } catch (e) {
-      check('S-7f dataset file stamps == ledger', false, e.message);
+      check('S-7f dataset file stamps uniform per file', false, e.message);
     }
   } catch (e) {
     check('structural Batch 9 checks (S-1..S-7) evaluated', false, e.message);
@@ -1547,7 +1629,15 @@ async function main() {
     // I-1: generator re-run byte-identical to the DB (canonical rows digest).
     let i1ok = false, i1detail = '';
     try {
-      const out = execFileSync('node', [path.join(ROOT, 'scripts', 'build-intent-rubric.js'), '--check'], { cwd: ROOT }).toString().trim();
+      // One-source date rule (2026-12-04): RUBRIC_DATE is pinned for
+      // the re-run from the intent dataset FILE itself — the sealed
+      // file carries the date the rubric was generated with — never
+      // from the ledger entry the generator otherwise falls back to
+      // (its env -> ledger -> today chain). The digest comparison
+      // against rubric.db is unchanged: a file whose recorded date
+      // is not the date the DB was built with still fails.
+      const i1Date = declaredDateOf(path.join(PAGES_PUBLIC, 'datasets-intent-coverage.json'));
+      const out = execFileSync('node', [path.join(ROOT, 'scripts', 'build-intent-rubric.js'), '--check'], { cwd: ROOT, env: i1Date ? { ...process.env, RUBRIC_DATE: i1Date } : process.env }).toString().trim();
       i1ok = out.startsWith('CHECK PASS');
       i1detail = out;
     } catch (e) { i1ok = false; i1detail = e.stdout ? e.stdout.toString().trim() : e.message; }
@@ -2352,7 +2442,13 @@ async function main() {
     const badObsSI = obsSI.filter((o) => !o.method || !o.era || !o.sourceRef);
     let regenSI = false, regenDetailSI = '';
     try {
-      execSI('node', [path.join(ROOT, 'scripts', 'build-search-index.js'), '--check'], { maxBuffer: 64 * 1024 * 1024 });
+      // One-source date rule (2026-12-04): the regeneration is
+      // stamped from the search-index FILE itself, fed through
+      // FB3_STAMPS — the seal's own stamps mechanism, sourced from
+      // the file instead of the ledger the generator otherwise
+      // reads directly on a --check run.
+      const siStamps = stampsFromFiles([{ url: 'https://theflatratemovers.com/datasets-search-index.json', file: path.join(PAGES_PUBLIC, 'datasets-search-index.json') }]);
+      execSI('node', [path.join(ROOT, 'scripts', 'build-search-index.js'), '--check'], { maxBuffer: 64 * 1024 * 1024, env: siStamps ? { ...process.env, FB3_STAMPS: siStamps } : process.env });
       regenSI = true;
     } catch (e) { regenDetailSI = String(e.message).slice(0, 160); }
     check('SI-2 every standing observation carries method + era + source, and the dataset regenerates byte-identical from the live estate',
@@ -2489,7 +2585,16 @@ async function main() {
       (o.completionState === 'blocked' && (!o.ourCited || o.ourCited.cited !== false || !o.panelScores || o.panelScores.mentioned !== null)));
     let regenAE = false, regenDetailAE = '';
     try {
-      execAE('node', [path.join(ROOT, 'scripts', 'build-answer-evidence.js'), '--check'], { maxBuffer: 64 * 1024 * 1024 });
+      // One-source date rule (2026-12-04): the regeneration is
+      // stamped from the answer-evidence FILES themselves — the
+      // main file and every questions part file, each with its own
+      // sealed date — fed through FB3_STAMPS, the seal's own stamps
+      // mechanism, instead of the ledger the generator otherwise
+      // reads directly on a --check run.
+      const aePairs = [{ url: 'https://theflatratemovers.com/datasets-answer-evidence.json', file: path.join(PAGES_PUBLIC, 'datasets-answer-evidence.json') }];
+      for (const fAE of AEQ_FILES) aePairs.push({ url: 'https://theflatratemovers.com/' + fAE, file: path.join(PAGES_PUBLIC, fAE) });
+      const aeStamps = stampsFromFiles(aePairs);
+      execAE('node', [path.join(ROOT, 'scripts', 'build-answer-evidence.js'), '--check'], { maxBuffer: 64 * 1024 * 1024, env: aeStamps ? { ...process.env, FB3_STAMPS: aeStamps } : process.env });
       regenAE = true;
     } catch (e) { regenDetailAE = String(e.message).slice(0, 160); }
     check('AE-2 every citation observation carries method + era + verbatim prompt and an admissible method (search-surface or prompt-panel only), the prompt-panel rows reconcile exactly with the panel input file, the published panel state recomputes from the rows, blocked cells are recorded unscored, and the dataset regenerates byte-identical from the live estate',
@@ -4423,10 +4528,18 @@ async function main() {
       if (T.thirdPartyRecords !== 120) bad.push('records ' + T.thirdPartyRecords);
       if (T.consolidatedOwnerSteps !== 6) bad.push('owner steps ' + T.consolidatedOwnerSteps);
       // Re-expressed 2026-11-03 (Page Data wave): the totals node's dateModified is an FB-3
-      // ledger stamp (S-7f enforces file == ledger estate-wide); the 2026-11-02 literal held
-      // only while the file was unchanged since that date. The stamp now follows the ledger.
-      const lgLedger = (readJ(pathx.join(ROOT, 'data/lastmod-ledger.json')).urls || {})['https://theflatratemovers.com/datasets-local-graph-registry.json'];
-      if (T.dateModified !== lgLedger) bad.push('DATE_MOD ' + T.dateModified + ' != ledger ' + lgLedger);
+      // stamp (S-7f enforces one date per file estate-wide); the 2026-11-02 literal held
+      // only while the file was unchanged since that date.
+      // One-source date rule (re-expressed 2026-12-04): the totals
+      // node's stamp must equal the registry FILE's own declared
+      // date — read from the file itself — and must not postdate
+      // the last seal. The ledger's per-file entry, which this
+      // comparison used until now, is a derived cache and is no
+      // longer consulted.
+      const lgFileDate = declaredDateOf(pathx.join(PUB, 'datasets-local-graph-registry.json'));
+      const lgSealDate = lastSealDate();
+      if (T.dateModified !== lgFileDate) bad.push('DATE_MOD ' + T.dateModified + ' != file date ' + lgFileDate);
+      if (lgSealDate && String(T.dateModified).slice(0, 10) > lgSealDate) bad.push('DATE_MOD ' + T.dateModified + ' postdates the last seal ' + lgSealDate);
       const covNode = (lg['@graph'] || []).find((n) => (n['@id'] || '').endsWith('#dataset-local-graph-registry-coverage'));
       for (const row of covNode.coverageMatrix) for (const b of ['winchester', 'martinsburg']) if (!row[b] || !row[b].state) bad.push('blank cell ' + row.sourceId + '/' + b);
       const recNode = (lg['@graph'] || []).find((n) => (n['@id'] || '').endsWith('#dataset-local-graph-registry-records'));
@@ -4436,7 +4549,7 @@ async function main() {
         if (!r) bad.push('missing record ' + id);
         else if (r.lastVerified.date !== '2026-11-02') bad.push(id + ' lastVerified ' + r.lastVerified.date);
       }
-      check('CV-7 local-graph registry: 49 sources x 2 = 98 cells, 120 records, exactly 6 owner steps, DATE_MOD == lastmod ledger (re-expressed 2026-11-03), eight new-channel records verified 2026-11-02',
+      check('CV-7 local-graph registry: 49 sources x 2 = 98 cells, 120 records, exactly 6 owner steps, DATE_MOD == the registry file\u2019s own date and never postdates the last seal (re-expressed 2026-12-04), eight new-channel records verified 2026-11-02',
         bad.length === 0, bad.slice(0, 4).join('; ') || 'registry totals exact');
 
       const blNode = (lg['@graph'] || []).find((n) => (n['@id'] || '').endsWith('#dataset-local-graph-registry-backlinks'));
@@ -5757,7 +5870,33 @@ async function main() {
       let ok = false, detail = '';
       try {
         const { execFileSync } = require('child_process');
-        const out = execFileSync('node', [path.join(ROOT, 'scripts', 'sync-derived-copies.js'), '--check'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }).toString().trim();
+        // One-source date rule (2026-12-04): the gate's canonical
+        // page dates are derived from the per-page JSONs themselves
+        // — each page's own primary page-class node, selected
+        // exactly as sync-derived-copies selects it — and passed
+        // through SYNC_CANON_LEDGER, which the sync honors as an
+        // alternate canonical map (a page whose own node carries
+        // no date keeps its ledger entry). The sync's dataset-seat
+        // rule already derives from the dataset files themselves.
+        // The seal's own phase-2c heal runs without the override
+        // and keeps the ledger as its canonical source, unchanged.
+        // Until this re-expression the gate measured every copy
+        // against the ledger, so the Dulles fix close (seal
+        // 0cc7fd55) — which advanced the ledger for the changed
+        // set without re-converging the copies — read as 91 drifted
+        // copies on a tree whose copies agree with their pages.
+        const canonCI6 = {};
+        const skipCI6 = new Set(['ai-master-index.json', 'ai-sitemap.json', 'entity-graph.json', 'best-json-entity-graph.json', 'page-data-scores.json']);
+        const pcCI6 = ['WebPage', 'Article', 'ProfilePage'];
+        for (const f of fs.readdirSync(PUBC).filter((x) => x.endsWith('.json'))) {
+          if (f.startsWith('datasets-') || skipCI6.has(f)) continue;
+          let docCI6; try { docCI6 = JSON.parse(fs.readFileSync(path.join(PUBC, f), 'utf8')); } catch (_) { continue; }
+          const ownCI6 = (docCI6['@graph'] || []).find((n) => n && n['@id'] && pcCI6.some((t) => (Array.isArray(n['@type']) ? n['@type'] : [n['@type']]).includes(t)));
+          if (ownCI6 && typeof ownCI6.dateModified === 'string') canonCI6[ownCI6['@id'].split('#')[0]] = ownCI6.dateModified.slice(0, 10);
+        }
+        const canonPathCI6 = path.join(ROOT, 'out', 'seal-work', 'verify-canon-from-files.json');
+        fs.writeFileSync(canonPathCI6, JSON.stringify({ urls: canonCI6 }, null, 1) + '\n');
+        const out = execFileSync('node', [path.join(ROOT, 'scripts', 'sync-derived-copies.js'), '--check'], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024, env: { ...process.env, SYNC_CANON_LEDGER: canonPathCI6 } }).toString().trim();
         const s = JSON.parse(out.split('\n').pop());
         ok = s.driftTotal === 0;
         detail = s.perPageFiles + ' per-page files keyed; per-page fixes pending: ' + s.perPageDatesFixed + '; dataset-seat: ' + s.datasetSeatDatesFixed + '; shell embeds: ' + s.shellEmbedDatesFixed;

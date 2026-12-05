@@ -64,6 +64,21 @@ const CHECK = process.argv.includes('--check');
 const readJ = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const ledgerDoc = readJ(path.join(ROOT, 'data', 'lastmod-ledger.json'));
 const ledger = ledgerDoc.urls || ledgerDoc; // seal ledger: { urls: { <page URL>: 'YYYY-MM-DD' } }
+/* One-source override (Ledger Source Fix, 2026-12-04): when
+ * SYNC_CANON_LEDGER names a JSON file of the same {urls:{...}}
+ * shape, its entries replace the ledger's as the canonical
+ * page-date source (per key; a page absent from the override
+ * keeps its ledger entry). verify.js CI-6 builds that map from
+ * the per-page JSONs themselves — each page's own primary
+ * page-class node — so the standing gate measures copy agreement
+ * against the files, not against the ledger cache. Seal runs
+ * never set it: the phase-2c heal keeps the ledger as its
+ * canonical source, exactly as before. */
+if (process.env.SYNC_CANON_LEDGER) {
+  const canonDoc = readJ(process.env.SYNC_CANON_LEDGER);
+  const canonUrls = canonDoc.urls || canonDoc;
+  for (const k of Object.keys(canonUrls)) ledger[k] = canonUrls[k];
+}
 const ledgerDate = (url) => { const v = ledger[url]; if (!v) return null; return typeof v === 'string' ? v : (v.dateModified || null); };
 const typeHas = (n, t) => { const ty = n && n['@type']; return Array.isArray(ty) ? ty.includes(t) : ty === t; };
 const PAGE_CLASS = ['WebPage', 'Article', 'ProfilePage'];

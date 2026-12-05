@@ -15,19 +15,29 @@
      "scripts/build-answer-evidence.js",
      "repo-dir/build-answer-evidence.js"
     ],
-    "sha256": "f7fb58954622999a734e57f9be6d78a453e02083890ff914a71d0c84123c7fba"
+    "sha256": "78f5612f9bac35a1b1de6a4599748609834769613bc56d01e59794b3f999b5f2"
    },
    "driver": "build-answer-evidence-sliced.js",
    "governs": "the phase-2 answer-evidence emit (datasets-answer-evidence.json + question splits): slices keyed by target page URL; owned per slice = the page's rubric rows in rubric order, its jf file, its shell div span; shared = panel questions designating the page + panel-present flag, cited dataset digests, llms-full probe results, driver code hash (the rig2 A4 block's five-input definition, unchanged)",
    "id": "build-answer-evidence",
    "proof": {
-    "date": "2026-11-26",
-    "driver_sha256": "558e3f76074c9aceb94ae370390743921c82352c80ab8b7145c943744acee1ab",
+    "date": "2026-12-04",
+    "driver_sha256": "722a651b63965ae725aa1e94238987805661cda0b1891ada5dcc48d951bb1d17",
     "outputs_byte_identical": {
-     "datasets-answer-evidence.json": "e1447010810104c7c2bcabca64d9d436564970b2607e7eea60bac83d44df57df"
+     "datasets-answer-evidence-questions-10.json": "cefb3dcd6dfecec72ed5007e230846e553c970de825b915761ad3b30e13a0576",
+     "datasets-answer-evidence-questions-2.json": "d957f23d3c5ff5e83ba3f9ca9bd92b6a950a7ee643cf42e7f9983e20e9c00b3b",
+     "datasets-answer-evidence-questions-3.json": "0b95a9d2413068507ada304dd2740f8b040111d2a122f99b757fc7cbf6a605f1",
+     "datasets-answer-evidence-questions-4.json": "e769f191619dfc0fab671129b9f81f36cfc6b774b30e3c1f6609e605e033f43b",
+     "datasets-answer-evidence-questions-5.json": "6df8bc0e6e844ed35d9900d9cbba8b3860071fa2bcc27794ce23eaad41ec45cd",
+     "datasets-answer-evidence-questions-6.json": "86797c1f7053c7885da6e6c6e30afea0f60964e008b5fb2c20336a6fbbcc3933",
+     "datasets-answer-evidence-questions-7.json": "cefde581d14198ae7e6f17f568ab1be66979839c074caa849a1de68b14aaebce",
+     "datasets-answer-evidence-questions-8.json": "c2787bef83e7787b27065d97d385e70517a6bc63bbea50aa6915b531d95742c7",
+     "datasets-answer-evidence-questions-9.json": "67198ea95cdb4aab089a1d7715c8557a84bcb090c28873620a416752c1a69fcd",
+     "datasets-answer-evidence-questions.json": "c6ca18e7b590b46fb123a94122c1193e7394b886c2e42145fb750b54c128d17d",
+     "datasets-answer-evidence.json": "c05647145d9316a32c5641fdfc02b7d0265663ec50e1a6e7a0b79559a76516a2"
     },
-    "record": "out/vaulted-storage-batch-2026-11-25/AE-DRIVER-REPROOF.md",
-    "rig": "Vault close fix cycle 2026-11-26 — candidate-order divergence (classic global fragmentId sort vs sliced per-page creation order) found at question-475249 / frag-vaulted-storage-8 vs -10; sliced binding patched to the classic two-step order in both seats; A/B on the live sealed estate: patched sliced write, then classic --check EXIT 0, all 10 outputs byte-identical (pre-patch control: exit 1)"
+    "record": "out/dulles-corridor-ingest-2026-12-04/RIG-REPROOFS.md",
+    "rig": "Dulles Corridor Ingest batch 2026-12-04 — A1.8 rig re-proof after the governed pair moved (2026-12-04 ledger-fix edit: PART_DATE_PUBLISHED part 10 = 2026-11-02 registered in both seats). A/B on the live estate, identical current inputs (NODE_OPTIONS=--max-old-space-size=6144): sliced driver write (slices=438; all 10 question parts byte-stable vs the sealed tree; main moved only on dateModified 2026-12-03 → 2026-12-04, the ledger-fix AE-2 stamp re-source), then classic --check EXIT 0 — main + all 10 question parts regenerate byte-identical. AE main sha256 after the proof: c05647145d9316a32c5641fdfc02b7d0265663ec50e1a6e7a0b79559a76516a2."
    },
    "seal_markers": {
     "markers": [
@@ -51,22 +61,23 @@
      "scripts/build-search-index.js",
      "repo-dir/build-search-index.js"
     ],
-    "sha256": "78f7fd4dbcef2a0fc0b875fed2b7dd3d2b720088b30d743586b5d7dba7c87411"
+    "sha256": "538df3c4211f2a227fe5cbc71361f44f8b121aa5730cbe9458664a425e84478a"
    },
    "driver": "build-search-index-sliced.js",
    "governs": "the phase-2 search-index emit over intent_query (datasets-search-index.json + cluster splits): slices keyed by target page URL; owned per slice = the page's rows; per-slice serialized entries joined at assembly through the classic code",
    "id": "build-search-index",
    "proof": {
-    "date": "2026-11-24",
-    "driver_sha256": "148255866be4678b79381ab8c2352c3657c39fee56f5b02167b54cb85748f9c6",
+    "date": "2026-12-04",
+    "driver_sha256": "471d706411a045427e2e422b3654e7f9c9ec3d12ee0fa25d9548391fe7902713",
     "outputs_byte_identical": {
-     "datasets-search-index-clusters-2.json": "7cb626fefdb474109341f091734e0957b829647d982edf4f96d023c84857372f",
-     "datasets-search-index-clusters-3.json": "7f044af56a59ea532c4668815a13cf0e68757306e853fe8940b96ca220add598",
-     "datasets-search-index-clusters.json": "39a29d4dc8d9893e4f99eb92dcd7863cc3ba043605aabce0b663dc0f7dcd58bb",
-     "datasets-search-index.json": "ee77639f9491e40d68b4aaccb9cffcaef5b13b75a82340129ac041b6b8f9a87a"
+     "datasets-search-index-clusters-2.json": "68aedbe6d48364f9b61ca531222f84fd994202cbf953aa9173a1c6e8fb5a4c62",
+     "datasets-search-index-clusters-3.json": "ea2b07ba950e183c096a3a902f099b4a70e5680f5a188195e15954be4f91e0a7",
+     "datasets-search-index-clusters-4.json": "fabfa321221235b47a16f5a4fd7ab8babe751239e3a4bd06423fbbf322d1f214",
+     "datasets-search-index-clusters.json": "b8d2f7d7ef7df034b3b3a178193e28797c4362918784ca4e363731a57d96a6ea",
+     "datasets-search-index.json": "5d63646b592cfc76c2394b5d350ddeb0ae92c4edaaa4959636f6bbcf71b31389"
     },
-    "record": "out/a4-gates-2026-11-23/GATES-REPORT.md",
-    "rig": "A4 install rig copy — suite-adopt/a4-slices/install-rig, INSTALL-BRIEF section 5 gates 2-4 (fix cycle 2026-11-24/25). pair re-based in the fix cycle: classic = production 78f7fd4d (one line), sliced re-derived by a4-make-driver-si.py (diff vs prior sliced = that one line); cold sliced == new classic on all 4 outputs; jf plant rebuilt=1, dataset plant rebuilt=0, driver-edit plant cold-rebuilt 368 (gate 3); cache-tamper A4-CHANGESET-MISMATCH (gate 4)"
+    "record": "out/dulles-corridor-ingest-2026-12-04/RIG-REPROOFS.md",
+    "rig": "Dulles Corridor Ingest batch 2026-12-04 — A1.8 rig re-proof after the sliced driver was fixed at source (two divergences vs the classic, found by the 2026-12-04 re-proof: (1) supply lastmod — the classic’s 2026-12-04 one-source jfLastmod block ported verbatim into the sliced computeSupplyEntry; (2) part digests — the classic’s shaDistributions reads part digests from the public tree, which returns the in-run hashes in the classic’s run position; the sliced driver runs first, so its part seats are stamped from the part bytes generated in the same run, every other seat on the classic’s verbatim disk read). A/B on the live estate, identical current inputs (NODE_OPTIONS=--max-old-space-size=6144): sliced driver write (cold cache, slices=438 rebuilt=438), then classic --check EXIT 0 — main + all 4 cluster parts regenerate byte-identical; the main carries each part’s in-run digest (embedded == actual on all 4 parts). Main sha256 after the proof: 5d63646b592cfc76c2394b5d350ddeb0ae92c4edaaa4959636f6bbcf71b31389 — the classic’s own digest for the same inputs."
    },
    "seal_markers": {
     "markers": [
@@ -96,13 +107,13 @@
    "governs": "the phase-4.5 page-data emit (per-page data.json/data.txt + scores + head-block manifest): slices keyed by page slug; owned per slice = the page's jf + its pool row; unchanged pages' values splice from cache",
    "id": "build-page-data",
    "proof": {
-    "date": "2026-11-24",
-    "driver_sha256": "8c128347482e61e2cd7976a34c99c94c475fdaef3b564d4bac7f75ac152f4f87",
+    "date": "2026-12-04",
+    "driver_sha256": "168debf598f8f65bcaab440e73cbaf54a868977efb572793575171d3fbb4ac7a",
     "outputs_byte_identical": {
-     "page-data-scores.json": "bb6fa0cb7a862c4f6afaf4c0eba0028b11f851e1d2ad6da3897e6888bff3834d"
+     "page-data-scores.json": "785e5d12fa029146d8e9f6dafeb9276b959e377c3f81e60b4088135a8029421e"
     },
-    "record": "out/a4-gates-2026-11-23/GATES-REPORT.md",
-    "rig": "A4 install rig copy — suite-adopt/a4-slices/install-rig, INSTALL-BRIEF section 5 gates 2-4 (fix cycle 2026-11-24/25). cold sliced == classic on all 737 outputs (gate 2); jf plant rebuilt=1 with only the planted page's data.json/data.txt differing from baseline, dataset plant rebuilt=21, sliced==classic on both planted trees (gate 3); duplicate-URL plant throws A4-DOUBLE-CLAIM (gate 4)"
+    "record": "out/dulles-corridor-ingest-2026-12-04/RIG-REPROOFS.md",
+    "rig": "Dulles Corridor Ingest batch 2026-12-04 — A1.8 rig re-proof after the sliced driver moved (classic oracle unmoved at baca40e8…). A/B on the live estate, identical current inputs (NODE_OPTIONS=--max-old-space-size=6144): sliced write, then classic write — all 878 compared outputs (438 data.json + 438 data.txt + page-data-scores.json + page-data-manifest.json) byte-identical, 0 differing; both runs 438 pages, scores min 100 / median 100, perfect 438/438. page-data-scores.json sha256: 785e5d12fa029146d8e9f6dafeb9276b959e377c3f81e60b4088135a8029421e."
    },
    "seal_markers": {
     "markers": [
@@ -132,19 +143,19 @@
      "scripts/build-intent-rubric.js",
      "repo-dir/build-intent-rubric.js"
     ],
-    "sha256": "954e7b728e8f5f3c126439cc5b21e0f10d476d17b1cce84a6419f01bdcb75127"
+    "sha256": "fb4a7e2fe70ac1e5b9489b64090eecc85cb8b8ed128a79a3d70f68ef8004b6ad"
    },
    "driver": "build-intent-rubric.js (coverage seat, sliced internally)",
    "governs": "the phase-1 coverage seat ONLY: the coverage document's (datasets-intent-coverage.json) per-service aggregates become per-service slices — fingerprint = the service's rows digest (A5 hex-dump aggregate over intent_query + intent_row_outcome, windowed, no row materialization) + the cited dataset digests (hub jf + DATASETS[service]) + the builder hash; cached per-service aggregate values splice into the coverage document; output byte-identical. The DB write path (writeDb .sql, rows file, intent parts) stays A6-windowed-full, untouched. Slicing lives INSIDE the governed builder — there is no separate sliced driver file and no seal command re-point; the seal marker is the A4-SLICED coverage note at the settle_intent invocation",
    "id": "build-intent-rubric-coverage",
    "proof": {
-    "date": "2026-12-01",
-    "driver_sha256": "954e7b728e8f5f3c126439cc5b21e0f10d476d17b1cce84a6419f01bdcb75127",
+    "date": "2026-12-04",
+    "driver_sha256": "fb4a7e2fe70ac1e5b9489b64090eecc85cb8b8ed128a79a3d70f68ef8004b6ad",
     "outputs_byte_identical": {
-     "datasets-intent-coverage.json": "d48353297b229320cfa7839aa679125c128ee67cb673c61f15cd4b76a0f8f126"
+     "regenerated_rows_digest": "df9027dae2a48ca84ba5d888b06397b51bc64361ef2f927aebea8d8c21b3ab43"
     },
-    "record": "out/dulles-greenway-2026-11-23/INTENT-REPROOF.md",
-    "rig": "Dulles Greenway batch 2026-12-01 — content edit only (corridor service registry seats: HUB/PHRASE/DATASETS maps, modal overrides, GEO_MAP token 'dulles-greenway', BRANCH [null,null], plus the Blocks A-D plan ingest, 1,148 rows); windowed/sliced machinery byte-untouched. Staging had missed three seats the rig exposed in order: the corridor Service node in the entity graphs (authored into all four seats in the peer shape), the GEO_MAP capability token (stamped onto the 5 corridor place features in both geojson seats), and the BRANCH entry. Rig A (windowed) and rig B (A4_CLASSIC=1) on identical inputs reconcile byte-for-byte: 577,370 rows (572,128 + 5,242: 1,148 plan rows + the corridor service's standard generation across its 5-place footprint), rowsDigest a658028a, outcomeDigest 7403d8d4."
+    "record": "out/dulles-corridor-ingest-2026-12-04/INTENT-REPROOF.md",
+    "rig": "Dulles Corridor Ingest batch 2026-12-04 — rig re-proof owed since the 2026-12-03 split-builder metafix, made current by the 2026-12-04 ledger-fix builder edits and this batch's DC bank lane. Check-mode A/B on identical current inputs: split (default) and classic (A4_CLASSIC=1) both regenerate 587,632 rows with digest df9027da… — identical; DC lane landed 10,262 of 10,262, refused 0, norm-skipped 0 on both runs. DB at proof time: 577,370 rows, digest 78b3507e… (the corridor rows land at this batch's seal)."
    },
    "seal_markers": {
     "markers": [

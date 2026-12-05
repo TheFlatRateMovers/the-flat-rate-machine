@@ -565,6 +565,35 @@ for (const p of pagesReg.pages) {
     if (Array.isArray(t)) t.forEach((x) => types.add(x)); else if (t) types.add(t);
   }
   const urlPath = p.url.replace(SITE, '').replace(/\/$/, '') || '';
+  // One-source date rule (2026-12-04): the supply row's lastmod is
+  // the page's OWN date, read from the page's own documents — first
+  // the dateModified of the page-class node in its per-page JSON
+  // (parsed above); for pages whose per-page JSON carries no
+  // page-class node (the service hubs), the page-class node of the
+  // page's own route document (its head ld block). It is NOT the
+  // registry's lastmod field: that field is a mirror of the
+  // lastmod ledger (seal phase 6b stamps the ledger and mirrors it
+  // into pages.json), so it moves whenever the ledger is advanced
+  // without the page itself changing, and a regeneration then
+  // diverges from the sealed file on every advanced page (106
+  // rows in the Dulles fix close). Last-resort fallback: the
+  // registry value, when neither document carries a page date.
+  const jfPageNode = (jsonDoc['@graph'] || [jsonDoc]).find((n) => n && n['@id'] && n['@id'].split('#')[0] === p.url &&
+    ['WebPage', 'Article', 'ProfilePage'].some((t) => (Array.isArray(n['@type']) ? n['@type'] : [n['@type']]).includes(t)));
+  let jfLastmod = jfPageNode && typeof jfPageNode.dateModified === 'string' ? jfPageNode.dateModified.slice(0, 10) : null;
+  if (!jfLastmod) {
+    try {
+      const docHtml = fs.readFileSync(path.join(PUB, urlPath === '' ? 'index.html' : urlPath.replace(/^\//, '') + '/index.html'), 'utf8');
+      for (const bm of docHtml.matchAll(/<script type="application\/ld\+json"[^>]*id="page-jsonld"[^>]*>([\s\S]*?)<\/script>/g)) {
+        const ldDoc = JSON.parse(bm[1]);
+        const ldNodes = Array.isArray(ldDoc['@graph']) ? ldDoc['@graph'] : [ldDoc];
+        const ldNode = ldNodes.find((n) => n && typeof n.dateModified === 'string' &&
+          ['WebPage', 'Article', 'ProfilePage'].some((t) => (Array.isArray(n['@type']) ? n['@type'] : [n['@type']]).includes(t)));
+        if (ldNode) { jfLastmod = ldNode.dateModified.slice(0, 10); break; }
+      }
+    } catch (_) { /* route document unreadable — fall through to the registry value */ }
+  }
+  if (!jfLastmod) jfLastmod = p.lastmod;
   const v = verdictByUrl.get(p.url);
   let indexation;
   if (v) {
@@ -593,7 +622,7 @@ for (const p of pagesReg.pages) {
     wordCount: words,
     internalInlinks: inlinks,
     topAnchorTexts: topAnchors,
-    lastmod: p.lastmod,
+    lastmod: jfLastmod,
     perPageJson: jsonFile,
     sealedDigest: sha256(jsonBytes),
     sealedByteSize: jsonBytes.length,
@@ -898,7 +927,7 @@ const graph = [
 // queryClustersFiles and a DataDownload entry per part; verify SI-1
 // unions the parts. Below the cap the table stays inline (one file).
 const SI_PART_CAP = 20 * 1024 * 1024;
-const SI_PART_DATE = { 1: '2026-10-31', 2: '2026-11-17', 3: '2026-11-17' };
+const SI_PART_DATE = { 1: '2026-10-31', 2: '2026-11-17', 3: '2026-11-17', 4: '2026-11-29' }; // part 4's entry was missing (registered 2026-12-04, Ledger Source Fix): the part fell back to FILE_DM, so regeneration stamped its datePublished with the main file's date and diverged from the sealed part, whose datePublished the CV-6 sourced table pins at 2026-11-29 (3PL + Installation batch).
 const siClustersNode = graph.find((n) => n && n['@id'] === SITE + '/#dataset-search-index-clusters');
 const siAllClusters = siClustersNode.queryClusters;
 const siClusterBytes = siAllClusters.map((c) => Buffer.byteLength(JSON.stringify(c)) + 1);

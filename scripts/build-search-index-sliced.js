@@ -699,6 +699,35 @@ function computeSupplyEntry(p) {
     if (Array.isArray(t)) t.forEach((x) => types.add(x)); else if (t) types.add(t);
   }
   const urlPath = p.url.replace(SITE, '').replace(/\/$/, '') || '';
+  // One-source date rule (2026-12-04): the supply row's lastmod is
+  // the page's OWN date, read from the page's own documents — first
+  // the dateModified of the page-class node in its per-page JSON
+  // (parsed above); for pages whose per-page JSON carries no
+  // page-class node (the service hubs), the page-class node of the
+  // page's own route document (its head ld block). It is NOT the
+  // registry's lastmod field: that field is a mirror of the
+  // lastmod ledger (seal phase 6b stamps the ledger and mirrors it
+  // into pages.json), so it moves whenever the ledger is advanced
+  // without the page itself changing, and a regeneration then
+  // diverges from the sealed file on every advanced page (106
+  // rows in the Dulles fix close). Last-resort fallback: the
+  // registry value, when neither document carries a page date.
+  const jfPageNode = (jsonDoc['@graph'] || [jsonDoc]).find((n) => n && n['@id'] && n['@id'].split('#')[0] === p.url &&
+    ['WebPage', 'Article', 'ProfilePage'].some((t) => (Array.isArray(n['@type']) ? n['@type'] : [n['@type']]).includes(t)));
+  let jfLastmod = jfPageNode && typeof jfPageNode.dateModified === 'string' ? jfPageNode.dateModified.slice(0, 10) : null;
+  if (!jfLastmod) {
+    try {
+      const docHtml = fs.readFileSync(path.join(PUB, urlPath === '' ? 'index.html' : urlPath.replace(/^\//, '') + '/index.html'), 'utf8');
+      for (const bm of docHtml.matchAll(/<script type="application\/ld\+json"[^>]*id="page-jsonld"[^>]*>([\s\S]*?)<\/script>/g)) {
+        const ldDoc = JSON.parse(bm[1]);
+        const ldNodes = Array.isArray(ldDoc['@graph']) ? ldDoc['@graph'] : [ldDoc];
+        const ldNode = ldNodes.find((n) => n && typeof n.dateModified === 'string' &&
+          ['WebPage', 'Article', 'ProfilePage'].some((t) => (Array.isArray(n['@type']) ? n['@type'] : [n['@type']]).includes(t)));
+        if (ldNode) { jfLastmod = ldNode.dateModified.slice(0, 10); break; }
+      }
+    } catch (_) { /* route document unreadable — fall through to the registry value */ }
+  }
+  if (!jfLastmod) jfLastmod = p.lastmod;
   const v = verdictByUrl.get(p.url);
   let indexation;
   if (v) {
@@ -727,7 +756,7 @@ function computeSupplyEntry(p) {
     wordCount: words,
     internalInlinks: inlinks,
     topAnchorTexts: topAnchors,
-    lastmod: p.lastmod,
+    lastmod: jfLastmod,
     perPageJson: jsonFile,
     sealedDigest: sha256(jsonBytes),
     sealedByteSize: jsonBytes.length,
@@ -877,13 +906,25 @@ function pubFileDigest(url) {
   if (rel === '' || rel.endsWith('/')) p = path.join(p, 'index.html');
   try { return crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'); } catch (_) { return null; }
 }
-function shaDistributions(nodes, selfUrl) {
+function shaDistributions(nodes, selfUrl, inRunDigests) {
   for (const n of nodes) {
     if (!n || !Array.isArray(n.distribution)) continue;
     n.distribution = n.distribution.map((e) => {
       if (!e || e['@type'] !== 'DataDownload' || !e.contentUrl) return e;
       if (e.contentUrl === selfUrl || e.contentUrl === INDEX_URL) return e;
-      const d = pubFileDigest(e.contentUrl);
+      // In-run override (2026-12-04, SI rig fix — sliced seat only):
+      // the seats named in inRunDigests (this file's own cluster
+      // parts) are stamped from the part bytes generated in THIS
+      // run, not from the public tree. The classic reads every
+      // digest from the tree at this same point in its flow, which
+      // returns the in-run part hashes in the classic's run
+      // position (it runs after the current parts are on disk);
+      // this driver runs first, when the tree still holds the
+      // previous generation's parts, so the verbatim disk read
+      // would stamp the pre-run hashes and the main file would
+      // diverge from its own parts whenever inputs moved. Every
+      // other seat keeps the classic's disk read, unchanged.
+      const d = (inRunDigests && inRunDigests.has(e.contentUrl)) ? inRunDigests.get(e.contentUrl) : pubFileDigest(e.contentUrl);
       return d ? { ...e, sha256: d } : e;
     });
   }
@@ -1069,8 +1110,6 @@ if (siTotalClusterBytes > SI_PART_CAP) {
     ...SI_PARTS.map((s) => ({ '@type': 'DataDownload', contentUrl: SITE + '/' + s.partName, encodingFormat: 'application/json' }))];
   delete siClustersNode.queryClusters;
 }
-shaDistributions(graph, FILE_URL);
-
 // --- Consolidated Visibility Batch 2026-11-02: dataset enrichment ---
 // datePublished (first publication per the file's deploy batch record),
 // includedInDataCatalog (the datasets hub node is retyped DataCatalog in
@@ -1096,8 +1135,6 @@ function enrichDatasetNodes(nodes, datePublished, variableMeasured, strengthenSC
 }
 
 enrichDatasetNodes(graph, '2026-10-31', ["standingObservations (ourPosition, aiOverviewPresent, localPackPresent, observedAbsent; per engine/date)", "engineWindows (impressions, clicks, ctr, avgPosition)", "urlSupply (wordCount, internalInlinks, indexation state, perPageJson)", "queryClusters (cluster counts by intentClass / moneyWeight)"], true);
-const doc = { '@context': 'https://schema.org', '@graph': graph };
-const bytes = JSON.stringify(doc, null, 2) + '\n';
 // Companion part files (clusters split, 2026-11-17): each carries the
 // enriched clusters node with its slice; compact serialization.
 const siPartFiles = SI_PARTS.map((slice) => {
@@ -1118,6 +1155,18 @@ const siPartFiles = SI_PARTS.map((slice) => {
   const pdoc = { '@context': 'https://schema.org', '@graph': [node] };
   return { name: slice.partName, path: path.join(PUB, slice.partName), bytes: JSON.stringify(pdoc) + '\n' };
 });
+// In-run part digests (2026-12-04, SI rig fix): the part bytes are
+// pure functions of the enriched clusters node (each part node
+// replaces its distribution with the bare [self, index] pair), so
+// they are final before the stamp; stamp the main file's part seats
+// from them so the main file carries the digests of the parts this
+// run writes — the value the classic's tree read returns in its
+// run position (see shaDistributions). The stamp itself is the
+// classic's call, relocated below the part computation.
+const siInRunPartDigests = new Map(siPartFiles.map((f) => [SITE + '/' + f.name, sha256(Buffer.from(f.bytes, 'utf8'))]));
+shaDistributions(graph, FILE_URL, siInRunPartDigests);
+const doc = { '@context': 'https://schema.org', '@graph': graph };
+const bytes = JSON.stringify(doc, null, 2) + '\n';
 const siPartOnDisk = fs.readdirSync(PUB).filter((f) => /^datasets-search-index-clusters(-\d+)?\.json$/.test(f)).sort();
 if (CHECK) {
   const cur = fs.readFileSync(outPath, 'utf8');

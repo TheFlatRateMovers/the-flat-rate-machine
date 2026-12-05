@@ -139,21 +139,32 @@ const DATA_ROOT = process.env.RUBRIC_DATA_ROOT || path.join(ROOT, 'data');
 const DB_PATH = process.env.RUBRIC_DB_PATH || path.join(FLAT, 'rubric.db');
 const QB_PATH = process.env.RUBRIC_QB_PATH || path.join(FLAT, 'blog-project', '04-question-bank.md');
 const WORK_DIR = process.env.RUBRIC_WORK_DIR || path.resolve(ROOT, 'out', 'batch-intent-rubric', 'work');
-// RUBRIC_DATE fallback (fixed 2026-11-13): the lastmod ledger is the date
-// authority for the intent file (S-7f, Q124 Q2=A wiring), so a standalone
-// rebuild (e.g. the outcome-evidence ingest chain, which passes no env)
-// must reproduce the sealed date exactly. The old hardcoded '2026-10-31'
-// default silently re-dated the sealed file on an out-of-seal ingest and
-// broke S-7f + CI-7. Fallback chain: env -> ledger entry -> today.
-function ledgerRubricDate() {
+// RUBRIC_DATE fallback (fixed 2026-11-13): a standalone rebuild (e.g.
+// the outcome-evidence ingest chain, which passes no env) must
+// reproduce the sealed date exactly. The old hardcoded '2026-10-31'
+// default silently re-dated the sealed file on an out-of-seal ingest
+// and broke S-7f + CI-7. Fallback chain: env -> the sealed file's own
+// date -> today. The middle step read the lastmod ledger's entry for
+// this file until 2026-12-04 (Ledger Source Fix): under the
+// one-source date rule the date is read from the intent FILE itself —
+// its own declared dateModified — never from the ledger copy.
+function fileRubricDate() {
   try {
-    const led = JSON.parse(fs.readFileSync(path.join(DATA_ROOT, 'lastmod-ledger.json'), 'utf8'));
-    const d = led && led.urls && led.urls[SITE + '/datasets-intent-coverage.json'];
-    if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)) return d;
+    const doc = JSON.parse(fs.readFileSync(path.join(PUB, 'datasets-intent-coverage.json'), 'utf8'));
+    const pick = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)) ? v.slice(0, 10) : null;
+    let d = pick(doc && doc.dateModified);
+    if (!d && doc && doc._machineNotes) d = pick(doc._machineNotes.dateModified);
+    if (!d) {
+      for (const n of (doc && doc['@graph']) || []) {
+        const t = Array.isArray(n && n['@type']) ? n['@type'] : [n && n['@type']];
+        if (t.includes('Dataset')) { d = pick(n && n.dateModified); if (d) break; }
+      }
+    }
+    if (d) return d;
   } catch (e) { /* fall through to today */ }
   return new Date().toISOString().slice(0, 10);
 }
-const RUBRIC_DATE = process.env.RUBRIC_DATE || ledgerRubricDate();
+const RUBRIC_DATE = process.env.RUBRIC_DATE || fileRubricDate();
 const GENERATOR = 'build-intent-rubric.js';
 // 2026-10-30 (Batch Inland Port Transloading): service-transloading rows gain the
 // Virginia Inland Port datasets file as backing data (the new hub's own rows
@@ -8658,6 +8669,49 @@ function generate() {
   console.log('  DULLES-GREENWAY INGEST: landed ' + DG_STATS.landed + ' of ' + DG_STATS.read +
     ' (by block ' + JSON.stringify(DG_STATS.byBlock) + '), refused ' + DG_STATS.refused.length +
     ', norm-skipped ' + DG_STATS.normSkipped);
+
+  // ── DULLES CORRIDOR BANK INGEST (2026-12-04) ───────────────
+  // 10,262 screened buyer-language rows staged at
+  // out/dulles-corridor-ingest-2026-12-04/staging/ingest/
+  // corridor-bank.staged.jsonl (manifest.json carries the audit;
+  // census: out/dulles-corridor-bank-2026-12-03/CENSUS.md — all
+  // 10,262 rows verified new against the live rubric, 0 overlap,
+  // 5,070 priority-1). Questions only — answers are never taken
+  // from a bank file; each row binds to the page the census paired
+  // its (service x place) cell to (the modal target of the cell's
+  // existing rows; the Dulles Airport IAD row has no geo feature
+  // and binds to the service hubs with area null). Intent class
+  // follows the B3/DG form convention, assigned at staging:
+  // question-form rows land as ai-question, statement-form rows as
+  // navigational-local; the bank's own intent value rides the
+  // pattern name (DCBANK-<bank_intent>).
+  const DC_STATS = { read: 0, landed: 0, refused: [], normSkipped: 0, byService: {}, byIntent: {} };
+  {
+    const dcPath = path.join(ROOT, 'out', 'dulles-corridor-ingest-2026-12-04', 'staging', 'ingest', 'corridor-bank.staged.jsonl');
+    if (!fs.existsSync(dcPath)) throw new Error('dulles-corridor bank ingest: staged file missing (Dulles Corridor Ingest batch 2026-12-04)');
+    for (const line of fs.readFileSync(dcPath, 'utf8').split('\n')) {
+      if (!line.trim()) continue;
+      const r = JSON.parse(line);
+      DC_STATS.read++;
+      if (r.truth_flag !== 'offered') { DC_STATS.refused.push(r.id + ': truth_flag ' + r.truth_flag); continue; }
+      if (!svcById.has(r.service_id)) { DC_STATS.refused.push(r.id + ': unmapped service ' + r.service_id); continue; }
+      if (!CLASS_ORDER.includes(r.intent_class)) { DC_STATS.refused.push(r.id + ': bad intent_class ' + r.intent_class); continue; }
+      const bad = R35_TRUTH_REFUSE.find((t) => t.re.test(r.q));
+      if (bad) { DC_STATS.refused.push(r.id + ': ' + bad.why); continue; }
+      const nk = r.service_id + '|' + r30Norm(r.q);
+      if (geoNormSeen.has(nk)) { DC_STATS.normSkipped++; continue; }
+      if (emit(r.service_id, r.intent_class, r.q, r.area, r.target, 'DCBANK-' + r.bank_intent, { source: 'dulles-corridor-bank-2026-12-03' })) {
+        DC_STATS.landed++;
+        DC_STATS.byService[r.service_id] = (DC_STATS.byService[r.service_id] || 0) + 1;
+        DC_STATS.byIntent[r.bank_intent] = (DC_STATS.byIntent[r.bank_intent] || 0) + 1;
+        geoNormSeen.set(nk, r.q);
+      }
+    }
+  }
+  console.log('  DULLES-CORRIDOR BANK INGEST: landed ' + DC_STATS.landed + ' of ' + DC_STATS.read +
+    ' (by service ' + JSON.stringify(DC_STATS.byService) + '), refused ' + DC_STATS.refused.length +
+    ', norm-skipped ' + DC_STATS.normSkipped);
+  if (DC_STATS.refused.length) console.log('    DCBANK REFUSED: ' + DC_STATS.refused.slice(0, 10).join(' ; '));
 
   const evidenceStats = { queriesImported: 0, queriesAttached: 0, rowsEnriched: 0, queriesUnattached: 0, pagesImported: 0, pagesStillLive: 0, pagesStale: 0, windowStart: null, windowEnd: null, era: null };
   const observationLinks = [];
