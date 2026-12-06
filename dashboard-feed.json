@@ -14,7 +14,7 @@
   "services": 37
  },
  "census": {
-  "as_of": "2026-12-05T18:47:04Z",
+  "as_of": "2026-12-06T07:09:54Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -49,10 +49,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-05T18:47:04Z",
+  "generated_at": "2026-12-06T07:09:54Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "25463a8d3e9659dd4878e5f1572ec464592ff9cef102b9041c99f8e14d093659",
+  "snapshot_id": "8ea87336c3482d01e19e7f9b488258504cb18d04f1dc5ec39ebe7526110eeda9",
   "version": 1
  },
  "geo": {
@@ -133,12 +133,12 @@
    "value": 37
   },
   "datasets": {
-   "as_of": "2026-12-05T18:47:04Z",
+   "as_of": "2026-12-06T07:09:54Z",
    "source": "the-flat-rate-movers-pages/public/datasets-*.json",
    "value": 94
   },
   "distributions": {
-   "as_of": "2026-12-05T18:47:04Z",
+   "as_of": "2026-12-06T07:09:54Z",
    "source": "the-flat-rate-movers-pages/public/ai-master-index.json",
    "value": 1925
   },
@@ -148,7 +148,7 @@
    "value": 335
   },
   "geo_features_covered": {
-   "as_of": "2026-12-05T18:47:04Z",
+   "as_of": "2026-12-06T07:09:54Z",
    "note": "of 335 geo features: (place areas 316 \u2212 1 rubric seat) + 12 counties + 3 landmark seats, uniform per service; the 4 held-out features are region/corridor landmarks carried as scope areas (reconciliation 2026-11-28)",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json + the-flat-rate-machine/out/money-slice-advantage-2026-11-28/COVERAGE-RECONCILIATION.md",
    "value": 330
@@ -170,7 +170,7 @@
    "value": 438
   },
   "intent_questions": {
-   "as_of": "2026-12-05T18:47:04Z",
+   "as_of": "2026-12-06T07:09:54Z",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (\u03a3 agg.count)",
    "value": 577370
   },
@@ -187,17 +187,17 @@
    "value": 55
   },
   "pages": {
-   "as_of": "2026-12-05T18:47:04Z",
+   "as_of": "2026-12-06T07:09:54Z",
    "source": "the-flat-rate-machine/data/pages.json",
    "value": 438
   },
   "services": {
-   "as_of": "2026-12-05T18:47:04Z",
+   "as_of": "2026-12-06T07:09:54Z",
    "source": "the-flat-rate-machine/data/services.json",
    "value": 37
   },
   "states_worked": {
-   "as_of": "2026-12-05T18:47:04Z",
+   "as_of": "2026-12-06T07:09:54Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -499,7 +499,7 @@
     "value": 335
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-05T18:47:04Z",
+    "as_of": "2026-12-06T07:09:54Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
