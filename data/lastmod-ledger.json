@@ -2,7 +2,7 @@
  "description": "Seal-maintained lastmod ledger: for every sitemap URL, the date of the last seal generation in which its own signed distribution changed. Seeded from the 2026-11-02 crawl-demand audit (doc-level digest history across 73 signed generations); maintained by seal.py phase 6b (diff-stamp vs the phase-0 prior index). build-sitemap.js reads this file for every sitemap <lastmod>.",
  "lastSeal": {
   "date": "2026-12-05",
-  "indexSha256": "7bdcb79c2489791f30579ff445bee4dbc4ba1b81f519dc868eea8f780d69efb5"
+  "indexSha256": "5a6aaad267897f5b1812f6eef8cfc7fab2e2848e9b730fded8b3e6797c4405b8"
  },
  "seededFrom": "crawl-demand-audit-2026-11-02.csv",
  "urls": {
