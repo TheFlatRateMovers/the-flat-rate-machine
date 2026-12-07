@@ -1470,7 +1470,7 @@
     "url": "https://theflatratemovers.com/"
    },
    "datePublished": "2026-11-02",
-   "dateModified": "2026-12-04",
+   "dateModified": "2026-12-05",
    "includedInDataCatalog": {
     "@type": "DataCatalog",
     "@id": "https://theflatratemovers.com/datasets/#collection",
@@ -3877,7 +3877,7 @@
      "https://medium.com/@ratemovers"
     ]
    },
-   "dateModified": "2026-12-05",
+   "dateModified": "2026-12-06",
    "temporalCoverage": "2010/2026",
    "spatialCoverage": [
     {
@@ -8394,7 +8394,7 @@
     "url": "https://theflatratemovers.com/datasets/"
    },
    "datePublished": "2026-11-03",
-   "dateModified": "2026-12-04",
+   "dateModified": "2026-12-05",
    "spatialCoverage": [
     {
      "@type": "Place",
@@ -9466,7 +9466,7 @@
    ],
    "temporalCoverage": "2026",
    "datePublished": "2026-11-07",
-   "dateModified": "2026-12-04",
+   "dateModified": "2026-12-05",
    "creator": {
     "@id": "https://theflatratemovers.com/#organization",
     "@type": "Organization",

@@ -13,7 +13,7 @@ batch the rest of the way, in this order:
      (verify.js --local) + a live probe of both GitHub push routes
      (git ls-remote through each clone). Audit Layer Phase 2
      (2026-11-19): the estate pre-flight registry
-     (scripts/audit-preflight.py — the 13 permanent checks of
+     (scripts/audit-preflight.py — the 14 permanent checks of
      DESIGN.md piece 2) runs FIRST inside step 0, the tree-state
      stamp (piece 4) is refreshed, and a verify failure here emits
      a diagnosis pack (piece 3) per failed check class. Suite A1
@@ -301,7 +301,7 @@ def preflight(probe_push=True, batch_dir=None):
     """Step 0 (Reconciliation batch, 2026-11-03; local verify added
     2026-11-04; Audit Layer Phase 2 wired 2026-11-19): prove,
     BEFORE any deploy, that (a) the estate audit pre-flight
-    registry (13 permanent checks) is green, (b) every duplicated
+    registry (14 permanent checks) is green, (b) every duplicated
     file in the estate agrees with its twin, (c) the sealed local
     estate passes the full local verification, and (d) both
     GitHub push routes answer. Any failure stops the close here —
@@ -310,13 +310,13 @@ def preflight(probe_push=True, batch_dir=None):
     batch_dir = batch_dir or WORK
     print("--- 0. preflight (audit registry + twin identity + "
           "local verify + GitHub push route)", flush=True)
-    # Audit Layer piece 2: the 13 permanent checks run first. A
+    # Audit Layer piece 2: the 14 permanent checks run first. A
     # red check stops the close before the twin gate, the verify
     # and any deploy — with a diagnosis pack per red class in the
     # batch folder (piece 3, emitted by the pre-flight itself).
     rc, out, _ = run([sys.executable, os.path.join(
         ROOT, "scripts", "audit-preflight.py"),
-        "--batch-dir", batch_dir], label="audit-preflight (13 checks)")
+        "--batch-dir", batch_dir], label="audit-preflight (14 checks)")
     print("\n".join(out.strip().splitlines()[-16:]))
     if rc != 0:
         fail("preflight: the estate audit pre-flight is red (the "

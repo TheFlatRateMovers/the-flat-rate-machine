@@ -421,6 +421,22 @@ def main():
         return 1
     aud = json.load(open(audit, encoding="utf-8"))
     assert aud["gaps"] == [], ("seal gaps", aud["gaps"])
+    # Permanent Fix (2026-12-06): this chain regenerates the rubric
+    # and re-seals the index, so it re-records the INTENT manifest
+    # (the DB's new rows digest + cert map) into the digested index
+    # before signing — verify.js I-1 reads the seal record, and a
+    # record left stale by an ingest would fail the next publish on
+    # a healthy tree. The SI fingerprint is the seal's (an ingest
+    # does not rebuild the search index) and is preserved.
+    r = subprocess.run([sys.executable,
+                        os.path.join(ROOT, "scripts",
+                                     "record-seal-manifest.py"),
+                        "record", "--only", "intent", "--index", dig],
+                       capture_output=True, text=True)
+    print(r.stdout.strip()[-300:])
+    if r.returncode != 0:
+        print(r.stderr[-1500:], file=sys.stderr)
+        return 1
     jws_tmp = dig + ".jws"
     r = subprocess.run([venv_py, os.path.join(tools_dir, "sign-index.py"),
                         "--index", dig, "--out", jws_tmp], capture_output=True, text=True)

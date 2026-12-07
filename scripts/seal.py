@@ -428,59 +428,26 @@ def main():
     with open(os.path.join(ROOT, "data", "pages.json"),
               encoding="utf-8") as f:
         registry_pages = json.load(f).get("pages", [])
-    stamps_pages = {}
-    disagreements = []
-    for p in registry_pages:
-        u = p.get("url", "")
-        dm = ledger_urls.get(u) or p.get("lastmod")
-        if not dm:
-            fail(f"FB-3 stamps: no ledger/registry dateModified for {u}")
-        if u in article_dates:
-            dp = article_dates[u]
-            if lineage.get(u) and lineage[u] != dp:
-                disagreements.append(
-                    f"{u}: lineage {lineage[u]} vs manifest {dp} "
-                    f"(manifest wins)")
-        elif u in lineage:
-            dp = lineage[u]
-        else:
-            dp = RUBRIC_DATE
-            disagreements.append(
-                f"{u}: no prior-index lineage; datePublished := seal "
-                f"date (page first sealed by this seal)")
-        stamps_pages[u] = {"dm": dm, "dp": dp}
-    stamps_files = {}
-    # FB-3 wired the first three files; the re-audit fix batch
-    # (2026-11-03) extends the wiring to datasets-ports.json — the
-    # one file whose unwired in-file stamp measured stale against
-    # the ledger (re-audit root cause RC-T2). Its generator
-    # (build-ports.js) consumes the entry in phase 0.5, before the
-    # rubric (see the ordering note there).
-    # Q124 (2026-11-03, Henry's Q2=A ruling): the wiring generalizes
-    # to EVERY dataset file — stamps.files covers all datasets-*.json
-    # in the public tree, so generator-owned files consume their
-    # ledger stamp via FB3_STAMPS and scripts/stamp-dataset-files.js
-    # stamps the rest textually (phase 0.5). verify.js S-7f asserts
-    # every in-file dateModified == ledger estate-wide. Fail loud on
-    # any dataset file without a ledger entry, as the original
-    # four-file wiring did.
-    for stem in sorted(os.listdir(PUB)):
-        if not (stem.startswith("datasets-") and stem.endswith(".json")):
-            continue
-        fu = "https://theflatratemovers.com/" + stem
-        if fu not in ledger_urls:
-            fail(f"Q124 stamps: no ledger entry for dataset file {fu}")
-        stamps_files[fu] = ledger_urls[fu]
-    with open(os.path.join(WORK, "stamps.json"), "w",
-              encoding="utf-8") as f:
-        json.dump({"sealDate": RUBRIC_DATE, "pages": stamps_pages,
-                   "files": stamps_files}, f, indent=1, sort_keys=True)
-        f.write("\n")
-    print(f"    FB-3 stamps: {len(stamps_pages)} pages, "
-          f"{len(stamps_files)} dataset files; "
-          f"{len(disagreements)} lineage note(s)")
-    for d in disagreements:
-        print(f"      stamps note: {d}")
+    # Permanent Fix (2026-12-06): the FB-3 stamps are built by the
+    # suite's ONE date authority (scripts/date-authority.js). A
+    # page's dm is declared by the page's OWN record — its per-page
+    # JSON's primary page-class node, else its dataset file, else
+    # its shell authored block, else the News manifest, else the
+    # prior-index lineage; the ledger is the last resort only. A
+    # file whose bytes changed vs the prior index advances to the
+    # seal date IN THE MAP, and every downstream writer (phase 0.5
+    # stamping, the phase-2c heal via SYNC_CANON_LEDGER, phase 5
+    # routes) copies from the map inside the same pass. dp keeps
+    # the standing rule (manifest, else lineage, else seal date).
+    # The pre-fix code stamped dm from the ledger, whose phase-6b
+    # diff-stamp advances it estate-wide whenever route bytes
+    # change — the S-7a/S-7e divergence class (374 pages at the
+    # money-pages close, head 2026-12-06 vs authored 2026-12-05).
+    run(["node", "scripts/date-authority.js", "stamps",
+         "--prior", os.path.join(WORK, "prior-index.json"),
+         "--seal-date", RUBRIC_DATE,
+         "--out", os.path.join(WORK, "stamps.json"),
+         "--canon-out", os.path.join(WORK, "canon-dates.json")])
 
     # Re-audit fix batch (2026-11-03): build-ports.js runs HERE, not
     # in phase 2. The ports dataset file backs intent-rubric rows and
@@ -602,7 +569,15 @@ def main():
               "catalog registry regeneration is a byte-stable no-op "
               "inside the consumer settle")
     settle_consumers("phase 2c")
-    run(["node", "scripts/sync-derived-copies.js"])
+    # Permanent Fix (2026-12-06): the heal's canonical page dates
+    # are the date authority's map (each page's own record) — the
+    # same SYNC_CANON_LEDGER seam verify.js CI-6 uses — never the
+    # ledger. Before this fix the heal aligned every copy seat TO
+    # THE LEDGER while the gates measured against the files, so a
+    # ledger advance the files never received read as drift.
+    run(["node", "scripts/sync-derived-copies.js"],
+        env_extra={"SYNC_CANON_LEDGER":
+                   os.path.join(WORK, "canon-dates.json")})
 
     phase("2b. sitemap sections + index, the Google News sitemap and "
           "the article feed (registry/ledger-driven; before "
@@ -908,6 +883,18 @@ def main():
          os.path.join(PAGES, "functions", "_middleware.js"),
          "--tree", PUB])
 
+    # Permanent Fix (2026-12-06): the search index consumes the
+    # route documents (hub supply lastmods fall back to the head
+    # seats) and the shell, so it is finalized HERE — after the
+    # routes exist in final form — not only in phase 2, where it
+    # was built from the prior seal's routes (the SI-2 half of the
+    # date/digest failure class). The phase-6d seal record then
+    # fingerprints the file exactly as built from these inputs.
+    run(["node", "scripts/build-search-index.js"],
+        env_extra={"FB3_STAMPS": os.path.join(WORK, "stamps.json")})
+    print("    search index finalized against the sealed routes "
+          "+ shell")
+
     phase("5.5. estate update feed (pre-index diff -> updates.xml)")
     pre = os.path.join(WORK, "index-pre.json")
     run([VENV_PY, os.path.join(REPO, "digest-index.py"),
@@ -1104,6 +1091,28 @@ def main():
     print(f"    6c: sitemaps rebuilt post-stamp; re-digest totals "
           f"{totals6c}; ledger anchor updated")
 
+    phase("6d. seal record (intent manifest + SI fingerprint)")
+    # Permanent Fix (2026-12-06): the seal's LAST content step.
+    # Records the intent manifest (rubric.db rows digest + the cert
+    # digest map) and the search-index regeneration fingerprint
+    # into the digested index's sealRecord, over the FINISHED tree
+    # (after the 6c re-digest; nothing writes after this but the
+    # signature). verify.js I-1/SI-2 are digest reads of this
+    # record — no check regenerates again. The ordering law is
+    # enforced by construction here and by audit-preflight's
+    # post-settle check: a file that moves after this record fails
+    # as a process violation, named, before publish. The ledger
+    # anchor is re-pointed at the recorded index — the one that
+    # actually ships.
+    run(["python3", "scripts/record-seal-manifest.py", "record",
+         "--index", digested])
+    ledger["lastSeal"] = {"date": RUBRIC_DATE,
+                          "indexSha256": sha(digested)}
+    with open(ledger_path, "w", encoding="utf-8") as f:
+        json.dump(ledger, f, indent=1, ensure_ascii=False, sort_keys=True)
+        f.write("\n")
+    print("    6d: seal record written; ledger anchor updated")
+
     phase("7. sign + install")
     jws_out = os.path.join(WORK, "ai-master-index.jws")
     run([VENV_PY, os.path.join(REPO, "sign-index.py"),
@@ -1113,7 +1122,7 @@ def main():
     new_seal = sha(index_path)
     print(f"    new seal: {new_seal}")
 
-    phase("8. PROOF ROUND (recompute + provenance + intent --check)")
+    phase("8. PROOF ROUND (recompute + provenance + seal-record verify)")
     proof = os.path.join(WORK, "index-proof.json")
     run([VENV_PY, os.path.join(REPO, "digest-index.py"),
          "--index", index_path, "--public-dir", PUB,
@@ -1134,9 +1143,15 @@ def main():
                "--public-dir", PUB, "--repo-dir", REPO])
     if "PROVENANCE OK" not in out:
         fail("verify-provenance.py did not print PROVENANCE OK")
-    run(["node", "scripts/build-intent-rubric.js", "--check"],
-        env_extra={"RUBRIC_DATE": RUBRIC_DATE})
-    print("    proof: intent --check passes (rows digest == rubric.db)")
+    # Permanent Fix (2026-12-06): the proof is a digest READ of
+    # the seal record against the installed tree. The settle's own
+    # fixpoint --check proved generation determinism at write time
+    # (phases 1/2c); re-running the generator in the proof only
+    # re-opened the copy-to-copy loop this fix closes.
+    run(["python3", "scripts/record-seal-manifest.py", "verify",
+         "--index", index_path])
+    print("    proof: seal record verifies (intent manifest + SI "
+          "fingerprint == finished tree)")
 
     total = time.time() - t0
     print(f"\nSEAL OK — one pass + proof round, {total:.1f}s total")
@@ -2316,7 +2331,9 @@ def _incr_cluster(ix, tag, catalog_mode, check_gate=False):
             "derived-copies",
             _S("sync-derived-copies.js") + _LIBS + _DATA_X + _STAMPS,
             _PUB_JSON + _SHELL,
-            lambda: run(["node", "scripts/sync-derived-copies.js"]),
+            lambda: run(["node", "scripts/sync-derived-copies.js"],
+                        env_extra={"SYNC_CANON_LEDGER":
+                                   os.path.join(WORK, "canon-dates.json")}),
             embedding=True)
         if gated == 0:
             print(f"    [incr] cluster settled ({tag}, pass {p}): "
@@ -2422,45 +2439,16 @@ def main_incr():
     with open(os.path.join(ROOT, "data", "pages.json"),
               encoding="utf-8") as f:
         registry_pages = json.load(f).get("pages", [])
-    stamps_pages = {}
-    disagreements = []
-    for p in registry_pages:
-        u = p.get("url", "")
-        dm = ledger_urls.get(u) or p.get("lastmod")
-        if not dm:
-            fail(f"FB-3 stamps: no ledger/registry dateModified for {u}")
-        if u in article_dates:
-            dp = article_dates[u]
-            if lineage.get(u) and lineage[u] != dp:
-                disagreements.append(
-                    f"{u}: lineage {lineage[u]} vs manifest {dp} "
-                    f"(manifest wins)")
-        elif u in lineage:
-            dp = lineage[u]
-        else:
-            dp = RUBRIC_DATE
-            disagreements.append(
-                f"{u}: no prior-index lineage; datePublished := seal "
-                f"date (page first sealed by this seal)")
-        stamps_pages[u] = {"dm": dm, "dp": dp}
-    stamps_files = {}
-    for stem in sorted(os.listdir(PUB)):
-        if not (stem.startswith("datasets-") and stem.endswith(".json")):
-            continue
-        fu = "https://theflatratemovers.com/" + stem
-        if fu not in ledger_urls:
-            fail(f"Q124 stamps: no ledger entry for dataset file {fu}")
-        stamps_files[fu] = ledger_urls[fu]
-    with open(os.path.join(WORK, "stamps.json"), "w",
-              encoding="utf-8") as f:
-        json.dump({"sealDate": RUBRIC_DATE, "pages": stamps_pages,
-                   "files": stamps_files}, f, indent=1, sort_keys=True)
-        f.write("\n")
-    print(f"    FB-3 stamps: {len(stamps_pages)} pages, "
-          f"{len(stamps_files)} dataset files; "
-          f"{len(disagreements)} lineage note(s)")
-    for d in disagreements:
-        print(f"      stamps note: {d}")
+    # Permanent Fix (2026-12-06): the FB-3 stamps are built by the
+    # suite's ONE date authority (scripts/date-authority.js) — see
+    # the phase-0 note in main(). dm comes from each page's own
+    # record; content-changed files advance in the map; the ledger
+    # is the last resort only.
+    run(["node", "scripts/date-authority.js", "stamps",
+         "--prior", os.path.join(WORK, "prior-index.json"),
+         "--seal-date", RUBRIC_DATE,
+         "--out", os.path.join(WORK, "stamps.json"),
+         "--canon-out", os.path.join(WORK, "canon-dates.json")])
 
     phase("0.5. ports dataset (stamps-wired; precedes the rubric)")
     ix.step("ports",
@@ -2794,6 +2782,13 @@ def main_incr():
             _routes,
             env_extra="listing=" + _pub_listing_fp())
 
+    # Permanent Fix (2026-12-06): search-index finalize after the
+    # routes (see the phase-5 note in main()).
+    run(["node", "scripts/build-search-index.js"],
+        env_extra={"FB3_STAMPS": os.path.join(WORK, "stamps.json")})
+    print("    search index finalized against the sealed routes "
+          "+ shell")
+
     phase("5.5. estate update feed (pre-index diff -> updates.xml)")
     pre = os.path.join(WORK, "index-pre.json")
     run([VENV_PY, os.path.join(REPO, "digest-index.py"),
@@ -3003,6 +2998,17 @@ def main_incr():
     print(f"    6c: sitemaps rebuilt post-stamp; re-digest totals "
           f"{totals6c}; ledger anchor updated")
 
+    phase("6d. seal record (intent manifest + SI fingerprint)")
+    # Permanent Fix (2026-12-06): see the phase-6d note in main().
+    run(["python3", "scripts/record-seal-manifest.py", "record",
+         "--index", digested])
+    ledger["lastSeal"] = {"date": RUBRIC_DATE,
+                          "indexSha256": sha(digested)}
+    with open(ledger_path, "w", encoding="utf-8") as f:
+        json.dump(ledger, f, indent=1, ensure_ascii=False, sort_keys=True)
+        f.write("\n")
+    print("    6d: seal record written; ledger anchor updated")
+
     phase("7. sign + install")
     jws_out = os.path.join(WORK, "ai-master-index.jws")
     run([VENV_PY, os.path.join(REPO, "sign-index.py"),
@@ -3012,7 +3018,7 @@ def main_incr():
     new_seal = sha(index_path)
     print(f"    new seal: {new_seal}")
 
-    phase("8. PROOF ROUND (recompute + provenance + intent --check)")
+    phase("8. PROOF ROUND (recompute + provenance + seal-record verify)")
     proof = os.path.join(WORK, "index-proof.json")
     run([VENV_PY, os.path.join(REPO, "digest-index.py"),
          "--index", index_path, "--public-dir", PUB,
@@ -3033,9 +3039,15 @@ def main_incr():
                "--public-dir", PUB, "--repo-dir", REPO])
     if "PROVENANCE OK" not in out:
         fail("verify-provenance.py did not print PROVENANCE OK")
-    run(["node", "scripts/build-intent-rubric.js", "--check"],
-        env_extra={"RUBRIC_DATE": RUBRIC_DATE})
-    print("    proof: intent --check passes (rows digest == rubric.db)")
+    # Permanent Fix (2026-12-06): the proof is a digest READ of
+    # the seal record against the installed tree. The settle's own
+    # fixpoint --check proved generation determinism at write time
+    # (phases 1/2c); re-running the generator in the proof only
+    # re-opened the copy-to-copy loop this fix closes.
+    run(["python3", "scripts/record-seal-manifest.py", "verify",
+         "--index", index_path])
+    print("    proof: seal record verifies (intent manifest + SI "
+          "fingerprint == finished tree)")
 
     ix.commit(new_seal)
     _tail_graph = [

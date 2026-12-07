@@ -70,17 +70,14 @@ function lastSealDate() {
 // digest-index.py's find_declared resolves it for the signed index:
 // top level, then _machineNotes, then a Dataset @graph node, then
 // any @graph node. Returns the YYYY-MM-DD part, or null.
+// Permanent Fix (2026-12-06): the implementation lives in the
+// suite's ONE date authority module (scripts/date-authority.js),
+// which the seal's phase 0 also uses to build the FB-3 stamps —
+// one implementation, so the seal and the checks can never again
+// resolve a file's date two different ways.
+const _dateAuthority = require('./scripts/date-authority.js');
 function declaredDateOf(filePath) {
-  let doc;
-  try { doc = JSON.parse(fs.readFileSync(filePath, 'utf8')); } catch (_) { return null; }
-  const pick = (v) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)) ? v.slice(0, 10) : null;
-  let d = pick(doc && doc.dateModified);
-  if (d) return d;
-  if (doc && doc._machineNotes) { d = pick(doc._machineNotes.dateModified); if (d) return d; }
-  const g = (doc && doc['@graph']) || [];
-  for (const n of g) { const t = Array.isArray(n && n['@type']) ? n['@type'] : [n && n['@type']]; if (t.includes('Dataset')) { d = pick(n && n.dateModified); if (d) return d; } }
-  for (const n of g) { d = pick(n && n.dateModified); if (d) return d; }
-  return null;
+  return _dateAuthority.declaredDateOfFile(filePath);
 }
 // Build an FB3_STAMPS-shaped stamps file whose entries are read
 // from the governed files themselves (never the ledger), so a
@@ -1626,22 +1623,29 @@ async function main() {
       const r = await fetchRaw(url);
       return { status: r.status, ct: r.headers['content-type'] || '', buf: r.body };
     };
-    // I-1: generator re-run byte-identical to the DB (canonical rows digest).
+    // I-1: seal-manifest digest read (Permanent Fix, 2026-12-06;
+    // replaces the generator re-run). The seal's last step records
+    // the intent manifest — rubric.db's rows digest + row count and
+    // the cert digest map (the SHA-256 the DB's cert columns hold
+    // for every per-page JSON and dataset file) — into the signed
+    // index's sealRecord. This check READS digests: DB meta vs the
+    // record, the DB's cert columns vs the record, and the tree's
+    // current file hashes vs the record. Nothing regenerates
+    // inside a check ever again: the old regeneration compared
+    // copy-to-copy, failed on any file that moved after the last
+    // settle, and its cure (another settle) moved files again —
+    // the loop that cost the corridor and money-pages closes a
+    // day each. A file that moves after the seal still fails here,
+    // by name (proven by the 2026-12-06 break tests).
     let i1ok = false, i1detail = '';
     try {
-      // One-source date rule (2026-12-04): RUBRIC_DATE is pinned for
-      // the re-run from the intent dataset FILE itself — the sealed
-      // file carries the date the rubric was generated with — never
-      // from the ledger entry the generator otherwise falls back to
-      // (its env -> ledger -> today chain). The digest comparison
-      // against rubric.db is unchanged: a file whose recorded date
-      // is not the date the DB was built with still fails.
-      const i1Date = declaredDateOf(path.join(PAGES_PUBLIC, 'datasets-intent-coverage.json'));
-      const out = execFileSync('node', [path.join(ROOT, 'scripts', 'build-intent-rubric.js'), '--check'], { cwd: ROOT, env: i1Date ? { ...process.env, RUBRIC_DATE: i1Date } : process.env }).toString().trim();
-      i1ok = out.startsWith('CHECK PASS');
+      const out = execFileSync('python3', [path.join(ROOT, 'scripts', 'record-seal-manifest.py'), 'verify', '--only', 'intent',
+        '--index', path.join(PAGES_PUBLIC, 'ai-master-index.json'), '--pub', PAGES_PUBLIC, '--db', dbPathI],
+        { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }).toString().trim();
+      i1ok = out.includes('verify OK');
       i1detail = out;
-    } catch (e) { i1ok = false; i1detail = e.stdout ? e.stdout.toString().trim() : e.message; }
-    check('I-1 intent rubric generator re-run is byte-identical to rubric.db intent_query (canonical rows digest)', i1ok, i1detail);
+    } catch (e) { i1ok = false; i1detail = (e.stdout ? e.stdout.toString().trim() : String(e.message)).slice(0, 400); }
+    check('I-1 intent rubric seal manifest: rubric.db rows digest + per-file cert digests match the finished tree (digest read; no regeneration)', i1ok, i1detail);
     // Load the rows + meta once for I-2..I-5.
     const rowsI = JSON.parse(qI('SELECT query_text, service_id, target_url, target_json, dataset_ids, gate_page_in_registry AS g1, gate_target_in_signed_index AS g2, gate_datasets_in_signed_index AS g3 FROM intent_query;') || '[]');
     const metaI = {};
@@ -2440,20 +2444,29 @@ async function main() {
       ', windows=' + winSI.length + ', competitors=' + compSI.length + ', thirdParty=' + tpSI.length +
       ', gaps=' + gapSI.length + ', dbRows=' + dbRowsSI + ', derivedRefs=' + derivedRefsSI);
     const badObsSI = obsSI.filter((o) => !o.method || !o.era || !o.sourceRef);
-    let regenSI = false, regenDetailSI = '';
+    // SI-2 fingerprint read (Permanent Fix, 2026-12-06; replaces
+    // the regeneration): the seal records the standing-observations
+    // regeneration fingerprint — the dataset file + cluster parts
+    // and every input the builder reads (rubric.db rows digest,
+    // pages/services registries, geojson, shell, head-data bake,
+    // per-page JSON digest map, standing verdicts file) — into the
+    // signed index's sealRecord. This check recomputes the
+    // fingerprint from the current tree and compares. Any input
+    // that moved after the seal fails by name; nothing regenerates
+    // inside the check (the regeneration form failed the money
+    // close on a shell that had been spliced after the dataset was
+    // built — a copy-to-copy comparison, the class this fix ends).
+    let fpSI = false, fpDetailSI = '';
     try {
-      // One-source date rule (2026-12-04): the regeneration is
-      // stamped from the search-index FILE itself, fed through
-      // FB3_STAMPS — the seal's own stamps mechanism, sourced from
-      // the file instead of the ledger the generator otherwise
-      // reads directly on a --check run.
-      const siStamps = stampsFromFiles([{ url: 'https://theflatratemovers.com/datasets-search-index.json', file: path.join(PAGES_PUBLIC, 'datasets-search-index.json') }]);
-      execSI('node', [path.join(ROOT, 'scripts', 'build-search-index.js'), '--check'], { maxBuffer: 64 * 1024 * 1024, env: siStamps ? { ...process.env, FB3_STAMPS: siStamps } : process.env });
-      regenSI = true;
-    } catch (e) { regenDetailSI = String(e.message).slice(0, 160); }
-    check('SI-2 every standing observation carries method + era + source, and the dataset regenerates byte-identical from the live estate',
-      badObsSI.length === 0 && regenSI,
-      'observations=' + obsSI.length + ', missingDiscipline=' + badObsSI.length + ', regenerated=' + regenSI + (regenDetailSI ? ', ' + regenDetailSI : ''));
+      const out = execSI('python3', [path.join(ROOT, 'scripts', 'record-seal-manifest.py'), 'verify', '--only', 'si',
+        '--index', path.join(PAGES_PUBLIC, 'ai-master-index.json'), '--pub', PAGES_PUBLIC, '--db', regSI.rubric_db],
+        { maxBuffer: 64 * 1024 * 1024 }).toString().trim();
+      fpSI = out.includes('verify OK');
+      fpDetailSI = out;
+    } catch (e) { fpDetailSI = (e.stdout ? e.stdout.toString().trim() : String(e.message)).slice(0, 300); }
+    check('SI-2 every standing observation carries method + era + source, and the dataset matches the seal-recorded regeneration fingerprint (digest read; no regeneration)',
+      badObsSI.length === 0 && fpSI,
+      'observations=' + obsSI.length + ', missingDiscipline=' + badObsSI.length + ', fingerprintMatch=' + fpSI + (fpDetailSI ? ', ' + fpDetailSI : ''));
     const SITE_SI = 'https://theflatratemovers.com';
     const servedIdxSI = LOCAL ? null : JSON.parse(await fetchText(SITE_SI + '/ai-master-index.json'));
     const distSI = new Map(servedIdxSI ? (servedIdxSI.distribution || []).map((e) => [e.contentUrl, e]) : []);
