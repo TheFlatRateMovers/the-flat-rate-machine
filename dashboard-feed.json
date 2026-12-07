@@ -14,7 +14,7 @@
   "services": 37
  },
  "census": {
-  "as_of": "2026-12-07T15:53:14Z",
+  "as_of": "2026-12-07T20:24:34Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -49,10 +49,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-07T15:53:14Z",
+  "generated_at": "2026-12-07T20:24:34Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "583792da32d9c17a6995d3c466ea9b4de3decabf98209b2e49ac10da9b2bc853",
+  "snapshot_id": "8d9d90f0273b7395c66e634ea236c9848273effcc5d6dd2af8c69ed2248a0b0a",
   "version": 1
  },
  "geo": {
@@ -133,12 +133,12 @@
    "value": 37
   },
   "datasets": {
-   "as_of": "2026-12-07T15:53:14Z",
+   "as_of": "2026-12-07T20:24:34Z",
    "source": "the-flat-rate-movers-pages/public/datasets-*.json",
    "value": 94
   },
   "distributions": {
-   "as_of": "2026-12-07T15:53:14Z",
+   "as_of": "2026-12-07T20:24:34Z",
    "source": "the-flat-rate-movers-pages/public/ai-master-index.json",
    "value": 1925
   },
@@ -148,7 +148,7 @@
    "value": 335
   },
   "geo_features_covered": {
-   "as_of": "2026-12-07T15:53:14Z",
+   "as_of": "2026-12-07T20:24:34Z",
    "note": "of 335 geo features: (place areas 316 \u2212 1 rubric seat) + 12 counties + 3 landmark seats, uniform per service; the 4 held-out features are region/corridor landmarks carried as scope areas (reconciliation 2026-11-28)",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json + the-flat-rate-machine/out/money-slice-advantage-2026-11-28/COVERAGE-RECONCILIATION.md",
    "value": 330
@@ -170,9 +170,9 @@
    "value": 438
   },
   "intent_questions": {
-   "as_of": "2026-12-07T15:53:14Z",
+   "as_of": "2026-12-07T20:24:34Z",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (\u03a3 agg.count)",
-   "value": 577370
+   "value": 587632
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-07",
@@ -187,17 +187,17 @@
    "value": 55
   },
   "pages": {
-   "as_of": "2026-12-07T15:53:14Z",
+   "as_of": "2026-12-07T20:24:34Z",
    "source": "the-flat-rate-machine/data/pages.json",
    "value": 438
   },
   "services": {
-   "as_of": "2026-12-07T15:53:14Z",
+   "as_of": "2026-12-07T20:24:34Z",
    "source": "the-flat-rate-machine/data/services.json",
    "value": 37
   },
   "states_worked": {
-   "as_of": "2026-12-07T15:53:14Z",
+   "as_of": "2026-12-07T20:24:34Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -215,7 +215,7 @@
   {
    "date": "fix 2026-11-27",
    "name": "RUBRICS CLEANUP",
-   "proof": "generator 3.2.0 \u00b7 rowsByArea per-area aggregation in the builder (5 seats) \u00b7 variant-family standard \u00b7 577,370 intent rows (\u03a3 coverage slices)",
+   "proof": "generator 3.2.0 \u00b7 rowsByArea per-area aggregation in the builder (5 seats) \u00b7 variant-family standard \u00b7 587,632 intent rows (\u03a3 coverage slices)",
    "source": "the-flat-rate-machine/scripts/build-intent-rubric.js + coverage slices",
    "state": "LIVE",
    "verified": true
@@ -539,7 +539,7 @@
     "value": 335
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-07T15:53:14Z",
+    "as_of": "2026-12-07T20:24:34Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
@@ -565,27 +565,27 @@
   },
   "intent_rubric": {
    "evidence_era": {
-    "as_of": "2026-12-07T19:14:16Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": "transition"
    },
    "evidence_queries_attached": {
-    "as_of": "2026-12-07T19:14:16Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 112
    },
    "evidence_queries_imported": {
-    "as_of": "2026-12-07T19:14:16Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 1322
    },
    "evidence_rows_enriched": {
-    "as_of": "2026-12-07T19:14:16Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 699
    },
    "evidence_window": {
-    "as_of": "2026-12-07T19:14:16Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "note": "[windowStart, windowEnd] of the GSC evidence span",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": [
@@ -594,7 +594,7 @@
     ]
    },
    "generator_version": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "3.2.0"
    },
@@ -625,43 +625,43 @@
     }
    ],
    "page_derived_rows": {
-    "as_of": "2026-12-07T19:14:16Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 665
    },
    "rollup_rows": {
-    "as_of": "2026-12-07T19:14:16Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 2225
    },
    "rows": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
-    "value": 577370
+    "value": 587632
    },
    "rows_digest": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "note": "first 12 characters of the manifest rows_digest",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
-    "value": "78b3507e46f5"
+    "value": "9d10ae1672ea"
    },
    "rubric_date": {
-    "as_of": "2026-12-04T19:48:52Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
-    "value": "2026-12-04"
+    "value": "2026-12-07"
    },
    "target_pages_covered": {
-    "as_of": "2026-12-07T19:14:16Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 438
    },
    "target_pages_total": {
-    "as_of": "2026-12-07T19:14:16Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 438
    },
    "target_pages_uncovered": {
-    "as_of": "2026-12-07T19:14:16Z",
+    "as_of": "2026-12-07T20:22:51Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 0
    }
