@@ -55,7 +55,7 @@
   "generated_at": "2026-12-09T04:10:11Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "e1e935d2981d3eef6cb2a0a4fdc2af6d84a051df421755a2d3a2acdd0dcc1611",
+  "snapshot_id": "15a0cacf4a07d0609a9186f913f502dd7700e536b1798a8e8c94e5769efdb201",
   "version": 1
  },
  "geo": {
@@ -568,27 +568,27 @@
   },
   "intent_rubric": {
    "evidence_era": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": "transition"
    },
    "evidence_queries_attached": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 112
    },
    "evidence_queries_imported": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 1322
    },
    "evidence_rows_enriched": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 716
    },
    "evidence_window": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "note": "[windowStart, windowEnd] of the GSC evidence span",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": [
@@ -597,7 +597,7 @@
     ]
    },
    "generator_version": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "3.2.0"
    },
@@ -628,43 +628,43 @@
     }
    ],
    "page_derived_rows": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 654
    },
    "rollup_rows": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 2285
    },
    "rows": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": 614655
    },
    "rows_digest": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "note": "first 12 characters of the manifest rows_digest",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
-    "value": "30e0ae4a9e65"
+    "value": "79903910879f"
    },
    "rubric_date": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "2026-12-08"
    },
    "target_pages_covered": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 469
    },
    "target_pages_total": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 469
    },
    "target_pages_uncovered": {
-    "as_of": "2026-12-09T01:15:51Z",
+    "as_of": "2026-12-09T05:10:18Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 0
    }
