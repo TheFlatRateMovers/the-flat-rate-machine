@@ -2,8 +2,8 @@
  "actions": {
   "classic_fallback": "every governed step keeps its classic driver as the fallback oracle and the A4_CLASSIC=1 opt-out re-points the seal at it; rollback = remove the seal markers or run with A4_CLASSIC=1",
   "fail_loud": "a changed input claimed by no slice, an owned input claimed by two slices of one generator, or drift differing from the declared set stops the run BEFORE any output byte is written",
-  "generated_drivers": "sliced drivers are GENERATED from the then-current classic by a4-make-driver.py (anchors asserted) — never hand-copied; a classic that moved since the last derivation regenerates or the batch stops",
-  "slice_fingerprint": "each slice carries a fingerprint over its owned + shared inputs including the driver code hash; the fingerprint is the skip/rebuild authority — a slice rebuilds only when its fingerprint moved",
+  "generated_drivers": "sliced drivers are GENERATED from the then-current classic by a4-make-driver.py (anchors asserted) \u2014 never hand-copied; a classic that moved since the last derivation regenerates or the batch stops",
+  "slice_fingerprint": "each slice carries a fingerprint over its owned + shared inputs including the driver code hash; the fingerprint is the skip/rebuild authority \u2014 a slice rebuilds only when its fingerprint moved",
   "splice_from_cache": "unchanged slices' pre-serialized values splice into the prior output through the classic assembly code, unchanged; no cached value is re-serialized at merge time"
  },
  "builders": [
@@ -37,7 +37,7 @@
      "datasets-answer-evidence.json": "c05647145d9316a32c5641fdfc02b7d0265663ec50e1a6e7a0b79559a76516a2"
     },
     "record": "out/dulles-corridor-ingest-2026-12-04/RIG-REPROOFS.md",
-    "rig": "Dulles Corridor Ingest batch 2026-12-04 — A1.8 rig re-proof after the governed pair moved (2026-12-04 ledger-fix edit: PART_DATE_PUBLISHED part 10 = 2026-11-02 registered in both seats). A/B on the live estate, identical current inputs (NODE_OPTIONS=--max-old-space-size=6144): sliced driver write (slices=438; all 10 question parts byte-stable vs the sealed tree; main moved only on dateModified 2026-12-03 → 2026-12-04, the ledger-fix AE-2 stamp re-source), then classic --check EXIT 0 — main + all 10 question parts regenerate byte-identical. AE main sha256 after the proof: c05647145d9316a32c5641fdfc02b7d0265663ec50e1a6e7a0b79559a76516a2."
+    "rig": "Dulles Corridor Ingest batch 2026-12-04 \u2014 A1.8 rig re-proof after the governed pair moved (2026-12-04 ledger-fix edit: PART_DATE_PUBLISHED part 10 = 2026-11-02 registered in both seats). A/B on the live estate, identical current inputs (NODE_OPTIONS=--max-old-space-size=6144): sliced driver write (slices=438; all 10 question parts byte-stable vs the sealed tree; main moved only on dateModified 2026-12-03 \u2192 2026-12-04, the ledger-fix AE-2 stamp re-source), then classic --check EXIT 0 \u2014 main + all 10 question parts regenerate byte-identical. AE main sha256 after the proof: c05647145d9316a32c5641fdfc02b7d0265663ec50e1a6e7a0b79559a76516a2."
    },
    "seal_markers": {
     "markers": [
@@ -77,7 +77,7 @@
      "datasets-search-index.json": "5d63646b592cfc76c2394b5d350ddeb0ae92c4edaaa4959636f6bbcf71b31389"
     },
     "record": "out/dulles-corridor-ingest-2026-12-04/RIG-REPROOFS.md",
-    "rig": "Dulles Corridor Ingest batch 2026-12-04 — A1.8 rig re-proof after the sliced driver was fixed at source (two divergences vs the classic, found by the 2026-12-04 re-proof: (1) supply lastmod — the classic’s 2026-12-04 one-source jfLastmod block ported verbatim into the sliced computeSupplyEntry; (2) part digests — the classic’s shaDistributions reads part digests from the public tree, which returns the in-run hashes in the classic’s run position; the sliced driver runs first, so its part seats are stamped from the part bytes generated in the same run, every other seat on the classic’s verbatim disk read). A/B on the live estate, identical current inputs (NODE_OPTIONS=--max-old-space-size=6144): sliced driver write (cold cache, slices=438 rebuilt=438), then classic --check EXIT 0 — main + all 4 cluster parts regenerate byte-identical; the main carries each part’s in-run digest (embedded == actual on all 4 parts). Main sha256 after the proof: 5d63646b592cfc76c2394b5d350ddeb0ae92c4edaaa4959636f6bbcf71b31389 — the classic’s own digest for the same inputs."
+    "rig": "Dulles Corridor Ingest batch 2026-12-04 \u2014 A1.8 rig re-proof after the sliced driver was fixed at source (two divergences vs the classic, found by the 2026-12-04 re-proof: (1) supply lastmod \u2014 the classic\u2019s 2026-12-04 one-source jfLastmod block ported verbatim into the sliced computeSupplyEntry; (2) part digests \u2014 the classic\u2019s shaDistributions reads part digests from the public tree, which returns the in-run hashes in the classic\u2019s run position; the sliced driver runs first, so its part seats are stamped from the part bytes generated in the same run, every other seat on the classic\u2019s verbatim disk read). A/B on the live estate, identical current inputs (NODE_OPTIONS=--max-old-space-size=6144): sliced driver write (cold cache, slices=438 rebuilt=438), then classic --check EXIT 0 \u2014 main + all 4 cluster parts regenerate byte-identical; the main carries each part\u2019s in-run digest (embedded == actual on all 4 parts). Main sha256 after the proof: 5d63646b592cfc76c2394b5d350ddeb0ae92c4edaaa4959636f6bbcf71b31389 \u2014 the classic\u2019s own digest for the same inputs."
    },
    "seal_markers": {
     "markers": [
@@ -113,7 +113,7 @@
      "page-data-scores.json": "785e5d12fa029146d8e9f6dafeb9276b959e377c3f81e60b4088135a8029421e"
     },
     "record": "out/dulles-corridor-ingest-2026-12-04/RIG-REPROOFS.md",
-    "rig": "Dulles Corridor Ingest batch 2026-12-04 — A1.8 rig re-proof after the sliced driver moved (classic oracle unmoved at baca40e8…). A/B on the live estate, identical current inputs (NODE_OPTIONS=--max-old-space-size=6144): sliced write, then classic write — all 878 compared outputs (438 data.json + 438 data.txt + page-data-scores.json + page-data-manifest.json) byte-identical, 0 differing; both runs 438 pages, scores min 100 / median 100, perfect 438/438. page-data-scores.json sha256: 785e5d12fa029146d8e9f6dafeb9276b959e377c3f81e60b4088135a8029421e."
+    "rig": "Dulles Corridor Ingest batch 2026-12-04 \u2014 A1.8 rig re-proof after the sliced driver moved (classic oracle unmoved at baca40e8\u2026). A/B on the live estate, identical current inputs (NODE_OPTIONS=--max-old-space-size=6144): sliced write, then classic write \u2014 all 878 compared outputs (438 data.json + 438 data.txt + page-data-scores.json + page-data-manifest.json) byte-identical, 0 differing; both runs 438 pages, scores min 100 / median 100, perfect 438/438. page-data-scores.json sha256: 785e5d12fa029146d8e9f6dafeb9276b959e377c3f81e60b4088135a8029421e."
    },
    "seal_markers": {
     "markers": [
@@ -143,19 +143,19 @@
      "scripts/build-intent-rubric.js",
      "repo-dir/build-intent-rubric.js"
     ],
-    "sha256": "fb4a7e2fe70ac1e5b9489b64090eecc85cb8b8ed128a79a3d70f68ef8004b6ad"
+    "sha256": "1f48290d005cb66f27b2b131f96696e3ae3c6ef63a472292bd3938b719ab0035"
    },
    "driver": "build-intent-rubric.js (coverage seat, sliced internally)",
-   "governs": "the phase-1 coverage seat ONLY: the coverage document's (datasets-intent-coverage.json) per-service aggregates become per-service slices — fingerprint = the service's rows digest (A5 hex-dump aggregate over intent_query + intent_row_outcome, windowed, no row materialization) + the cited dataset digests (hub jf + DATASETS[service]) + the builder hash; cached per-service aggregate values splice into the coverage document; output byte-identical. The DB write path (writeDb .sql, rows file, intent parts) stays A6-windowed-full, untouched. Slicing lives INSIDE the governed builder — there is no separate sliced driver file and no seal command re-point; the seal marker is the A4-SLICED coverage note at the settle_intent invocation",
+   "governs": "the phase-1 coverage seat ONLY: the coverage document's (datasets-intent-coverage.json) per-service aggregates become per-service slices \u2014 fingerprint = the service's rows digest (A5 hex-dump aggregate over intent_query + intent_row_outcome, windowed, no row materialization) + the cited dataset digests (hub jf + DATASETS[service]) + the builder hash; cached per-service aggregate values splice into the coverage document; output byte-identical. The DB write path (writeDb .sql, rows file, intent parts) stays A6-windowed-full, untouched. Slicing lives INSIDE the governed builder \u2014 there is no separate sliced driver file and no seal command re-point; the seal marker is the A4-SLICED coverage note at the settle_intent invocation",
    "id": "build-intent-rubric-coverage",
    "proof": {
-    "date": "2026-12-04",
-    "driver_sha256": "fb4a7e2fe70ac1e5b9489b64090eecc85cb8b8ed128a79a3d70f68ef8004b6ad",
+    "date": "2026-12-08",
+    "driver_sha256": "1f48290d005cb66f27b2b131f96696e3ae3c6ef63a472292bd3938b719ab0035",
     "outputs_byte_identical": {
-     "regenerated_rows_digest": "df9027dae2a48ca84ba5d888b06397b51bc64361ef2f927aebea8d8c21b3ab43"
+     "regenerated_rows_digest": "302bca03cf688741a2f5e39eb5d6d5ffa020bc92072f8c0ae68f7489a8fadc17"
     },
-    "record": "out/dulles-corridor-ingest-2026-12-04/INTENT-REPROOF.md",
-    "rig": "Dulles Corridor Ingest batch 2026-12-04 — rig re-proof owed since the 2026-12-03 split-builder metafix, made current by the 2026-12-04 ledger-fix builder edits and this batch's DC bank lane. Check-mode A/B on identical current inputs: split (default) and classic (A4_CLASSIC=1) both regenerate 587,632 rows with digest df9027da… — identical; DC lane landed 10,262 of 10,262, refused 0, norm-skipped 0 on both runs. DB at proof time: 577,370 rows, digest 78b3507e… (the corridor rows land at this batch's seal)."
+    "record": "out/decom-build-2026-11-28/INTENT-REPROOF.md",
+    "rig": "Decommissioning batch 2026-12-08 \u2014 rig re-proof for the service #38 splice edits to the governed builder (HUB/PHRASE/DATASETS/GEO_MAP/BRANCH/modal winners + DECOM bank lane). Check-mode A/B on identical current inputs: split (default) and classic (A4_CLASSIC=1) both regenerate 614,655 rows with digest 302bca03... \u2014 identical; DECOM lane landed 27,068 service-decommissioning rows (14,655 staged bank rows + template generation). DB at proof time: 614,655 rows, digest 302bca03... (record: out/decom-build-2026-11-28/INTENT-REPROOF.md)."
    },
    "seal_markers": {
     "markers": [
@@ -182,7 +182,7 @@
    "search-index": 368
   },
   "generator": "scripts/build-slice-map.py",
-  "rule": "the production slice map is generated from data/pages.json + data/services.json + rubric.db metadata — never hand-listed; the A1.8 gate re-builds it dry and requires the partition check (no owned input claimed twice within a generator) and full registry coverage (every page an AE + search-index + page-data slice, every service a coverage slice)"
+  "rule": "the production slice map is generated from data/pages.json + data/services.json + rubric.db metadata \u2014 never hand-listed; the A1.8 gate re-builds it dry and requires the partition check (no owned input claimed twice within a generator) and full registry coverage (every page an AE + search-index + page-data slice, every service a coverage slice)"
  },
- "step": "A4 — Sliced builds (Machine Software Suite, Component A)"
+ "step": "A4 \u2014 Sliced builds (Machine Software Suite, Component A)"
 }

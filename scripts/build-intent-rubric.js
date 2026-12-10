@@ -291,6 +291,7 @@ const HUB = {
   'service-vaulted-storage': 'vaulted-storage', // Vaulted Storage 2026-11-25 — service #35
   'service-installation-labor': 'installation-services', // Installation Labor 2026-11-28 — service #36
   'service-dulles-greenway-corridor': 'dulles-greenway-corridor', // Dulles Greenway 2026-12-01 — service #37
+  'service-decommissioning': 'decommissioning', // Decommissioning 2026-12-08 — service #38
 };
 // Query phrase per service (the string customers type), as a lowercase
 // noun phrase; plural=true selects "do" in the cost template.
@@ -332,6 +333,7 @@ const PHRASE = {
   'service-vaulted-storage': ['vaulted storage', false], // Vaulted Storage 2026-11-25
   'service-installation-labor': ['installation labor', false], // Installation Labor 2026-11-28
   'service-dulles-greenway-corridor': ['Dulles Greenway movers', true], // Dulles Greenway 2026-12-01
+  'service-decommissioning': ['decommissioning services', false], // Decommissioning 2026-12-08 — service #38
 };
 // Backing dataset file(s) per service (the estate's D1-D8 files at the
 // site root). Validated: file exists in public/ AND is a distribution
@@ -374,6 +376,7 @@ const DATASETS = {
   'service-vaulted-storage': ['datasets-vaulted-storage.json'], // Vaulted Storage 2026-11-25
   'service-installation-labor': ['datasets-installation-labor.json'], // Installation Labor 2026-11-28
   'service-dulles-greenway-corridor': ['datasets-dulles-greenway-corridor.json'], // Dulles Greenway 2026-12-01
+  'service-decommissioning': ['datasets-decommissioning.json'], // Decommissioning 2026-12-08 — service #38
 };
 // GeoJSON capability slug -> registry service id (the geojson uses a
 // capability vocabulary; services not reachable from it fall back to
@@ -434,6 +437,7 @@ const GEO_MAP = {
   'vaulted-storage': 'service-vaulted-storage', // Vaulted Storage 2026-11-25
   'installation-labor': 'service-installation-labor', // Installation Labor 2026-11-28
   'dulles-greenway': 'service-dulles-greenway-corridor', // Dulles Greenway 2026-12-01
+  'decommissioning': 'service-decommissioning', // Decommissioning 2026-12-08 — service #38
 };
 // Services with no GeoJSON capability mapping: NONE since the
 // 2026-11-05 territory upgrade — every service carries a capability
@@ -2385,6 +2389,8 @@ const BRANCH = {
   'service-installation-labor': ['installation-services-winchester-va', 'installation-services-martinsburg-wv'],
   // Dulles Greenway (2026-12-01): hub-only — no branch spokes; corridor rows target the hub.
   'service-dulles-greenway-corridor': [null, null],
+  // Decommissioning (2026-12-08): hub-and-towns — no branch spokes; towns own their cells via the modal map.
+  'service-decommissioning': [null, null],
   'service-logistics-project-management': [null, null],
   'service-3pl-support': [null, null],
 };
@@ -2536,6 +2542,32 @@ const PLACE_SERVICE_PAGE = {
   'service-dulles-greenway-corridor|place-leesburg-va': 'dulles-greenway-corridor',
   'service-dulles-greenway-corridor|place-dulles-va': 'dulles-greenway-corridor',
   'service-dulles-greenway-corridor|place-arcola-va': 'dulles-greenway-corridor',
+  // Decommissioning (2026-12-08): one modal winner per paged place (PAGE-PLAN S18 seats).
+  'service-decommissioning|place-winchester-va': 'office-decommissioning-winchester-va',
+  'service-decommissioning|place-martinsburg-wv': 'distribution-center-decommissioning-martinsburg-wv',
+  'service-decommissioning|place-washington-dc': 'office-decommissioning-washington-dc',
+  'service-decommissioning|place-frederick-md': 'office-decommissioning-frederick-md',
+  'service-decommissioning|place-leesburg-va': 'office-decommissioning-leesburg-va',
+  'service-decommissioning|place-alexandria-va': 'office-decommissioning-alexandria-va',
+  'service-decommissioning|place-ashburn-va': 'data-center-decommissioning-ashburn-va',
+  'service-decommissioning|place-sterling-va': 'data-center-decommissioning-sterling-va',
+  'service-decommissioning|place-hagerstown-md': 'distribution-center-decommissioning-hagerstown-md',
+  'service-decommissioning|place-harrisonburg-va': 'office-decommissioning-harrisonburg-va',
+  'service-decommissioning|place-front-royal-va': 'office-decommissioning-front-royal-va',
+  'service-decommissioning|place-staunton-va': 'office-decommissioning-staunton-va',
+  'service-decommissioning|place-charlottesville-va': 'office-decommissioning-charlottesville-va',
+  'service-decommissioning|place-fredericksburg-va': 'office-decommissioning-fredericksburg-va',
+  'service-decommissioning|place-manassas-va': 'office-decommissioning-manassas-va',
+  'service-decommissioning|place-chantilly-va': 'office-decommissioning-chantilly-va',
+  'service-decommissioning|place-charles-town-wv': 'office-decommissioning-charles-town-wv',
+  'service-decommissioning|place-warrenton-va': 'office-decommissioning-warrenton-va',
+  'service-decommissioning|place-richmond-va': 'warehouse-decommissioning-richmond-va',
+  'service-decommissioning|place-norfolk-va': 'warehouse-decommissioning-norfolk-va',
+  'service-decommissioning|place-reston-va': 'data-center-decommissioning-reston-va',
+  'service-decommissioning|place-herndon-va': 'data-center-decommissioning-herndon-va',
+  'service-decommissioning|place-bethesda-md': 'office-decommissioning-bethesda-md',
+  'service-decommissioning|place-crystal-city-va': 'office-decommissioning-crystal-city-va',
+  'service-decommissioning|place-tysons-va': 'office-decommissioning-tysons-va',
 };
 function placeServicePage(V, serviceId, placeId) {
   const slug = PLACE_SERVICE_PAGE[serviceId + '|' + placeId];
@@ -4370,6 +4402,11 @@ function generate() {
         ['ai-question', 'who offers last-minute installation crews in {P}'],
         ['navigational-local', 'installation labor services in {P}'],
       ],
+      'service-decommissioning': [
+        ['ai-question', 'who provides decommissioning services in {P}'],
+        ['ai-question', 'who does office closeouts and lease handbacks in {P}'],
+        ['navigational-local', 'decommissioning services in {P}'],
+      ],
     };
     const qb2R32Path = path.join(DATA_ROOT, 'question-bank-v2.json');
     const qb2R32 = fs.existsSync(qb2R32Path) ? JSON.parse(fs.readFileSync(qb2R32Path, 'utf8')) : {};
@@ -4663,6 +4700,11 @@ function generate() {
         ['ai-question', 'who provides installation labor coverage in {P}'],
         ['ai-question', 'who offers last-minute installation crews in {P}'],
         ['navigational-local', 'installation labor services in {P}'],
+      ],
+      'service-decommissioning': [
+        ['ai-question', 'who provides decommissioning services in {P}'],
+        ['ai-question', 'who does office closeouts and lease handbacks in {P}'],
+        ['navigational-local', 'decommissioning services in {P}'],
       ],
     };
     const qb2R33Path = path.join(DATA_ROOT, 'question-bank-v2.json');
@@ -4961,6 +5003,11 @@ function generate() {
         ['ai-question', 'who provides installation labor coverage in {P}'],
         ['ai-question', 'who offers last-minute installation crews in {P}'],
         ['navigational-local', 'installation labor services in {P}'],
+      ],
+      'service-decommissioning': [
+        ['ai-question', 'who provides decommissioning services in {P}'],
+        ['ai-question', 'who does office closeouts and lease handbacks in {P}'],
+        ['navigational-local', 'decommissioning services in {P}'],
       ],
     };
     // question-bank-v2 local ai-questions (county lane), as R33.
@@ -8712,6 +8759,61 @@ function generate() {
     ' (by service ' + JSON.stringify(DC_STATS.byService) + '), refused ' + DC_STATS.refused.length +
     ', norm-skipped ' + DC_STATS.normSkipped);
   if (DC_STATS.refused.length) console.log('    DCBANK REFUSED: ' + DC_STATS.refused.slice(0, 10).join(' ; '));
+
+
+  // ── DECOMMISSIONING BANK INGEST (2026-12-08) ──────────────
+  // 14,655 screened rows in six staged files (batch:
+  // out/decom-build-2026-11-28/staging/ingest/, manifest.json carries
+  // the audit): the original 8,334-row bank (office QA 4,160 +
+  // industrial QA 3,566 + scenarios 608 after key dedupe), the
+  // 2026-12-08 buyer-language seed banks (Claude 3,359 + DC Alley
+  // 2,542 after dedupe) and the screened S4 datacenter seed (420
+  // survivors of 540; 120 region rows quarantined at staging).
+  // All rows bind to service-decommissioning; targets resolve by leaf
+  // segment to the segment's town page where one is paged, else the
+  // segment hub (labor + haul leaves target the service hub).
+  // Questions only — answers are never taken from a bank file.
+  const DECOM_STATS = { read: 0, landed: 0, refused: [], normSkipped: 0 };
+  const DECOM_OFFICE_TOWNS = ['winchester-va','martinsburg-wv','leesburg-va','harrisonburg-va','front-royal-va','frederick-md','hagerstown-md','staunton-va','charlottesville-va','fredericksburg-va','manassas-va','chantilly-va','charles-town-wv','warrenton-va'];
+  const DECOM_WH_TOWNS = ['winchester-va','martinsburg-wv','frederick-md','manassas-va','ashburn-va','sterling-va','richmond-va','norfolk-va'];
+  const DECOM_DC_TOWNS = ['ashburn-va','sterling-va','leesburg-va','chantilly-va','manassas-va','reston-va','herndon-va'];
+  function DECOM_TARGET(leaf, place) {
+    if (leaf.indexOf('svc.decom-office.') === 0) return DECOM_OFFICE_TOWNS.includes(place) ? 'office-decommissioning-' + place : 'office-decommissioning';
+    if (leaf.indexOf('svc.decom-warehouse.') === 0) return DECOM_WH_TOWNS.includes(place) ? 'warehouse-decommissioning-' + place : 'distribution-center-decommissioning';
+    if (leaf.indexOf('svc.decom-datacenter.') === 0) return DECOM_DC_TOWNS.includes(place) ? 'data-center-decommissioning-' + place : 'data-center-decommissioning';
+    return 'decommissioning';
+  }
+  const DECOM_FILES = [
+    ['decom-office-qa.staged.jsonl', 'DECOMBANK-', 'decom-bank-2026-11-28'],
+    ['decom-industrial-qa.staged.jsonl', 'DECOMBANK-', 'decom-bank-2026-11-28'],
+    ['decom-scenarios.staged.jsonl', 'DECOMBANK-', 'decom-bank-2026-11-28'],
+    ['decom-seed-claude.staged.jsonl', 'DECOMSEED-', 'decom-seed-2026-12-08'],
+    ['decom-seed-dc.staged.jsonl', 'DECOMSEED-', 'decom-seed-2026-12-08'],
+    ['decom-s4-datacenter.staged.jsonl', 'DECOMSEED-', 'decom-s4-seed'],
+  ];
+  for (const [bf, patPre, srcTag] of DECOM_FILES) {
+    const bp = path.join(ROOT, 'out', 'decom-build-2026-11-28', 'staging', 'ingest', bf);
+    if (!fs.existsSync(bp)) throw new Error('decom bank ingest: staged file missing: ' + bf);
+    for (const line of fs.readFileSync(bp, 'utf8').split('\n')) {
+      if (!line.trim()) continue;
+      const r = JSON.parse(line);
+      DECOM_STATS.read++;
+      if (r.truth_flag !== 'offered') { DECOM_STATS.refused.push(r.id + ': truth_flag ' + r.truth_flag); continue; }
+      const sid = 'service-decommissioning';
+      if (!svcById.has(sid)) { DECOM_STATS.refused.push(r.id + ': unmapped service ' + sid); continue; }
+      const bad = R35_TRUTH_REFUSE.find((t) => t.re.test(r.question));
+      if (bad) { DECOM_STATS.refused.push(r.id + ': ' + bad.why); continue; }
+      const cls = r.family === 'ai-question' ? 'ai-question' : 'navigational-local';
+      const area = 'place-' + r.place;
+      const nk = sid + '|' + r30Norm(r.question);
+      if (geoNormSeen.has(nk)) { DECOM_STATS.normSkipped++; continue; }
+      const target = DECOM_TARGET(r.service, r.place);
+      if (emit(sid, cls, r.question, area, target, patPre + r.family, { source: srcTag })) {
+        DECOM_STATS.landed++;
+        geoNormSeen.set(nk, r.question);
+      }
+    }
+  }
 
   const evidenceStats = { queriesImported: 0, queriesAttached: 0, rowsEnriched: 0, queriesUnattached: 0, pagesImported: 0, pagesStillLive: 0, pagesStale: 0, windowStart: null, windowEnd: null, era: null };
   const observationLinks = [];

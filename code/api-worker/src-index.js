@@ -505,15 +505,16 @@ async function bumpStat(env, key) {
   const cur = parseInt((await env.MCP_STATS.get(key)) || '0', 10) || 0;
   await env.MCP_STATS.put(key, String(cur + 1));
 }
+// Counting v2 (2026-12-08, Henry's KV-burn cut): exactly ONE write per real
+// tools/call, under a single composite key (tool + caller class); handshakes
+// (initialize, ping, tools/list) are never counted and never write. The
+// reader below derives total / per-tool / per-caller aggregates from the
+// composite keys, and still reads the legacy v1 keys for older days.
 async function countMcpCall(env, request, method, toolName) {
+  if (method !== 'tools/call') return;
   const day = new Date().toISOString().slice(0, 10);
-  const jobs = [
-    bumpStat(env, `mcp:${day}:total`),
-    bumpStat(env, `mcp:${day}:method:${method}`),
-    bumpStat(env, `mcp:${day}:ua:${uaBucket(request.headers.get('user-agent'))}`),
-  ];
-  if (toolName) jobs.push(bumpStat(env, `mcp:${day}:tool:${toolName}`));
-  await Promise.all(jobs);
+  const tool = toolName || 'unknown';
+  await bumpStat(env, `mcp:${day}:call:${tool}:${uaBucket(request.headers.get('user-agent'))}`);
 }
 async function mcpStats(env, daysWanted) {
   const days = {};
@@ -531,6 +532,16 @@ async function mcpStats(env, daysWanted) {
       else if (rest.startsWith('method:')) rec.methods[rest.slice(7)] = v;
       else if (rest.startsWith('tool:')) rec.tools[rest.slice(5)] = v;
       else if (rest.startsWith('ua:')) rec.callers[rest.slice(3)] = v;
+      else if (rest.startsWith('call:')) {
+        // v2 composite key: call:<tool>:<caller class> — one write per call.
+        const parts = rest.slice(5).split(':');
+        const tool = parts[0] || 'unknown';
+        const ua = parts.slice(1).join(':') || 'other';
+        rec.total += v;
+        rec.methods['tools/call'] = (rec.methods['tools/call'] || 0) + v;
+        rec.tools[tool] = (rec.tools[tool] || 0) + v;
+        rec.callers[ua] = (rec.callers[ua] || 0) + v;
+      }
     }
     days[day] = rec;
   }
@@ -579,8 +590,8 @@ async function handleMcp(request, env, ctx) {
     // Notifications (e.g. notifications/initialized) get no JSON-RPC body.
     return new Response(null, { status: 202, headers: { ...CORS } });
   }
-  if (env && env.MCP_STATS && ctx && ['initialize', 'ping', 'tools/list', 'tools/call'].includes(msg.method)) {
-    const toolName = msg.method === 'tools/call' && msg.params ? msg.params.name : null;
+  if (env && env.MCP_STATS && ctx && msg.method === 'tools/call') {
+    const toolName = msg.params ? msg.params.name : null;
     ctx.waitUntil(countMcpCall(env, request, msg.method, toolName).catch(() => {}));
   }
   switch (msg.method) {

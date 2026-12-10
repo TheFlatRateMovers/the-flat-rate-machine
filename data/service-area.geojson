@@ -131,7 +131,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -212,7 +213,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -291,6 +293,7 @@
      "transloading-winchester",
      "vaulted-storage",
      "installation-labor",
+     "decommissioning",
      "dulles-greenway"
     ],
     "rubric_score": 3
@@ -369,7 +372,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -448,6 +452,7 @@
      "transloading-winchester",
      "vaulted-storage",
      "installation-labor",
+     "decommissioning",
      "dulles-greenway"
     ],
     "rubric_score": 3
@@ -526,7 +531,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -604,7 +610,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -682,7 +689,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -760,7 +768,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -838,7 +847,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -916,7 +926,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -994,7 +1005,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -1072,7 +1084,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -1150,7 +1163,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -1228,7 +1242,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -1306,7 +1321,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -1384,7 +1400,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -1462,7 +1479,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -1540,7 +1558,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -1618,7 +1637,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -1696,7 +1716,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -1774,7 +1795,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -1852,7 +1874,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -1930,7 +1953,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -2008,7 +2032,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -2086,7 +2111,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -2164,7 +2190,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2,
     "rubric_note": "Score 2: coordinates verified by map geocoding 2026-10-28, but this is an expansion city, not a GBP service area, and it has no dedicated page — so R3 visible-match and R4 source-check score 2. It is served as part of the branch footprint, not presented as a GBP area."
@@ -2243,7 +2270,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2,
     "rubric_note": "Score 2: coordinates verified by map geocoding 2026-10-28, but this is an expansion city, not a GBP service area, and it has no dedicated page — so R3 visible-match and R4 source-check score 2. It is served as part of the branch footprint, not presented as a GBP area."
@@ -2322,7 +2350,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2,
     "rubric_note": "Score 2: coordinates verified by map geocoding 2026-10-28, but this is an expansion city, not a GBP service area, and it has no dedicated page — so R3 visible-match and R4 source-check score 2. It is served as part of the branch footprint, not presented as a GBP area."
@@ -2401,7 +2430,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2,
     "rubric_note": "Score 2: coordinates verified by map geocoding 2026-10-30, and Bristow is a published Google Business Profile service area on the Winchester profile (published 2026-10-30), but it has no dedicated page — so R3 visible-match and R4 source-check score 2. It is served as part of the Winchester branch footprint and listed among the Winchester GBP service areas."
@@ -2480,7 +2510,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2,
     "rubric_note": "Score 2: coordinates verified by map geocoding 2026-10-28, but this is an expansion city, not a GBP service area, and it has no dedicated page — so R3 visible-match and R4 source-check score 2. It is served as part of the branch footprint, not presented as a GBP area."
@@ -2559,7 +2590,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2,
     "rubric_note": "Score 2: coordinates verified by map geocoding 2026-10-28, but this is an expansion city, not a GBP service area, and it has no dedicated page — so R3 visible-match and R4 source-check score 2. It is served as part of the branch footprint, not presented as a GBP area."
@@ -2638,7 +2670,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2,
     "rubric_note": "Score 2: coordinates verified by map geocoding 2026-10-28, but this is an expansion city, not a GBP service area, and it has no dedicated page — so R3 visible-match and R4 source-check score 2. It is served as part of the branch footprint, not presented as a GBP area."
@@ -2717,7 +2750,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2,
     "rubric_note": "Score 2: coordinates verified by map geocoding 2026-10-28, but this is an expansion city, not a GBP service area, and it has no dedicated page — so R3 visible-match and R4 source-check score 2. It is served as part of the branch footprint, not presented as a GBP area."
@@ -2775,7 +2809,8 @@
      "white-glove",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -2832,7 +2867,8 @@
      "white-glove",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -2889,7 +2925,8 @@
      "white-glove",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -2946,7 +2983,8 @@
      "white-glove",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3003,7 +3041,8 @@
      "white-glove",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3060,7 +3099,8 @@
      "white-glove",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3117,7 +3157,8 @@
      "white-glove",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3174,7 +3215,8 @@
      "white-glove",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3231,7 +3273,8 @@
      "white-glove",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3288,7 +3331,8 @@
      "white-glove",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3345,7 +3389,8 @@
      "white-glove",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3402,7 +3447,8 @@
      "white-glove",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3447,7 +3493,8 @@
      "final-mile",
      "warehouse-distribution",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3492,7 +3539,8 @@
      "final-mile",
      "warehouse-distribution",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3537,7 +3585,8 @@
      "final-mile",
      "warehouse-distribution",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3585,7 +3634,8 @@
      "final-mile",
      "warehouse-distribution",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3630,7 +3680,8 @@
      "final-mile",
      "warehouse-distribution",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3675,7 +3726,8 @@
      "final-mile",
      "warehouse-distribution",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3720,7 +3772,8 @@
      "final-mile",
      "warehouse-distribution",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -3799,6 +3852,7 @@
      "transloading-winchester",
      "vaulted-storage",
      "installation-labor",
+     "decommissioning",
      "dulles-greenway"
     ],
     "rubric_score": 2
@@ -3877,7 +3931,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -3955,7 +4010,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -4033,7 +4089,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -4111,7 +4168,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -4189,7 +4247,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -4267,7 +4326,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -4345,7 +4405,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -4423,7 +4484,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -4501,7 +4563,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -4579,7 +4642,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -4657,7 +4721,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -4735,7 +4800,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -4813,7 +4879,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -4891,7 +4958,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -4969,7 +5037,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5047,7 +5116,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5125,7 +5195,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5203,7 +5274,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5281,7 +5353,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5359,7 +5432,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5437,7 +5511,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5515,7 +5590,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5593,7 +5669,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5671,7 +5748,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5749,7 +5827,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5827,7 +5906,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5905,7 +5985,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -5983,7 +6064,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2,
     "rubric_note": "Score 2: coordinates verified by map geocoding 2026-11-12; expansion city with a dedicated page, not a GBP service area. Served as part of the Winchester branch footprint, not presented as a GBP area."
@@ -6062,7 +6144,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 3
    }
@@ -6140,7 +6223,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -6218,7 +6302,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -6296,7 +6381,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -6374,7 +6460,8 @@
      "vault-door",
      "transloading-winchester",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "rubric_score": 2
    }
@@ -6451,7 +6538,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -6529,7 +6617,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -6607,7 +6696,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -6685,7 +6775,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -6763,7 +6854,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -6841,7 +6933,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -6919,7 +7012,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -6997,7 +7091,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -7075,7 +7170,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Richmond metro",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -7153,7 +7249,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Richmond metro",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -7231,7 +7328,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Richmond metro",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -7309,7 +7407,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Richmond metro",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -7387,7 +7486,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "I-81 south",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -7465,7 +7565,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "I-81 south",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -7543,7 +7644,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "I-95 corridor",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -7621,7 +7723,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "I-95 corridor",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -7699,7 +7802,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Prince William ring",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -7777,7 +7881,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "DC metro",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -7855,7 +7960,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "DC metro",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -7933,7 +8039,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "DC metro",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -8011,7 +8118,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "I-81 north corridor",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -8089,7 +8197,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "I-81 north corridor",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -8167,7 +8276,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "I-81 north corridor",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -8245,7 +8355,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "West Virginia metros",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -8323,7 +8434,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "West Virginia metros",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
@@ -8401,7 +8513,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -8479,7 +8592,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -8557,7 +8671,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -8635,7 +8750,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -8713,7 +8829,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -8791,7 +8908,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -8869,7 +8987,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -8947,7 +9066,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9025,7 +9145,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9103,7 +9224,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9181,7 +9303,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9259,7 +9382,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9337,7 +9461,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9415,7 +9540,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9493,7 +9619,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9571,7 +9698,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9649,7 +9777,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9727,7 +9856,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9805,7 +9935,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9883,7 +10014,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -9961,7 +10093,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10039,7 +10172,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10117,7 +10251,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10195,7 +10330,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10273,7 +10409,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10351,7 +10488,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10429,7 +10567,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10507,7 +10646,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10585,7 +10725,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10663,7 +10804,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10741,7 +10883,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10819,7 +10962,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10897,7 +11041,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -10975,7 +11120,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11053,7 +11199,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11131,7 +11278,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11209,7 +11357,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11287,7 +11436,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11365,7 +11515,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11443,7 +11594,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11521,7 +11673,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11599,7 +11752,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11677,7 +11831,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11755,7 +11910,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11833,7 +11989,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11911,7 +12068,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -11989,7 +12147,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -12067,7 +12226,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -12145,7 +12305,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -12223,7 +12384,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -12301,7 +12463,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -12379,7 +12542,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -12457,7 +12621,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -12535,7 +12700,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -12613,7 +12779,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -12691,7 +12858,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -12769,7 +12937,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -12847,7 +13016,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -12925,7 +13095,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13003,7 +13174,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13081,7 +13253,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13159,7 +13332,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13237,7 +13411,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13315,7 +13490,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13393,7 +13569,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13471,7 +13648,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13549,7 +13727,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13627,7 +13806,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13705,7 +13885,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13783,7 +13964,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13861,7 +14043,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -13939,7 +14122,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14017,7 +14201,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14095,7 +14280,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14173,7 +14359,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14251,7 +14438,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14329,7 +14517,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14407,7 +14596,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14485,7 +14675,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14563,7 +14754,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14641,7 +14833,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14719,7 +14912,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14797,7 +14991,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14875,7 +15070,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -14953,7 +15149,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15031,7 +15228,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15109,7 +15307,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15187,7 +15386,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15265,7 +15465,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15343,7 +15544,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15421,7 +15623,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15499,7 +15702,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15577,7 +15781,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15655,7 +15860,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15733,7 +15939,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15811,7 +16018,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15889,7 +16097,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -15967,7 +16176,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16045,7 +16255,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16123,7 +16334,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16201,7 +16413,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16279,7 +16492,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16357,7 +16571,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16435,7 +16650,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16513,7 +16729,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16591,7 +16808,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16669,7 +16887,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16747,7 +16966,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16825,7 +17045,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16903,7 +17124,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -16981,7 +17203,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17059,7 +17282,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17137,7 +17361,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17215,7 +17440,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17293,7 +17519,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17371,7 +17598,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17449,7 +17677,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17527,7 +17756,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17605,7 +17835,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17683,7 +17914,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17761,7 +17993,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17839,7 +18072,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17917,7 +18151,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -17995,7 +18230,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -18073,7 +18309,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -18151,7 +18388,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -18229,7 +18467,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -18307,7 +18546,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -18385,7 +18625,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -18463,7 +18704,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -18541,7 +18783,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -18619,7 +18862,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -18697,7 +18941,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -18775,7 +19020,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -18853,7 +19099,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -18931,7 +19178,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19009,7 +19257,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19087,7 +19336,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19165,7 +19415,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19243,7 +19494,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19321,7 +19573,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19399,7 +19652,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19477,7 +19731,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19555,7 +19810,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19633,7 +19889,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19711,7 +19968,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19789,7 +20047,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19867,7 +20126,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -19945,7 +20205,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20023,7 +20284,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20101,7 +20363,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20179,7 +20442,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20257,7 +20521,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20335,7 +20600,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20413,7 +20679,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20491,7 +20758,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20569,7 +20837,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20647,7 +20916,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20725,7 +20995,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20803,7 +21074,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20881,7 +21153,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -20959,7 +21232,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21037,7 +21311,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21115,7 +21390,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21193,7 +21469,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21271,7 +21548,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21349,7 +21627,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21427,7 +21706,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21505,7 +21785,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21583,7 +21864,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21661,7 +21943,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21739,7 +22022,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21817,7 +22101,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21895,7 +22180,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -21973,7 +22259,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22051,7 +22338,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22129,7 +22417,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22207,7 +22496,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22285,7 +22575,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22363,7 +22654,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22441,7 +22733,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22519,7 +22812,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22597,7 +22891,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22675,7 +22970,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22753,7 +23049,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22831,7 +23128,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22909,7 +23207,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -22987,7 +23286,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -23065,7 +23365,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -23143,7 +23444,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -23221,7 +23523,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -23299,7 +23602,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -23377,7 +23681,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -23455,7 +23760,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -23533,7 +23839,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -23611,7 +23918,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -23689,7 +23997,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -23767,7 +24076,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -23845,7 +24155,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -23923,7 +24234,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24001,7 +24313,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24079,7 +24392,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24157,7 +24471,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24235,7 +24550,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24313,7 +24629,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24391,7 +24708,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24469,7 +24787,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24547,7 +24866,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24625,7 +24945,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24703,7 +25024,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24781,7 +25103,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24859,7 +25182,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -24937,7 +25261,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -25015,7 +25340,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -25093,7 +25419,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -25171,7 +25498,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -25249,7 +25577,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -25327,7 +25656,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -25406,6 +25736,7 @@
      "vault-door",
      "vaulted-storage",
      "installation-labor",
+     "decommissioning",
      "dulles-greenway"
     ],
     "expansion_cluster": "Home turf completion",
@@ -25485,6 +25816,7 @@
      "vault-door",
      "vaulted-storage",
      "installation-labor",
+     "decommissioning",
      "dulles-greenway"
     ],
     "expansion_cluster": "Home turf completion",
@@ -25563,7 +25895,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -25641,7 +25974,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
@@ -25719,7 +26053,8 @@
      "it-relocation",
      "vault-door",
      "vaulted-storage",
-     "installation-labor"
+     "installation-labor",
+     "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
     "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"

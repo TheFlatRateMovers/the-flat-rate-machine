@@ -338,7 +338,7 @@ T('T8 branch split post-expansion 2026-11-17: Winchester 267 / Martinsburg 89 / 
   features.filter(x => x.branch === 'both').length === 21);
 T('T9 GS-3: zero unresolved coverage cells (registry + alias map reconcile all)',
   unresolved.length === 0 && coverage.every(c => c.service_registry_id && regIds.has(c.service_registry_id)));
-T('T10 registry is 37 services', registry.length === 37); // 36 -> 37 re-expressed 2026-12-01 (Dulles Greenway #37 added service-dulles-greenway-corridor to the registry)
+T('T10 registry is 38 services', registry.length === 38); // 37 -> 38 re-expressed 2026-12-08 (Decommissioning #38 added service-decommissioning to the registry)
 T('T11 every feature has exactly one typed node (id set == feature set)',
   new Set(nodes.map(n => n['@id'])).size === 335 &&
   features.every(f => definedIds.has(`${BASE}/#${f.feature_id}`)));
