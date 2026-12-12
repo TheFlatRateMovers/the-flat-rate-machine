@@ -7,12 +7,12 @@
    "browser": 26,
    "cohere": 1,
    "node": 7,
-   "other": 199,
+   "other": 200,
    "python": 5
   },
   "mcp_counting": "live",
-  "mcp_days": 12,
-  "mcp_total_calls": 228,
+  "mcp_days": 13,
+  "mcp_total_calls": 229,
   "mode": "live node fetch",
   "services": 38
  },
@@ -30,7 +30,7 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-12T00:35:54.881363+00:00",
+   "as_of": "2026-12-12T03:31:10.267435+00:00",
    "note": "mode incremental; arm batch frmi-registry-2026-12-11 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
@@ -55,7 +55,7 @@
   "generated_at": "2026-12-11T20:06:27Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "a3f459404755c85a907a82afd25c4d3ed457799434dbc3fe003c87cb5da9520b",
+  "snapshot_id": "501516468069f3d658da39609b42cf990bc65d0995cf0a192383043131e89887",
   "version": 1
  },
  "geo": {
@@ -179,9 +179,9 @@
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-12",
-   "note": "counting live; callers {'other': 199, 'browser': 26, 'cohere': 1, 'node': 7, 'python': 5, 'anthropic': 1}; 12 days in window",
+   "note": "counting live; callers {'other': 200, 'browser': 26, 'cohere': 1, 'node': 7, 'python': 5, 'anthropic': 1}; 13 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 228
+   "value": 229
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -597,7 +597,7 @@
     ]
    },
    "generator_version": {
-    "as_of": "2026-12-12T03:08:06Z",
+    "as_of": "2026-12-12T04:20:04Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "3.2.0"
    },
@@ -638,18 +638,18 @@
     "value": 2285
    },
    "rows": {
-    "as_of": "2026-12-12T03:08:06Z",
+    "as_of": "2026-12-12T04:20:04Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": 614655
    },
    "rows_digest": {
-    "as_of": "2026-12-12T03:08:06Z",
+    "as_of": "2026-12-12T04:20:04Z",
     "note": "first 12 characters of the manifest rows_digest",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "fdc143407ff8"
    },
    "rubric_date": {
-    "as_of": "2026-12-12T03:08:06Z",
+    "as_of": "2026-12-12T04:20:04Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "2026-12-11"
    },
