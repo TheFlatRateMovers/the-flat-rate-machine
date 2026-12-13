@@ -17,7 +17,7 @@
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-13T08:36:19Z",
+  "as_of": "2026-12-13T19:10:56Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -30,7 +30,7 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-13T18:24:57.257247+00:00",
+   "as_of": "2026-12-13T19:06:01.946987+00:00",
    "note": "mode incremental; arm batch frmi-registry-2026-12-11 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
@@ -52,10 +52,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-13T08:36:19Z",
+  "generated_at": "2026-12-13T19:10:56Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "980f34c9bfe5dc0b610dde5559bee0312a7de1a504709475e476cf1138a83e5e",
+  "snapshot_id": "ee08d5ac33b51888497e72bdde64398ced37655623bf709cce1442283e15715b",
   "version": 1
  },
  "geo": {
@@ -136,12 +136,12 @@
    "value": 38
   },
   "datasets": {
-   "as_of": "2026-12-13T08:36:19Z",
+   "as_of": "2026-12-13T19:10:56Z",
    "source": "the-flat-rate-movers-pages/public/datasets-*.json",
    "value": 96
   },
   "distributions": {
-   "as_of": "2026-12-13T08:36:19Z",
+   "as_of": "2026-12-13T19:10:56Z",
    "source": "the-flat-rate-movers-pages/public/ai-master-index.json",
    "value": 2054
   },
@@ -151,7 +151,7 @@
    "value": 335
   },
   "geo_features_covered": {
-   "as_of": "2026-12-13T08:36:19Z",
+   "as_of": "2026-12-13T19:10:56Z",
    "note": "of 335 geo features: (place areas 316 \u2212 1 rubric seat) + 12 counties + 3 landmark seats, uniform per service; the 4 held-out features are region/corridor landmarks carried as scope areas (reconciliation 2026-11-28)",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json + the-flat-rate-machine/out/money-slice-advantage-2026-11-28/COVERAGE-RECONCILIATION.md",
    "value": 330
@@ -173,7 +173,7 @@
    "value": 469
   },
   "intent_questions": {
-   "as_of": "2026-12-13T08:36:19Z",
+   "as_of": "2026-12-13T19:10:56Z",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (\u03a3 agg.count)",
    "value": 614655
   },
@@ -190,17 +190,17 @@
    "value": 55
   },
   "pages": {
-   "as_of": "2026-12-13T08:36:19Z",
+   "as_of": "2026-12-13T19:10:56Z",
    "source": "the-flat-rate-machine/data/pages.json",
    "value": 470
   },
   "services": {
-   "as_of": "2026-12-13T08:36:19Z",
+   "as_of": "2026-12-13T19:10:56Z",
    "source": "the-flat-rate-machine/data/services.json",
    "value": 38
   },
   "states_worked": {
-   "as_of": "2026-12-13T08:36:19Z",
+   "as_of": "2026-12-13T19:10:56Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -542,7 +542,7 @@
     "value": 335
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-13T08:36:19Z",
+    "as_of": "2026-12-13T19:10:56Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
@@ -597,7 +597,7 @@
     ]
    },
    "generator_version": {
-    "as_of": "2026-12-13T18:23:25Z",
+    "as_of": "2026-12-13T18:35:32Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "3.2.0"
    },
@@ -638,18 +638,18 @@
     "value": 2285
    },
    "rows": {
-    "as_of": "2026-12-13T18:23:25Z",
+    "as_of": "2026-12-13T18:35:32Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": 614655
    },
    "rows_digest": {
-    "as_of": "2026-12-13T18:23:25Z",
+    "as_of": "2026-12-13T18:35:32Z",
     "note": "first 12 characters of the manifest rows_digest",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "47b29c3be8ee"
    },
    "rubric_date": {
-    "as_of": "2026-12-13T18:23:25Z",
+    "as_of": "2026-12-13T18:35:32Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "2026-12-12"
    },
