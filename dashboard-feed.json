@@ -55,7 +55,7 @@
   "generated_at": "2026-12-12T05:43:30Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "46cb0f81c1c228babb870671d1427688534343202fbafa1e75bd3e381460bda6",
+  "snapshot_id": "7018e88c60d772edf0eba6c0af546d42090783c02d1ddb01909e03de9b255d30",
   "version": 1
  },
  "geo": {
@@ -285,7 +285,7 @@
    "proof": "exact words \u00b7 meaning match \u00b7 shape \u00b7 corroboration \u00b7 fresh crawl \u2014 every element full and recursive, in addition to the \u00a70\u2013\u00a718 process",
    "source": "MEMORY.md (standing law)",
    "state": "BUILD LAW",
-   "verified": true
+   "verified": false
   },
   {
    "date": "2026-11-28",
@@ -568,27 +568,27 @@
   },
   "intent_rubric": {
    "evidence_era": {
-    "as_of": "2026-12-12T14:11:51Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": "transition"
    },
    "evidence_queries_attached": {
-    "as_of": "2026-12-12T14:11:51Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 112
    },
    "evidence_queries_imported": {
-    "as_of": "2026-12-12T14:11:51Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 1322
    },
    "evidence_rows_enriched": {
-    "as_of": "2026-12-12T14:11:51Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 716
    },
    "evidence_window": {
-    "as_of": "2026-12-12T14:11:51Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "note": "[windowStart, windowEnd] of the GSC evidence span",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": [
@@ -597,7 +597,7 @@
     ]
    },
    "generator_version": {
-    "as_of": "2026-12-12T16:14:30Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "3.2.0"
    },
@@ -628,43 +628,43 @@
     }
    ],
    "page_derived_rows": {
-    "as_of": "2026-12-12T14:11:51Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 654
    },
    "rollup_rows": {
-    "as_of": "2026-12-12T14:11:51Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 2285
    },
    "rows": {
-    "as_of": "2026-12-12T16:14:30Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": 614655
    },
    "rows_digest": {
-    "as_of": "2026-12-12T16:14:30Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "note": "first 12 characters of the manifest rows_digest",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
-    "value": "affaa7cbeb4f"
+    "value": "2e18fe1876f0"
    },
    "rubric_date": {
-    "as_of": "2026-12-12T16:14:30Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
-    "value": "2026-12-12"
+    "value": "2026-12-13"
    },
    "target_pages_covered": {
-    "as_of": "2026-12-12T14:11:51Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 469
    },
    "target_pages_total": {
-    "as_of": "2026-12-12T14:11:51Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 470
    },
    "target_pages_uncovered": {
-    "as_of": "2026-12-12T14:11:51Z",
+    "as_of": "2026-12-13T12:48:54Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 1
    }
