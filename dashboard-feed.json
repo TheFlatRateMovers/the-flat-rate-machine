@@ -52,10 +52,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-14T15:05:40Z",
+  "generated_at": "2026-12-14T15:43:33Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "d1a29090227269c6219e61674e8cb8ee1159209f9229096c623729e4ba2b23a3",
+  "snapshot_id": "94271cde75b74d98ef5cd4e0b61cf671e4c4f6b35d84f76cb6421665d454944d",
   "version": 1
  },
  "geo": {
@@ -364,7 +364,7 @@
   }
  ],
  "rankings": {
-  "as_of": "2026-12-07T15:46:43Z",
+  "as_of": "2026-12-14T15:43:33Z",
   "date": "2026-11-24",
   "s187": "every term above stays OPEN while its pack is rival-held \u2014 0 of 6 terms fully closed this read; 3 of 6 won organic + AIO.",
   "src": "theflatratemovers/retrieval-machine/aio-reprobe-log.md",
@@ -478,6 +478,46 @@
     "term": "movers Leesburg VA",
     "verdict": "",
     "won": false
+   },
+   {
+    "term": "transloading services Winchester VA",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "transloading services martinsburg wv",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "gun safe installation near berkeley county wv",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "ocean container rework near front royal va",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "ocean container rework near martinsburg west virginia",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "decommissioning services Winchester VA",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "decommissioning services Martinsburg WV",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "equipment decommissioning Virginia",
+    "verdict": "",
+    "won": false
    }
   ]
  },
@@ -568,27 +608,27 @@
   },
   "intent_rubric": {
    "evidence_era": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": "transition"
    },
    "evidence_queries_attached": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 112
    },
    "evidence_queries_imported": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 1322
    },
    "evidence_rows_enriched": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 716
    },
    "evidence_window": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "note": "[windowStart, windowEnd] of the GSC evidence span",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": [
@@ -597,7 +637,7 @@
     ]
    },
    "generator_version": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "3.2.0"
    },
@@ -628,43 +668,43 @@
     }
    ],
    "page_derived_rows": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 654
    },
    "rollup_rows": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 2285
    },
    "rows": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": 614655
    },
    "rows_digest": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "note": "first 12 characters of the manifest rows_digest",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
-    "value": "d201cdd0f836"
+    "value": "859166a8e9ea"
    },
    "rubric_date": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "2026-12-14"
    },
    "target_pages_covered": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 469
    },
    "target_pages_total": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 470
    },
    "target_pages_uncovered": {
-    "as_of": "2026-12-14T13:42:48Z",
+    "as_of": "2026-12-14T16:19:47Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 1
    }
