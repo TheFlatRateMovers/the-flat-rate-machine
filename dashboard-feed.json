@@ -30,7 +30,7 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-14T06:39:51.658377+00:00",
+   "as_of": "2026-12-14T07:47:55.755366+00:00",
    "note": "mode incremental; arm batch frmi-registry-2026-12-11 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
@@ -55,7 +55,7 @@
   "generated_at": "2026-12-14T00:14:21Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "5dbeac264eea0ce03726009ae996cbf0370c8e190adfa3444d387f60409f4899",
+  "snapshot_id": "32db39d78895948845199eea1057394df65c3c56bf558c45f8393e3e460fa131",
   "version": 1
  },
  "geo": {
