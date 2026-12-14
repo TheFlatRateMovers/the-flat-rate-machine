@@ -1,23 +1,23 @@
 {
  "api": {
   "datasets": 95,
-  "fetched_date": "2026-12-13",
+  "fetched_date": "2026-12-14",
   "mcp_callers": {
    "anthropic": 1,
    "browser": 26,
    "cohere": 1,
    "node": 7,
-   "other": 209,
+   "other": 216,
    "python": 5
   },
   "mcp_counting": "live",
-  "mcp_days": 14,
-  "mcp_total_calls": 238,
+  "mcp_days": 15,
+  "mcp_total_calls": 245,
   "mode": "live node fetch",
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-13T22:41:04Z",
+  "as_of": "2026-12-14T00:14:21Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -30,8 +30,8 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-13T22:46:30.803594+00:00",
-   "note": "mode incremental; arm batch frmi-registry-2026-12-11 (aborted)",
+   "as_of": "2026-12-14T00:27:05.875094+00:00",
+   "note": "mode incremental; arm batch frmi-registry-2026-12-11 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
   },
@@ -52,10 +52,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-13T23:18:57Z",
+  "generated_at": "2026-12-14T00:14:21Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "2b49068ffc4aaa7a02fbd145da7b45f6602415b6eaebc73cd0ba51c1e5e7fea6",
+  "snapshot_id": "7540f2fb08d09d771fb61a70c6fe905a41ce530784c850b31b43c60a18542031",
   "version": 1
  },
  "geo": {
@@ -126,22 +126,22 @@
  },
  "metrics": {
   "api_datasets": {
-   "as_of": "2026-12-13",
+   "as_of": "2026-12-14",
    "source": "live API via node fetch (live node fetch)",
    "value": 95
   },
   "api_services": {
-   "as_of": "2026-12-13",
+   "as_of": "2026-12-14",
    "source": "live API via node fetch (live node fetch)",
    "value": 38
   },
   "datasets": {
-   "as_of": "2026-12-13T22:41:04Z",
+   "as_of": "2026-12-14T00:14:21Z",
    "source": "the-flat-rate-movers-pages/public/datasets-*.json",
    "value": 96
   },
   "distributions": {
-   "as_of": "2026-12-13T22:41:04Z",
+   "as_of": "2026-12-14T00:14:21Z",
    "source": "the-flat-rate-movers-pages/public/ai-master-index.json",
    "value": 2056
   },
@@ -151,7 +151,7 @@
    "value": 335
   },
   "geo_features_covered": {
-   "as_of": "2026-12-13T22:41:04Z",
+   "as_of": "2026-12-14T00:14:21Z",
    "note": "of 335 geo features: (place areas 316 \u2212 1 rubric seat) + 12 counties + 3 landmark seats, uniform per service; the 4 held-out features are region/corridor landmarks carried as scope areas (reconciliation 2026-11-28)",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json + the-flat-rate-machine/out/money-slice-advantage-2026-11-28/COVERAGE-RECONCILIATION.md",
    "value": 330
@@ -173,15 +173,15 @@
    "value": 469
   },
   "intent_questions": {
-   "as_of": "2026-12-13T22:41:04Z",
+   "as_of": "2026-12-14T00:14:21Z",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (\u03a3 agg.count)",
    "value": 614655
   },
   "mcp_calls_30d": {
-   "as_of": "2026-12-13",
-   "note": "counting live; callers {'other': 209, 'browser': 26, 'cohere': 1, 'node': 7, 'python': 5, 'anthropic': 1}; 14 days in window",
+   "as_of": "2026-12-14",
+   "note": "counting live; callers {'other': 216, 'browser': 26, 'cohere': 1, 'node': 7, 'python': 5, 'anthropic': 1}; 15 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 238
+   "value": 245
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -190,17 +190,17 @@
    "value": 55
   },
   "pages": {
-   "as_of": "2026-12-13T22:41:04Z",
+   "as_of": "2026-12-14T00:14:21Z",
    "source": "the-flat-rate-machine/data/pages.json",
    "value": 470
   },
   "services": {
-   "as_of": "2026-12-13T22:41:04Z",
+   "as_of": "2026-12-14T00:14:21Z",
    "source": "the-flat-rate-machine/data/services.json",
    "value": 38
   },
   "states_worked": {
-   "as_of": "2026-12-13T22:41:04Z",
+   "as_of": "2026-12-14T00:14:21Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -542,7 +542,7 @@
     "value": 335
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-13T22:41:04Z",
+    "as_of": "2026-12-14T00:14:21Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
@@ -568,27 +568,27 @@
   },
   "intent_rubric": {
    "evidence_era": {
-    "as_of": "2026-12-13T20:44:55Z",
+    "as_of": "2026-12-13T23:04:57Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": "transition"
    },
    "evidence_queries_attached": {
-    "as_of": "2026-12-13T20:44:55Z",
+    "as_of": "2026-12-13T23:04:57Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 112
    },
    "evidence_queries_imported": {
-    "as_of": "2026-12-13T20:44:55Z",
+    "as_of": "2026-12-13T23:04:57Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 1322
    },
    "evidence_rows_enriched": {
-    "as_of": "2026-12-13T20:44:55Z",
+    "as_of": "2026-12-13T23:04:57Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 716
    },
    "evidence_window": {
-    "as_of": "2026-12-13T20:44:55Z",
+    "as_of": "2026-12-13T23:04:57Z",
     "note": "[windowStart, windowEnd] of the GSC evidence span",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": [
@@ -597,7 +597,7 @@
     ]
    },
    "generator_version": {
-    "as_of": "2026-12-13T21:45:09Z",
+    "as_of": "2026-12-13T23:53:26Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "3.2.0"
    },
@@ -628,43 +628,43 @@
     }
    ],
    "page_derived_rows": {
-    "as_of": "2026-12-13T20:44:55Z",
+    "as_of": "2026-12-13T23:04:57Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 654
    },
    "rollup_rows": {
-    "as_of": "2026-12-13T20:44:55Z",
+    "as_of": "2026-12-13T23:04:57Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 2285
    },
    "rows": {
-    "as_of": "2026-12-13T21:45:09Z",
+    "as_of": "2026-12-13T23:53:26Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": 614655
    },
    "rows_digest": {
-    "as_of": "2026-12-13T21:45:09Z",
+    "as_of": "2026-12-13T23:53:26Z",
     "note": "first 12 characters of the manifest rows_digest",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
-    "value": "e367778b88d0"
+    "value": "658cac5d2c42"
    },
    "rubric_date": {
-    "as_of": "2026-12-13T21:45:09Z",
+    "as_of": "2026-12-13T23:53:26Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "2026-12-12"
    },
    "target_pages_covered": {
-    "as_of": "2026-12-13T20:44:55Z",
+    "as_of": "2026-12-13T23:04:57Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 469
    },
    "target_pages_total": {
-    "as_of": "2026-12-13T20:44:55Z",
+    "as_of": "2026-12-13T23:04:57Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 470
    },
    "target_pages_uncovered": {
-    "as_of": "2026-12-13T20:44:55Z",
+    "as_of": "2026-12-13T23:04:57Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/generation-summary.json",
     "value": 1
    }
