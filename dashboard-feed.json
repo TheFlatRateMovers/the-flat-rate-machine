@@ -1,18 +1,18 @@
 {
  "api": {
-  "datasets": 95,
+  "datasets": 96,
   "fetched_date": "2026-12-15",
   "mcp_callers": {
    "anthropic": 1,
    "browser": 26,
    "cohere": 1,
    "node": 8,
-   "other": 226,
+   "other": 239,
    "python": 5
   },
   "mcp_counting": "live",
   "mcp_days": 16,
-  "mcp_total_calls": 256,
+  "mcp_total_calls": 269,
   "mode": "live node fetch",
   "services": 38
  },
@@ -30,8 +30,8 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-15T20:21:33.280678+00:00",
-   "note": "mode incremental; arm batch frmi-registry-2026-12-11 (running)",
+   "as_of": "2026-12-15T21:42:52.027565+00:00",
+   "note": "mode incremental; arm batch frmi-registry-2026-12-11 (gave-up)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
   },
@@ -55,7 +55,7 @@
   "generated_at": "2026-12-15T15:02:11Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "2aa7dab46c6ed25d650cd84680bd800b72e20b53b512fe315abd97bc5422dd63",
+  "snapshot_id": "2ac3673934e21ee5d31d1f94f77c2ac923917d810c2ff405e19f2a47206e5af2",
   "version": 1
  },
  "geo": {
@@ -128,7 +128,7 @@
   "api_datasets": {
    "as_of": "2026-12-15",
    "source": "live API via node fetch (live node fetch)",
-   "value": 95
+   "value": 96
   },
   "api_services": {
    "as_of": "2026-12-15",
@@ -179,9 +179,9 @@
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-15",
-   "note": "counting live; callers {'other': 226, 'node': 8, 'browser': 26, 'cohere': 1, 'python': 5, 'anthropic': 1}; 16 days in window",
+   "note": "counting live; callers {'other': 239, 'node': 8, 'browser': 26, 'cohere': 1, 'python': 5, 'anthropic': 1}; 16 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 256
+   "value": 269
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
