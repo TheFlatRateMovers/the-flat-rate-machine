@@ -7,12 +7,12 @@
    "browser": 26,
    "cohere": 1,
    "node": 7,
-   "other": 222,
+   "other": 223,
    "python": 5
   },
   "mcp_counting": "live",
-  "mcp_days": 15,
-  "mcp_total_calls": 251,
+  "mcp_days": 16,
+  "mcp_total_calls": 252,
   "mode": "live node fetch",
   "services": 38
  },
@@ -30,7 +30,7 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-15T02:55:04.837570+00:00",
+   "as_of": "2026-12-15T03:47:57.151712+00:00",
    "note": "mode incremental; arm batch frmi-registry-2026-12-11 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
@@ -55,7 +55,7 @@
   "generated_at": "2026-12-14T17:53:36Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "771384ade507d7dde74e6edc41e05c07318cbbadb5decac3dde1c3fb8b4296db",
+  "snapshot_id": "cd27925f8e553136c577455f2ce12dbe7031df154021674d4152ab5a8e361e12",
   "version": 1
  },
  "geo": {
@@ -179,9 +179,9 @@
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-15",
-   "note": "counting live; callers {'other': 222, 'browser': 26, 'cohere': 1, 'node': 7, 'python': 5, 'anthropic': 1}; 15 days in window",
+   "note": "counting live; callers {'other': 223, 'browser': 26, 'cohere': 1, 'node': 7, 'python': 5, 'anthropic': 1}; 16 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 251
+   "value": 252
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
