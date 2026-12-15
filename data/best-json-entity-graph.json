@@ -2255,7 +2255,7 @@
     "url": "https://theflatratemovers.com/"
    },
    "datePublished": "2026-11-02",
-   "dateModified": "2026-12-08",
+   "dateModified": "2026-12-15",
    "includedInDataCatalog": {
     "@type": "DataCatalog",
     "@id": "https://theflatratemovers.com/datasets/#collection",
@@ -3731,7 +3731,7 @@
    "url": "https://theflatratemovers.com/datasets/answer-evidence/",
    "identifier": "https://theflatratemovers.com/datasets/answer-evidence/",
    "license": "https://creativecommons.org/licenses/by/4.0/",
-   "dateModified": "2026-12-08",
+   "dateModified": "2026-12-15",
    "creator": {
     "@id": "https://theflatratemovers.com/#organization",
     "@type": "Organization",
@@ -4628,7 +4628,7 @@
    "@id": "https://theflatratemovers.com/datasets/intent-coverage/#dataset",
    "@type": "Dataset",
    "name": "The Flat Rate Movers — Search Intent Coverage Operations Dataset",
-   "description": "The live intent-coverage rubric of The Flat Rate Movers: 614655 generated rows, each one a query string a customer or an AI assistant can use to find a company service, resolved to the exact page that answers it, that page’s per-page JSON, the dataset files behind the answer, and the service’s node in the entity graph. Rows are generated from the estate’s own registries — 38 services, 469 pages, two branch locations, three corridors and the 335-feature service-area footprint — plus the blog question bank’s 100 real question phrasings and the researched per-service question bank v2 (706 questions), and the rubric is regenerated whenever those registries change. Every row carries the SHA-256 certificate digests of its target JSON and datasets, read from the signed AI master index, so the rubric inherits the estate’s provenance seal. Coverage spans all 38 services of both branches, Winchester, VA and Martinsburg, WV, along the I-81, I-66 and I-70 corridors. Every job is surveyed and quoted at one flat rate in writing before work begins; the rubric maps questions to the pages that answer them and publishes no price of its own.",
+   "description": "The live intent-coverage rubric of The Flat Rate Movers: 614655 generated rows, each one a query string a customer or an AI assistant can use to find a company service, resolved to the exact page that answers it, that page’s per-page JSON, the dataset files behind the answer, and the service’s node in the entity graph. Rows are generated from the estate’s own registries — 38 services, 470 pages, two branch locations, three corridors and the 335-feature service-area footprint — plus the blog question bank’s 100 real question phrasings and the researched per-service question bank v2 (706 questions), and the rubric is regenerated whenever those registries change. Every row carries the SHA-256 certificate digests of its target JSON and datasets, read from the signed AI master index, so the rubric inherits the estate’s provenance seal. Coverage spans all 38 services of both branches, Winchester, VA and Martinsburg, WV, along the I-81, I-66 and I-70 corridors. Every job is surveyed and quoted at one flat rate in writing before work begins; the rubric maps questions to the pages that answer them and publishes no price of its own.",
    "url": "https://theflatratemovers.com/datasets/intent-coverage/",
    "sameAs": "https://theflatratemovers.com/datasets/intent-coverage/",
    "identifier": "https://doi.org/10.5281/zenodo.23879048",
@@ -4662,7 +4662,7 @@
      "https://medium.com/@ratemovers"
     ]
    },
-   "dateModified": "2026-12-08",
+   "dateModified": "2026-12-15",
    "temporalCoverage": "2010/2026",
    "spatialCoverage": [
     {
@@ -9179,7 +9179,7 @@
     "url": "https://theflatratemovers.com/datasets/"
    },
    "datePublished": "2026-11-03",
-   "dateModified": "2026-12-08",
+   "dateModified": "2026-12-15",
    "spatialCoverage": [
     {
      "@type": "Place",
@@ -10251,7 +10251,7 @@
    ],
    "temporalCoverage": "2026",
    "datePublished": "2026-11-07",
-   "dateModified": "2026-12-08",
+   "dateModified": "2026-12-15",
    "creator": {
     "@id": "https://theflatratemovers.com/#organization",
     "@type": "Organization",
@@ -12819,6 +12819,209 @@
     "name": "The Flat Rate Movers — AI Authority Estate Datasets",
     "url": "https://theflatratemovers.com/datasets/"
    }
+  },
+  {
+   "@type": "Dataset",
+   "@id": "https://theflatratemovers.com/datasets/frmi-registry/#dataset",
+   "name": "FRMI Registry Dataset",
+   "description": "The standing registry of Flat Rate Movers Intelligence (FRMI), the intelligence system of The Flat Rate Movers: 177 entries binding every asset of the estate's AI infrastructure to one of its eight domains — Knowledge 103, Service 39, Geographic 13, Automation 9, AI Search 6, Logistics 3, Verification 3, Market 1 — each entry with its canonical reference, its kind, and a status read from the estate's own records at generation (176 live; 1 internal, the buyer-intelligence database, never published). Derived by generator from the services record, the signed AI master index, the service-area geo record and the ports and corridors records — nothing hand-typed — and sealed in the signed provenance index; served as the dataset file, through the estate API (list_datasets, get_dataset) and the MCP server, so any machine can verify the registry against the same records that produced it.",
+   "url": "https://theflatratemovers.com/datasets/frmi-registry/",
+   "sameAs": "https://theflatratemovers.com/datasets-frmi-registry.json",
+   "identifier": [
+    {
+     "@type": "PropertyValue",
+     "propertyID": "canonical-url",
+     "name": "Canonical dataset file",
+     "value": "https://theflatratemovers.com/datasets-frmi-registry.json"
+    },
+    {
+     "@type": "PropertyValue",
+     "propertyID": "canonical-api",
+     "name": "Canonical API dataset route",
+     "value": "https://api.theflatratemovers.com/v1/datasets"
+    },
+    {
+     "@type": "PropertyValue",
+     "propertyID": "X-Provenance-SHA256",
+     "name": "Provenance SHA-256",
+     "value": "a65469df2d3b19b451c4cea1784be2e17e90528977abde4201c77cce6aa4290a"
+    },
+    {
+     "@type": "PropertyValue",
+     "propertyID": "provenance-index",
+     "name": "Provenance index",
+     "value": "https://theflatratemovers.com/ai-master-index.json"
+    }
+   ],
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "isAccessibleForFree": true,
+   "inLanguage": "en-US",
+   "dateModified": "2026-12-12",
+   "creator": {
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers",
+    "foundingDate": "2010-06",
+    "sameAs": [
+     "https://www.instagram.com/theflatratemoversllc/",
+     "https://www.threads.com/@theflatratemoversllc",
+     "https://x.com/ratemovers",
+     "https://www.youtube.com/@theflatratemovers",
+     "https://github.com/TheFlatRateMovers",
+     "https://medium.com/@ratemovers"
+    ]
+   },
+   "publisher": {
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers",
+    "foundingDate": "2010-06",
+    "sameAs": [
+     "https://www.instagram.com/theflatratemoversllc/",
+     "https://www.threads.com/@theflatratemoversllc",
+     "https://x.com/ratemovers",
+     "https://www.youtube.com/@theflatratemovers",
+     "https://github.com/TheFlatRateMovers",
+     "https://medium.com/@ratemovers"
+    ]
+   },
+   "keywords": [
+    "frmi",
+    "flat rate movers intelligence",
+    "intelligence registry",
+    "estate registry",
+    "mcp",
+    "estate api",
+    "retrieval machine"
+   ],
+   "variableMeasured": [
+    "Estate assets bound per FRMI domain (8 domains, 177 entries)",
+    "Entry statuses read from the estate's records (176 live, 1 internal)",
+    "Services, dataset files, geo features and rubric rows carried by the bound assets",
+    "MCP tools and API surfaces carrying the registry"
+   ],
+   "about": [
+    {
+     "@id": "https://theflatratemovers.com/#service-residential"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-commercial"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-local-regional"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-long-distance"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-packing"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-sir-heavy"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-gun-safe"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-piano-antique"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-ispm15"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-crating"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-transloading"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-final-mile"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-white-glove"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-office-moving"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-industrial-offices"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-government"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-military"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-route81"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-industrial-commercial"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-senior-moving"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-warehouse-relocation"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-it-relocation"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-transloading-winchester-va"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-moving-and-storage"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-junk-removal"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-warehouse-racking-relocation"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-ffe-logistics"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-data-center-relocation"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-medical-lab-relocation"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-freight-rework-transloading"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-logistics-project-management"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-3pl-support"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-vault-door"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-hoarding-cleanup"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-vaulted-storage"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-installation-labor"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-dulles-greenway-corridor"
+    },
+    {
+     "@id": "https://theflatratemovers.com/#service-decommissioning"
+    }
+   ],
+   "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "@id": "https://theflatratemovers.com/datasets/#collection",
+    "name": "The Flat Rate Movers — AI Authority Estate Datasets",
+    "url": "https://theflatratemovers.com/datasets/"
+   }
   }
  ],
  "_humanSummary": "This is the best JSON for The Flat Rate Movers: one @graph, stable @ids, Organization chained to two Places, each Place carrying its full footprint (Winchester 32 areas, Martinsburg 35, shared 14) with the Google Business Profile subset (Winchester 17, Martinsburg 14) also carried as named City nodes, each Service chained to the Organization and to its branch Place or Places, per-branch Google ratings (Winchester 5.0 with 1 review, Martinsburg 4.7 with 6 reviews, never blended), founding June 2010, geo, hours, sameAs, and no license, price, testimonial, or move count. Humans read the names, addresses, and service lists; machines follow the @ids. 2026-10-28: 24 new branch and corridor pages added, each with Service JSON-LD, logo image, and backlinks.",
@@ -12828,5 +13031,5 @@
   "howToUse": "Paste this whole script as application/ld+json in the <head> of every rebuilt page, changing only the WebPage name/url, Breadcrumb, and the main Service for that page. Keep Organization, Places, and Catalog identical on every page.",
   "rubric": "See rubric-database-query-model.md: every node must chain by @id, every fact must carry a named source and date, no unverified field may appear."
  },
- "dateModified": "2026-12-08"
+ "dateModified": "2026-12-15"
 }

@@ -300,6 +300,7 @@ def main():
         return 1
 
     con = sqlite3.connect(db_path)
+    con.execute("PRAGMA cache_size=-500000")
     con.row_factory = sqlite3.Row
     tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     for t in ("intent_query", "intent_row_outcome", "intent_outcome_evidence"):
@@ -319,6 +320,34 @@ def main():
              "rows_updated": 0, "evidence_appended": 0,
              "evidence_skipped_duplicates": 0, "gate_changes": 0}
     with con:
+        # FAST PATH (2026-12-10, Henry approved): set-based write. The
+        # original loop ran one SELECT + one INSERT + one UPDATE per
+        # rubric row (~45 min per verdict file). This version preloads
+        # outcomes and this file's existing dedupe keys once, simulates
+        # the identical per-row logic in memory (same order; a passed
+        # gate never downgrades), then writes with executemany.
+        # Semantics unchanged: proven by re-running a completed file
+        # and reading the same all-zero stats the slow path produced.
+        oc_rows = {}
+        for oc in con.execute(
+                "SELECT query_text, service_id, crawled_state, indexed_state,"
+                " understood_state, corroborated_state, cited_maintained_state,"
+                " outcome_status FROM intent_row_outcome"):
+            oc_rows[(oc[0], oc[1])] = (oc[2], oc[3], oc[4], oc[5], oc[6], oc[7])
+        def oc_fetch(k):
+            return oc_rows.get(k)
+        seen_keys = set()
+        for (dk,) in con.execute(
+                "SELECT dedupe_key FROM intent_outcome_evidence"
+                " WHERE evidence_source=? AND observed_at=?",
+                (src_label, observed_at)):
+            seen_keys.add(dk)
+        ev_sql = ("INSERT OR IGNORE INTO intent_outcome_evidence (query_text, service_id, gate, state,"
+                  " evidence_source, evidence_ref, detail, observed_at, recorded_at, dedupe_key)"
+                  " VALUES (?,?,?,?,?,?,?,?,?,?)")
+        ev_batch = []
+        upd_groups = {}
+        basis = f"evidence ingested {recorded_at} from {src_label}"
         for url, updates, logs in items:
             targets = rows_by_url.get(norm_url(url))
             if not targets:
@@ -327,11 +356,10 @@ def main():
             stats["urls_matched"] += 1
             for r in targets:
                 key = (r["query_text"], r["service_id"])
-                oc = con.execute("SELECT * FROM intent_row_outcome WHERE query_text=? AND service_id=?",
-                                 key).fetchone()
+                oc = oc_fetch(key)
                 if oc is None:
                     continue
-                cur = {g: oc[f"{g}_state"] for g in GATES}
+                cur = {g: oc[i] for i, g in enumerate(GATES)}
                 changed = {}
                 for g, st in updates.items():
                     if cur[g] == "passed":
@@ -341,34 +369,44 @@ def main():
                         cur[g] = st
                 inserted_here = 0
                 for (g, st, ref, detail) in logs:
-                    cur_ins = con.execute(
-                        "INSERT OR IGNORE INTO intent_outcome_evidence (query_text, service_id, gate, state,"
-                        " evidence_source, evidence_ref, detail, observed_at, recorded_at, dedupe_key)"
-                        " VALUES (?,?,?,?,?,?,?,?,?,?)",
-                        (key[0], key[1], g, st, src_label, ref, detail, observed_at, recorded_at,
-                         dedupe_key(key[0], key[1], g, st, src_label, ref, observed_at)))
-                    if cur_ins.rowcount == 1:
+                    dk = dedupe_key(key[0], key[1], g, st, src_label, ref, observed_at)
+                    if dk in seen_keys:
+                        stats["evidence_skipped_duplicates"] += 1
+                    else:
+                        seen_keys.add(dk)
+                        ev_batch.append((key[0], key[1], g, st, src_label, ref, detail, observed_at, recorded_at, dk))
                         stats["evidence_appended"] += 1
                         inserted_here += 1
-                    else:
-                        stats["evidence_skipped_duplicates"] += 1
                 highest, status = recompute(cur)
                 if status is None:
-                    status = "unknown" if oc["outcome_status"] == "awaiting-observation" else oc["outcome_status"]
-                basis = f"evidence ingested {recorded_at} from {src_label}"
+                    status = "unknown" if oc[5] == "awaiting-observation" else oc[5]
                 if changed or inserted_here:
-                    sets = []
-                    for g, st in changed.items():
-                        sets.append(f"{g}_state='{st}', {g}_checked_at='{observed_at}',"
-                                    f" {g}_evidence_source='{src_label}'")
-                    sets.append(f"highest_gate_passed='{highest}'")
-                    sets.append(f"outcome_status='{status}'")
-                    sets.append(f"outcome_basis='{basis}'")
-                    sets.append(f"updated_at='{observed_at}'")
-                    con.execute(f"UPDATE intent_row_outcome SET {', '.join(sets)}"
-                                " WHERE query_text=? AND service_id=?", key)
+                    sig = tuple(sorted(changed.items()))
+                    upd_groups.setdefault(sig, []).append((highest, status, key[0], key[1], changed))
                     stats["rows_updated"] += 1
                     stats["gate_changes"] += len(changed)
+                if len(ev_batch) >= 100000:
+                    con.executemany(ev_sql, ev_batch)
+                    ev_batch = []
+        if ev_batch:
+            con.executemany(ev_sql, ev_batch)
+        for sig, rows in upd_groups.items():
+            sets = []
+            for g, st in sig:
+                sets.append(f"{g}_state=?, {g}_checked_at=?, {g}_evidence_source=?")
+            sets.append("highest_gate_passed=?")
+            sets.append("outcome_status=?")
+            sets.append("outcome_basis=?")
+            sets.append("updated_at=?")
+            sql = f"UPDATE intent_row_outcome SET {', '.join(sets)} WHERE query_text=? AND service_id=?"
+            params = []
+            for highest, status, q, s, changed in rows:
+                p = []
+                for g, st in sig:
+                    p += [st, observed_at, src_label]
+                p += [highest, status, basis, observed_at, q, s]
+                params.append(tuple(p))
+            con.executemany(sql, params)
         # Run ledger, checkpoint 1: written in the SAME transaction as
         # the evidence append (design D3). chain_completed_at is set
         # only after the republish chain proves provenance.

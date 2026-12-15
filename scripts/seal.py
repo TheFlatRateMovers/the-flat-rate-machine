@@ -2027,6 +2027,305 @@ def _graph_syncs_and_copies():
           "mirrored from data/")
 
 
+# ---- intent builder certificate (cert-read fix, 2026-12-13) --
+# The certificate records a settle that was proven the expensive way
+# (builder exit 0 + its own --check pass, or an externally proven
+# builder run adopted by sha equality) so _intent_gate can later
+# prove settledness by fingerprint equality instead of regenerating.
+# It is an accelerator, never a dependency: every failure path here
+# is non-fatal, and every verification mismatch in the gate falls
+# through to the existing --check invocation unchanged.
+
+CERT_PATH = os.path.join(WORK, "intent-certificate.json")
+
+
+def _db_stat_identity():
+    try:
+        st = os.stat(DB_PATH)
+    except OSError:
+        return None
+    return {"size": st.st_size, "mtime_ns": st.st_mtime_ns,
+            "ctime_ns": st.st_ctime_ns, "inode": st.st_ino}
+
+
+def _load_intent_cert():
+    """Return the certificate dict, or None on any problem.
+    Fail-closed: callers treat None as 'no certificate'."""
+    try:
+        with open(CERT_PATH, encoding="utf-8") as f:
+            cert = json.load(f)
+    except Exception:
+        return None
+    if not isinstance(cert, dict):
+        return None
+    if cert.get("kind") != "intent-certificate":
+        return None
+    if cert.get("version") != 1:
+        return None
+    return cert
+
+
+_ADOPT_DB_SHA_CACHE = {}
+
+
+def _adopt_db_ok(cert):
+    """DB identity for an adoption certificate. Stat identity
+    equal to the writer's recorded stat -> the DB is the exact
+    bytes the writer hashed (size+mtime_ns+ctime_ns+inode;
+    stricter than the fsha cache). Stat moved -> rehash once
+    (cached in-process by stat) and compare to cert.db_sha256.
+    CERT_ADOPT_STRICT=1 forces the rehash. Any doubt: False."""
+    try:
+        want = cert.get("db_sha256")
+        if not (isinstance(want, str)
+                and re.fullmatch(r"[0-9a-f]{64}", want)):
+            return False
+        stat_now = _db_stat_identity()
+        if stat_now is None:
+            return False
+        if stat_now == cert.get("db_stat") \
+                and os.environ.get("CERT_ADOPT_STRICT") != "1":
+            return True
+        key = (stat_now["size"], stat_now["mtime_ns"],
+               stat_now["ctime_ns"], stat_now["inode"])
+        if key not in _ADOPT_DB_SHA_CACHE:
+            _ADOPT_DB_SHA_CACHE[key] = sha(DB_PATH)
+        return _ADOPT_DB_SHA_CACHE[key] == want
+    except Exception:
+        return False
+
+
+def _adopt_cert_ok(ix, cert, outs_now):
+    """Full adoption verification. True only when every binding
+    holds; any mismatch or error is False and the gate falls
+    through unchanged."""
+    try:
+        if cert is None or cert.get("mode") != "adopt":
+            return False
+        if cert.get("plan") != PLAN_VERSION:
+            return False
+        if cert.get("sealpy_sha256") != \
+                ix.fsha(os.path.abspath(__file__)):
+            return False
+        if cert.get("builder_exit") != 0:
+            return False
+        rd = cert.get("rows_digest")
+        if not (isinstance(rd, str)
+                and re.fullmatch(r"[0-9a-f]{64}", rd)):
+            return False
+        if cert.get("outs") != outs_now:
+            return False
+        man_p = os.path.join(REG["rubric_work_dir"],
+                             "intent-manifest.json")
+        with open(man_p, encoding="utf-8") as f:
+            man = json.load(f)
+        if not isinstance(man, dict):
+            return False
+        if man.get("rows_digest") != rd:
+            return False
+        rc = cert.get("row_count")
+        if not isinstance(rc, int) or rc <= 0 \
+                or man.get("row_count") != rc:
+            return False
+        if man.get("builder_sha256") != \
+                cert.get("builder_sha256"):
+            return False
+        return _adopt_db_ok(cert)
+    except Exception:
+        return False
+
+
+def _write_intent_cert(ix, in_specs, out_specs, env_extra,
+                       written_by):
+    """Record the just-proven settle. Called only after settledness
+    was proven by builder exit 0 + --check (settle path) or by the
+    gate's own --check pass. Atomic replace; non-fatal on error."""
+    try:
+        fin = ix.fp_of(in_specs) + "|" + ix.env_fp(env_extra)
+        outs = ix.outs_of(out_specs)
+        man = {}
+        man_p = os.path.join(REG["rubric_work_dir"],
+                             "intent-manifest.json")
+        try:
+            with open(man_p, encoding="utf-8") as f:
+                man = json.load(f)
+            if not isinstance(man, dict):
+                man = {}
+        except Exception:
+            man = {}
+        rows_digest = getattr(ix, "last_rows_digest", None) \
+            or man.get("rows_digest")
+        if not rows_digest:
+            print("    [incr] intent certificate skipped: "
+                  "no rows digest recorded")
+            return
+        dbintent = None
+        if env_extra.startswith("dbintent="):
+            dbintent = env_extra[len("dbintent="):]
+        cert = {
+            "kind": "intent-certificate",
+            "version": 1,
+            "plan": PLAN_VERSION,
+            "sealpy_sha256": ix.fsha(os.path.abspath(__file__)),
+            "rubric_date": RUBRIC_DATE,
+            "fin": fin,
+            "dbintent": dbintent,
+            "outs": outs,
+            "rows_digest": rows_digest,
+            "row_count": man.get("row_count"),
+            "builder_sha256": man.get("builder_sha256") or ix.fsha(
+                os.path.join(ROOT, "scripts",
+                             "build-intent-rubric.js")),
+            "builder_exit": 0,
+            "db_sha256": sha(DB_PATH),
+            "db_stat": _db_stat_identity(),
+            "written_at": _now_iso(),
+            "written_by": written_by,
+        }
+        tmp = CERT_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(cert, f, indent=1, sort_keys=True)
+            f.write("\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, CERT_PATH)
+        try:
+            dfd = os.open(WORK, os.O_DIRECTORY)
+            try:
+                os.fsync(dfd)
+            finally:
+                os.close(dfd)
+        except OSError:
+            pass
+        print(f"    [incr] intent certificate written "
+              f"({written_by}, rows_digest "
+              f"{str(rows_digest)[:12]}...)")
+    except Exception as e:
+        print(f"    [incr] WARNING: intent certificate write "
+              f"failed (non-fatal): {e}")
+
+
+# ---- db fingerprint stat-cache (dbfp-cache fix, 2026-12-13) --
+# Without a certificate, every seal run pays db_fp_intent():
+# hex-dump fingerprint of three tables (614,655 outcome rows)
+# plus COUNT(*) over intent_outcome_evidence (23.7M rows),
+# ~20 min on this box, repeated after every VM cut. The scan
+# result is a pure function of rubric.db's bytes, so it is
+# cached keyed by the same stat identity the adoption
+# certificate already trusts (size+mtime_ns+ctime_ns+inode).
+# Accelerator, never a dependency: any mismatch, missing or
+# corrupt cache falls through to the full scan unchanged, and
+# the value returned is byte-identical in both paths.
+# DBFP_CACHE_STRICT=1 forces the scan (cache still refreshes).
+
+DBFP_CACHE_PATH = os.path.join(WORK, "db-fingerprint-cache.json")
+
+_DBFP_VALUE_RE = re.compile(r"[0-9a-f]{64}\|evidence_count=[0-9]+")
+
+
+def _dbfp_cache_read(ix):
+    """Cached db_fp_intent() value, or None on any doubt.
+    Hit requires: well-formed record, DB stat identity equal
+    to the recorded stat, and seal.py sha equal to the
+    recorded sha (the fingerprint definition lives in
+    seal.py; a machinery change must rescan once)."""
+    try:
+        if os.environ.get("DBFP_CACHE_STRICT") == "1":
+            return None
+        with open(DBFP_CACHE_PATH, encoding="utf-8") as f:
+            rec = json.load(f)
+        if not isinstance(rec, dict):
+            return None
+        if rec.get("kind") != "db-fingerprint-cache":
+            return None
+        if rec.get("version") != 1:
+            return None
+        stat_now = _db_stat_identity()
+        if stat_now is None or rec.get("db_stat") != stat_now:
+            return None
+        if rec.get("sealpy_sha256") != \
+                ix.fsha(os.path.abspath(__file__)):
+            return None
+        val = rec.get("fingerprint")
+        if not (isinstance(val, str)
+                and _DBFP_VALUE_RE.fullmatch(val)):
+            return None
+        return val
+    except Exception:
+        return None
+
+
+def _dbfp_cache_write(ix, stat_before, val):
+    """Persist a just-scanned fingerprint. Stored only when
+    the DB stat identity is unchanged across the scan, so the
+    record can never bind a fingerprint to bytes it was not
+    computed from. Atomic replace; non-fatal on error."""
+    try:
+        if stat_before is None:
+            return
+        if _db_stat_identity() != stat_before:
+            print("    [incr] db fingerprint cache skipped: "
+                  "rubric.db moved during scan")
+            return
+        if not (isinstance(val, str)
+                and _DBFP_VALUE_RE.fullmatch(val)):
+            return
+        rec = {
+            "kind": "db-fingerprint-cache",
+            "version": 1,
+            "db_stat": stat_before,
+            "sealpy_sha256": ix.fsha(os.path.abspath(__file__)),
+            "fingerprint": val,
+            "written_at": _now_iso(),
+        }
+        tmp = DBFP_CACHE_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(rec, f, indent=1, sort_keys=True)
+            f.write("\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, DBFP_CACHE_PATH)
+        try:
+            dfd = os.open(WORK, os.O_DIRECTORY)
+            try:
+                os.fsync(dfd)
+            finally:
+                os.close(dfd)
+        except OSError:
+            pass
+        print("    [incr] db fingerprint cached "
+              f"({val[:12]}..., stat-keyed)")
+    except Exception as e:
+        print(f"    [incr] WARNING: db fingerprint cache "
+              f"write failed (non-fatal): {e}")
+
+
+def _db_fp_intent_fast(ix):
+    """db_fp_intent() with certificate fast paths, no DB scan
+    when rubric.db is byte-identical to the certified DB
+    (stat identity). Adoption certs carry no dbintent (it is
+    seal machinery output, uncomputable externally); they key
+    on db_stat + db_sha and yield the synthetic env component
+    'adopted:<db_sha256>' — an opaque fingerprint dialect,
+    consistent across passes/seals while the DB is untouched.
+    Any doubt scans exactly as today."""
+    cert = _load_intent_cert()
+    if cert and cert.get("db_stat") \
+            and cert["db_stat"] == _db_stat_identity():
+        if cert.get("mode") == "adopt" \
+                and isinstance(cert.get("db_sha256"), str):
+            return "adopted:" + cert["db_sha256"]
+        if cert.get("dbintent"):
+            return cert["dbintent"]
+    cached = _dbfp_cache_read(ix)
+    if cached is not None:
+        return cached
+    stat_before = _db_stat_identity()
+    val = ix.db_fp_intent()
+    _dbfp_cache_write(ix, stat_before, val)
+    return val
+
+
 def _intent_gate(ix, in_specs, out_specs, env_extra,
                  label="check-gate"):
     """Lever (a) — the check-gate (incr-4, 2026-11-19, built
@@ -2052,8 +2351,82 @@ def _intent_gate(ix, in_specs, out_specs, env_extra,
     fin = ix.fp_of(in_specs) + "|" + ix.env_fp(env_extra)
     if rec.get("fin") == fin:
         return False  # the plain fingerprint skip governs
-    if (rec.get("outs") or {}) != ix.outs_of(out_specs):
+    outs_now = ix.outs_of(out_specs)
+    # Adoption path (cert-read fix): an externally proven builder
+    # run (exit 0) whose exact DB + output bytes were restored
+    # sha-verified settles intent without regenerating. Checked
+    # before the outs-moved rejection because adoption is
+    # precisely the case where recorded outs legitimately moved.
+    # Any mismatch falls through to existing behavior unchanged.
+    cert = _load_intent_cert()
+    if _adopt_cert_ok(ix, cert, outs_now):
+        print(f"    [incr] {label}: intent settled by adoption "
+              f"certificate (rows_digest "
+              f"{cert['rows_digest'][:12]}..., row_count "
+              f"{cert['row_count']}, db "
+              f"{cert['db_sha256'][:12]}..., "
+              f"{cert.get('adopted_from')})")
+        ix.last_rows_digest = cert["rows_digest"]
+        rec["fin"] = fin
+        rec["outs"] = outs_now
+        if "ospecs" not in rec:
+            rec["ospecs"] = [list(s) for s in out_specs]
+        if "ispecs" not in rec:
+            rec["ispecs"] = [list(s) for s in in_specs]
+            rec["env"] = env_extra
+        ix.skipped.append("intent")
+        if "intent" in ix.graph:
+            ix.graph["intent"]["outputs"] = [
+                _rel(p) for p in sorted(outs_now)]
+        return True
+    if (rec.get("outs") or {}) != outs_now:
         return False  # installed artifacts moved: regenerate
+    # Certificate path (cert-read fix): a prior settle proven the
+    # expensive way (builder exit 0 + its own --check) on inputs
+    # with this exact fingerprint, producing these exact outputs,
+    # settles intent without regenerating. Any mismatch or error
+    # falls through to the --check below, unchanged.
+    if cert is not None \
+            and cert.get("plan") == PLAN_VERSION \
+            and cert.get("sealpy_sha256") == \
+                ix.fsha(os.path.abspath(__file__)) \
+            and cert.get("fin") == fin \
+            and cert.get("outs") == outs_now \
+            and cert.get("builder_exit") == 0 \
+            and isinstance(cert.get("rows_digest"), str) \
+            and re.fullmatch(r"[0-9a-f]{64}",
+                             cert["rows_digest"]):
+        man_ok = True
+        man_p = os.path.join(REG["rubric_work_dir"],
+                             "intent-manifest.json")
+        try:
+            with open(man_p, encoding="utf-8") as f:
+                man = json.load(f)
+            if isinstance(man, dict) and man.get("rows_digest") \
+                    and man["rows_digest"] != cert["rows_digest"]:
+                man_ok = False
+        except Exception:
+            pass  # no manifest: certificate stands on fin+outs
+        if man_ok:
+            print(f"    [incr] {label}: intent settled by "
+                  f"certificate (rows_digest "
+                  f"{cert['rows_digest'][:12]}..., written "
+                  f"{cert.get('written_at')})")
+            ix.last_rows_digest = cert["rows_digest"]
+            rec["fin"] = fin
+            if "ospecs" not in rec:
+                rec["ospecs"] = [list(s) for s in out_specs]
+            if "ispecs" not in rec:
+                rec["ispecs"] = [list(s) for s in in_specs]
+                rec["env"] = env_extra
+            ix.skipped.append("intent")
+            if "intent" in ix.graph:
+                ix.graph["intent"]["outputs"] = [
+                    _rel(p) for p in sorted(outs_now)]
+            return True
+        print(f"    [incr] {label}: intent certificate "
+              f"rows_digest disagrees with manifest "
+              f"— falling through to --check")
     chk_env = {**os.environ, "RUBRIC_DATE": RUBRIC_DATE, "NODE_OPTIONS": "--max-old-space-size=4096"}  # intent builder only: at 6144 the kernel OOM-kills it on this box (measured 2026-12-02); 4096 lets GC work under the ~6 GB ceiling
     chk = subprocess.run(
         ["node", "scripts/build-intent-rubric.js", "--check"],
@@ -2078,6 +2451,8 @@ def _intent_gate(ix, in_specs, out_specs, env_extra,
     if "intent" in ix.graph:
         ix.graph["intent"]["outputs"] = [
             _rel(p) for p in sorted(ix.outs_of(out_specs))]
+    _write_intent_cert(ix, in_specs, out_specs, env_extra,
+                       written_by="seal-gate-check")
     return True
 
 
@@ -2240,7 +2615,7 @@ def _incr_cluster(ix, tag, catalog_mode, check_gate=False):
                         env_extra=stamps_env))
         def _intent():
             ix.last_rows_digest = settle_intent(f"incr {tag} pass {p}")
-        intent_env = "dbintent=" + ix.db_fp_intent()
+        intent_env = "dbintent=" + _db_fp_intent_fast(ix)
         if check_gate and _intent_gate(ix, intent_in, intent_outs,
                                        intent_env,
                                        label=f"{tag} check-gate"):
@@ -2248,6 +2623,12 @@ def _incr_cluster(ix, tag, catalog_mode, check_gate=False):
         else:
             intent_ran = ix.step("intent", intent_in, intent_outs,
                                  _intent, env_extra=intent_env)
+            if intent_ran:
+                # settle_intent proved builder exit 0 + --check;
+                # certify exactly that fin/outs pair.
+                _write_intent_cert(ix, intent_in, intent_outs,
+                                   intent_env,
+                                   written_by="seal-settle")
         gated += intent_ran
         _intent_substeps(ix)
         gated += ix.step("graph-syncs", graph_in, graph_outs,
