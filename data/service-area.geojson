@@ -3793,7 +3793,7 @@
     "name": "Ashburn, VA",
     "type": "city",
     "source": "Territory expansion 2026-11-05 (owner-directed widening beyond the 2026-10-27 GBP service areas); coordinates via map geocoding 2026-11-05; branch by real road routing (OSRM) from both branches 2026-11-05",
-    "verified": "2026-11-05",
+    "verified": "2026-12-16",
     "provider": "https://theflatratemovers.com/#organization",
     "citation": "https://theflatratemovers.com/service-area.geojson",
     "state": "VA",
@@ -3855,7 +3855,18 @@
      "decommissioning",
      "dulles-greenway"
     ],
-    "rubric_score": 2
+    "rubric_score": 2,
+    "postal_codes": [
+     "20147",
+     "20148",
+     "20149",
+     "20146",
+     "20166",
+     "20165",
+     "20164",
+     "20152"
+    ],
+    "note": "NoVA data-center chunk live 2026-12-16: Ashburn VA bound pages; Data Center Alley; Winchester dispatch."
    }
   },
   {
@@ -3873,7 +3884,7 @@
     "name": "Chantilly, VA",
     "type": "city",
     "source": "Territory expansion 2026-11-05 (owner-directed widening beyond the 2026-10-27 GBP service areas); coordinates via map geocoding 2026-11-05; branch by real road routing (OSRM) from both branches 2026-11-05",
-    "verified": "2026-11-05",
+    "verified": "2026-12-16",
     "provider": "https://theflatratemovers.com/#organization",
     "citation": "https://theflatratemovers.com/service-area.geojson",
     "state": "VA",
@@ -3934,7 +3945,18 @@
      "installation-labor",
      "decommissioning"
     ],
-    "rubric_score": 2
+    "rubric_score": 2,
+    "postal_codes": [
+     "20151",
+     "20152",
+     "20120",
+     "20121",
+     "20124",
+     "20171",
+     "20190",
+     "22033"
+    ],
+    "note": "NoVA data-center chunk live 2026-12-16: Chantilly VA bound pages; Data Center Alley; Winchester dispatch."
    }
   },
   {

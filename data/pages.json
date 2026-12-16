@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 518,
+ "count": 531,
  "dataset": "pages",
  "generated": "2026-12-16",
  "pages": [
@@ -70,6 +70,21 @@
    "title": "3PL Support Services \u2014 Chambersburg PA",
    "type": "service",
    "url": "https://theflatratemovers.com/3pl-support-chambersburg-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-3pl-support",
+    "service-transloading",
+    "service-freight-rework-transloading"
+   ],
+   "slug": "3pl-support-chantilly-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 3PL Support Services \u2014 Chantilly VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "3PL Support Services \u2014 Chantilly VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-chantilly-va/"
   },
   {
    "attested": "2026-11-23",
@@ -718,6 +733,22 @@
    "url": "https://theflatratemovers.com/container-loading-unloading-services-port-transload-virginia/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support",
+    "service-industrial-commercial"
+   ],
+   "slug": "container-unloading-labor-ashburn-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Container Unloading Labor \u2014 Ashburn VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "Container Unloading Labor \u2014 Ashburn VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-ashburn-va/"
+  },
+  {
    "attested": "2026-11-14",
    "lastmod": "2026-12-13",
    "services": [
@@ -975,12 +1006,42 @@
     "service-freight-rework-transloading",
     "service-3pl-support"
    ],
+   "slug": "cross-docking-ashburn-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Ashburn VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "Cross-Docking \u2014 Ashburn VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-ashburn-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
    "slug": "cross-docking-chambersburg-pa",
    "source": "Chambersburg Chunk B build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Chambersburg PA; Martinsburg dispatch, CSX intermodal + Kriner Road I-81",
    "status": "live",
    "title": "Cross-Docking \u2014 Chambersburg PA",
    "type": "service",
    "url": "https://theflatratemovers.com/cross-docking-chambersburg-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "cross-docking-chantilly-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Chantilly VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "Cross-Docking \u2014 Chantilly VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-chantilly-va/"
   },
   {
    "attested": "2026-12-16",
@@ -1223,6 +1284,22 @@
    "title": "Data Center Movers \u2014 Ashburn VA",
    "type": "service",
    "url": "https://theflatratemovers.com/data-center-movers-ashburn-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-data-center-relocation",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "data-center-movers-chantilly-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Data Center Movers \u2014 Chantilly VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "Data Center Movers \u2014 Chantilly VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/data-center-movers-chantilly-va/"
   },
   {
    "attested": "2026-11-23",
@@ -2647,12 +2724,42 @@
     "service-white-glove",
     "service-installation-labor"
    ],
+   "slug": "final-mile-movers-ashburn-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Ashburn VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "Final-Mile Delivery \u2014 Ashburn VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-ashburn-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-final-mile",
+    "service-white-glove",
+    "service-installation-labor"
+   ],
    "slug": "final-mile-movers-chambersburg-pa",
    "source": "Chambersburg Chunk B build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Chambersburg PA; Martinsburg dispatch, CSX intermodal + Kriner Road I-81",
    "status": "live",
    "title": "Final-Mile Delivery \u2014 Chambersburg PA",
    "type": "service",
    "url": "https://theflatratemovers.com/final-mile-movers-chambersburg-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-final-mile",
+    "service-white-glove",
+    "service-installation-labor"
+   ],
+   "slug": "final-mile-movers-chantilly-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Chantilly VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "Final-Mile Delivery \u2014 Chantilly VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-chantilly-va/"
   },
   {
    "attested": "2026-12-16",
@@ -3266,12 +3373,48 @@
     "service-final-mile",
     "service-installation-labor"
    ],
+   "slug": "industrial-commercial-movers-ashburn-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Ashburn VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Ashburn VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-ashburn-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
    "slug": "industrial-commercial-movers-chambersburg-pa",
    "source": "Chambersburg Chunk B build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Chambersburg PA; Martinsburg dispatch, CSX intermodal + Kriner Road I-81",
    "status": "live",
    "title": "Industrial & Commercial Movers \u2014 Chambersburg PA",
    "type": "service",
    "url": "https://theflatratemovers.com/industrial-commercial-movers-chambersburg-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "industrial-commercial-movers-chantilly-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Chantilly VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Chantilly VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-chantilly-va/"
   },
   {
    "attested": "2026-12-16",
@@ -5784,12 +5927,42 @@
     "service-freight-rework-transloading",
     "service-3pl-support"
    ],
+   "slug": "transloading-movers-ashburn-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Ashburn VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "Transloading \u2014 Ashburn VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-ashburn-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
    "slug": "transloading-movers-chambersburg-pa",
    "source": "Chambersburg Chunk B build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Chambersburg PA; Martinsburg dispatch, CSX intermodal + Kriner Road I-81",
    "status": "live",
    "title": "Transloading \u2014 Chambersburg PA",
    "type": "service",
    "url": "https://theflatratemovers.com/transloading-movers-chambersburg-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "transloading-movers-chantilly-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Chantilly VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "Transloading \u2014 Chantilly VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-chantilly-va/"
   },
   {
    "attested": "2026-12-16",
@@ -6601,12 +6774,42 @@
     "service-final-mile",
     "service-installation-labor"
    ],
+   "slug": "white-glove-delivery-ashburn-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Ashburn VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "White-Glove Delivery \u2014 Ashburn VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-ashburn-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
    "slug": "white-glove-delivery-chambersburg-pa",
    "source": "Chambersburg Chunk B build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Chambersburg PA; Martinsburg dispatch, CSX intermodal + Kriner Road I-81",
    "status": "live",
    "title": "White-Glove Delivery \u2014 Chambersburg PA",
    "type": "service",
    "url": "https://theflatratemovers.com/white-glove-delivery-chambersburg-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "white-glove-delivery-chantilly-va",
+   "source": "NoVA data-center chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Chantilly VA; Winchester dispatch, I-64/I-95/I-295 Northern Virginia",
+   "status": "live",
+   "title": "White-Glove Delivery \u2014 Chantilly VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-chantilly-va/"
   },
   {
    "attested": "2026-11-10",
