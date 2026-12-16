@@ -282,7 +282,12 @@ async function paginate(rows, params) {
 
 // ------------------------------------------------------------------ verify
 async function verifyFile(file) {
-  const name = String(file || '').split('/').pop();
+  // Path-preserving (2026-12-16 announcement close): nested estate
+  // files (frmi-registry-live/data.json) must verify at their own
+  // URL — basename-only resolution silently verified the home
+  // data.json instead. Accept a full estate URL or a site-relative
+  // path; root files keep working unchanged.
+  const name = String(file || '').replace(/^https?:\/\/theflatratemovers\.com\//, '').replace(/^\//, '');
   const url = BASE + name;
   const signedIndexDigest = indexDigestByUrl.get(url) || null;
   // Live first: hash the bytes the site serves right now.
