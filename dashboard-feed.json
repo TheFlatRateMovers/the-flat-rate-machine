@@ -7,12 +7,12 @@
    "browser": 26,
    "cohere": 1,
    "node": 8,
-   "other": 270,
+   "other": 272,
    "python": 5
   },
   "mcp_counting": "live",
   "mcp_days": 17,
-  "mcp_total_calls": 300,
+  "mcp_total_calls": 302,
   "mode": "live node fetch",
   "services": 38
  },
@@ -52,10 +52,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-16T14:19:44Z",
+  "generated_at": "2026-12-16T15:12:23Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "faacaa08ae094e3c706300305f6b21793ffb436e8e60227568155103df492317",
+  "snapshot_id": "03a594c9b5427c5e8d0fa7f37dd49187a7014d6c029e181a72560a1a6cf874cf",
   "version": 1
  },
  "geo": {
@@ -81,47 +81,47 @@
   }
  },
  "indexing": {
-  "as_of": "2026-12-15T15:02:11Z",
+  "as_of": "2026-12-16T15:12:23Z",
   "crawled_not_indexed": {
-   "as_of": "2026-12-15",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 52
+   "as_of": "2026-12-16",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
+   "value": 0
   },
   "delta_from": {
-   "as_of": "2026-12-15",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 388
-  },
-  "discovered_not_indexed": {
-   "as_of": "2026-12-15",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 17
-  },
-  "indexed": {
-   "as_of": "2026-12-15",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
+   "as_of": "2026-12-16",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
    "value": 393
   },
+  "discovered_not_indexed": {
+   "as_of": "2026-12-16",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
+   "value": 0
+  },
+  "indexed": {
+   "as_of": "2026-12-16",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
+   "value": 0
+  },
   "inspected": {
-   "as_of": "2026-12-15",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 469
+   "as_of": "2026-12-16",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
+   "value": 512
   },
   "noindex": {
-   "as_of": "2026-12-15",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 1
+   "as_of": "2026-12-16",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
+   "value": 0
   },
-  "pass_date": "2026-12-15",
+  "pass_date": "2026-12-16",
   "undone": {
-   "as_of": "2026-12-15",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-12-15-undone.txt",
-   "value": 43
+   "as_of": "2026-12-16",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-12-16-undone.txt",
+   "value": 81
   },
   "unknown": {
-   "as_of": "2026-12-15",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 6
+   "as_of": "2026-12-16",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
+   "value": 0
   }
  },
  "metrics": {
@@ -157,20 +157,20 @@
    "value": 330
   },
   "indexed": {
-   "as_of": "2026-12-15",
-   "note": "of 469 inspected in the 2026-12-15 pass",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 393
+   "as_of": "2026-12-16",
+   "note": "of 512 inspected in the 2026-12-16 pass",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
+   "value": 0
   },
   "indexing_undone": {
-   "as_of": "2026-12-15",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-12-15-undone.txt",
-   "value": 43
+   "as_of": "2026-12-16",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-12-16-undone.txt",
+   "value": 81
   },
   "inspected": {
-   "as_of": "2026-12-15",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 469
+   "as_of": "2026-12-16",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
+   "value": 512
   },
   "intent_questions": {
    "as_of": "2026-12-16T14:19:44Z",
@@ -179,9 +179,9 @@
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-16",
-   "note": "counting live; callers {'other': 270, 'node': 8, 'browser': 26, 'cohere': 1, 'python': 5, 'anthropic': 1}; 17 days in window",
+   "note": "counting live; callers {'other': 272, 'node': 8, 'browser': 26, 'cohere': 1, 'python': 5, 'anthropic': 1}; 17 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 300
+   "value": 302
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -369,7 +369,7 @@
   }
  ],
  "rankings": {
-  "as_of": "2026-12-14T15:43:33Z",
+  "as_of": "2026-12-16T14:47:59Z",
   "date": "2026-11-24",
   "s187": "every term above stays OPEN while its pack is rival-held \u2014 0 of 6 terms fully closed this read; 3 of 6 won organic + AIO.",
   "src": "theflatratemovers/retrieval-machine/aio-reprobe-log.md",
@@ -521,6 +521,46 @@
    },
    {
     "term": "equipment decommissioning Virginia",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "transloading near Virginia Inland Port Front Royal VA",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "transloading services Norfolk VA",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "transloading near Port of Baltimore MD",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "container unloading labor Baltimore MD",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "cross docking services Philadelphia PA",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "container unloading labor Wilmington DE",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "logistics project management Winchester VA",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "3PL support services Martinsburg WV",
     "verdict": "",
     "won": false
    }
