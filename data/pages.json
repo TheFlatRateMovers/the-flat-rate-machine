@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 497,
+ "count": 511,
  "dataset": "pages",
  "generated": "2026-12-16",
  "pages": [
@@ -100,6 +100,21 @@
    "url": "https://theflatratemovers.com/3pl-support-greencastle-pa/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-3pl-support",
+    "service-transloading",
+    "service-freight-rework-transloading"
+   ],
+   "slug": "3pl-support-harrisonburg-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 3PL Support Services \u2014 Harrisonburg VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "3PL Support Services \u2014 Harrisonburg VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-harrisonburg-va/"
+  },
+  {
    "attested": "2026-11-23",
    "lastmod": "2026-12-13",
    "services": [
@@ -126,6 +141,21 @@
    "title": "3PL Support Services",
    "type": "service",
    "url": "https://theflatratemovers.com/3pl-support-services/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-3pl-support",
+    "service-transloading",
+    "service-freight-rework-transloading"
+   ],
+   "slug": "3pl-support-staunton-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 3PL Support Services \u2014 Staunton VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "3PL Support Services \u2014 Staunton VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-staunton-va/"
   },
   {
    "attested": "2026-11-23",
@@ -745,6 +775,22 @@
     "service-3pl-support",
     "service-industrial-commercial"
    ],
+   "slug": "container-unloading-labor-harrisonburg-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Container Unloading Labor \u2014 Harrisonburg VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "Container Unloading Labor \u2014 Harrisonburg VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-harrisonburg-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support",
+    "service-industrial-commercial"
+   ],
    "slug": "container-unloading-labor-henrico-va",
    "source": "Henrico cluster hub live 2026-12-16 (Henry authorized 2026-12-16) \u2014 Container Unloading Labor \u2014 Henrico VA; services mirrored from container-unloading-labor-richmond-va",
    "status": "live",
@@ -841,6 +887,22 @@
     "service-3pl-support",
     "service-industrial-commercial"
    ],
+   "slug": "container-unloading-labor-staunton-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Container Unloading Labor \u2014 Staunton VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "Container Unloading Labor \u2014 Staunton VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-staunton-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support",
+    "service-industrial-commercial"
+   ],
    "slug": "container-unloading-labor-waynesboro-pa",
    "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Container Unloading Labor \u2014 Waynesboro PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
    "status": "live",
@@ -921,6 +983,21 @@
    "url": "https://theflatratemovers.com/cross-docking-greencastle-pa/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "cross-docking-harrisonburg-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Harrisonburg VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "Cross-Docking \u2014 Harrisonburg VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-harrisonburg-va/"
+  },
+  {
    "attested": "2026-11-03",
    "lastmod": "2026-12-13",
    "services": [
@@ -933,6 +1010,21 @@
    "title": "Cross-Docking Services",
    "type": "service",
    "url": "https://theflatratemovers.com/cross-docking-services/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "cross-docking-staunton-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Staunton VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "Cross-Docking \u2014 Staunton VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-staunton-va/"
   },
   {
    "attested": "2026-12-16",
@@ -2548,6 +2640,21 @@
    "url": "https://theflatratemovers.com/final-mile-movers-greencastle-pa/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-final-mile",
+    "service-white-glove",
+    "service-installation-labor"
+   ],
+   "slug": "final-mile-movers-harrisonburg-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Harrisonburg VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "Final-Mile Delivery \u2014 Harrisonburg VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-harrisonburg-va/"
+  },
+  {
    "attested": "2026-10-28",
    "lastmod": "2026-12-13",
    "services": [
@@ -2587,6 +2694,21 @@
    "title": "Final-Mile Movers \u2014 Potomac MD",
    "type": "service",
    "url": "https://theflatratemovers.com/final-mile-movers-potomac-md/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-final-mile",
+    "service-white-glove",
+    "service-installation-labor"
+   ],
+   "slug": "final-mile-movers-staunton-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Staunton VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "Final-Mile Delivery \u2014 Staunton VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-staunton-va/"
   },
   {
    "attested": "2026-12-16",
@@ -3143,6 +3265,24 @@
    "url": "https://theflatratemovers.com/industrial-commercial-movers-greencastle-pa/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "industrial-commercial-movers-harrisonburg-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Harrisonburg VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Harrisonburg VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-harrisonburg-va/"
+  },
+  {
    "attested": "2026-10-28",
    "lastmod": "2026-12-13",
    "services": [
@@ -3172,6 +3312,24 @@
    "title": "Industrial & Commercial Movers \u2014 Mercersburg PA",
    "type": "service",
    "url": "https://theflatratemovers.com/industrial-commercial-movers-mercersburg-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "industrial-commercial-movers-staunton-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Staunton VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Staunton VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-staunton-va/"
   },
   {
    "attested": "2026-12-16",
@@ -5572,6 +5730,21 @@
    "url": "https://theflatratemovers.com/transloading-movers-greencastle-pa/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "transloading-movers-harrisonburg-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Harrisonburg VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "Transloading \u2014 Harrisonburg VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-harrisonburg-va/"
+  },
+  {
    "attested": "2026-10-28",
    "lastmod": "2026-12-13",
    "services": [
@@ -5598,6 +5771,21 @@
    "title": "Transloading \u2014 Mercersburg PA",
    "type": "service",
    "url": "https://theflatratemovers.com/transloading-movers-mercersburg-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "transloading-movers-staunton-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Staunton VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "Transloading \u2014 Staunton VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-staunton-va/"
   },
   {
    "attested": "2026-12-16",
@@ -6357,6 +6545,21 @@
    "url": "https://theflatratemovers.com/white-glove-delivery-greencastle-pa/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "white-glove-delivery-harrisonburg-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Harrisonburg VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "White-Glove Delivery \u2014 Harrisonburg VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-harrisonburg-va/"
+  },
+  {
    "attested": "2026-11-10",
    "lastmod": "2026-12-13",
    "services": [
@@ -6396,6 +6599,21 @@
    "title": "White-Glove Delivery \u2014 Potomac MD",
    "type": "service",
    "url": "https://theflatratemovers.com/white-glove-delivery-potomac-md/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "white-glove-delivery-staunton-va",
+   "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Staunton VA; Winchester dispatch, I-81 Shenandoah Valley",
+   "status": "live",
+   "title": "White-Glove Delivery \u2014 Staunton VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-staunton-va/"
   },
   {
    "attested": "2026-11-04",
