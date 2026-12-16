@@ -1,23 +1,10 @@
 {
  "api": {
-  "datasets": 96,
-  "fetched_date": "2026-12-16",
-  "mcp_callers": {
-   "anthropic": 1,
-   "browser": 26,
-   "cohere": 1,
-   "node": 8,
-   "other": 275,
-   "python": 5
-  },
-  "mcp_counting": "live",
-  "mcp_days": 17,
-  "mcp_total_calls": 305,
-  "mode": "live node fetch",
-  "services": 38
+  "error": "API not read: fetch failed",
+  "mode": "unread"
  },
  "census": {
-  "as_of": "2026-12-16T18:49:03Z",
+  "as_of": "2026-12-16T19:52:26Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -52,10 +39,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-16T18:49:03Z",
+  "generated_at": "2026-12-16T19:52:26Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "6102b8b5f3109d4d0a10a9437641e8ed37637d0c9dafd35199ce0d742c325f11",
+  "snapshot_id": "39e6a708550f5c5639b97e6b8f6f5c353488e210984bc9c9ad567f9194459b21",
   "version": 1
  },
  "geo": {
@@ -85,7 +72,7 @@
   "crawled_not_indexed": {
    "as_of": "2026-12-16",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
-   "value": 0
+   "value": 52
   },
   "delta_from": {
    "as_of": "2026-12-16",
@@ -95,12 +82,12 @@
   "discovered_not_indexed": {
    "as_of": "2026-12-16",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
-   "value": 0
+   "value": 45
   },
   "indexed": {
    "as_of": "2026-12-16",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
-   "value": 0
+   "value": 395
   },
   "inspected": {
    "as_of": "2026-12-16",
@@ -110,7 +97,7 @@
   "noindex": {
    "as_of": "2026-12-16",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
-   "value": 0
+   "value": 1
   },
   "pass_date": "2026-12-16",
   "undone": {
@@ -121,29 +108,31 @@
   "unknown": {
    "as_of": "2026-12-16",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
-   "value": 0
+   "value": 18
   }
  },
  "metrics": {
   "api_datasets": {
-   "as_of": "2026-12-16",
-   "source": "live API via node fetch (live node fetch)",
-   "value": 96
+   "as_of": null,
+   "note": "API not read: fetch failed",
+   "source": "live API",
+   "value": null
   },
   "api_services": {
-   "as_of": "2026-12-16",
-   "source": "live API via node fetch (live node fetch)",
-   "value": 38
+   "as_of": null,
+   "note": "API not read: fetch failed",
+   "source": "live API",
+   "value": null
   },
   "datasets": {
-   "as_of": "2026-12-16T18:49:03Z",
+   "as_of": "2026-12-16T19:52:26Z",
    "source": "the-flat-rate-movers-pages/public/datasets-*.json",
    "value": 96
   },
   "distributions": {
-   "as_of": "2026-12-16T18:49:03Z",
+   "as_of": "2026-12-16T19:52:26Z",
    "source": "the-flat-rate-movers-pages/public/ai-master-index.json",
-   "value": 2304
+   "value": 2356
   },
   "footprint_places": {
    "as_of": "2026-11-21T12:02:14Z",
@@ -151,7 +140,7 @@
    "value": 335
   },
   "geo_features_covered": {
-   "as_of": "2026-12-16T18:49:03Z",
+   "as_of": "2026-12-16T19:52:26Z",
    "note": "of 335 geo features: (place areas 316 \u2212 1 rubric seat) + 12 counties + 3 landmark seats, uniform per service; the 4 held-out features are region/corridor landmarks carried as scope areas (reconciliation 2026-11-28)",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json + the-flat-rate-machine/out/money-slice-advantage-2026-11-28/COVERAGE-RECONCILIATION.md",
    "value": 330
@@ -160,7 +149,7 @@
    "as_of": "2026-12-16",
    "note": "of 512 inspected in the 2026-12-16 pass",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-16.md",
-   "value": 0
+   "value": 395
   },
   "indexing_undone": {
    "as_of": "2026-12-16",
@@ -173,15 +162,15 @@
    "value": 512
   },
   "intent_questions": {
-   "as_of": "2026-12-16T18:49:03Z",
+   "as_of": "2026-12-16T19:52:26Z",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (\u03a3 agg.count)",
    "value": 614655
   },
   "mcp_calls_30d": {
-   "as_of": "2026-12-16",
-   "note": "counting live; callers {'other': 275, 'node': 8, 'browser': 26, 'cohere': 1, 'python': 5, 'anthropic': 1}; 17 days in window",
-   "source": "/v1/mcp-stats via node fetch",
-   "value": 305
+   "as_of": null,
+   "note": "API not read: fetch failed",
+   "source": "live API /v1/mcp-stats",
+   "value": null
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -190,17 +179,17 @@
    "value": 55
   },
   "pages": {
-   "as_of": "2026-12-16T18:49:03Z",
+   "as_of": "2026-12-16T19:52:26Z",
    "source": "the-flat-rate-machine/data/pages.json",
    "value": 545
   },
   "services": {
-   "as_of": "2026-12-16T18:49:03Z",
+   "as_of": "2026-12-16T19:52:26Z",
    "source": "the-flat-rate-machine/data/services.json",
    "value": 38
   },
   "states_worked": {
-   "as_of": "2026-12-16T18:49:03Z",
+   "as_of": "2026-12-16T19:52:26Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -226,7 +215,7 @@
   {
    "date": "2026-11-26 \u2192 rider live 2026-12-01",
    "name": "MCP CLEANUP",
-   "proof": "coverage-slug resolver in the worker (3 seats) \u00b7 call-counting live \u00b7 enrichment rider proven (proof file present) and LIVE on the API since the 3PL publish (2026-12-01)",
+   "proof": "coverage-slug resolver in the worker (3 seats) \u00b7 call-counting not read \u00b7 enrichment rider proven (proof file present) and LIVE on the API since the 3PL publish (2026-12-01)",
    "source": "theflatratemovers/api-worker/src/index.js + out/3pl-installation-batch-2026-11-27/mcp-enrichment/PROOF.md",
    "state": "LIVE",
    "verified": true
@@ -627,7 +616,7 @@
     "value": 335
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-16T18:49:03Z",
+    "as_of": "2026-12-16T19:52:26Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
