@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 544,
+ "count": 572,
  "dataset": "pages",
  "generated": "2026-12-16",
  "pages": [
@@ -102,6 +102,21 @@
    "url": "https://theflatratemovers.com/3pl-support-chantilly-va/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-3pl-support",
+    "service-transloading",
+    "service-freight-rework-transloading"
+   ],
+   "slug": "3pl-support-chesapeake-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 3PL Support Services \u2014 Chesapeake VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "3PL Support Services \u2014 Chesapeake VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-chesapeake-va/"
+  },
+  {
    "attested": "2026-11-23",
    "lastmod": "2026-12-13",
    "services": [
@@ -188,6 +203,21 @@
    "url": "https://theflatratemovers.com/3pl-support-leesburg-va/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-3pl-support",
+    "service-transloading",
+    "service-freight-rework-transloading"
+   ],
+   "slug": "3pl-support-norfolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 3PL Support Services \u2014 Norfolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "3PL Support Services \u2014 Norfolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-norfolk-va/"
+  },
+  {
    "attested": "2026-11-03",
    "lastmod": "2026-12-13",
    "services": [
@@ -229,6 +259,21 @@
    "title": "3PL Support Services Sterling VA",
    "type": "service",
    "url": "https://theflatratemovers.com/3pl-support-sterling-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-3pl-support",
+    "service-transloading",
+    "service-freight-rework-transloading"
+   ],
+   "slug": "3pl-support-suffolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 3PL Support Services \u2014 Suffolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "3PL Support Services \u2014 Suffolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-suffolk-va/"
   },
   {
    "attested": "2026-12-16",
@@ -811,6 +856,22 @@
    "url": "https://theflatratemovers.com/container-unloading-labor-chambersburg-pa/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support",
+    "service-industrial-commercial"
+   ],
+   "slug": "container-unloading-labor-chesapeake-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Container Unloading Labor \u2014 Chesapeake VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Container Unloading Labor \u2014 Chesapeake VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-chesapeake-va/"
+  },
+  {
    "attested": "2026-11-14",
    "lastmod": "2026-12-13",
    "services": [
@@ -923,6 +984,22 @@
    "url": "https://theflatratemovers.com/container-unloading-labor-newark-nj/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support",
+    "service-industrial-commercial"
+   ],
+   "slug": "container-unloading-labor-newport-news-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Container Unloading Labor \u2014 Newport News VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Container Unloading Labor \u2014 Newport News VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-newport-news-va/"
+  },
+  {
    "attested": "2026-11-14",
    "lastmod": "2026-12-13",
    "services": [
@@ -985,6 +1062,38 @@
    "title": "Container Unloading Labor \u2014 Staunton VA",
    "type": "service",
    "url": "https://theflatratemovers.com/container-unloading-labor-staunton-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support",
+    "service-industrial-commercial"
+   ],
+   "slug": "container-unloading-labor-suffolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Container Unloading Labor \u2014 Suffolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Container Unloading Labor \u2014 Suffolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-suffolk-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support",
+    "service-industrial-commercial"
+   ],
+   "slug": "container-unloading-labor-virginia-beach-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Container Unloading Labor \u2014 Virginia Beach VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Container Unloading Labor \u2014 Virginia Beach VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-virginia-beach-va/"
   },
   {
    "attested": "2026-12-16",
@@ -1112,6 +1221,21 @@
     "service-freight-rework-transloading",
     "service-3pl-support"
    ],
+   "slug": "cross-docking-chesapeake-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Chesapeake VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Cross-Docking \u2014 Chesapeake VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-chesapeake-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
    "slug": "cross-docking-greencastle-pa",
    "source": "Greencastle Chunk A core build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Greencastle PA; Martinsburg dispatch, Antrim Commons I-81 Exit 3",
    "status": "live",
@@ -1165,6 +1289,21 @@
    "url": "https://theflatratemovers.com/cross-docking-jessup-md/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "cross-docking-norfolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Norfolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Cross-Docking \u2014 Norfolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-norfolk-va/"
+  },
+  {
    "attested": "2026-11-03",
    "lastmod": "2026-12-13",
    "services": [
@@ -1192,6 +1331,21 @@
    "title": "Cross-Docking \u2014 Staunton VA",
    "type": "service",
    "url": "https://theflatratemovers.com/cross-docking-staunton-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "cross-docking-suffolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Suffolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Cross-Docking \u2014 Suffolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-suffolk-va/"
   },
   {
    "attested": "2026-12-16",
@@ -2860,6 +3014,21 @@
     "service-white-glove",
     "service-installation-labor"
    ],
+   "slug": "final-mile-movers-chesapeake-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Chesapeake VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Final-Mile Delivery \u2014 Chesapeake VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-chesapeake-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-final-mile",
+    "service-white-glove",
+    "service-installation-labor"
+   ],
    "slug": "final-mile-movers-greencastle-pa",
    "source": "Greencastle Chunk A core build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Greencastle PA; Martinsburg dispatch, Antrim Commons I-81 Exit 3",
    "status": "live",
@@ -2941,6 +3110,36 @@
    "url": "https://theflatratemovers.com/final-mile-movers-mercersburg-pa/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-final-mile",
+    "service-white-glove",
+    "service-installation-labor"
+   ],
+   "slug": "final-mile-movers-newport-news-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Newport News VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Final-Mile Delivery \u2014 Newport News VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-newport-news-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-final-mile",
+    "service-white-glove",
+    "service-installation-labor"
+   ],
+   "slug": "final-mile-movers-norfolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Norfolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Final-Mile Delivery \u2014 Norfolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-norfolk-va/"
+  },
+  {
    "attested": "2026-11-19",
    "lastmod": "2026-12-13",
    "services": [
@@ -2967,6 +3166,36 @@
    "title": "Final-Mile Delivery \u2014 Staunton VA",
    "type": "service",
    "url": "https://theflatratemovers.com/final-mile-movers-staunton-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-final-mile",
+    "service-white-glove",
+    "service-installation-labor"
+   ],
+   "slug": "final-mile-movers-suffolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Suffolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Final-Mile Delivery \u2014 Suffolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-suffolk-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-final-mile",
+    "service-white-glove",
+    "service-installation-labor"
+   ],
+   "slug": "final-mile-movers-virginia-beach-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Virginia Beach VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Final-Mile Delivery \u2014 Virginia Beach VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-virginia-beach-va/"
   },
   {
    "attested": "2026-12-16",
@@ -3551,6 +3780,24 @@
     "service-final-mile",
     "service-installation-labor"
    ],
+   "slug": "industrial-commercial-movers-chesapeake-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Chesapeake VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Chesapeake VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-chesapeake-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
    "slug": "industrial-commercial-movers-franklin-county-pa",
    "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Franklin County PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
    "status": "live",
@@ -3672,12 +3919,84 @@
     "service-final-mile",
     "service-installation-labor"
    ],
+   "slug": "industrial-commercial-movers-newport-news-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Newport News VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Newport News VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-newport-news-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "industrial-commercial-movers-norfolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Norfolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Norfolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-norfolk-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
    "slug": "industrial-commercial-movers-staunton-va",
    "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Staunton VA; Winchester dispatch, I-81 Shenandoah Valley",
    "status": "live",
    "title": "Industrial & Commercial Movers \u2014 Staunton VA",
    "type": "service",
    "url": "https://theflatratemovers.com/industrial-commercial-movers-staunton-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "industrial-commercial-movers-suffolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Suffolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Suffolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-suffolk-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "industrial-commercial-movers-virginia-beach-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Virginia Beach VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Virginia Beach VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-virginia-beach-va/"
   },
   {
    "attested": "2026-12-16",
@@ -6129,6 +6448,21 @@
     "service-freight-rework-transloading",
     "service-3pl-support"
    ],
+   "slug": "transloading-movers-chesapeake-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Chesapeake VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Transloading \u2014 Chesapeake VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-chesapeake-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
    "slug": "transloading-movers-greencastle-pa",
    "source": "Greencastle Chunk A core build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Greencastle PA; Martinsburg dispatch, Antrim Commons I-81 Exit 3",
    "status": "live",
@@ -6217,12 +6551,42 @@
     "service-freight-rework-transloading",
     "service-3pl-support"
    ],
+   "slug": "transloading-movers-norfolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Norfolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Transloading \u2014 Norfolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-norfolk-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
    "slug": "transloading-movers-staunton-va",
    "source": "Chunk D Harrisonburg/Staunton Valley build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Staunton VA; Winchester dispatch, I-81 Shenandoah Valley",
    "status": "live",
    "title": "Transloading \u2014 Staunton VA",
    "type": "service",
    "url": "https://theflatratemovers.com/transloading-movers-staunton-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "transloading-movers-suffolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Suffolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Transloading \u2014 Suffolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-suffolk-va/"
   },
   {
    "attested": "2026-12-16",
@@ -6999,6 +7363,21 @@
    "url": "https://theflatratemovers.com/white-glove-delivery-chantilly-va/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "white-glove-delivery-chesapeake-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Chesapeake VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "White-Glove Delivery \u2014 Chesapeake VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-chesapeake-va/"
+  },
+  {
    "attested": "2026-11-10",
    "lastmod": "2026-12-13",
    "services": [
@@ -7100,6 +7479,36 @@
    "url": "https://theflatratemovers.com/white-glove-delivery-mercersburg-pa/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "white-glove-delivery-newport-news-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Newport News VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "White-Glove Delivery \u2014 Newport News VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-newport-news-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "white-glove-delivery-norfolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Norfolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "White-Glove Delivery \u2014 Norfolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-norfolk-va/"
+  },
+  {
    "attested": "2026-11-19",
    "lastmod": "2026-12-13",
    "services": [
@@ -7139,6 +7548,36 @@
    "title": "White-glove delivery, step by step: what is included beyond the threshold",
    "type": "page",
    "url": "https://theflatratemovers.com/white-glove-delivery-step-by-step/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "white-glove-delivery-suffolk-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Suffolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "White-Glove Delivery \u2014 Suffolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-suffolk-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "white-glove-delivery-virginia-beach-va",
+   "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Virginia Beach VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "White-Glove Delivery \u2014 Virginia Beach VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-virginia-beach-va/"
   },
   {
    "attested": "2026-12-16",

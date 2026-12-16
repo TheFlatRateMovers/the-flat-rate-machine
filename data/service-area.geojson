@@ -6534,7 +6534,7 @@
     "name": "Virginia Beach, VA",
     "type": "city",
     "source": "Territory expansion directive (Henry, 2026-11-17): seize high-volume, high-dollar, high-buyer-intent areas; coordinates, county and primary ZIP via map geocoding 2026-11-17",
-    "verified": "2026-11-17",
+    "verified": "2026-12-16",
     "provider": "https://theflatratemovers.com/#organization",
     "citation": "https://theflatratemovers.com/service-area.geojson",
     "state": "VA",
@@ -6595,7 +6595,19 @@
      "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
-    "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
+    "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)",
+    "postal_codes": [
+     "23451",
+     "23452",
+     "23453",
+     "23454",
+     "23455",
+     "23456",
+     "23457",
+     "23462",
+     "23464"
+    ],
+    "note": "Hampton Roads chunk live 2026-12-16: Virginia Beach VA bound pages; Port of Virginia; Winchester dispatch."
    }
   },
   {
@@ -6613,7 +6625,7 @@
     "name": "Norfolk, VA",
     "type": "city",
     "source": "Territory expansion directive (Henry, 2026-11-17): seize high-volume, high-dollar, high-buyer-intent areas; coordinates, county and primary ZIP via map geocoding 2026-11-17",
-    "verified": "2026-11-17",
+    "verified": "2026-12-16",
     "provider": "https://theflatratemovers.com/#organization",
     "citation": "https://theflatratemovers.com/service-area.geojson",
     "state": "VA",
@@ -6674,7 +6686,20 @@
      "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
-    "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
+    "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)",
+    "postal_codes": [
+     "23502",
+     "23503",
+     "23504",
+     "23505",
+     "23507",
+     "23508",
+     "23509",
+     "23510",
+     "23513",
+     "23518"
+    ],
+    "note": "Hampton Roads chunk live 2026-12-16: Norfolk VA bound pages; Port of Virginia; Winchester dispatch."
    }
   },
   {
@@ -6692,7 +6717,7 @@
     "name": "Chesapeake, VA",
     "type": "city",
     "source": "Territory expansion directive (Henry, 2026-11-17): seize high-volume, high-dollar, high-buyer-intent areas; coordinates, county and primary ZIP via map geocoding 2026-11-17",
-    "verified": "2026-11-17",
+    "verified": "2026-12-16",
     "provider": "https://theflatratemovers.com/#organization",
     "citation": "https://theflatratemovers.com/service-area.geojson",
     "state": "VA",
@@ -6753,7 +6778,18 @@
      "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
-    "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
+    "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)",
+    "postal_codes": [
+     "23320",
+     "23321",
+     "23322",
+     "23323",
+     "23324",
+     "23325",
+     "23327",
+     "23328"
+    ],
+    "note": "Hampton Roads chunk live 2026-12-16: Chesapeake VA bound pages; Port of Virginia; Winchester dispatch."
    }
   },
   {
@@ -6771,7 +6807,7 @@
     "name": "Newport News, VA",
     "type": "city",
     "source": "Territory expansion directive (Henry, 2026-11-17): seize high-volume, high-dollar, high-buyer-intent areas; coordinates, county and primary ZIP via map geocoding 2026-11-17",
-    "verified": "2026-11-17",
+    "verified": "2026-12-16",
     "provider": "https://theflatratemovers.com/#organization",
     "citation": "https://theflatratemovers.com/service-area.geojson",
     "state": "VA",
@@ -6832,7 +6868,17 @@
      "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
-    "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
+    "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)",
+    "postal_codes": [
+     "23601",
+     "23602",
+     "23603",
+     "23605",
+     "23606",
+     "23607",
+     "23608"
+    ],
+    "note": "Hampton Roads chunk live 2026-12-16: Newport News VA bound pages; Port of Virginia; Winchester dispatch."
    }
   },
   {
@@ -6929,7 +6975,7 @@
     "name": "Suffolk, VA",
     "type": "city",
     "source": "Territory expansion directive (Henry, 2026-11-17): seize high-volume, high-dollar, high-buyer-intent areas; coordinates, county and primary ZIP via map geocoding 2026-11-17",
-    "verified": "2026-11-17",
+    "verified": "2026-12-16",
     "provider": "https://theflatratemovers.com/#organization",
     "citation": "https://theflatratemovers.com/service-area.geojson",
     "state": "VA",
@@ -6990,7 +7036,18 @@
      "decommissioning"
     ],
     "expansion_cluster": "Hampton Roads",
-    "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)"
+    "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving, same method as the estate's prior bindings)",
+    "postal_codes": [
+     "23430",
+     "23432",
+     "23433",
+     "23434",
+     "23435",
+     "23436",
+     "23437",
+     "23438"
+    ],
+    "note": "Hampton Roads chunk live 2026-12-16: Suffolk VA bound pages; Port of Virginia; Winchester dispatch."
    }
   },
   {
