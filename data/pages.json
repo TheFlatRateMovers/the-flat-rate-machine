@@ -1,8 +1,8 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 469,
+ "count": 471,
  "dataset": "pages",
- "generated": "2026-11-25",
+ "generated": "2026-12-16",
  "pages": [
   {
    "attested": "2026-11-03",
@@ -606,6 +606,22 @@
    "title": "Container Unloading Labor — Front Royal VA",
    "type": "service",
    "url": "https://theflatratemovers.com/container-unloading-labor-front-royal-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support",
+    "service-industrial-commercial"
+   ],
+   "slug": "container-unloading-labor-henrico-va",
+   "source": "Henrico cluster hub live 2026-12-16 (Henry authorized 2026-12-16) — Container Unloading Labor — Henrico VA; services mirrored from container-unloading-labor-richmond-va",
+   "status": "live",
+   "title": "Container Unloading Labor — Henrico VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-henrico-va/"
   },
   {
    "attested": "2026-11-14",
@@ -2064,6 +2080,17 @@
    "title": "Freight Rework & Transloading",
    "type": "service",
    "url": "https://theflatratemovers.com/freight-rework-transloading/"
+  },
+  {
+   "attested": "2026-12-15",
+   "lastmod": "2026-12-15",
+   "services": [],
+   "slug": "frmi-registry-live",
+   "source": "FRMI registry announcement published 2026-12-15 — company blog post announcing the FRMI registry live (177 entries, 96 datasets, 614,655 buyer questions)",
+   "status": "live",
+   "title": "The Flat Rate Movers publish the FRMI registry — 177 entries, 96 datasets, 614,655 buyer questions",
+   "type": "page",
+   "url": "https://theflatratemovers.com/frmi-registry-live/"
   },
   {
    "attested": "2026-10-28",

@@ -19,6 +19,7 @@ import { HEAD } from './head-data.js';
 // changes (Solution A batch, 2026-10-31).
 const STATIC_FILES = new Set([
   "/frmi-registry-live",
+  "/frmi-registry-live.json",
   "/container-unloading-labor-henrico-va",
   "/container-unloading-labor-henrico-va.json",
   "/container-unloading-labor-henrico-va/data.json",
