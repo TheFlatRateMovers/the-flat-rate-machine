@@ -101,17 +101,18 @@
      "scripts/build-page-data.js",
      "repo-dir/build-page-data.js"
     ],
-    "sha256": "baca40e800bd3c7bb79a42e0f869aa622890c14bdd4b6c715a22e69692e5a5b8"
+    "sha256": "06577fb77c5c231e3e0e9b6aee3f18c5132f2897776e2983cd84e2ff6b0cb34c"
    },
    "driver": "build-page-data-sliced.js",
    "governs": "the phase-4.5 page-data emit (per-page data.json/data.txt + scores + head-block manifest): slices keyed by page slug; owned per slice = the page's jf + its pool row; unchanged pages' values splice from cache",
    "id": "build-page-data",
    "proof": {
     "date": "2026-12-04",
-    "driver_sha256": "168debf598f8f65bcaab440e73cbaf54a868977efb572793575171d3fbb4ac7a",
+    "driver_sha256": "b5e713a0e97476cd6311bfe10bb7c0e79536d7d8feacad98c13495b5cd384614",
     "outputs_byte_identical": {
      "page-data-scores.json": "785e5d12fa029146d8e9f6dafeb9276b959e377c3f81e60b4088135a8029421e"
     },
+    "proof_pending": "2026-12-16 announcement page class landed in both drivers (classic 06577fb7\u2026, sliced b5e713a0\u2026; identical 13-replacement patch, twins byte-identical per pair, node --check clean). A/B proof PENDING: data/pages.json carries no pageClass yet (another lane adds it), so the sliced run was not executed; outputs_byte_identical above is the prior 2026-12-04 proof. Re-proof on the next seal/A-B: sliced write then classic write on identical inputs, all outputs byte-identical, announcement slice scored from its data.json.",
     "record": "out/dulles-corridor-ingest-2026-12-04/RIG-REPROOFS.md",
     "rig": "Dulles Corridor Ingest batch 2026-12-04 \u2014 A1.8 rig re-proof after the sliced driver moved (classic oracle unmoved at baca40e8\u2026). A/B on the live estate, identical current inputs (NODE_OPTIONS=--max-old-space-size=6144): sliced write, then classic write \u2014 all 878 compared outputs (438 data.json + 438 data.txt + page-data-scores.json + page-data-manifest.json) byte-identical, 0 differing; both runs 438 pages, scores min 100 / median 100, perfect 438/438. page-data-scores.json sha256: 785e5d12fa029146d8e9f6dafeb9276b959e377c3f81e60b4088135a8029421e."
    },

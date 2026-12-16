@@ -59,6 +59,22 @@
 //        buyer-intelligence records are not in the pool; nothing is
 //        drawn from either.
 //
+// Announcement pages (pageClass 'announcement' in data/pages.json,
+// 2026-12-16): a registry publication, not a service offering. The
+// class page's jf must carry a BlogPosting/NewsArticle node (else
+// the generator throws, naming the slug). Its slice branches:
+// offered = summary + dataset landing/file/API/MCP sentences from
+// the jf about @ids (never the generic two-branch fallback);
+// audiences = the three honest announcement audiences (machines via
+// API+MCP, dataset reusers/researchers, customers/partners
+// verifying the company), pool fallback disabled; a sourced
+// 'Page class' qualifier heads the estate core; geo = the node's
+// contentLocation names when present; parity onPage includes the
+// FAQ questions; data.json page.pageClass = 'announcement' rides
+// class pages only. FAQ Question alternateName variants (authored
+// phrasings) are drawn before cluster variants on every page —
+// service pages carry none, so their output is unchanged.
+//
 // Rubric: the adopted page-data lint (100 points). A page scoring
 // under 100 fails this generator (exit 1) and therefore the seal —
 // gate PG-4. PAGE_DATA_TOLERATE=1 downgrades that to a printed list
@@ -366,6 +382,11 @@ function faqOf(ppj) {
     if (n && n['@type'] === 'FAQPage') {
       return (n.mainEntity || []).map((q) => ({
         q: decode(q.name), a: decode(q.acceptedAnswer && q.acceptedAnswer.text),
+        // Authored phrasings (announcement pages, 2026-12-16):
+        // Question.alternateName, string or array. Service pages
+        // carry none, so their draw is unchanged.
+        variants: (Array.isArray(q.alternateName) ? q.alternateName : (q.alternateName ? [q.alternateName] : []))
+          .map((v) => decode(v)).filter(Boolean),
       })).filter((x) => x.q && x.a);
     }
   }
@@ -419,7 +440,7 @@ function dataJson(r) {
   const o = {
     schemaVersion: r.schemaVersion,
     generator: 'page-data/1.0.0 (The Flat Rate Machine — build-page-data.js)',
-    page: { id: r.page.id, url: r.page.url, title: r.page.title },
+    page: { id: r.page.id, url: r.page.url, title: r.page.title, ...(r.page.pageClass ? { pageClass: r.page.pageClass } : {}) },
     dateModified: r.dateModified,
     license: 'https://creativecommons.org/licenses/by/4.0/',
     publisher: { name: r.publisher.name, url: r.publisher.url, contact: r.publisher.contact },
@@ -507,6 +528,19 @@ function computePageSlice(page) {
   const jsonUrl = url + 'data.json';
   const txtUrl = url + 'data.txt';
 
+  /* announcement class (2026-12-16): the registry pageClass is the
+     classification; the jf must corroborate it with a
+     BlogPosting/NewsArticle node, else fail loud naming the slug */
+  const isAnnouncement = page.pageClass === 'announcement';
+  const announcementNode = isAnnouncement && ppj
+    ? [ppj, ...(ppj['@graph'] || [])].find((n) => n && typeof n === 'object' &&
+        [].concat(n['@type'] || []).some((t) => t === 'BlogPosting' || t === 'NewsArticle'))
+    : null;
+  if (isAnnouncement && !announcementNode) {
+    throw new Error('build-page-data: announcement page ' + (page.slug || url) +
+      ' (' + url + ') jf carries no BlogPosting/NewsArticle node');
+  }
+
   /* scope — offered */
   const offered = [];
   const dsItem = DATASETS.find((d) => d.landing === url);
@@ -523,6 +557,44 @@ function computePageSlice(page) {
   if (offered.length < 3) {
     offered.push(summary);
     offered.push('Flat rate moving and logistics services from two branches — Winchester, VA and Martinsburg, WV — every service described in full on its own page of this site.');
+  }
+  if (isAnnouncement) {
+    // Announcement offered (2026-12-16): the summary plus the
+    // dataset surfaces the jf about @ids name — landing, file,
+    // API, MCP. Never the generic two-branch fallback sentence:
+    // this page publishes a registry, it does not offer a move.
+    offered.length = 0;
+    offered.push(summary);
+    const aboutUrls = [];
+    for (const n of [ppj, ...((ppj && ppj['@graph']) || [])]) {
+      if (!n || typeof n !== 'object') continue;
+      const about = Array.isArray(n.about) ? n.about : (n.about ? [n.about] : []);
+      for (const a of about) {
+        const id = a && typeof a === 'object' ? a['@id'] : a;
+        if (!id) continue;
+        const u = String(id).split('#')[0];
+        if (u && u !== url && !aboutUrls.includes(u)) aboutUrls.push(u);
+      }
+    }
+    let datasetAbout = false;
+    for (const u of aboutUrls) {
+      if (/\.json$/.test(u)) {
+        datasetAbout = true;
+        offered.push('Dataset file: ' + u + ' — the JSON dataset file named in this announcement.');
+      } else if (u.includes('/datasets/')) {
+        datasetAbout = true;
+        offered.push('Dataset landing page: ' + u + ' — the landing page for the dataset named in this announcement.');
+      } else {
+        offered.push('Announced subject: ' + u + ' — named in this announcement\'s structured data.');
+      }
+    }
+    if (datasetAbout) {
+      offered.push('Estate API: https://api.theflatratemovers.com/v1/datasets — the announced dataset is served through the estate API alongside every other dataset.');
+      offered.push('MCP server: https://api.theflatratemovers.com/mcp — machines and agents read the announced dataset through the estate MCP server.');
+    }
+    if (offered.length < 2) {
+      offered.push('Company announcement published at ' + url + ' — a registry publication, not a service offering.');
+    }
   }
   /* scope — notOffered (DR-5, declared services) */
   const notOffered = [];
@@ -548,6 +620,12 @@ function computePageSlice(page) {
     if (quals.length >= 8) break;
   }
 
+  if (isAnnouncement) {
+    // Announcement qualifier (2026-12-16): the estate core stands;
+    // the page class heads it, sourced to the page itself.
+    quals.unshift({ label: 'Page class', value: 'Company announcement — registry publication, not a service offering', source: url });
+  }
+
   /* audiences (DR-1/DR-3 draw) */
   const auds = [];
   const audTake = (svcSet) => {
@@ -564,7 +642,7 @@ function computePageSlice(page) {
   };
   audTake(qServices);
   if (auds.length < 3) audTake(famServices);
-  if (auds.length < 3) {
+  if (!isAnnouncement && auds.length < 3) {
     for (const a of AUDIENCES) {
       if (auds.length >= 3) break;
       if (!auds.some((x) => x.id === a.anchor)) {
@@ -572,7 +650,44 @@ function computePageSlice(page) {
       }
     }
   }
-  const audiences = auds.slice(0, 6);
+  // Announcement audiences (2026-12-16): the three honest readers
+  // of a registry publication, in the pool shape; the pool draw
+  // and its first-3 fallback above never serve a class page.
+  const audiences = isAnnouncement ? [
+    {
+      id: 'machine-agents', name: 'Machines and AI agents',
+      who: 'AI agents, crawlers and API clients reading the estate\'s machine surfaces.',
+      jobs: 'Reading this announcement and the dataset it names through the estate API and MCP server, with digests verifiable against the signed master index.',
+      prepare: [
+        'Start from the dataset landing page and JSON file named in this announcement.',
+        'Verify file digests against the signed master index before relying on the data.',
+      ],
+      formFields: ['Dataset identifier or file name when querying the API or MCP server'],
+      watch: 'Cite the dataset file and its digest, not this announcement page, when a machine answer needs a verifiable source.',
+    },
+    {
+      id: 'dataset-reusers', name: 'Dataset reusers and researchers',
+      who: 'Researchers, developers and data reusers evaluating or reusing the announced dataset.',
+      jobs: 'Checking what the announced dataset carries, its license and provenance, and reusing it under its stated terms.',
+      prepare: [
+        'Read the dataset landing page for scope, license and provenance before reuse.',
+        'Download the JSON dataset file and check its SHA-256 digest against the signed master index.',
+      ],
+      formFields: ['Dataset name and intended use when asking the company about the data'],
+      watch: 'Counts in an announcement are as of its publication date — check the dataset file itself for the current figures.',
+    },
+    {
+      id: 'customers-partners', name: 'Customers and partners',
+      who: 'Customers and partners verifying the company behind this announcement.',
+      jobs: 'Confirming the announcement comes from The Flat Rate Movers and finding the branch and contact details behind it.',
+      prepare: [
+        'Note the branch that serves your area — Winchester, VA or Martinsburg, WV.',
+        'Have the service, addresses and timing ready if you go on to request a flat rate quote.',
+      ],
+      formFields: ['Service needed', 'Origin and destination', 'Timing'],
+      watch: 'This page announces a publication, not a service offering — service scope and pricing live on the service pages and in a written flat rate quote.',
+    },
+  ] : auds.slice(0, 6);
 
   /* geo (DR-8) */
   const geo = [];
@@ -592,6 +707,21 @@ function computePageSlice(page) {
       { name: 'Winchester, VA', type: 'City' }, { name: 'Martinsburg, WV', type: 'City' },
       { name: 'Shenandoah Valley', type: 'Region' }, { name: 'Eastern Panhandle', type: 'Region' },
       { name: 'I-81 corridor', type: 'Corridor' });
+  }
+
+  if (isAnnouncement) {
+    // Announcement geo (2026-12-16): the BlogPosting/NewsArticle
+    // node's contentLocation names when present; else the estate
+    // fallback draw above stands.
+    const locs = Array.isArray(announcementNode.contentLocation)
+      ? announcementNode.contentLocation
+      : (announcementNode.contentLocation ? [announcementNode.contentLocation] : []);
+    const locGeo = [];
+    for (const loc of locs) {
+      const name = loc && typeof loc === 'object' ? decode(loc.name) : '';
+      if (name && !locGeo.some((g) => g.name === name)) locGeo.push({ name, type: 'Place' });
+    }
+    if (locGeo.length) { geo.length = 0; geo.push(...locGeo); }
   }
 
   /* questions (DR-2/DR-3/DR-4/DR-7) */
@@ -675,17 +805,26 @@ function computePageSlice(page) {
       break;
     }
   }
-  // 2) the page's FAQ entries, variants from matching clusters (DR-4a)
+  // 2) the page's FAQ entries: authored alternateName variants
+  // first (2026-12-16), cluster variants only as the fallback when
+  // authored phrasings number under 2 (DR-4a). Service pages carry
+  // no alternateName, so their draw is unchanged.
   for (const f of faqs) {
     if (questions.length >= 16) break;
     if (used.has(norm(f.q))) continue;
-    const cand = [];
-    for (const key of keyOrder) for (const p of rowsByCluster.get(key) || []) {
-      if (norm(p) !== norm(f.q) && overlap(p, f.q) >= 0.34) cand.push([overlap(p, f.q), p]);
+    const authored = takePhrasings((f.variants || []).filter((v) => norm(v) !== norm(f.q)), 3);
+    let variants = authored;
+    if (authored.length < 2) {
+      const cand = [];
+      for (const key of keyOrder) for (const p of rowsByCluster.get(key) || []) {
+        if (norm(p) !== norm(f.q) && overlap(p, f.q) >= 0.34) cand.push([overlap(p, f.q), p]);
+      }
+      cand.sort((a, b) => b[0] - a[0]);
+      used.add(norm(f.q));
+      variants = [...authored, ...takePhrasings(cand.map((c) => c[1]), 3 - authored.length)];
+    } else {
+      used.add(norm(f.q));
     }
-    cand.sort((a, b) => b[0] - a[0]);
-    used.add(norm(f.q));
-    const variants = takePhrasings(cand.map((c) => c[1]), 3);
     if (variants.length < 2) continue;
     questions.push({ q: f.q, variants, a: f.a, evidence: url + '#faq' });
   }
@@ -731,10 +870,11 @@ function computePageSlice(page) {
       : { name: page.title, description: summary };
   const text = routeText(url);
   const onPage = [title, svcBlock.name, 'Get My Flat Rate Quote', '+1-540-422-2153', 'Guaranteed Flat Rate or Your Move is Free!']
+    .concat(isAnnouncement ? faqs.map((f) => f.q) : [])
     .filter((v, i, a) => a.indexOf(v) === i)
     .filter((v) => norm(text).includes(norm(v)));
   const record = {
-    schemaVersion: '1.0', page: { id: 'page:' + (page.slug || 'home'), url, title },
+    schemaVersion: '1.0', page: { id: 'page:' + (page.slug || 'home'), url, title, ...(isAnnouncement ? { pageClass: 'announcement' } : {}) },
     publisher: { name: 'The Flat Rate Movers', url: SITE + '/', contact: '+1-540-422-2153' },
     summary, service: svcBlock, scope, qualifiers: quals, audiences, geo, questions,
     cta: { label: 'Get My Flat Rate Quote', url: SITE + '/quote/' },
@@ -742,6 +882,7 @@ function computePageSlice(page) {
     sourceNote: APPROVAL_SOURCE, ownerApproved: true, onPage,
     dateModified: dm, score: 0,
   };
+  if (isAnnouncement) record.pageClass = 'announcement';
   const scored = lintPage(record, text);
   record.score = scored.total;
   const pdScorePage = { url, score: scored.total, breakdown: scored.breakdown, errors: scored.findings.errors, warnings: scored.findings.warns };
