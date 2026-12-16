@@ -109,6 +109,8 @@ const STATIC_FILES = new Set([
   "/assets/final-mile-crate-transloading-winchester-va.webp",
   "/assets/cross-docking-crate-martinsburg-wv.webp",
   "/assets/white-glove-installation-biodensity-virginia.webp",
+  "/assets/transloading-warehouse-container-rework-shenandoah-valley-va.webp",
+  "/assets/cross-docking-warehouse-containers-virginia.webp",
   "/assets/grand-piano-bar-harbor-me-henry.webp",
   "/assets/grand-piano-bar-harbor-me-room.webp",
   "/assets/hoarding-cleanout-chantilly-va-after-basement.webp",
