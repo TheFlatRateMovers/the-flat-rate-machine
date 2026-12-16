@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 478,
+ "count": 485,
  "dataset": "pages",
  "generated": "2026-12-16",
  "pages": [
@@ -55,6 +55,21 @@
    "title": "3PL Support Services Ashburn VA",
    "type": "service",
    "url": "https://theflatratemovers.com/3pl-support-ashburn-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-3pl-support",
+    "service-transloading",
+    "service-freight-rework-transloading"
+   ],
+   "slug": "3pl-support-chambersburg-pa",
+   "source": "Chambersburg Chunk B build 2026-12-16 (Henry authorized 2026-12-16) \u2014 3PL Support Services \u2014 Chambersburg PA; Martinsburg dispatch, CSX intermodal + Kriner Road I-81",
+   "status": "live",
+   "title": "3PL Support Services \u2014 Chambersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-chambersburg-pa/"
   },
   {
    "attested": "2026-11-23",
@@ -659,6 +674,22 @@
    "url": "https://theflatratemovers.com/container-unloading-labor-baltimore-md/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support",
+    "service-industrial-commercial"
+   ],
+   "slug": "container-unloading-labor-chambersburg-pa",
+   "source": "Chambersburg Chunk B build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Container Unloading Labor \u2014 Chambersburg PA; Martinsburg dispatch, CSX intermodal + Kriner Road I-81",
+   "status": "live",
+   "title": "Container Unloading Labor \u2014 Chambersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-chambersburg-pa/"
+  },
+  {
    "attested": "2026-11-14",
    "lastmod": "2026-12-13",
    "services": [
@@ -827,6 +858,21 @@
    "title": "Crating Movers \u2014 Potomac MD",
    "type": "service",
    "url": "https://theflatratemovers.com/crating-movers-potomac-md/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "cross-docking-chambersburg-pa",
+   "source": "Chambersburg Chunk B build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Chambersburg PA; Martinsburg dispatch, CSX intermodal + Kriner Road I-81",
+   "status": "live",
+   "title": "Cross-Docking \u2014 Chambersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-chambersburg-pa/"
   },
   {
    "attested": "2026-12-16",
@@ -2433,6 +2479,21 @@
     "service-white-glove",
     "service-installation-labor"
    ],
+   "slug": "final-mile-movers-chambersburg-pa",
+   "source": "Chambersburg Chunk B build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Chambersburg PA; Martinsburg dispatch, CSX intermodal + Kriner Road I-81",
+   "status": "live",
+   "title": "Final-Mile Delivery \u2014 Chambersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-chambersburg-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-final-mile",
+    "service-white-glove",
+    "service-installation-labor"
+   ],
    "slug": "final-mile-movers-greencastle-pa",
    "source": "Greencastle Chunk A core build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Greencastle PA; Martinsburg dispatch, Antrim Commons I-81 Exit 3",
    "status": "live",
@@ -2950,6 +3011,24 @@
    "title": "I-81 through the Shenandoah Valley: what it means for move timing",
    "type": "page",
    "url": "https://theflatratemovers.com/i-81-shenandoah-valley-move-timing/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "industrial-commercial-movers-chambersburg-pa",
+   "source": "Chambersburg Chunk B build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Chambersburg PA; Martinsburg dispatch, CSX intermodal + Kriner Road I-81",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Chambersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-chambersburg-pa/"
   },
   {
    "attested": "2026-12-16",
@@ -5340,6 +5419,21 @@
     "service-freight-rework-transloading",
     "service-3pl-support"
    ],
+   "slug": "transloading-movers-chambersburg-pa",
+   "source": "Chambersburg Chunk B build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Chambersburg PA; Martinsburg dispatch, CSX intermodal + Kriner Road I-81",
+   "status": "live",
+   "title": "Transloading \u2014 Chambersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-chambersburg-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
    "slug": "transloading-movers-greencastle-pa",
    "source": "Greencastle Chunk A core build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Greencastle PA; Martinsburg dispatch, Antrim Commons I-81 Exit 3",
    "status": "live",
@@ -6058,6 +6152,21 @@
    "title": "White-Glove Delivery \u2014 Winchester VA & Martinsburg WV",
    "type": "service",
    "url": "https://theflatratemovers.com/white-glove-delivery/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "white-glove-delivery-chambersburg-pa",
+   "source": "Chambersburg Chunk B build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Chambersburg PA; Martinsburg dispatch, CSX intermodal + Kriner Road I-81",
+   "status": "live",
+   "title": "White-Glove Delivery \u2014 Chambersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-chambersburg-pa/"
   },
   {
    "attested": "2026-11-10",
