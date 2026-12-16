@@ -1,7 +1,20 @@
 {
  "api": {
-  "error": "API not read: fetch failed",
-  "mode": "unread"
+  "datasets": 96,
+  "fetched_date": "2026-12-16",
+  "mcp_callers": {
+   "anthropic": 1,
+   "browser": 26,
+   "cohere": 1,
+   "node": 8,
+   "other": 275,
+   "python": 5
+  },
+  "mcp_counting": "live",
+  "mcp_days": 17,
+  "mcp_total_calls": 305,
+  "mode": "live node fetch",
+  "services": 38
  },
  "census": {
   "as_of": "2026-12-16T19:52:26Z",
@@ -42,7 +55,7 @@
   "generated_at": "2026-12-16T19:52:26Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "39e6a708550f5c5639b97e6b8f6f5c353488e210984bc9c9ad567f9194459b21",
+  "snapshot_id": "2de5f04dcf37541fdecc72b9948f374eb3c73ce1d7971331b239ed1c53b20c5c",
   "version": 1
  },
  "geo": {
@@ -113,16 +126,14 @@
  },
  "metrics": {
   "api_datasets": {
-   "as_of": null,
-   "note": "API not read: fetch failed",
-   "source": "live API",
-   "value": null
+   "as_of": "2026-12-16",
+   "source": "live API via node fetch (live node fetch)",
+   "value": 96
   },
   "api_services": {
-   "as_of": null,
-   "note": "API not read: fetch failed",
-   "source": "live API",
-   "value": null
+   "as_of": "2026-12-16",
+   "source": "live API via node fetch (live node fetch)",
+   "value": 38
   },
   "datasets": {
    "as_of": "2026-12-16T19:52:26Z",
@@ -167,10 +178,10 @@
    "value": 614655
   },
   "mcp_calls_30d": {
-   "as_of": null,
-   "note": "API not read: fetch failed",
-   "source": "live API /v1/mcp-stats",
-   "value": null
+   "as_of": "2026-12-16",
+   "note": "counting live; callers {'other': 275, 'node': 8, 'browser': 26, 'cohere': 1, 'python': 5, 'anthropic': 1}; 17 days in window",
+   "source": "/v1/mcp-stats via node fetch",
+   "value": 305
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -215,7 +226,7 @@
   {
    "date": "2026-11-26 \u2192 rider live 2026-12-01",
    "name": "MCP CLEANUP",
-   "proof": "coverage-slug resolver in the worker (3 seats) \u00b7 call-counting not read \u00b7 enrichment rider proven (proof file present) and LIVE on the API since the 3PL publish (2026-12-01)",
+   "proof": "coverage-slug resolver in the worker (3 seats) \u00b7 call-counting live \u00b7 enrichment rider proven (proof file present) and LIVE on the API since the 3PL publish (2026-12-01)",
    "source": "theflatratemovers/api-worker/src/index.js + out/3pl-installation-batch-2026-11-27/mcp-enrichment/PROOF.md",
    "state": "LIVE",
    "verified": true
