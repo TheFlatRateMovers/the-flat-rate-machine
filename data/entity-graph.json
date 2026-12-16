@@ -3843,7 +3843,7 @@
    "@id": "https://theflatratemovers.com/datasets/intent-coverage/#dataset",
    "@type": "Dataset",
    "name": "The Flat Rate Movers — Search Intent Coverage Operations Dataset",
-   "description": "The live intent-coverage rubric of The Flat Rate Movers: 614655 generated rows, each one a query string a customer or an AI assistant can use to find a company service, resolved to the exact page that answers it, that page’s per-page JSON, the dataset files behind the answer, and the service’s node in the entity graph. Rows are generated from the estate’s own registries — 38 services, 470 pages, two branch locations, three corridors and the 335-feature service-area footprint — plus the blog question bank’s 100 real question phrasings and the researched per-service question bank v2 (706 questions), and the rubric is regenerated whenever those registries change. Every row carries the SHA-256 certificate digests of its target JSON and datasets, read from the signed AI master index, so the rubric inherits the estate’s provenance seal. Coverage spans all 38 services of both branches, Winchester, VA and Martinsburg, WV, along the I-81, I-66 and I-70 corridors. Every job is surveyed and quoted at one flat rate in writing before work begins; the rubric maps questions to the pages that answer them and publishes no price of its own.",
+   "description": "The live intent-coverage rubric of The Flat Rate Movers: 614655 generated rows, each one a query string a customer or an AI assistant can use to find a company service, resolved to the exact page that answers it, that page’s per-page JSON, the dataset files behind the answer, and the service’s node in the entity graph. Rows are generated from the estate’s own registries — 38 services, 512 pages, two branch locations, three corridors and the 339-feature service-area footprint — plus the blog question bank’s 100 real question phrasings and the researched per-service question bank v2 (706 questions), and the rubric is regenerated whenever those registries change. Every row carries the SHA-256 certificate digests of its target JSON and datasets, read from the signed AI master index, so the rubric inherits the estate’s provenance seal. Coverage spans all 38 services of both branches, Winchester, VA and Martinsburg, WV, along the I-81, I-66 and I-70 corridors. Every job is surveyed and quoted at one flat rate in writing before work begins; the rubric maps questions to the pages that answer them and publishes no price of its own.",
    "url": "https://theflatratemovers.com/datasets/intent-coverage/",
    "sameAs": "https://theflatratemovers.com/datasets/intent-coverage/",
    "identifier": "https://doi.org/10.5281/zenodo.23879048",
@@ -12237,6 +12237,258 @@
     "name": "The Flat Rate Movers — AI Authority Estate Datasets",
     "url": "https://theflatratemovers.com/datasets/"
    }
+  },
+  {
+   "@type": "Place",
+   "@id": "https://theflatratemovers.com/#place-greencastle-pa",
+   "name": "Greencastle, PA",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 39.79042,
+    "longitude": -77.72835
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "state",
+     "value": "PA"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "county",
+     "value": "Franklin"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "postalCode",
+     "value": "17225"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "branchBinding",
+     "value": "martinsburg"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "audiences",
+     "value": "[\"residential\", \"commercial\", \"industrial\", \"government\", \"military\"]"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "services",
+     "value": "[\"residential-moving\", \"commercial-moving\", \"office-moving\", \"industrial-offices\", \"government-moving\", \"military-moving\", \"packing\", \"custom-crating\", \"ispm15-export-packing\", \"loading\", \"transloading\", \"final-mile\", \"warehouse-distribution\", \"commercial-relocation\", \"ffe-installation\", \"flexible-deployment\", \"ocean-container\", \"pods\", \"restacking\", \"gun-safe\", \"piano-antique\", \"senior-moving\", \"junk-removal\", \"hoarding-cleanup\", \"local-regional\", \"long-distance\", \"moving-and-storage\", \"white-glove\", \"route-81\", \"medical-lab\", \"logistics-project-management\", \"3pl-support\", \"warehouse-relocation\", \"warehouse-racking\", \"ffe-logistics\", \"data-center-relocation\", \"freight-rework\", \"industrial-rigging\", \"it-relocation\", \"vault-door\", \"vaulted-storage\", \"installation-labor\", \"decommissioning\"]"
+    }
+   ]
+  },
+  {
+   "@type": "Place",
+   "@id": "https://theflatratemovers.com/#place-chambersburg-pa",
+   "name": "Chambersburg, PA",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 39.93743,
+    "longitude": -77.66075
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "state",
+     "value": "PA"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "county",
+     "value": "Franklin"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "postalCode",
+     "value": "17201"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "branchBinding",
+     "value": "martinsburg"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "audiences",
+     "value": "[\"residential\", \"commercial\", \"industrial\", \"government\", \"military\"]"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "services",
+     "value": "[\"residential-moving\", \"commercial-moving\", \"office-moving\", \"industrial-offices\", \"government-moving\", \"military-moving\", \"packing\", \"custom-crating\", \"ispm15-export-packing\", \"loading\", \"transloading\", \"final-mile\", \"warehouse-distribution\", \"commercial-relocation\", \"ffe-installation\", \"flexible-deployment\", \"ocean-container\", \"pods\", \"restacking\", \"gun-safe\", \"piano-antique\", \"senior-moving\", \"junk-removal\", \"hoarding-cleanup\", \"local-regional\", \"long-distance\", \"moving-and-storage\", \"white-glove\", \"route-81\", \"medical-lab\", \"logistics-project-management\", \"3pl-support\", \"warehouse-relocation\", \"warehouse-racking\", \"ffe-logistics\", \"data-center-relocation\", \"freight-rework\", \"industrial-rigging\", \"it-relocation\", \"vault-door\", \"transloading-winchester\", \"vaulted-storage\", \"installation-labor\", \"decommissioning\"]"
+    }
+   ]
+  },
+  {
+   "@type": "Place",
+   "@id": "https://theflatratemovers.com/#place-waynesboro-pa",
+   "name": "Waynesboro, PA",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 39.75621,
+    "longitude": -77.57855
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "state",
+     "value": "PA"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "county",
+     "value": "Franklin"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "postalCode",
+     "value": "17268"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "branchBinding",
+     "value": "martinsburg"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "audiences",
+     "value": "[\"residential\", \"commercial\", \"industrial\", \"government\", \"military\"]"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "services",
+     "value": "[\"residential-moving\", \"commercial-moving\", \"office-moving\", \"industrial-offices\", \"government-moving\", \"military-moving\", \"packing\", \"custom-crating\", \"ispm15-export-packing\", \"loading\", \"transloading\", \"final-mile\", \"warehouse-distribution\", \"commercial-relocation\", \"ffe-installation\", \"flexible-deployment\", \"ocean-container\", \"pods\", \"restacking\", \"gun-safe\", \"piano-antique\", \"senior-moving\", \"junk-removal\", \"hoarding-cleanup\", \"local-regional\", \"long-distance\", \"moving-and-storage\", \"white-glove\", \"route-81\", \"medical-lab\", \"logistics-project-management\", \"3pl-support\", \"warehouse-relocation\", \"warehouse-racking\", \"ffe-logistics\", \"data-center-relocation\", \"freight-rework\", \"industrial-rigging\", \"it-relocation\", \"vault-door\", \"transloading-winchester\", \"vaulted-storage\", \"installation-labor\", \"decommissioning\"]"
+    }
+   ]
+  },
+  {
+   "@type": "Place",
+   "@id": "https://theflatratemovers.com/#place-mercersburg-pa",
+   "name": "Mercersburg, PA",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 39.82978,
+    "longitude": -77.90386
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "state",
+     "value": "PA"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "county",
+     "value": "Franklin"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "postalCode",
+     "value": "17236"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "branchBinding",
+     "value": "martinsburg"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "audiences",
+     "value": "[\"residential\", \"commercial\", \"industrial\", \"government\", \"military\"]"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "services",
+     "value": "[\"residential-moving\", \"commercial-moving\", \"office-moving\", \"industrial-offices\", \"government-moving\", \"military-moving\", \"packing\", \"custom-crating\", \"ispm15-export-packing\", \"loading\", \"transloading\", \"final-mile\", \"warehouse-distribution\", \"commercial-relocation\", \"ffe-installation\", \"flexible-deployment\", \"ocean-container\", \"pods\", \"restacking\", \"gun-safe\", \"piano-antique\", \"senior-moving\", \"junk-removal\", \"hoarding-cleanup\", \"local-regional\", \"long-distance\", \"moving-and-storage\", \"white-glove\", \"route-81\", \"medical-lab\", \"logistics-project-management\", \"3pl-support\", \"warehouse-relocation\", \"warehouse-racking\", \"ffe-logistics\", \"data-center-relocation\", \"freight-rework\", \"industrial-rigging\", \"it-relocation\", \"vault-door\", \"vaulted-storage\", \"installation-labor\", \"decommissioning\"]"
+    }
+   ]
+  },
+  {
+   "@type": "Place",
+   "@id": "https://theflatratemovers.com/#place-harrisonburg-va",
+   "name": "Harrisonburg, VA",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 38.44957,
+    "longitude": -78.86892
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "state",
+     "value": "VA"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "county",
+     "value": "Harrisonburg City / Rockingham County"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "postalCode",
+     "value": "22801"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "branchBinding",
+     "value": "winchester"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "audiences",
+     "value": "[\"residential\", \"commercial\", \"industrial\", \"government\", \"military\"]"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "services",
+     "value": "[\"residential-moving\", \"commercial-moving\", \"office-moving\", \"industrial-offices\", \"government-moving\", \"military-moving\", \"packing\", \"custom-crating\", \"ispm15-export-packing\", \"loading\", \"transloading\", \"final-mile\", \"warehouse-distribution\", \"commercial-relocation\", \"ffe-installation\", \"flexible-deployment\", \"ocean-container\", \"pods\", \"restacking\", \"gun-safe\", \"piano-antique\", \"senior-moving\", \"junk-removal\", \"hoarding-cleanup\", \"local-regional\", \"long-distance\", \"moving-and-storage\", \"white-glove\", \"route-81\", \"medical-lab\", \"logistics-project-management\", \"3pl-support\", \"warehouse-relocation\", \"warehouse-racking\", \"ffe-logistics\", \"data-center-relocation\", \"freight-rework\", \"industrial-rigging\", \"it-relocation\", \"vault-door\", \"transloading-winchester\", \"vaulted-storage\", \"installation-labor\", \"decommissioning\"]"
+    }
+   ]
+  },
+  {
+   "@type": "Place",
+   "@id": "https://theflatratemovers.com/#place-staunton-va",
+   "name": "Staunton, VA",
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 38.149576,
+    "longitude": -79.071696
+   },
+   "additionalProperty": [
+    {
+     "@type": "PropertyValue",
+     "name": "state",
+     "value": "VA"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "county",
+     "value": "Staunton City / Augusta County"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "postalCode",
+     "value": "24401"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "branchBinding",
+     "value": "winchester"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "audiences",
+     "value": "[\"residential\", \"commercial\", \"industrial\", \"government\", \"military\"]"
+    },
+    {
+     "@type": "PropertyValue",
+     "name": "services",
+     "value": "[\"residential-moving\", \"commercial-moving\", \"office-moving\", \"industrial-offices\", \"government-moving\", \"military-moving\", \"packing\", \"custom-crating\", \"ispm15-export-packing\", \"loading\", \"transloading\", \"final-mile\", \"warehouse-distribution\", \"commercial-relocation\", \"ffe-installation\", \"flexible-deployment\", \"ocean-container\", \"pods\", \"restacking\", \"gun-safe\", \"piano-antique\", \"senior-moving\", \"junk-removal\", \"hoarding-cleanup\", \"local-regional\", \"long-distance\", \"moving-and-storage\", \"white-glove\", \"route-81\", \"medical-lab\", \"logistics-project-management\", \"3pl-support\", \"warehouse-relocation\", \"warehouse-racking\", \"ffe-logistics\", \"data-center-relocation\", \"freight-rework\", \"industrial-rigging\", \"it-relocation\", \"vault-door\", \"transloading-winchester\", \"vaulted-storage\", \"installation-labor\", \"decommissioning\"]"
+    }
+   ]
   }
  ],
  "@id": "https://theflatratemovers.com/entity-graph.json",
