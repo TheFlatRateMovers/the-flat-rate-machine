@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 517,
+ "count": 518,
  "dataset": "pages",
  "generated": "2026-12-16",
  "pages": [
@@ -5240,6 +5240,20 @@
    "title": "Piano, Antique & White-Glove Moving \u2014 Winchester VA & Martinsburg WV",
    "type": "service",
    "url": "https://theflatratemovers.com/piano-antique-white-glove-moving/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-piano-antique",
+    "service-white-glove"
+   ],
+   "slug": "piano-movers-winchester-va",
+   "source": "Reconcile slice 2026-12-16 (Henry actions now) \u2014 piano movers Winchester bound page; wrong-page cannibalization fix",
+   "status": "live",
+   "title": "Piano Movers \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/piano-movers-winchester-va/"
   },
   {
    "attested": "2026-11-03",
