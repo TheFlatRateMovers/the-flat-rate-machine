@@ -55,7 +55,7 @@
   "generated_at": "2026-12-15T15:02:11Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "5c1c7d5f67a4643528e529761437d07b80e8d36ec6f789693cd8cdd53e2d3139",
+  "snapshot_id": "4a2a4506173692bfca51436257ec5948fe93a353189c660d09c34daaac5b3754",
   "version": 1
  },
  "geo": {
@@ -83,45 +83,45 @@
  "indexing": {
   "as_of": "2026-12-15T15:02:11Z",
   "crawled_not_indexed": {
-   "as_of": null,
+   "as_of": "2026-12-15",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 0
+   "value": 52
   },
   "delta_from": {
-   "as_of": null,
+   "as_of": "2026-12-15",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 0
+   "value": 388
   },
   "discovered_not_indexed": {
-   "as_of": null,
+   "as_of": "2026-12-15",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 0
+   "value": 17
   },
   "indexed": {
-   "as_of": null,
+   "as_of": "2026-12-15",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 0
+   "value": 393
   },
   "inspected": {
-   "as_of": null,
+   "as_of": "2026-12-15",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 0
+   "value": 469
   },
   "noindex": {
-   "as_of": null,
+   "as_of": "2026-12-15",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 0
+   "value": 1
   },
-  "pass_date": null,
+  "pass_date": "2026-12-15",
   "undone": {
-   "as_of": null,
+   "as_of": "2026-12-15",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-12-15-undone.txt",
    "value": 43
   },
   "unknown": {
-   "as_of": null,
+   "as_of": "2026-12-15",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 0
+   "value": 6
   }
  },
  "metrics": {
@@ -157,20 +157,20 @@
    "value": 330
   },
   "indexed": {
-   "as_of": null,
-   "note": "of 0 inspected in the None pass",
+   "as_of": "2026-12-15",
+   "note": "of 469 inspected in the 2026-12-15 pass",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 0
+   "value": 393
   },
   "indexing_undone": {
-   "as_of": null,
+   "as_of": "2026-12-15",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-12-15-undone.txt",
    "value": 43
   },
   "inspected": {
-   "as_of": null,
+   "as_of": "2026-12-15",
    "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-15.md",
-   "value": 0
+   "value": 469
   },
   "intent_questions": {
    "as_of": "2026-12-15T11:11:58Z",
@@ -330,7 +330,12 @@
   {
    "item": "Decommissioning (service #38)",
    "src": "the-flat-rate-machine/out/decom-build-2026-11-28",
-   "state": "STAGED COMPLETE \u2014 banks screened"
+   "state": "CLOSED LIVE \u2014 2026-12-10"
+  },
+  {
+   "item": "FRMI registry (177 entries, 96 datasets)",
+   "src": "theflatratemovers.com/datasets-frmi-registry.json",
+   "state": "CLOSED LIVE \u2014 2026-12-15"
   },
   {
    "item": "Bethesda takeover",
