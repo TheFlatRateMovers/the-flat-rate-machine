@@ -116,6 +116,12 @@ function transformHead(headHtml, entry, pageJsonText) {
   rep(/(<meta name="twitter:description" content=")[^"]*(")/, (m, a2, b) => a2 + escAttr(entry.d) + b);
   rep(/(<meta name="twitter:image" content=")[^"]*(")/, (m, a2, b) => a2 + escAttr(entry.img) + b);
   rep(/(<link rel="canonical" id="canonicalLink" href=")[^"]*(")/, (m, a2, b) => a2 + escAttr(entry.c) + b);
+  /* Article-time seats (2026-12-16 announcement close): the shell head
+     template carries template article:published/modified_time values;
+     stamp them from the FB-3 stamps entry (dp/dm) so a route document
+     never regresses to the template date. */
+  if (entry._dp) rep(/(<meta property="article:published_time" content=")[^"]*(")/, (m, a2, b) => a2 + entry._dp + b);
+  if (entry._dm) rep(/(<meta property="article:modified_time" content=")[^"]*(")/, (m, a2, b) => a2 + entry._dm + b);
   rep(/<script type="application\/ld\+json" id="page-jsonld">\{"@context":"https:\/\/schema\.org","@graph":\[\]\}<\/script>/,
     () => '<script type="application/ld+json" id="page-jsonld">' + entry.ld + '</script>');
   if (entry.imgSwapped) {
@@ -211,7 +217,7 @@ function stampedEntry(entry) {
   if (ld.includes('"datePublished":"2026-10-27"') || ld.includes('"dateModified":"2026-10-28"')) {
     fail(entry.c + ': template date constants survived the FB-3 transform');
   }
-  return { ...entry, ld };
+  return { ...entry, ld, _dm: st.dm, _dp: st.dp };
 }
 
 /* ------------------------------------------------------------------ */
