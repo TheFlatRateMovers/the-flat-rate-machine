@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 572,
+ "count": 578,
  "dataset": "pages",
  "generated": "2026-12-16",
  "pages": [
@@ -210,6 +210,21 @@
     "service-transloading",
     "service-freight-rework-transloading"
    ],
+   "slug": "3pl-support-newport-news-va",
+   "source": "Hampton Roads seizure attack 2026-12-16 (Henry authorized 2026-12-16) \u2014 3PL Support Services \u2014 Newport News VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "3PL Support Services \u2014 Newport News VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-newport-news-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-3pl-support",
+    "service-transloading",
+    "service-freight-rework-transloading"
+   ],
    "slug": "3pl-support-norfolk-va",
    "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 3PL Support Services \u2014 Norfolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
    "status": "live",
@@ -274,6 +289,21 @@
    "title": "3PL Support Services \u2014 Suffolk VA",
    "type": "service",
    "url": "https://theflatratemovers.com/3pl-support-suffolk-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-3pl-support",
+    "service-transloading",
+    "service-freight-rework-transloading"
+   ],
+   "slug": "3pl-support-virginia-beach-va",
+   "source": "Hampton Roads seizure attack 2026-12-16 (Henry authorized 2026-12-16) \u2014 3PL Support Services \u2014 Virginia Beach VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "3PL Support Services \u2014 Virginia Beach VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-virginia-beach-va/"
   },
   {
    "attested": "2026-12-16",
@@ -1296,6 +1326,21 @@
     "service-freight-rework-transloading",
     "service-3pl-support"
    ],
+   "slug": "cross-docking-newport-news-va",
+   "source": "Hampton Roads seizure attack 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Newport News VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Cross-Docking \u2014 Newport News VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-newport-news-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
    "slug": "cross-docking-norfolk-va",
    "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Norfolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
    "status": "live",
@@ -1346,6 +1391,21 @@
    "title": "Cross-Docking \u2014 Suffolk VA",
    "type": "service",
    "url": "https://theflatratemovers.com/cross-docking-suffolk-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "cross-docking-virginia-beach-va",
+   "source": "Hampton Roads seizure attack 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Virginia Beach VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Cross-Docking \u2014 Virginia Beach VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-virginia-beach-va/"
   },
   {
    "attested": "2026-12-16",
@@ -6551,6 +6611,21 @@
     "service-freight-rework-transloading",
     "service-3pl-support"
    ],
+   "slug": "transloading-movers-newport-news-va",
+   "source": "Hampton Roads seizure attack 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Newport News VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Transloading \u2014 Newport News VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-newport-news-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
    "slug": "transloading-movers-norfolk-va",
    "source": "Hampton Roads chunk build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Norfolk VA; Winchester dispatch, Port of Virginia Hampton Roads",
    "status": "live",
@@ -6587,6 +6662,21 @@
    "title": "Transloading \u2014 Suffolk VA",
    "type": "service",
    "url": "https://theflatratemovers.com/transloading-movers-suffolk-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "transloading-movers-virginia-beach-va",
+   "source": "Hampton Roads seizure attack 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Virginia Beach VA; Winchester dispatch, Port of Virginia Hampton Roads",
+   "status": "live",
+   "title": "Transloading \u2014 Virginia Beach VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-virginia-beach-va/"
   },
   {
    "attested": "2026-12-16",
