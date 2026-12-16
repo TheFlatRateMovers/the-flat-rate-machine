@@ -4907,7 +4907,7 @@
     "name": "Waynesboro, PA",
     "type": "city",
     "source": "Territory expansion 2026-11-05 (owner-directed widening beyond the 2026-10-27 GBP service areas); coordinates via map geocoding 2026-11-05; branch by real road routing (OSRM) from both branches 2026-11-05",
-    "verified": "2026-11-05",
+    "verified": "2026-12-16",
     "provider": "https://theflatratemovers.com/#organization",
     "citation": "https://theflatratemovers.com/service-area.geojson",
     "state": "PA",
@@ -4968,7 +4968,11 @@
      "installation-labor",
      "decommissioning"
     ],
-    "rubric_score": 2
+    "rubric_score": 2,
+    "postal_codes": [
+     "17268"
+    ],
+    "note": "Waynesboro Chunk C live 2026-12-16: industrial-commercial-movers, transloading-movers, container-unloading-labor, cross-docking, 3pl-support, white-glove-delivery and final-mile-movers Waynesboro PA pages; Wharf Road Industrial Park, PA-16; Martinsburg dispatch."
    }
   },
   {
@@ -11256,7 +11260,7 @@
     "name": "Mercersburg, PA",
     "type": "city",
     "source": "Home-turf completion (Henry's map reviews, 2026-11-17): performed work in every place shown; coordinates, county and primary ZIP via map geocoding 2026-11-17 (city level); branch binding OSRM road-measured 2026-11-17",
-    "verified": "2026-11-17",
+    "verified": "2026-12-16",
     "provider": "https://theflatratemovers.com/#organization",
     "citation": "https://theflatratemovers.com/service-area.geojson",
     "state": "PA",
@@ -11317,7 +11321,11 @@
      "decommissioning"
     ],
     "expansion_cluster": "Home turf completion",
-    "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)"
+    "branch_binding_status": "OSRM road-measured 2026-11-17 (router.project-osrm.org route/v1/driving)",
+    "postal_codes": [
+     "17236"
+    ],
+    "note": "Mercersburg Chunk C live 2026-12-16: industrial-commercial-movers, transloading-movers, white-glove-delivery and final-mile-movers Mercersburg PA pages; PA-16 western Franklin County; Martinsburg dispatch."
    }
   },
   {
@@ -26263,7 +26271,7 @@
      "17263",
      "17268"
     ],
-    "note": "County representative point at county seat Chambersburg PA; Greencastle PA (17225) is the Chunk A industrial anchor at I-81 Exit 3 Antrim Commons. Full county polygon referenced by county name, not embedded."
+    "note": "Franklin County completion Chunk C live 2026-12-16: Greencastle, Chambersburg, Waynesboro, Mercersburg and Franklin County hub pages; I-81/PA-16; Martinsburg dispatch."
    }
   }
  ],

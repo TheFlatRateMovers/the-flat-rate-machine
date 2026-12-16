@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 485,
+ "count": 497,
  "dataset": "pages",
  "generated": "2026-12-16",
  "pages": [
@@ -139,6 +139,21 @@
    "title": "3PL Support Services Sterling VA",
    "type": "service",
    "url": "https://theflatratemovers.com/3pl-support-sterling-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-3pl-support",
+    "service-transloading",
+    "service-freight-rework-transloading"
+   ],
+   "slug": "3pl-support-waynesboro-pa",
+   "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 3PL Support Services \u2014 Waynesboro PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
+   "status": "live",
+   "title": "3PL Support Services \u2014 Waynesboro PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-waynesboro-pa/"
   },
   {
    "attested": "2026-11-10",
@@ -818,6 +833,22 @@
    "url": "https://theflatratemovers.com/container-unloading-labor-richmond-va/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support",
+    "service-industrial-commercial"
+   ],
+   "slug": "container-unloading-labor-waynesboro-pa",
+   "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Container Unloading Labor \u2014 Waynesboro PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
+   "status": "live",
+   "title": "Container Unloading Labor \u2014 Waynesboro PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-waynesboro-pa/"
+  },
+  {
    "attested": "2026-11-14",
    "lastmod": "2026-12-13",
    "services": [
@@ -902,6 +933,21 @@
    "title": "Cross-Docking Services",
    "type": "service",
    "url": "https://theflatratemovers.com/cross-docking-services/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "cross-docking-waynesboro-pa",
+   "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Cross-Docking \u2014 Waynesboro PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
+   "status": "live",
+   "title": "Cross-Docking \u2014 Waynesboro PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-waynesboro-pa/"
   },
   {
    "attested": "2026-10-30",
@@ -2515,6 +2561,21 @@
    "url": "https://theflatratemovers.com/final-mile-movers-martinsburg-wv/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-final-mile",
+    "service-white-glove",
+    "service-installation-labor"
+   ],
+   "slug": "final-mile-movers-mercersburg-pa",
+   "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Mercersburg PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
+   "status": "live",
+   "title": "Final-Mile Delivery \u2014 Mercersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-mercersburg-pa/"
+  },
+  {
    "attested": "2026-11-19",
    "lastmod": "2026-12-13",
    "services": [
@@ -2526,6 +2587,21 @@
    "title": "Final-Mile Movers \u2014 Potomac MD",
    "type": "service",
    "url": "https://theflatratemovers.com/final-mile-movers-potomac-md/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-final-mile",
+    "service-white-glove",
+    "service-installation-labor"
+   ],
+   "slug": "final-mile-movers-waynesboro-pa",
+   "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Final-Mile Delivery \u2014 Waynesboro PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
+   "status": "live",
+   "title": "Final-Mile Delivery \u2014 Waynesboro PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-waynesboro-pa/"
   },
   {
    "attested": "2026-10-28",
@@ -3041,6 +3117,24 @@
     "service-final-mile",
     "service-installation-labor"
    ],
+   "slug": "industrial-commercial-movers-franklin-county-pa",
+   "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Franklin County PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Franklin County PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-franklin-county-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
    "slug": "industrial-commercial-movers-greencastle-pa",
    "source": "Greencastle Chunk A core build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Greencastle PA; Martinsburg dispatch, Antrim Commons I-81 Exit 3",
    "status": "live",
@@ -3060,6 +3154,42 @@
    "title": "Industrial & Commercial Services \u2014 Martinsburg WV",
    "type": "service",
    "url": "https://theflatratemovers.com/industrial-commercial-movers-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "industrial-commercial-movers-mercersburg-pa",
+   "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Mercersburg PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Mercersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-mercersburg-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-industrial-commercial",
+    "service-transloading",
+    "service-3pl-support",
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "industrial-commercial-movers-waynesboro-pa",
+   "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Industrial & Commercial Movers \u2014 Waynesboro PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
+   "status": "live",
+   "title": "Industrial & Commercial Movers \u2014 Waynesboro PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-waynesboro-pa/"
   },
   {
    "attested": "2026-10-28",
@@ -5455,6 +5585,36 @@
    "url": "https://theflatratemovers.com/transloading-movers-martinsburg-wv/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "transloading-movers-mercersburg-pa",
+   "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Mercersburg PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
+   "status": "live",
+   "title": "Transloading \u2014 Mercersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-mercersburg-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading",
+    "service-freight-rework-transloading",
+    "service-3pl-support"
+   ],
+   "slug": "transloading-movers-waynesboro-pa",
+   "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 Transloading \u2014 Waynesboro PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
+   "status": "live",
+   "title": "Transloading \u2014 Waynesboro PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-waynesboro-pa/"
+  },
+  {
    "attested": "2026-10-31",
    "lastmod": "2026-12-13",
    "services": [
@@ -6210,6 +6370,21 @@
    "url": "https://theflatratemovers.com/white-glove-delivery-martinsburg-wv/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "white-glove-delivery-mercersburg-pa",
+   "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Mercersburg PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
+   "status": "live",
+   "title": "White-Glove Delivery \u2014 Mercersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-mercersburg-pa/"
+  },
+  {
    "attested": "2026-11-19",
    "lastmod": "2026-12-13",
    "services": [
@@ -6234,6 +6409,21 @@
    "title": "White-glove delivery, step by step: what is included beyond the threshold",
    "type": "page",
    "url": "https://theflatratemovers.com/white-glove-delivery-step-by-step/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-white-glove",
+    "service-final-mile",
+    "service-installation-labor"
+   ],
+   "slug": "white-glove-delivery-waynesboro-pa",
+   "source": "Chunk C Waynesboro/Mercersburg/Franklin County build 2026-12-16 (Henry authorized 2026-12-16) \u2014 White-Glove Delivery \u2014 Waynesboro PA; Martinsburg dispatch, PA-16/I-81 Franklin County",
+   "status": "live",
+   "title": "White-Glove Delivery \u2014 Waynesboro PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-waynesboro-pa/"
   },
   {
    "attested": "2026-10-28",
