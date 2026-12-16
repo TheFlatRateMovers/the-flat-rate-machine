@@ -7,12 +7,12 @@
    "browser": 26,
    "cohere": 1,
    "node": 8,
-   "other": 275,
+   "other": 276,
    "python": 5
   },
   "mcp_counting": "live",
   "mcp_days": 17,
-  "mcp_total_calls": 305,
+  "mcp_total_calls": 306,
   "mode": "live node fetch",
   "services": 38
  },
@@ -24,7 +24,7 @@
    "source": "the-flat-rate-machine/out/vaulted-storage-batch-2026-11-25/close-state.json (index_sha256)",
    "value": "c95623f2a1ce9c3314b0efe51a7647a12906dc3496cc377c3e8782078fa12041"
   },
-  "pages_count_field": 544,
+  "pages_count_field": 572,
   "place_areas_per_service": [
    316,
    317
@@ -55,7 +55,7 @@
   "generated_at": "2026-12-16T19:52:26Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "2de5f04dcf37541fdecc72b9948f374eb3c73ce1d7971331b239ed1c53b20c5c",
+  "snapshot_id": "be2b1a05eebef2b8e8279adad1bc856dd7731e80ca6268782ea39d6c363cfa42",
   "version": 1
  },
  "geo": {
@@ -179,9 +179,9 @@
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-16",
-   "note": "counting live; callers {'other': 275, 'node': 8, 'browser': 26, 'cohere': 1, 'python': 5, 'anthropic': 1}; 17 days in window",
+   "note": "counting live; callers {'other': 276, 'node': 8, 'browser': 26, 'cohere': 1, 'python': 5, 'anthropic': 1}; 17 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 305
+   "value": 306
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -192,7 +192,7 @@
   "pages": {
    "as_of": "2026-12-16T19:52:26Z",
    "source": "the-flat-rate-machine/data/pages.json",
-   "value": 545
+   "value": 573
   },
   "services": {
    "as_of": "2026-12-16T19:52:26Z",
