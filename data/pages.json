@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 578,
+ "count": 600,
  "dataset": "pages",
  "generated": "2026-12-16",
  "pages": [
@@ -319,6 +319,19 @@
    "title": "3PL Support Services \u2014 Waynesboro PA",
    "type": "service",
    "url": "https://theflatratemovers.com/3pl-support-waynesboro-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-3pl-support"
+   ],
+   "slug": "3pl-support-winchester-va",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 3PL Support \u2014 Winchester VA exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "3PL Support \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-winchester-va/"
   },
   {
    "attested": "2026-11-10",
@@ -1322,6 +1335,19 @@
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
+    "service-transloading"
+   ],
+   "slug": "cross-docking-martinsburg-wv",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Cross Docking \u2014 Martinsburg WV exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Cross Docking \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
     "service-transloading",
     "service-freight-rework-transloading",
     "service-3pl-support"
@@ -1421,6 +1447,19 @@
    "title": "Cross-Docking \u2014 Waynesboro PA",
    "type": "service",
    "url": "https://theflatratemovers.com/cross-docking-waynesboro-pa/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cross-docking-winchester-va",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Cross Docking \u2014 Winchester VA exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Cross Docking \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-winchester-va/"
   },
   {
    "attested": "2026-10-30",
@@ -2572,6 +2611,32 @@
    "url": "https://theflatratemovers.com/decommissioning/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-decommissioning"
+   ],
+   "slug": "decommissioning-services-martinsburg-wv",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Decommissioning Services \u2014 Martinsburg WV exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Decommissioning Services \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/decommissioning-services-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-decommissioning"
+   ],
+   "slug": "decommissioning-services-winchester-va",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Decommissioning Services \u2014 Winchester VA exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Decommissioning Services \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/decommissioning-services-winchester-va/"
+  },
+  {
    "attested": "2026-10-28",
    "lastmod": "2026-12-13",
    "services": [],
@@ -2968,6 +3033,19 @@
    "url": "https://theflatratemovers.com/ffe-logistics-leesburg-va/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-ffe-logistics"
+   ],
+   "slug": "ffe-logistics-martinsburg-wv",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 FF&E Logistics \u2014 Martinsburg WV exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "FF&E Logistics \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/ffe-logistics-martinsburg-wv/"
+  },
+  {
    "attested": "2026-11-19",
    "lastmod": "2026-12-13",
    "services": [
@@ -2992,6 +3070,19 @@
    "title": "FF&E Logistics Sterling VA",
    "type": "service",
    "url": "https://theflatratemovers.com/ffe-logistics-sterling-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-ffe-logistics"
+   ],
+   "slug": "ffe-logistics-winchester-va",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 FF&E Logistics \u2014 Winchester VA exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "FF&E Logistics \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/ffe-logistics-winchester-va/"
   },
   {
    "attested": "2026-11-02",
@@ -3343,6 +3434,19 @@
    "url": "https://theflatratemovers.com/freight-rework-transloading/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-freight-rework-transloading"
+   ],
+   "slug": "freight-rework-winchester-va",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Freight Rework \u2014 Winchester VA exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Freight Rework \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/freight-rework-winchester-va/"
+  },
+  {
    "attested": "2026-12-15",
    "lastmod": "2026-12-15",
    "pageClass": "announcement",
@@ -3548,6 +3652,32 @@
    "title": "High-Mass Logistics \u2014 Long-Distance Moving, Winchester VA",
    "type": "service",
    "url": "https://theflatratemovers.com/high-mass-logistics-long-distance-moving-winchester-va/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-hoarding-cleanup"
+   ],
+   "slug": "hoarding-cleanout-martinsburg-wv",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Hoarding Cleanout \u2014 Martinsburg WV exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Hoarding Cleanout \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/hoarding-cleanout-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-hoarding-cleanup"
+   ],
+   "slug": "hoarding-cleanout-winchester-va",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Hoarding Cleanout \u2014 Winchester VA exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Hoarding Cleanout \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/hoarding-cleanout-winchester-va/"
   },
   {
    "attested": "2026-11-05",
@@ -4286,6 +4416,32 @@
    "url": "https://theflatratemovers.com/industrial-rigging-high-mass-logistics-hub-winchester-va/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-installation-labor"
+   ],
+   "slug": "installation-labor-martinsburg-wv",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Installation Labor \u2014 Martinsburg WV exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Installation Labor \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/installation-labor-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-installation-labor"
+   ],
+   "slug": "installation-labor-winchester-va",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Installation Labor \u2014 Winchester VA exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Installation Labor \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/installation-labor-winchester-va/"
+  },
+  {
    "attested": "2026-11-27",
    "lastmod": "2026-12-15",
    "lastmod_action": "live batch re-stamps to the batch date in data/lastmod-ledger.json BEFORE the first seal (midnight-crossing rule)",
@@ -4613,6 +4769,19 @@
    "url": "https://theflatratemovers.com/it-equipment-moving-data-center-logistics-services-virginia/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-it-relocation"
+   ],
+   "slug": "it-relocation-martinsburg-wv",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 IT Relocation \u2014 Martinsburg WV exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "IT Relocation \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/it-relocation-martinsburg-wv/"
+  },
+  {
    "attested": "2026-10-30",
    "lastmod": "2026-12-15",
    "services": [
@@ -4626,6 +4795,19 @@
    "url": "https://theflatratemovers.com/junk-removal/"
   },
   {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-junk-removal"
+   ],
+   "slug": "junk-removal-martinsburg-wv",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Junk Removal \u2014 Martinsburg WV exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Junk Removal \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/junk-removal-martinsburg-wv/"
+  },
+  {
    "attested": "2026-11-19",
    "lastmod": "2026-12-13",
    "services": [
@@ -4637,6 +4819,19 @@
    "title": "Junk Removal \u2014 Potomac MD",
    "type": "service",
    "url": "https://theflatratemovers.com/junk-removal-potomac-md/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-junk-removal"
+   ],
+   "slug": "junk-removal-winchester-va",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Junk Removal \u2014 Winchester VA exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Junk Removal \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/junk-removal-winchester-va/"
   },
   {
    "attested": "2026-10-28",
@@ -4692,6 +4887,19 @@
    "title": "Knowledge \u2014 Services",
    "type": "page",
    "url": "https://theflatratemovers.com/knowledge-services/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-local-regional"
+   ],
+   "slug": "local-movers-winchester-va",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Local Movers \u2014 Winchester VA exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Local Movers \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/local-movers-winchester-va/"
   },
   {
    "attested": "2026-10-28",
@@ -4757,6 +4965,32 @@
    "title": "Logistics Project Management",
    "type": "service",
    "url": "https://theflatratemovers.com/logistics-project-management/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-logistics-project-management"
+   ],
+   "slug": "logistics-project-management-martinsburg-wv",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Logistics Project Management \u2014 Martinsburg WV exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Logistics Project Management \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/logistics-project-management-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-logistics-project-management"
+   ],
+   "slug": "logistics-project-management-winchester-va",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Logistics Project Management \u2014 Winchester VA exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Logistics Project Management \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/logistics-project-management-winchester-va/"
   },
   {
    "attested": "2026-10-28",
@@ -5181,6 +5415,22 @@
    "title": "Movers \u2014 Potomac MD",
    "type": "service",
    "url": "https://theflatratemovers.com/movers-potomac-md/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-residential",
+    "service-local-regional",
+    "service-long-distance",
+    "service-packing"
+   ],
+   "slug": "movers-winchester-va",
+   "source": "Decipher attack slice 1 2026-12-16 (Henry lets do it) \u2014 movers Winchester VA exact head bound page, aggregator holders",
+   "status": "live",
+   "title": "Movers \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/movers-winchester-va/"
   },
   {
    "attested": "2026-10-30",
@@ -5909,6 +6159,19 @@
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
+    "service-piano-antique"
+   ],
+   "slug": "piano-movers-martinsburg-wv",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Piano Movers \u2014 Martinsburg WV exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Piano Movers \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/piano-movers-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
     "service-piano-antique",
     "service-white-glove"
    ],
@@ -6310,6 +6573,32 @@
    "title": "Specialized Workforce Labor",
    "type": "service",
    "url": "https://theflatratemovers.com/specialized-workforce-labor/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-vaulted-storage"
+   ],
+   "slug": "storage-vaults-martinsburg-wv",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Storage Vaults \u2014 Martinsburg WV exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Storage Vaults \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/storage-vaults-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-16",
+   "lastmod": "2026-12-16",
+   "services": [
+    "service-vaulted-storage"
+   ],
+   "slug": "storage-vaults-winchester-va",
+   "source": "Absent-cell seizure 2026-12-16 (Henry perform) \u2014 Storage Vaults \u2014 Winchester VA exact-word bound page, absent-cell defect",
+   "status": "live",
+   "title": "Storage Vaults \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/storage-vaults-winchester-va/"
   },
   {
    "attested": "2026-10-28",
