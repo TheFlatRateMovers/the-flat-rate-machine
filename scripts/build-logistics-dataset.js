@@ -35,8 +35,8 @@ const HUB = SITE + '/logistics-project-management/';
 const ORG = { '@type': 'Organization', '@id': SITE + '/#organization', 'name': 'The Flat Rate Movers LLC', 'url': SITE + '/' };
 const { CATALOG } = require('./lib-constants.js');
 const BRANCH_PLACES = [
-  { '@type': 'Place', '@id': SITE + '/#winchester', 'name': 'The Flat Rate Movers — Winchester', 'geo': { '@type': 'GeoCoordinates', 'latitude': 39.18711576, 'longitude': -78.1668352 } },
-  { '@type': 'Place', '@id': SITE + '/#martinsburg', 'name': 'Flat Rate Movers Martinsburg WV', 'geo': { '@type': 'GeoCoordinates', 'latitude': 39.48319665, 'longitude': -77.94760443 } },
+  { '@type': ['MovingCompany','LocalBusiness'], '@id': SITE + '/#winchester', 'name': 'The Flat Rate Movers — Winchester', 'geo': { '@type': 'GeoCoordinates', 'latitude': 39.18711576, 'longitude': -78.1668352 } },
+  { '@type': ['MovingCompany','LocalBusiness'], '@id': SITE + '/#martinsburg', 'name': 'Flat Rate Movers Martinsburg WV', 'geo': { '@type': 'GeoCoordinates', 'latitude': 39.48319665, 'longitude': -77.94760443 } },
 ];
 const LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
 const PUBLISHED = '2026-11-16';

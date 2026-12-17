@@ -65,8 +65,8 @@ const creatorFull = () => ({ '@id': ORG_ID, '@type': 'Organization', name: 'The 
 // data/service-area.geojson features place-winchester-va /
 // place-martinsburg-wv (coordinates identical to the precedent file's).
 const placesFull = () => ([
-  { '@type': 'Place', '@id': BASE + '/#winchester', name: 'The Flat Rate Movers — Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 } },
-  { '@type': 'Place', '@id': BASE + '/#martinsburg', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 } },
+  { '@type': ['MovingCompany','LocalBusiness'], '@id': BASE + '/#winchester', name: 'The Flat Rate Movers — Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 } },
+  { '@type': ['MovingCompany','LocalBusiness'], '@id': BASE + '/#martinsburg', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 } },
 ]);
 // Standing distribution shape (precedent): the file's own download carries
 // NO self-digest; the four shared seats carry pinned SHA-256 digests.
@@ -131,8 +131,8 @@ const STORE = {
     { service: 'Contract crews', detail: 'Crews to build, load, band, and unload vaults for other operators.' },
   ],
   coveragePlaces: [
-    { '@type': 'Place', '@id': BASE + '/#winchester', name: 'Winchester, VA' },
-    { '@type': 'Place', '@id': BASE + '/#martinsburg', name: 'Martinsburg, WV' },
+    { '@type': ['MovingCompany','LocalBusiness'], '@id': BASE + '/#winchester', name: 'Winchester, VA' },
+    { '@type': ['MovingCompany','LocalBusiness'], '@id': BASE + '/#martinsburg', name: 'Martinsburg, WV' },
   ],
   coveragePagePlaces: [
     'place-winchester-va', 'place-martinsburg-wv', 'place-front-royal-va',

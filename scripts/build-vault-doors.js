@@ -35,8 +35,8 @@ const SAMEAS = [
 const creatorFull = () => ({ '@id': ORG_ID, '@type': 'Organization', name: 'The Flat Rate Movers', foundingDate: '2010-06', sameAs: SAMEAS });
 const creatorLean = () => ({ '@id': ORG_ID, sameAs: SAMEAS });
 const placesFull = () => ([
-  { '@type': 'Place', '@id': BASE + '/#winchester', name: 'The Flat Rate Movers — Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 } },
-  { '@type': 'Place', '@id': BASE + '/#martinsburg', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 } },
+  { '@type': ['MovingCompany','LocalBusiness'], '@id': BASE + '/#winchester', name: 'The Flat Rate Movers — Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 } },
+  { '@type': ['MovingCompany','LocalBusiness'], '@id': BASE + '/#martinsburg', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 } },
 ]);
 const placesRef = () => [{ '@id': BASE + '/#winchester' }, { '@id': BASE + '/#martinsburg' }];
 const crypto = require('crypto');

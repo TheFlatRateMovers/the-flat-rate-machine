@@ -42,8 +42,8 @@ const SAMEAS = [
 ];
 const creatorFull = () => ({ '@id': ORG_ID, '@type': 'Organization', name: 'The Flat Rate Movers', foundingDate: '2010-06', sameAs: SAMEAS });
 const placesFull = () => ([
-  { '@type': 'Place', '@id': BASE + '/#winchester', name: 'The Flat Rate Movers — Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 } },
-  { '@type': 'Place', '@id': BASE + '/#martinsburg', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 } },
+  { '@type': ['MovingCompany','LocalBusiness'], '@id': BASE + '/#winchester', name: 'The Flat Rate Movers — Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 } },
+  { '@type': ['MovingCompany','LocalBusiness'], '@id': BASE + '/#martinsburg', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 } },
 ]);
 const PINNED_SHA256 = {
   'ai-sitemap.json': '0d2d8af08108f1998bdee40fa8969a298c50b441314fcf2ee73d30c49d4117e0',
@@ -129,8 +129,8 @@ const STORE = {
     { service: 'Removed-asset hauling and disposal routing', detail: 'For any decommissioning client — transport of removed assets plus recycling and disposal routing.' },
   ],
   coveragePlaces: [
-    { '@type': 'Place', '@id': BASE + '/#winchester', name: 'Winchester, VA' },
-    { '@type': 'Place', '@id': BASE + '/#martinsburg', name: 'Martinsburg, WV' },
+    { '@type': ['MovingCompany','LocalBusiness'], '@id': BASE + '/#winchester', name: 'Winchester, VA' },
+    { '@type': ['MovingCompany','LocalBusiness'], '@id': BASE + '/#martinsburg', name: 'Martinsburg, WV' },
   ],
   // The 19 unique places carrying a decommissioning town page
   // (PAGE-PLAN.md: 14 office + 6 warehouse + 7 data-center towns).
