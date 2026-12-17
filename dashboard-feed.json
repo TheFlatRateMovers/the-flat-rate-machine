@@ -7,12 +7,12 @@
    "browser": 26,
    "cohere": 1,
    "node": 8,
-   "other": 278,
+   "other": 285,
    "python": 5
   },
   "mcp_counting": "live",
   "mcp_days": 18,
-  "mcp_total_calls": 308,
+  "mcp_total_calls": 315,
   "mode": "live node fetch",
   "services": 38
  },
@@ -55,7 +55,7 @@
   "generated_at": "2026-12-17T00:49:53Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "25e34b0e3a76340337780ca9b2a888dc9c76dfed7c238f191b488eeb9efc1731",
+  "snapshot_id": "29cda22f4f78a504519a07a832ce752891287971e0c6f09e10055eb2967a9ac5",
   "version": 1
  },
  "geo": {
@@ -179,9 +179,9 @@
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-17",
-   "note": "counting live; callers {'other': 278, 'node': 8, 'browser': 26, 'cohere': 1, 'python': 5, 'anthropic': 1}; 18 days in window",
+   "note": "counting live; callers {'other': 285, 'node': 8, 'browser': 26, 'cohere': 1, 'python': 5, 'anthropic': 1}; 18 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 308
+   "value": 315
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
