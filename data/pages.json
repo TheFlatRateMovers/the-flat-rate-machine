@@ -1,8 +1,8 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 600,
+ "count": 607,
  "dataset": "pages",
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "pages": [
   {
    "attested": "2026-11-03",
@@ -143,6 +143,19 @@
    "title": "3PL Support Services \u2014 Greencastle PA",
    "type": "service",
    "url": "https://theflatratemovers.com/3pl-support-greencastle-pa/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-3pl-support"
+   ],
+   "slug": "3pl-support-hagerstown-md",
+   "source": "Hagerstown seizure 2026-12-17 (Henry perform) \u2014 3PL Support \u2014 Hagerstown MD exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "3PL Support \u2014 Hagerstown MD",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-hagerstown-md/"
   },
   {
    "attested": "2026-12-16",
@@ -947,6 +960,19 @@
    "url": "https://theflatratemovers.com/container-unloading-labor-greencastle-pa/"
   },
   {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "container-unloading-labor-hagerstown-md",
+   "source": "Hagerstown seizure 2026-12-17 (Henry perform) \u2014 Container Unloading Labor \u2014 Hagerstown MD exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Container Unloading Labor \u2014 Hagerstown MD",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-hagerstown-md/"
+  },
+  {
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
@@ -1285,6 +1311,19 @@
    "title": "Cross-Docking \u2014 Greencastle PA",
    "type": "service",
    "url": "https://theflatratemovers.com/cross-docking-greencastle-pa/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cross-docking-hagerstown-md",
+   "source": "Hagerstown seizure 2026-12-17 (Henry perform) \u2014 Cross Docking \u2014 Hagerstown MD exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Cross Docking \u2014 Hagerstown MD",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-hagerstown-md/"
   },
   {
    "attested": "2026-12-16",
@@ -3188,6 +3227,19 @@
    "url": "https://theflatratemovers.com/final-mile-movers-greencastle-pa/"
   },
   {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-final-mile"
+   ],
+   "slug": "final-mile-movers-hagerstown-md",
+   "source": "Hagerstown seizure 2026-12-17 (Henry perform) \u2014 Final Mile Delivery \u2014 Hagerstown MD exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Final Mile Delivery \u2014 Hagerstown MD",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-hagerstown-md/"
+  },
+  {
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
@@ -4012,6 +4064,19 @@
    "title": "Industrial & Commercial Movers \u2014 Greencastle PA",
    "type": "service",
    "url": "https://theflatratemovers.com/industrial-commercial-movers-greencastle-pa/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-industrial-commercial"
+   ],
+   "slug": "industrial-commercial-movers-hagerstown-md",
+   "source": "Hagerstown seizure 2026-12-17 (Henry perform) \u2014 Industrial Movers \u2014 Hagerstown MD exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Industrial Movers \u2014 Hagerstown MD",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-hagerstown-md/"
   },
   {
    "attested": "2026-12-16",
@@ -6820,6 +6885,19 @@
    "url": "https://theflatratemovers.com/transloading-movers-greencastle-pa/"
   },
   {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "transloading-movers-hagerstown-md",
+   "source": "Hagerstown seizure 2026-12-17 (Henry perform) \u2014 Transloading \u2014 Hagerstown MD exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Transloading \u2014 Hagerstown MD",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-hagerstown-md/"
+  },
+  {
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
@@ -7783,6 +7861,19 @@
    "title": "White-Glove Delivery \u2014 Greencastle PA",
    "type": "service",
    "url": "https://theflatratemovers.com/white-glove-delivery-greencastle-pa/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-white-glove"
+   ],
+   "slug": "white-glove-delivery-hagerstown-md",
+   "source": "Hagerstown seizure 2026-12-17 (Henry perform) \u2014 White Glove Delivery \u2014 Hagerstown MD exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "White Glove Delivery \u2014 Hagerstown MD",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-hagerstown-md/"
   },
   {
    "attested": "2026-12-16",
