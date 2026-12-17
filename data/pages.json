@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 607,
+ "count": 621,
  "dataset": "pages",
  "generated": "2026-12-17",
  "pages": [
@@ -70,6 +70,19 @@
    "title": "3PL Support Services \u2014 Baltimore MD",
    "type": "service",
    "url": "https://theflatratemovers.com/3pl-support-baltimore-md/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-3pl-support"
+   ],
+   "slug": "3pl-support-carlisle-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 3PL Support \u2014 Carlisle PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "3PL Support \u2014 Carlisle PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-carlisle-pa/"
   },
   {
    "attested": "2026-12-16",
@@ -156,6 +169,19 @@
    "title": "3PL Support \u2014 Hagerstown MD",
    "type": "service",
    "url": "https://theflatratemovers.com/3pl-support-hagerstown-md/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-3pl-support"
+   ],
+   "slug": "3pl-support-harrisburg-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 3PL Support \u2014 Harrisburg PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "3PL Support \u2014 Harrisburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-harrisburg-pa/"
   },
   {
    "attested": "2026-12-16",
@@ -896,6 +922,19 @@
    "url": "https://theflatratemovers.com/container-unloading-labor-baltimore-md/"
   },
   {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "container-unloading-labor-carlisle-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 Container Unloading Labor \u2014 Carlisle PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Container Unloading Labor \u2014 Carlisle PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-carlisle-pa/"
+  },
+  {
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
@@ -971,6 +1010,19 @@
    "title": "Container Unloading Labor \u2014 Hagerstown MD",
    "type": "service",
    "url": "https://theflatratemovers.com/container-unloading-labor-hagerstown-md/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "container-unloading-labor-harrisburg-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 Container Unloading Labor \u2014 Harrisburg PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Container Unloading Labor \u2014 Harrisburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-harrisburg-pa/"
   },
   {
    "attested": "2026-12-16",
@@ -1253,6 +1305,19 @@
    "url": "https://theflatratemovers.com/cross-docking-baltimore-md/"
   },
   {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cross-docking-carlisle-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 Cross Docking \u2014 Carlisle PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Cross Docking \u2014 Carlisle PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-carlisle-pa/"
+  },
+  {
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
@@ -1324,6 +1389,19 @@
    "title": "Cross Docking \u2014 Hagerstown MD",
    "type": "service",
    "url": "https://theflatratemovers.com/cross-docking-hagerstown-md/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cross-docking-harrisburg-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 Cross Docking \u2014 Harrisburg PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Cross Docking \u2014 Harrisburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-docking-harrisburg-pa/"
   },
   {
    "attested": "2026-12-16",
@@ -3167,6 +3245,19 @@
    "url": "https://theflatratemovers.com/final-mile-movers-baltimore-md/"
   },
   {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-final-mile"
+   ],
+   "slug": "final-mile-movers-carlisle-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 Final Mile Delivery \u2014 Carlisle PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Final Mile Delivery \u2014 Carlisle PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-carlisle-pa/"
+  },
+  {
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
@@ -3238,6 +3329,19 @@
    "title": "Final Mile Delivery \u2014 Hagerstown MD",
    "type": "service",
    "url": "https://theflatratemovers.com/final-mile-movers-hagerstown-md/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-final-mile"
+   ],
+   "slug": "final-mile-movers-harrisburg-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 Final Mile Delivery \u2014 Harrisburg PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Final Mile Delivery \u2014 Harrisburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-harrisburg-pa/"
   },
   {
    "attested": "2026-12-16",
@@ -3976,6 +4080,19 @@
    "url": "https://theflatratemovers.com/industrial-commercial-movers-baltimore-md/"
   },
   {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-industrial-commercial"
+   ],
+   "slug": "industrial-commercial-movers-carlisle-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 Industrial Movers \u2014 Carlisle PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Industrial Movers \u2014 Carlisle PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-carlisle-pa/"
+  },
+  {
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
@@ -4077,6 +4194,19 @@
    "title": "Industrial Movers \u2014 Hagerstown MD",
    "type": "service",
    "url": "https://theflatratemovers.com/industrial-commercial-movers-hagerstown-md/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-industrial-commercial"
+   ],
+   "slug": "industrial-commercial-movers-harrisburg-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 Industrial Movers \u2014 Harrisburg PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Industrial Movers \u2014 Harrisburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/industrial-commercial-movers-harrisburg-pa/"
   },
   {
    "attested": "2026-12-16",
@@ -6825,6 +6955,19 @@
    "url": "https://theflatratemovers.com/transloading-movers-baltimore-md/"
   },
   {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "transloading-movers-carlisle-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 Transloading \u2014 Carlisle PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Transloading \u2014 Carlisle PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-carlisle-pa/"
+  },
+  {
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
@@ -6896,6 +7039,19 @@
    "title": "Transloading \u2014 Hagerstown MD",
    "type": "service",
    "url": "https://theflatratemovers.com/transloading-movers-hagerstown-md/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "transloading-movers-harrisburg-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 Transloading \u2014 Harrisburg PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "Transloading \u2014 Harrisburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-movers-harrisburg-pa/"
   },
   {
    "attested": "2026-12-16",
@@ -7790,6 +7946,19 @@
    "url": "https://theflatratemovers.com/white-glove-delivery-baltimore-md/"
   },
   {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-white-glove"
+   ],
+   "slug": "white-glove-delivery-carlisle-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 White Glove Delivery \u2014 Carlisle PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "White Glove Delivery \u2014 Carlisle PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-carlisle-pa/"
+  },
+  {
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
@@ -7874,6 +8043,19 @@
    "title": "White Glove Delivery \u2014 Hagerstown MD",
    "type": "service",
    "url": "https://theflatratemovers.com/white-glove-delivery-hagerstown-md/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-white-glove"
+   ],
+   "slug": "white-glove-delivery-harrisburg-pa",
+   "source": "Central PA chunk 2026-12-17 (Henry queue) \u2014 White Glove Delivery \u2014 Harrisburg PA exact-word bound page, AIO #3 to #1",
+   "status": "live",
+   "title": "White Glove Delivery \u2014 Harrisburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/white-glove-delivery-harrisburg-pa/"
   },
   {
    "attested": "2026-12-16",
