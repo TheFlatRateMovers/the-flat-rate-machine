@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 621,
+ "count": 622,
  "dataset": "pages",
  "generated": "2026-12-17",
  "pages": [
@@ -5597,6 +5597,19 @@
    "title": "Movers \u2014 Leesburg VA",
    "type": "service",
    "url": "https://theflatratemovers.com/movers-leesburg-va/"
+  },
+  {
+   "attested": "2026-12-17",
+   "lastmod": "2026-12-17",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "movers-martinsburg-wv",
+   "source": "Wave C defect fix 2026-12-17 (Henry perform) \u2014 Movers \u2014 Martinsburg WV exact-word bound page, 404 defect",
+   "status": "live",
+   "title": "Movers \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/movers-martinsburg-wv/"
   },
   {
    "attested": "2026-11-19",
