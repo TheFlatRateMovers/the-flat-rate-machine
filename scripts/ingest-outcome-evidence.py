@@ -98,6 +98,8 @@ Chain (default): generator build -> copy dataset to public -> seal
 verify-provenance. Then deploy + refresh + push per the runbook.
 """
 import argparse, hashlib, json, os, sqlite3, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import maintained_state as _maint  # builder governing 2026-12-18
 from datetime import datetime, timezone
 
 GATES = ["crawled", "indexed", "understood", "corroborated", "cited_maintained"]
@@ -390,6 +392,11 @@ def main():
                     ev_batch = []
         if ev_batch:
             con.executemany(ev_sql, ev_batch)
+        _maint_keys = [(q, s) for rows in upd_groups.values()
+                       for (_h, _st, q, s, _c) in rows]
+        _maint_old = _maint.snapshot_by_keys(
+            con, "intent_row_outcome", ("query_text", "service_id"),
+            _maint_keys)
         for sig, rows in upd_groups.items():
             sets = []
             for g, st in sig:
@@ -407,6 +414,15 @@ def main():
                 p += [highest, status, basis, observed_at, q, s]
                 params.append(tuple(p))
             con.executemany(sql, params)
+        # Maintained state (builder governing): outcome delta +
+        # evidence count, same transaction as the writes above.
+        _maint.apply_delta(
+            con, "intent_row_outcome", _maint_old,
+            _maint.snapshot_by_keys(
+                con, "intent_row_outcome",
+                ("query_text", "service_id"), _maint_keys),
+            count_delta=0)
+        _maint.apply_evidence_delta(con, stats["evidence_appended"])
         # Run ledger, checkpoint 1: written in the SAME transaction as
         # the evidence append (design D3). chain_completed_at is set
         # only after the republish chain proves provenance.

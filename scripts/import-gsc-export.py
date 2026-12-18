@@ -31,6 +31,8 @@ hashed into the batch record. Nothing here writes intent_query: the v2
 generator owns row creation, enrichment and exclusions.
 """
 import argparse, csv, hashlib, io, json, os, re, sqlite3, sys, zipfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import maintained_state as _maint  # builder governing 2026-12-18
 from datetime import datetime, timezone
 
 SCHEMA = """
@@ -196,6 +198,10 @@ def main():
 
     con = sqlite3.connect(args.db)
     con.executescript(SCHEMA)
+    _maint_max = {}
+    for _t in ("gsc_observed_queries", "gsc_observed_pages"):
+        _maint_max[_t] = con.execute(
+            f"SELECT COALESCE(MAX(id), 0) FROM {_t}").fetchone()[0]
     cur = con.execute(
         "INSERT INTO gsc_import_batches(source_name,source_format,source_sha256,window_start,window_end,window_source,imported_at,files,notes) VALUES (?,?,?,?,?,?,?,?,?)",
         (os.path.basename(os.path.abspath(args.source)), fmt, sha, ws, we, wsrc, now,
@@ -239,6 +245,12 @@ def main():
                     (batch, p, parse_int(pick(row, "Clicks")), parse_int(pick(row, "Impressions")),
                      parse_ctr(pick(row, "CTR")), parse_float(pick(row, "Position", "Average position")), ws, we, now))
                 np_ += 1
+    # Maintained state (builder governing): newly inserted GSC rows
+    # only (INSERT OR IGNORE skips never land), same transaction.
+    for _t in ("gsc_observed_queries", "gsc_observed_pages"):
+        _maint.apply_delta(
+            con, _t, [],
+            _maint.snapshot_where(con, _t, "id > ?", (_maint_max[_t],)))
     con.commit()
     out = {"batch_id": batch, "source_format": fmt, "source_sha256": sha,
            "window": [ws, we], "window_source": wsrc,

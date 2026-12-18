@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 624,
+ "count": 641,
  "dataset": "pages",
  "generated": "2026-12-18",
  "pages": [
@@ -1260,6 +1260,19 @@
    "title": "Container Unloading Labor \u2014 Wilmington DE",
    "type": "service",
    "url": "https://theflatratemovers.com/container-unloading-labor-wilmington-de/"
+  },
+  {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "container-unloading-labor-winchester-va",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Container Unloading \u2014 Winchester VA missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Container Unloading \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-winchester-va/"
   },
   {
    "attested": "2026-10-28",
@@ -2942,6 +2955,19 @@
    "url": "https://theflatratemovers.com/docs/logistics-ontology/"
   },
   {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-data-center-relocation"
+   ],
+   "slug": "dulles-corridor-moving-martinsburg-wv",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Dulles Corridor Moving \u2014 Martinsburg WV missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Dulles Corridor Moving \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/dulles-corridor-moving-martinsburg-wv/"
+  },
+  {
    "attested": "2026-11-23",
    "lastmod": "2026-12-13",
    "services": [
@@ -3533,6 +3559,19 @@
    "url": "https://theflatratemovers.com/final-mile-movers-waynesboro-pa/"
   },
   {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-final-mile"
+   ],
+   "slug": "final-mile-movers-winchester-va",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Final Mile Delivery \u2014 Winchester VA missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Final Mile Delivery \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-winchester-va/"
+  },
+  {
    "attested": "2026-10-28",
    "lastmod": "2026-12-13",
    "services": [],
@@ -3588,6 +3627,19 @@
    "title": "Flat Rate Moving Quote \u2014 Winchester",
    "type": "page",
    "url": "https://theflatratemovers.com/flat-rate-moving-quote-winchester/"
+  },
+  {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-freight-rework-transloading"
+   ],
+   "slug": "freight-rework-martinsburg-wv",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Freight Rework \u2014 Martinsburg WV missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Freight Rework \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/freight-rework-martinsburg-wv/"
   },
   {
    "attested": "2026-11-01",
@@ -4055,6 +4107,32 @@
    "title": "I-81 through the Shenandoah Valley: what it means for move timing",
    "type": "page",
    "url": "https://theflatratemovers.com/i-81-shenandoah-valley-move-timing/"
+  },
+  {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-route81"
+   ],
+   "slug": "i81-corridor-moving-martinsburg-wv",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 I-81 Corridor Moving \u2014 Martinsburg WV missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "I-81 Corridor Moving \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/i81-corridor-moving-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-route81"
+   ],
+   "slug": "i81-corridor-moving-winchester-va",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 I-81 Corridor Moving \u2014 Winchester VA missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "I-81 Corridor Moving \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/i81-corridor-moving-winchester-va/"
   },
   {
    "attested": "2026-12-16",
@@ -4937,6 +5015,19 @@
    "url": "https://theflatratemovers.com/ispm15-movers-potomac-md/"
   },
   {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-ispm15"
+   ],
+   "slug": "ispm15-movers-winchester-va",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 ISPM 15 Export Packing \u2014 Winchester VA missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "ISPM 15 Export Packing \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/ispm15-movers-winchester-va/"
+  },
+  {
    "attested": "2026-11-23",
    "lastmod": "2026-12-13",
    "services": [
@@ -4988,6 +5079,19 @@
    "title": "IT Relocation \u2014 Martinsburg WV",
    "type": "service",
    "url": "https://theflatratemovers.com/it-relocation-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-it-relocation"
+   ],
+   "slug": "it-relocation-winchester-va",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 IT Relocation \u2014 Winchester VA missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "IT Relocation \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/it-relocation-winchester-va/"
   },
   {
    "attested": "2026-10-30",
@@ -6672,6 +6776,32 @@
    "url": "https://theflatratemovers.com/safe-moving-protocol/"
   },
   {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-senior-moving"
+   ],
+   "slug": "senior-movers-martinsburg-wv",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Senior Movers \u2014 Martinsburg WV missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Senior Movers \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/senior-movers-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-senior-moving"
+   ],
+   "slug": "senior-movers-winchester-va",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Senior Movers \u2014 Winchester VA missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Senior Movers \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/senior-movers-winchester-va/"
+  },
+  {
    "attested": "2026-10-29",
    "lastmod": "2026-12-15",
    "services": [
@@ -6770,6 +6900,19 @@
    "title": "SIR Heavy Movers \u2014 Potomac MD",
    "type": "service",
    "url": "https://theflatratemovers.com/sir-heavy-movers-potomac-md/"
+  },
+  {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-sir-heavy"
+   ],
+   "slug": "sir-heavy-movers-winchester-va",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Heavy Asset Relocation \u2014 Winchester VA missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Heavy Asset Relocation \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/sir-heavy-movers-winchester-va/"
   },
   {
    "attested": "2026-10-28",
@@ -7281,6 +7424,32 @@
    "title": "Vault Door Classes, Decoded: UL 608, GSA Class 5-V and the Lock Ratings",
    "type": "page",
    "url": "https://theflatratemovers.com/vault-door-classes-ul-608-gsa-class-5-v-explained/"
+  },
+  {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-vault-door"
+   ],
+   "slug": "vault-door-installation-martinsburg-wv",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Vault Door Installation \u2014 Martinsburg WV missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Vault Door Installation \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/vault-door-installation-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-vault-door"
+   ],
+   "slug": "vault-door-installation-winchester-va",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Vault Door Installation \u2014 Winchester VA missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Vault Door Installation \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/vault-door-installation-winchester-va/"
   },
   {
    "attested": "2026-11-19",
@@ -7799,6 +7968,19 @@
    "url": "https://theflatratemovers.com/warehouse-racking-relocation-leesburg-va/"
   },
   {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-warehouse-racking-relocation"
+   ],
+   "slug": "warehouse-racking-relocation-martinsburg-wv",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Warehouse Racking Relocation \u2014 Martinsburg WV missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Warehouse Racking Relocation \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/warehouse-racking-relocation-martinsburg-wv/"
+  },
+  {
    "attested": "2026-11-19",
    "lastmod": "2026-12-13",
    "services": [
@@ -7823,6 +8005,19 @@
    "title": "Warehouse Racking Relocation Sterling VA",
    "type": "service",
    "url": "https://theflatratemovers.com/warehouse-racking-relocation-sterling-va/"
+  },
+  {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-warehouse-racking-relocation"
+   ],
+   "slug": "warehouse-racking-relocation-winchester-va",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Warehouse Racking Relocation \u2014 Winchester VA missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Warehouse Racking Relocation \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/warehouse-racking-relocation-winchester-va/"
   },
   {
    "attested": "2026-10-29",
@@ -7890,6 +8085,19 @@
    "url": "https://theflatratemovers.com/warehouse-relocation-leesburg-va/"
   },
   {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-warehouse-relocation"
+   ],
+   "slug": "warehouse-relocation-martinsburg-wv",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Warehouse Relocation \u2014 Martinsburg WV missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Warehouse Relocation \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/warehouse-relocation-martinsburg-wv/"
+  },
+  {
    "attested": "2026-11-19",
    "lastmod": "2026-12-13",
    "services": [
@@ -7914,6 +8122,19 @@
    "title": "Warehouse Relocation Sterling VA",
    "type": "service",
    "url": "https://theflatratemovers.com/warehouse-relocation-sterling-va/"
+  },
+  {
+   "attested": "2026-12-18",
+   "lastmod": "2026-12-18",
+   "services": [
+    "service-warehouse-relocation"
+   ],
+   "slug": "warehouse-relocation-winchester-va",
+   "source": "Cards-100 2026-12-18 (Henry well do it) \u2014 Warehouse Relocation \u2014 Winchester VA missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Warehouse Relocation \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/warehouse-relocation-winchester-va/"
   },
   {
    "attested": "2026-10-31",

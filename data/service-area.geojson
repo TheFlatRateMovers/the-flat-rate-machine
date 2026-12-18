@@ -2,7 +2,7 @@
  "type": "FeatureCollection",
  "name": "The Flat Rate Movers \u2014 Service Area GeoJSON",
  "version": "2026-12-16",
- "dateModified": "2026-12-16",
+ "dateModified": "2026-12-18",
  "organization": "The Flat Rate Movers LLC",
  "branches": {
   "winchester": {
@@ -73,7 +73,7 @@
     "name": "Winchester, VA",
     "type": "branch",
     "source": "Google Business Profile service areas supplied by Henry 2026-10-27; coordinates via map geocoding 2026-10-28; branch coordinates via Places 2026-10-27",
-    "verified": "2026-10-28",
+    "verified": "2026-12-18",
     "provider": "https://theflatratemovers.com/#organization",
     "citation": "https://theflatratemovers.com/service-area.geojson",
     "state": "VA",
@@ -134,7 +134,8 @@
      "installation-labor",
      "decommissioning"
     ],
-    "rubric_score": 3
+    "rubric_score": 3,
+    "cards100_pages": "['https://theflatratemovers.com/final-mile-movers-winchester-va/', 'https://theflatratemovers.com/ispm15-movers-winchester-va/', 'https://theflatratemovers.com/it-relocation-winchester-va/', 'https://theflatratemovers.com/i81-corridor-moving-winchester-va/', 'https://theflatratemovers.com/senior-movers-winchester-va/', 'https://theflatratemovers.com/sir-heavy-movers-winchester-va/', 'https://theflatratemovers.com/container-unloading-labor-winchester-va/', 'https://theflatratemovers.com/vault-door-installation-winchester-va/', 'https://theflatratemovers.com/warehouse-racking-relocation-winchester-va/', 'https://theflatratemovers.com/warehouse-relocation-winchester-va/']"
    }
   },
   {
@@ -152,7 +153,7 @@
     "name": "Martinsburg, WV",
     "type": "branch",
     "source": "Google Business Profile service areas supplied by Henry 2026-10-27; coordinates via map geocoding 2026-10-28; branch coordinates via Places 2026-10-27",
-    "verified": "2026-10-29",
+    "verified": "2026-12-18",
     "provider": "https://theflatratemovers.com/#organization",
     "citation": "https://theflatratemovers.com/service-area.geojson",
     "state": "WV",
@@ -216,7 +217,8 @@
      "installation-labor",
      "decommissioning"
     ],
-    "rubric_score": 3
+    "rubric_score": 3,
+    "cards100_pages": "['https://theflatratemovers.com/dulles-corridor-moving-martinsburg-wv/', 'https://theflatratemovers.com/freight-rework-martinsburg-wv/', 'https://theflatratemovers.com/i81-corridor-moving-martinsburg-wv/', 'https://theflatratemovers.com/senior-movers-martinsburg-wv/', 'https://theflatratemovers.com/vault-door-installation-martinsburg-wv/', 'https://theflatratemovers.com/warehouse-racking-relocation-martinsburg-wv/', 'https://theflatratemovers.com/warehouse-relocation-martinsburg-wv/']"
    }
   },
   {

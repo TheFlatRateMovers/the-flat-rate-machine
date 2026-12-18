@@ -9628,6 +9628,172 @@ function maintainedStateInDb(serviceId) {
   return { row_count: rows[0].row_count, fingerprintHex: String(rows[0].fp || '').toLowerCase() };
 }
 
+// --- Maintained four + marker (builder governing, 2026-12-18) ---
+// The seal's db_fp_intent governs on maintained_state shard='all'
+// rows for gsc_observed_queries, gsc_observed_pages,
+// intent_row_outcome, intent_outcome_evidence, preferring the
+// db_fp_intent/all marker binding those four when present. This
+// writer maintains outcome + gsc_observed_queries (the two of the
+// four it writes) and recomputes the marker, in the SAME
+// transaction as the writes, in both writeDb and the split writer.
+// Contract shared verbatim with scripts/maintained_state.py (the
+// ingest/import writers): row fp = sum mod 2^256 of SHA-256 over
+// 'v1' US table US 'all' US encoded-row, encoded-row = seal/sqlHex
+// per-value encoding of every column in table order (NULL char(30),
+// REAL hex(printf('%!.20g')), else hex(CAST AS TEXT), char(31)
+// joined) — sqlite encodes, so JS/Python agree byte-for-byte.
+// Evidence is count-only and never written here. Maintenance is
+// conditional: complete four not installed -> no-op, old scan
+// governs; installed -> every write below moves it atomically.
+const MAINTAINED_FOUR = ['gsc_observed_queries', 'gsc_observed_pages',
+  'intent_row_outcome', 'intent_outcome_evidence'];
+function maintainedFourInDb() {
+  const rows = sqliteJson('SELECT table_name, row_count, ' +
+    'hex(fingerprint) AS fp FROM maintained_state ' +
+    "WHERE shard = 'all';");
+  if (!rows) return null;
+  const byTable = new Map(rows.map((r) =>
+    [r.table_name, { count: r.row_count,
+      fp: /^[0-9a-fA-F]{64}$/.test(r.fp || '')
+        ? BigInt('0x' + r.fp) : null }]));
+  const four = new Map();
+  for (const t of MAINTAINED_FOUR) {
+    const r = byTable.get(t);
+    if (!r || r.fp === null || !(r.count >= 0)) return null;
+    four.set(t, r);
+  }
+  return { four, marker: byTable.has('db_fp_intent') };
+}
+function maintainedFourUpsertSql(table, count, fp) {
+  return 'INSERT INTO maintained_state (table_name, shard, ' +
+    'row_count, fingerprint) VALUES (' + sqlEsc(table) +
+    ", 'all', " + count + ", X'" +
+    fp.toString(16).padStart(64, '0') +
+    "') ON CONFLICT(table_name, shard) DO UPDATE SET " +
+    'row_count = excluded.row_count, ' +
+    'fingerprint = excluded.fingerprint;';
+}
+function maintainedMarkerSql(state) {
+  if (!state.marker) return [];
+  const h = crypto.createHash('sha256');
+  for (const t of [...state.four.keys()].sort()) {
+    const r = state.four.get(t);
+    h.update(t + '|all|' + r.count + '|' +
+      r.fp.toString(16).padStart(64, '0') + '\n');
+  }
+  return [maintainedFourUpsertSql('db_fp_intent',
+    state.four.get('intent_outcome_evidence').count,
+    BigInt('0x' + h.digest('hex')))];
+}
+function maintainedFourRowHash(table, encoded) {
+  return BigInt('0x' + crypto.createHash('sha256')
+    .update('v1\x1f' + table + '\x1fall\x1f' + encoded)
+    .digest('hex'));
+}
+// Encoded rows straight from sqlite (the encoding authority).
+function maintainedEncodedRows(table, whereSql) {
+  const cols = [..._sqlHexTableInfo(DB_PATH, table).keys()];
+  if (!cols.length) return null;
+  const fields = cols.map((c) =>
+    'CASE WHEN ' + c + ' IS NULL THEN char(30) WHEN typeof(' + c +
+    ") = 'real' THEN hex(printf('%!.20g', " + c +
+    ')) ELSE hex(CAST(' + c + ' AS TEXT)) END').join(' || char(31) || ');
+  try {
+    const out = execFileSync('sqlite3', ['-list', '-noheader',
+      DB_PATH, 'SELECT ' + fields + ' FROM ' + table +
+      (whereSql ? ' WHERE ' + whereSql : '') + ';'],
+      { maxBuffer: 1536 * 1024 * 1024 }).toString('latin1');
+    return out ? out.replace(/\n$/, '').split('\n') : [];
+  } catch (_) { return null; }
+}
+// Encode JS values (text/int/null only — outcome rows) identically.
+function maintainedEncodeVals(vals) {
+  return vals.map((v) => (v === null || v === undefined)
+    ? '\x1e' : Buffer.from(String(v), 'utf8').toString('hex')
+      .toUpperCase()).join('\x1f');
+}
+function maintainedOutcomeEncoded(r) {
+  const o = r.outcome || defaultOutcome();
+  const vals = [r.row_no, r.query_text, r.service_id];
+  for (const g of OUTCOME_GATES) {
+    vals.push(o[g + '_state'], o[g + '_checked_at'],
+      o[g + '_evidence_source']);
+  }
+  vals.push(o.highest_gate_passed, o.outcome_status,
+    o.outcome_basis || null, o.updated_at);
+  return maintainedEncodeVals(vals);
+}
+// Mutate state old->new for one table; return upsert SQL to emit
+// inside the writer transaction that performs the data writes.
+function maintainedApplyDelta(state, table, oldEnc, newEnc,
+    countDelta) {
+  if (!state) return [];
+  const r = state.four.get(table);
+  let fp = r.fp;
+  for (const enc of oldEnc) {
+    fp = (fp - maintainedFourRowHash(table, enc)) % MAINTAINED_MOD;
+  }
+  for (const enc of newEnc) {
+    fp = (fp + maintainedFourRowHash(table, enc)) % MAINTAINED_MOD;
+  }
+  if (fp < 0n) fp += MAINTAINED_MOD;
+  r.fp = fp;
+  r.count += (countDelta === undefined
+    ? newEnc.length - oldEnc.length : countDelta);
+  return [maintainedFourUpsertSql(table, r.count, r.fp),
+    ...maintainedMarkerSql(state)];
+}
+function maintainedSetTable(state, table, count, fp) {
+  if (!state) return [];
+  const r = state.four.get(table);
+  r.count = count;
+  r.fp = ((fp % MAINTAINED_MOD) + MAINTAINED_MOD) % MAINTAINED_MOD;
+  return [maintainedFourUpsertSql(table, r.count, r.fp),
+    ...maintainedMarkerSql(state)];
+}
+// gsc_observed_queries resolution UPDATEs: delta from the encoded
+// rows as they stand now to the same rows with the four resolution
+// columns replaced (last resolution per id wins, as sequential
+// UPDATEs would leave it).
+function maintainedGscResolutionSql(state, resolutions) {
+  if (!state || !resolutions || !resolutions.length) return [];
+  const byId = new Map();
+  for (const res of resolutions) byId.set(res.id, res);
+  const oldEnc = maintainedEncodedRows('gsc_observed_queries',
+    'id IN (' + [...byId.keys()].join(',') + ')');
+  if (oldEnc === null) {
+    throw new Error('maintained: gsc_observed_queries unreadable; ' +
+      'refusing to write resolutions against a governing ' +
+      'maintained_state that cannot be moved with them');
+  }
+  const cols = [..._sqlHexTableInfo(DB_PATH,
+    'gsc_observed_queries').keys()];
+  const idx = {};
+  for (const c of ['id', 'resolution_status', 'resolution_reason',
+      'resolved_service_id', 'resolved_target_url']) {
+    idx[c] = cols.indexOf(c);
+  }
+  const newEnc = [];
+  for (const enc of oldEnc) {
+    const f = enc.split('\x1f');
+    const id = Number(Buffer.from(f[idx.id], 'hex').toString());
+    const res = byId.get(id);
+    if (!res) { newEnc.push(enc); continue; }
+    const set = (c, v) => {
+      f[idx[c]] = (v === null || v === undefined) ? '\x1e'
+        : Buffer.from(String(v), 'utf8').toString('hex')
+          .toUpperCase();
+    };
+    set('resolution_status', res.status);
+    set('resolution_reason', res.reason || null);
+    set('resolved_service_id', res.service_id || null);
+    set('resolved_target_url', res.target_url || null);
+    newEnc.push(f.join('\x1f'));
+  }
+  return maintainedApplyDelta(state, 'gsc_observed_queries',
+    oldEnc, newEnc, 0);
+}
+
 function writeDb(gen, workDir) {
   const { rows, excluded, digest } = gen;
   // Windowed emit (A5 install batch, 2026-11-22): statements stream
@@ -9643,6 +9809,7 @@ function writeDb(gen, workDir) {
     sqlBuf.push(stmt);
     if (sqlBuf.length >= 8192) { fs.writeSync(sqlFd, sqlBuf.join('\n') + '\n'); sqlBuf = []; }
   };
+  emit('BEGIN TRANSACTION;');
   emit('DROP TABLE IF EXISTS intent_query;');
   emit('DROP TABLE IF EXISTS intent_meta;');
   emit('DROP TABLE IF EXISTS intent_row_outcome;');
@@ -9720,7 +9887,6 @@ ${gateCols},
 );`);
   emit('CREATE TABLE intent_meta (key TEXT PRIMARY KEY, value TEXT);');
   emit(MAINTAINED_STATE_DDL);
-  emit('BEGIN TRANSACTION;');
   for (const r of rows) {
     emit('INSERT INTO intent_query (id, query_text, intent_class, service_id, area, target_url, target_json, dataset_ids, graph_node, cert_target_json_sha256, cert_dataset_digests, gate_page_in_registry, gate_target_in_signed_index, gate_datasets_in_signed_index, generated_at, generator_version, source, observation_ids) VALUES (' +
       [r.row_no, sqlEsc(r.query_text), sqlEsc(r.intent_class), sqlEsc(r.service_id), sqlEsc(r.area),
@@ -9817,6 +9983,24 @@ ${gateCols},
   for (const st of maintainedStateForRows(rows,
       gen.R.services.services.map((svc) => svc.id))) {
     emit(maintainedUpsertSql(st));
+  }
+  // Maintained four + marker (builder governing): outcome is
+  // rebuilt wholesale above; gsc resolutions were applied above.
+  // State was read before this transaction opened; no-op when the
+  // complete four is not installed.
+  {
+    const state = maintainedFourInDb();
+    if (state) {
+      let fp = 0n;
+      for (const r of rows) {
+        fp = (fp + maintainedFourRowHash("intent_row_outcome",
+          maintainedOutcomeEncoded(r))) % MAINTAINED_MOD;
+      }
+      for (const stmt of maintainedSetTable(state,
+          'intent_row_outcome', rows.length, fp)) emit(stmt);
+      for (const stmt of maintainedGscResolutionSql(state,
+          gen.observationResolutions || [])) emit(stmt);
+    }
   }
   emit('COMMIT;');
   if (sqlBuf.length) { fs.writeSync(sqlFd, sqlBuf.join('\n') + '\n'); sqlBuf = []; }
@@ -10528,6 +10712,10 @@ ${gateCols},
     w.load();
   }
   const progress = splitReadProgress();
+  // Maintained four + marker state (builder governing), carried
+  // across this writer's transactions; each transaction below
+  // emits its delta upserts inside itself. Null = not installed.
+  const maintState = maintainedFourInDb();
   // --- purge services the registry no longer carries ---
   const dbServices = new Set();
   const dbSvcRows = sqlHex(DB_PATH,
@@ -10546,6 +10734,14 @@ ${gateCols},
     w.emit('DELETE FROM intent_query WHERE service_id = ' + sqlEsc(svcId) + ';');
     w.emit('DELETE FROM intent_build_progress WHERE service_id = ' + sqlEsc(svcId) + ';');
     w.emit("DELETE FROM maintained_state WHERE table_name = 'intent_query' AND shard = " + sqlEsc(svcId) + ';');
+    if (maintState) {
+      const oldEnc = maintainedEncodedRows('intent_row_outcome',
+        'service_id = ' + sqlEsc(svcId));
+      if (oldEnc === null) throw new Error(
+        'maintained: outcome rows unreadable for purge ' + svcId);
+      for (const stmt of maintainedApplyDelta(maintState,
+          'intent_row_outcome', oldEnc, [])) w.emit(stmt);
+    }
     w.emit('COMMIT;');
     w.load();
     console.error('SPLIT-DB: purged retired service ' + svcId);
@@ -10584,6 +10780,16 @@ ${gateCols},
       continue;
     }
     const rows = svcRows.get(svc.id) || [];
+    let maintOutcomeSql = [];
+    if (maintState) {
+      const oldEnc = maintainedEncodedRows('intent_row_outcome',
+        'service_id = ' + sqlEsc(svc.id));
+      if (oldEnc === null) throw new Error(
+        'maintained: outcome rows unreadable for ' + svc.id);
+      maintOutcomeSql = maintainedApplyDelta(maintState,
+        'intent_row_outcome', oldEnc,
+        rows.map(maintainedOutcomeEncoded));
+    }
     const w = splitSqlWriter('svc-' + svc.id);
     w.emit('BEGIN TRANSACTION;');
     w.emit('DELETE FROM intent_row_outcome WHERE service_id = ' + sqlEsc(svc.id) + ';');
@@ -10634,6 +10840,11 @@ ${gateCols},
     // Maintained state for this shard, same transaction as its rows.
     w.emit(maintainedUpsertSql(
       maintainedStateForRows(rows, [svc.id])[0]));
+    // Maintained four + marker: this service's outcome rows move
+    // old -> new inside this same transaction.
+    if (maintState) {
+      for (const stmt of maintOutcomeSql) w.emit(stmt);
+    }
     w.emit('COMMIT;');
     w.load();
     console.error('SPLIT-DB: wrote ' + svc.id + ' (' +
@@ -10685,6 +10896,14 @@ ${gateCols},
     };
     for (const [k, v] of Object.entries(meta)) {
       w.emit('INSERT INTO intent_meta (key, value) VALUES (' + sqlEsc(k) + ', ' + sqlEsc(v) + ');');
+    }
+    // Maintained four + marker: gsc resolution delta, same
+    // transaction as the resolution UPDATEs above. Computed here
+    // (not before the per-service transactions) so a failure
+    // cannot leave state advanced past the committed DB.
+    if (maintState) {
+      for (const stmt of maintainedGscResolutionSql(maintState,
+          gen.observationResolutions || [])) w.emit(stmt);
     }
     w.emit('COMMIT;');
     w.load();
@@ -11010,4 +11229,4 @@ function main() {
   console.log(JSON.stringify(summary, null, 2));
 }
 if (require.main === module) main();
-module.exports = { generate, buildDataset, canonicalRows, maintainedStateForRows, maintainedUpsertSql, MAINTAINED_STATE_DDL };
+module.exports = { generate, buildDataset, canonicalRows, maintainedStateForRows, maintainedUpsertSql, MAINTAINED_STATE_DDL, maintainedFourInDb, maintainedApplyDelta, maintainedSetTable, maintainedGscResolutionSql, maintainedEncodedRows, maintainedOutcomeEncoded, maintainedFourRowHash };
