@@ -219,7 +219,7 @@ async function intentData() {
     const text = await dsText(name);
     if (text === undefined) throw new Error('intent part unavailable: ' + name);
     const doc = JSON.parse(text);
-    const node = (doc['@graph'] || []).find((n) => n && n['@id'] === BASE.slice(0, -1) + '/#dataset-intent-rows');
+    const node = (doc['@graph'] || []).find((n) => n && (n.intentColumns || n['@id'] === BASE.slice(0, -1) + '/#dataset-intent-rows')); // shard @ids file-unique 2026-12-18
     if (!node || !node.intentColumns) throw new Error('intent part carries no intentColumns: ' + name);
     const part = node.intentColumns;
     if (!keyOrder) {
@@ -1050,7 +1050,7 @@ export default {
         const rawQ = await dsText('datasets-answer-evidence-questions.json');
         if (rawQ === undefined) return errorJson('dataset unavailable', 502);
         const docQ = JSON.parse(rawQ);
-        const nodeQ = (docQ['@graph'] || []).find((n) => String(n['@id']).endsWith('#dataset-answer-evidence-questions'));
+        const nodeQ = (docQ['@graph'] || []).find((n) => (Array.isArray(n.questions) || String(n['@id']).endsWith('#dataset-answer-evidence-questions')));
         if (!nodeQ) return errorJson('table not found: questions', 404);
         // N-way split (2026-11-17, Geo Expansion Takeover): parts 3-5
         // were born when the bank reached 289,728 rows. The endpoint
@@ -1060,7 +1060,7 @@ export default {
           const rawQK = await dsText('datasets-answer-evidence-questions-' + k + '.json');
           if (rawQK === undefined) return errorJson('dataset unavailable', 502);
           const docQK = JSON.parse(rawQK);
-          const nodeQK = (docQK['@graph'] || []).find((n) => String(n['@id']).endsWith('#dataset-answer-evidence-questions'));
+          const nodeQK = (docQK['@graph'] || []).find((n) => (Array.isArray(n.questions) || String(n['@id']).endsWith('#dataset-answer-evidence-questions')));
           if (!nodeQK) return errorJson('table not found: questions', 404);
           nodeQ.questions = [...(nodeQ.questions || []), ...(nodeQK.questions || [])];
         }
