@@ -1485,16 +1485,108 @@ class Incr:
             fail(f"incr: sqlite scalar failed: {sql}")
         return (out.stdout or "").strip()
 
+    # Tables whose maintained_state rows must ALL be present before
+    # the maintained lookup may govern db_fp_intent (builder
+    # cutover, 2026-12-18; shadow receipts:
+    # quantum-speed/builder-shadow-2026-12-18/receipts.md). A
+    # partial install (e.g. evidence-only triggers, cutover step 1)
+    # never governs: any doubt falls back to the old full scan.
+    _MAINTAINED_INTENT_TABLES = (
+        "gsc_observed_queries", "gsc_observed_pages",
+        "intent_row_outcome", "intent_outcome_evidence")
+
+    def _maintained_db_fp_intent(self):
+        """O(shards) maintained_state lookup, or None on ANY doubt
+        (table absent, partial coverage, malformed row, sqlite
+        error) — the caller then runs the old scan unchanged.
+        Governing forms, either is complete by construction:
+        (a) one marker row table_name='db_fp_intent', shard='all'
+            whose row_count is the evidence count and whose
+            fingerprint binds the whole intent input set (writer /
+            backfill emits it in the same transaction);
+        (b) per-shard rows covering every table in
+            _MAINTAINED_INTENT_TABLES (trigger-maintained).
+        Value dialect 'maintained:<sha256>|evidence_count=N': the
+        fingerprint only gates skipping, it is never a sealed
+        byte, so the dialect change costs one intent re-run on
+        cutover and the signed index stays byte-identical."""
+        try:
+            out = subprocess.run(
+                ["sqlite3", "-readonly", "-list", "-noheader",
+                 "-separator", "\t", DB_PATH,
+                 "SELECT table_name, shard, row_count, "
+                 "hex(fingerprint) FROM maintained_state "
+                 "ORDER BY table_name, shard;"],
+                capture_output=True, text=True, timeout=120)
+            if out.returncode != 0:
+                return None
+            rows = []
+            for line in (out.stdout or "").splitlines():
+                if not line.strip():
+                    continue
+                parts = line.split("\t")
+                if len(parts) != 4:
+                    return None
+                table, shard, count, fphex = parts
+                if not re.fullmatch(r"[0-9a-fA-F]{64}", fphex or ""):
+                    return None
+                count = int(count)
+                if count < 0:
+                    return None
+                rows.append((table, shard, count, fphex.lower()))
+            if not rows:
+                return None
+            marker = [r for r in rows
+                      if r[0] == "db_fp_intent" and r[1] == "all"]
+            if marker:
+                if len(marker) != 1:
+                    return None
+                chosen = marker
+                evidence = marker[0][2]
+            else:
+                present = {r[0] for r in rows}
+                if not set(self._MAINTAINED_INTENT_TABLES) <= present:
+                    return None
+                chosen = [r for r in rows
+                          if r[0] in self._MAINTAINED_INTENT_TABLES]
+                evidence = sum(r[2] for r in chosen
+                               if r[0] == "intent_outcome_evidence")
+            h = hashlib.sha256()
+            for table, shard, count, fphex in sorted(chosen):
+                h.update(f"{table}|{shard}|{count}|{fphex}\n"
+                         .encode())
+            return (f"maintained:{h.hexdigest()}"
+                    f"|evidence_count={evidence}")
+        except Exception:
+            return None
+
     def db_fp_intent(self):
         """What build-intent-rubric.js's GENERATION reads from the
         db: the two GSC observation tables, the prior outcome
         projection (loadPriorOutcomes), and the evidence COUNT
         (its only read of intent_outcome_evidence). intent_meta is
         deliberately excluded: the generator rebuilds it; it is an
-        output-side artifact, read only by --check."""
+        output-side artifact, read only by --check.
+
+        Builder cutover (2026-12-18): a complete maintained_state
+        lookup governs when present (see _maintained_db_fp_intent);
+        absent/partial/malformed falls back to the old hex-dump
+        scan + COUNT(*) byte-for-byte. DBFP_MAINTAINED=0 forces
+        the old path (rollback); =shadow computes both, logs
+        divergence (evidence-count mismatch; the hash dialects
+        differ by design), and returns the old value."""
         key = ("intent", self._db_stat_key())
         if key in self._db_fp_cache:
             return self._db_fp_cache[key]
+        mode = os.environ.get("DBFP_MAINTAINED", "1")
+        maintained = None
+        if mode != "0":
+            maintained = self._maintained_db_fp_intent()
+        if maintained is not None and mode != "shadow":
+            print(f"    [incr] db_fp_intent: maintained_state "
+                  f"lookup governs ({maintained[:24]}...)")
+            self._db_fp_cache[key] = maintained
+            return maintained
         val = "|".join([
             self._sqlite_dump_fp_hex(
                 ["gsc_observed_queries", "gsc_observed_pages",
@@ -1502,6 +1594,17 @@ class Incr:
             "evidence_count=" + self._sqlite_scalar(
                 "SELECT COUNT(*) FROM intent_outcome_evidence;"),
         ])
+        if mode == "shadow":
+            if maintained is None:
+                print("    [incr] db_fp_intent shadow: no complete "
+                      "maintained_state — old path governs")
+            else:
+                m_ev = maintained.rsplit("evidence_count=", 1)[-1]
+                o_ev = val.rsplit("evidence_count=", 1)[-1]
+                print(f"    [incr] db_fp_intent shadow: maintained "
+                      f"{maintained[:24]}... evidence_count "
+                      f"{m_ev} vs old {o_ev} — divergence "
+                      f"{0 if m_ev == o_ev else 1}, old governs")
         self._db_fp_cache[key] = val
         return val
 
@@ -2135,6 +2238,62 @@ def _adopt_cert_ok(ix, cert, outs_now):
         return False
 
 
+def _cert_outs_digest(outs):
+    """Canonical digest of the outs map (path -> sha256|None)."""
+    h = hashlib.sha256()
+    for p in sorted(outs or {}):
+        h.update(f"{p}|{outs[p]}\n".encode())
+    return h.hexdigest()
+
+
+def _cert_fin(rows_digest, outs_digest, db_fingerprint, tool):
+    """Certificate gate fin (builder cutover, 2026-12-18):
+    rows + outs + db fingerprint + tool ONLY. Calendar date and
+    file stat are stamps recorded for humans, never in fin, so a
+    seal spanning midnight settles by certificate when content
+    is unchanged (never-again package certificate_gate.py)."""
+    payload = "\x1f".join([str(rows_digest), str(outs_digest),
+                            str(db_fingerprint), str(tool)])
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def _cert_settles(ix, cert, in_specs, outs_now, env_extra):
+    """Date-insensitive certificate settle: True only when the
+    cert_fin recomputes exactly (rows/outs/dbfp/tool unchanged)
+    AND the step-fin components other than date still match
+    (input fingerprint, plan, seal.py sha, dbintent). Any doubt
+    is False and the gate falls through unchanged. Certificates
+    written before cert_fin existed return False here; their
+    exact-fin path in _intent_gate is untouched."""
+    try:
+        if not cert or not cert.get("cert_fin"):
+            return False
+        dbintent = None
+        if env_extra.startswith("dbintent="):
+            dbintent = env_extra[len("dbintent="):]
+        if not dbintent or cert.get("dbintent") != dbintent:
+            return False
+        tool = cert.get("builder_sha256")
+        if not tool:
+            return False
+        want = _cert_fin(cert.get("rows_digest"),
+                         _cert_outs_digest(outs_now),
+                         dbintent, tool)
+        if want != cert["cert_fin"]:
+            return False
+        # step fin = fp_of(in_specs) + "|" + env_fp, env_fp =
+        # plan=..|sealpy=..|date=..|<extra>; only date may move.
+        cert_fin_step = cert.get("fin") or ""
+        fp_part, _, env_part = cert_fin_step.partition("|plan=")
+        if fp_part != ix.fp_of(in_specs):
+            return False
+        env_now = ix.env_fp(env_extra)
+        strip_date = lambda e: re.sub(r"\|date=[^|]*", "", e)
+        return strip_date("plan=" + env_part) == strip_date(env_now)
+    except Exception:
+        return False
+
+
 def _write_intent_cert(ix, in_specs, out_specs, env_extra,
                        written_by):
     """Record the just-proven settle. Called only after settledness
@@ -2171,6 +2330,14 @@ def _write_intent_cert(ix, in_specs, out_specs, env_extra,
             "fin": fin,
             "dbintent": dbintent,
             "outs": outs,
+            "outs_digest": _cert_outs_digest(outs),
+            # cert_fin excludes date/stat (see _cert_fin); the
+            # tool component is the builder sha recorded below.
+            "cert_fin": _cert_fin(
+                rows_digest, _cert_outs_digest(outs), dbintent,
+                man.get("builder_sha256") or ix.fsha(
+                    os.path.join(ROOT, "scripts",
+                                 "build-intent-rubric.js"))),
             "rows_digest": rows_digest,
             "row_count": man.get("row_count"),
             "builder_sha256": man.get("builder_sha256") or ix.fsha(
@@ -2220,7 +2387,8 @@ def _write_intent_cert(ix, in_specs, out_specs, env_extra,
 
 DBFP_CACHE_PATH = os.path.join(WORK, "db-fingerprint-cache.json")
 
-_DBFP_VALUE_RE = re.compile(r"[0-9a-f]{64}\|evidence_count=[0-9]+")
+_DBFP_VALUE_RE = re.compile(
+    r"(?:maintained:)?[0-9a-f]{64}\|evidence_count=[0-9]+")
 
 
 def _dbfp_cache_read(ix):
@@ -2390,7 +2558,9 @@ def _intent_gate(ix, in_specs, out_specs, env_extra,
             and cert.get("plan") == PLAN_VERSION \
             and cert.get("sealpy_sha256") == \
                 ix.fsha(os.path.abspath(__file__)) \
-            and cert.get("fin") == fin \
+            and (cert.get("fin") == fin
+                 or _cert_settles(ix, cert, in_specs, outs_now,
+                                  env_extra)) \
             and cert.get("outs") == outs_now \
             and cert.get("builder_exit") == 0 \
             and isinstance(cert.get("rows_digest"), str) \
@@ -2494,6 +2664,14 @@ def _intent_substeps(ix):
         return
     services = man.get("services") or {}
     units = man.get("emit_units") or {}
+    # Chunked journal (builder cutover, 2026-12-18): each
+    # intent:db:<service> / intent:emit:<unit> below is a
+    # journaled ix.step (fsynced append in _journal_append,
+    # claim re-verified on resume in step()), so a VM cut costs
+    # one sub-step, never the phase. This line is the journal
+    # growth signal the supervisor's stall gate keys on.
+    print(f"    [incr] intent sub-steps journaled: "
+          f"{len(services)} db + 1 meta + {len(units)} emit")
     man_spec = [("f", man_p)]
     for svc_id in services:
         rec = services[svc_id] or {}

@@ -9555,6 +9555,79 @@ function sqlEsc(v) {
   if (typeof v === 'number') return String(v);
   return "'" + String(v).replace(/'/g, "''") + "'";
 }
+
+// --- Maintained state (builder cutover writer fix (a), 2026-12-18) ---
+// Per-service counts + additive SHA-256 multiset fingerprints for
+// intent_query, emitted by THIS writer in the same transaction as
+// the rows they describe (monolithic writeDb and split per-service
+// transactions alike). No triggers: intent_query is DROPped and
+// rebuilt by writeDb, so a trigger on it would die with the table,
+// and the sqlite3 CLI writer has no fr_row_hash/fr_fp_add functions
+// for a trigger to call (never-again shadow receipts 2026-12-18).
+// Schema matches never-again-package/maintained_state.py:
+// (table_name, shard, row_count, fingerprint BLOB 32-byte BE).
+// Shard = service_id. Row hash = SHA-256 over
+//   'v1' US 'intent_query' US service_id US JSON(canonical row array)
+// where the canonical row array is exactly the per-row array
+// canonicalRows()/canonicalDigest() serialize (row_no excluded, so
+// a service fingerprint moves only when that service's rows move).
+// Shard fingerprint = sum of row hashes mod 2^256 (order-free).
+// Every registry service gets a row, zero-row services included
+// (count 0, zero fingerprint), so missing != empty for readers.
+// intent_outcome_evidence is NOT covered here: it is append-only
+// and owned by the verdict ingest; its maintained state rides the
+// trigger/extension decision in the cutover receipts, not this fix.
+const MAINTAINED_STATE_DDL = `CREATE TABLE IF NOT EXISTS maintained_state (
+  table_name TEXT NOT NULL,
+  shard TEXT NOT NULL,
+  row_count INTEGER NOT NULL,
+  fingerprint BLOB NOT NULL,
+  PRIMARY KEY (table_name, shard)
+);`;
+const MAINTAINED_MOD = 1n << 256n;
+function maintainedRowHash(r) {
+  const canonical = JSON.stringify([
+    r.query_text, r.intent_class, r.service_id, r.area, r.target_url, r.target_json,
+    r.dataset_ids, r.graph_node, r.cert_target_json_sha256, r.cert_dataset_digests,
+    r.gate_page_in_registry, r.gate_target_in_signed_index, r.gate_datasets_in_signed_index,
+    r.source || 'generated', r.observation_ids || [],
+  ]);
+  const h = crypto.createHash('sha256')
+    .update('v1\x1fintent_query\x1f' + r.service_id + '\x1f' + canonical)
+    .digest('hex');
+  return BigInt('0x' + h);
+}
+// rows -> [{shard, row_count, fingerprintHex}] sorted by shard,
+// covering every id in serviceIds (zero-filled) plus any service
+// present in rows but not listed (never silently dropped).
+function maintainedStateForRows(rows, serviceIds) {
+  const acc = new Map();
+  for (const id of serviceIds || []) acc.set(id, { shard: id, row_count: 0, fp: 0n });
+  for (const r of rows) {
+    let a = acc.get(r.service_id);
+    if (!a) { a = { shard: r.service_id, row_count: 0, fp: 0n }; acc.set(r.service_id, a); }
+    a.row_count++;
+    a.fp = (a.fp + maintainedRowHash(r)) % MAINTAINED_MOD;
+  }
+  return [...acc.values()]
+    .sort((a, b) => (a.shard < b.shard ? -1 : a.shard > b.shard ? 1 : 0))
+    .map((a) => ({ shard: a.shard, row_count: a.row_count,
+      fingerprintHex: a.fp.toString(16).padStart(64, '0') }));
+}
+function maintainedUpsertSql(st) {
+  return 'INSERT INTO maintained_state (table_name, shard, row_count, fingerprint) VALUES (' +
+    "'intent_query', " + sqlEsc(st.shard) + ', ' + st.row_count +
+    ", X'" + st.fingerprintHex + "') ON CONFLICT(table_name, shard) DO UPDATE SET " +
+    'row_count = excluded.row_count, fingerprint = excluded.fingerprint;';
+}
+// Read back one shard (null when table/row absent or unreadable).
+function maintainedStateInDb(serviceId) {
+  const rows = sqliteJson('SELECT row_count, hex(fingerprint) AS fp FROM maintained_state ' +
+    "WHERE table_name = 'intent_query' AND shard = " + sqlEsc(serviceId) + ';');
+  if (!rows || !rows.length) return null;
+  return { row_count: rows[0].row_count, fingerprintHex: String(rows[0].fp || '').toLowerCase() };
+}
+
 function writeDb(gen, workDir) {
   const { rows, excluded, digest } = gen;
   // Windowed emit (A5 install batch, 2026-11-22): statements stream
@@ -9646,6 +9719,7 @@ ${gateCols},
   PRIMARY KEY(observation_id, service_id, query_text, link_type)
 );`);
   emit('CREATE TABLE intent_meta (key TEXT PRIMARY KEY, value TEXT);');
+  emit(MAINTAINED_STATE_DDL);
   emit('BEGIN TRANSACTION;');
   for (const r of rows) {
     emit('INSERT INTO intent_query (id, query_text, intent_class, service_id, area, target_url, target_json, dataset_ids, graph_node, cert_target_json_sha256, cert_dataset_digests, gate_page_in_registry, gate_target_in_signed_index, gate_datasets_in_signed_index, generated_at, generator_version, source, observation_ids) VALUES (' +
@@ -9737,6 +9811,13 @@ ${gateCols},
   for (const [k, v] of Object.entries(meta)) {
     emit('INSERT INTO intent_meta (key, value) VALUES (' + sqlEsc(k) + ', ' + sqlEsc(v) + ');');
   }
+  // Maintained state replaces wholesale inside the same transaction
+  // as the intent_query rows above (writer fix (a)).
+  emit("DELETE FROM maintained_state WHERE table_name = 'intent_query';");
+  for (const st of maintainedStateForRows(rows,
+      gen.R.services.services.map((svc) => svc.id))) {
+    emit(maintainedUpsertSql(st));
+  }
   emit('COMMIT;');
   if (sqlBuf.length) { fs.writeSync(sqlFd, sqlBuf.join('\n') + '\n'); sqlBuf = []; }
   fs.closeSync(sqlFd);
@@ -9775,9 +9856,24 @@ function checkAgainstDb(gen) {
   const dbDigest = crypto.createHash('sha256').update(dbCanonical).digest('hex');
   const meta = {};
   for (const m of sqlHex(DB_PATH, 'SELECT key, value FROM intent_meta;')) meta[m.key] = m.value;
+  let maintainedOk = true;
+  const expectedState = maintainedStateForRows(gen.rows,
+    gen.R.services.services.map((svc) => svc.id));
+  const stateRows = sqliteJson('SELECT shard, row_count, hex(fingerprint) AS fp ' +
+    "FROM maintained_state WHERE table_name = 'intent_query';");
+  if (!stateRows || stateRows.length !== expectedState.length) maintainedOk = false;
+  else {
+    const byShard = new Map(stateRows.map((r) =>
+      [r.shard, r.row_count + ':' + String(r.fp || '').toLowerCase()]));
+    for (const st of expectedState) {
+      if (byShard.get(st.shard) !== st.row_count + ':' + st.fingerprintHex) {
+        maintainedOk = false; break;
+      }
+    }
+  }
   const ok = dbCanonical === canonicalRows(gen.rows) && dbDigest === gen.digest && meta.rows_digest === gen.digest &&
-    dbRows.length === gen.rows.length;
-  return { ok, dbDigest, dbCount: dbRows.length, meta };
+    dbRows.length === gen.rows.length && maintainedOk;
+  return { ok, dbDigest, dbCount: dbRows.length, meta, maintainedOk };
 }
 
 
@@ -10139,6 +10235,9 @@ function splitCheckVerdict(R, inputsDigest) {
     }
     if (splitDbSvcOutcomeDigest(svc.id) !==
         rec.outcome_digest) return false;
+    const st = maintainedStateInDb(svc.id);
+    if (!st || st.row_count !== rec.rows ||
+        !/^[0-9a-f]{64}$/.test(st.fingerprintHex)) return false;
     total += rec.rows;
   }
   if (total !== m.row_count) return false;
@@ -10415,6 +10514,7 @@ ${gateCols},
   source TEXT NOT NULL DEFAULT 'depth-bank-2026-11-21'
 );`);
     w.emit('CREATE TABLE IF NOT EXISTS intent_meta (key TEXT PRIMARY KEY, value TEXT);');
+    w.emit(MAINTAINED_STATE_DDL);
     w.emit(`CREATE TABLE IF NOT EXISTS intent_build_progress (
   service_id TEXT PRIMARY KEY,
   input_fingerprint TEXT NOT NULL,
@@ -10445,6 +10545,7 @@ ${gateCols},
     w.emit('DELETE FROM gsc_observation_links WHERE service_id = ' + sqlEsc(svcId) + ';');
     w.emit('DELETE FROM intent_query WHERE service_id = ' + sqlEsc(svcId) + ';');
     w.emit('DELETE FROM intent_build_progress WHERE service_id = ' + sqlEsc(svcId) + ';');
+    w.emit("DELETE FROM maintained_state WHERE table_name = 'intent_query' AND shard = " + sqlEsc(svcId) + ';');
     w.emit('COMMIT;');
     w.load();
     console.error('SPLIT-DB: purged retired service ' + svcId);
@@ -10460,6 +10561,23 @@ ${gateCols},
         splitDbSvcRowsDigest(svc.id) === meta.rows_digest &&
         splitDbSvcOutcomeDigest(svc.id) ===
           meta.outcome_digest) {
+      // Rows verify, but maintained_state may predate writer fix
+      // (a) or have diverged: compare against the freshly
+      // generated rows and repair in its own transaction. This
+      // is the install path on an already-verifying DB.
+      const expected = maintainedStateForRows(
+        svcRows.get(svc.id) || [], [svc.id])[0];
+      const inDb = maintainedStateInDb(svc.id);
+      if (!inDb || inDb.row_count !== expected.row_count ||
+          inDb.fingerprintHex !== expected.fingerprintHex) {
+        const w = splitSqlWriter('maintained-' + svc.id);
+        w.emit('BEGIN TRANSACTION;');
+        w.emit(maintainedUpsertSql(expected));
+        w.emit('COMMIT;');
+        w.load();
+        console.error('SPLIT-DB: maintained_state repaired for ' +
+          svc.id + ' (' + expected.row_count + ' rows)');
+      }
       console.error('SPLIT-DB: skip ' + svc.id +
         ' (progress record + DB digests verify, ' + meta.rows +
         ' rows)');
@@ -10513,6 +10631,9 @@ ${gateCols},
     w.emit('INSERT OR REPLACE INTO intent_build_progress (service_id, input_fingerprint, rows_digest, outcome_digest, rows, inputs_digest, builder_sha256, rubric_date) VALUES (' +
       [sqlEsc(svc.id), sqlEsc(meta.input_fingerprint), sqlEsc(meta.rows_digest), sqlEsc(meta.outcome_digest),
        meta.rows, sqlEsc(inputsDigest), sqlEsc(a4BuilderSha()), sqlEsc(RUBRIC_DATE)].join(', ') + ');');
+    // Maintained state for this shard, same transaction as its rows.
+    w.emit(maintainedUpsertSql(
+      maintainedStateForRows(rows, [svc.id])[0]));
     w.emit('COMMIT;');
     w.load();
     console.error('SPLIT-DB: wrote ' + svc.id + ' (' +
@@ -10889,4 +11010,4 @@ function main() {
   console.log(JSON.stringify(summary, null, 2));
 }
 if (require.main === module) main();
-module.exports = { generate, buildDataset, canonicalRows };
+module.exports = { generate, buildDataset, canonicalRows, maintainedStateForRows, maintainedUpsertSql, MAINTAINED_STATE_DDL };
