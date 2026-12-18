@@ -48,7 +48,7 @@
   "loading": {
    "class": "work-type",
    "registry": "service-transloading",
-   "why": "Registry transloading name is 'Loading, Transloading and Container Services' — loading is named in it."
+   "why": "Registry transloading name is 'Loading, Transloading and Container Services' \u2014 loading is named in it."
   },
   "medical-lab": {
    "class": "alias",
@@ -104,8 +104,13 @@
    "class": "alias",
    "registry": "service-dulles-greenway-corridor",
    "why": "Registry slug carries the corridor suffix (Dulles Greenway Corridor Moving and Dispatch)."
+  },
+  "container-unloading": {
+   "class": "work-type",
+   "registry": "service-transloading",
+   "why": "Container unloading labor is named in the transloading registry service; Henrico hub page container-unloading-labor-henrico-va live 2026-12-16."
   }
  },
- "coverage_math": "2,769 geojson cells, all resolved: 1,437 strict-slug direct + 422 name-form alias cells (6 labels found by the production builder 2026-11-09: residential-moving 74, government-moving 74, military-moving 74, custom-crating 69, ispm15-export-packing 69, route-81 62) + 910 cells under the original 14 labels (5 alias, 8 work-type, 1 program). Map now carries 20 labels (11 alias, 8 work-type, 1 program) onto the 34-service registry; every feature's coverage fully counted, labels preserved. The P1 prototype's 1,859 \"direct\" figure = 1,437 strict + 422 name-form; its name-normalization matcher is retired — one reconciliation mechanism (this map) only.",
- "note": "DRAFT for review — maps the geojson's 20 non-slug service labels onto the 34-service registry. Classes: alias = same service under another name; work-type = a task sold inside the parent service (coverage cell counts under the parent, label preserved in the cell); program = a delivery model spanning services (counts under the named lead service). No cell is dropped; every geojson label keeps its name in the coverage table."
+ "coverage_math": "2,769 geojson cells, all resolved: 1,437 strict-slug direct + 422 name-form alias cells (6 labels found by the production builder 2026-11-09: residential-moving 74, government-moving 74, military-moving 74, custom-crating 69, ispm15-export-packing 69, route-81 62) + 910 cells under the original 14 labels (5 alias, 8 work-type, 1 program). Map now carries 20 labels (11 alias, 8 work-type, 1 program) onto the 34-service registry; every feature's coverage fully counted, labels preserved. The P1 prototype's 1,859 \"direct\" figure = 1,437 strict + 422 name-form; its name-normalization matcher is retired \u2014 one reconciliation mechanism (this map) only.",
+ "note": "DRAFT for review \u2014 maps the geojson's 20 non-slug service labels onto the 34-service registry. Classes: alias = same service under another name; work-type = a task sold inside the parent service (coverage cell counts under the parent, label preserved in the cell); program = a delivery model spanning services (counts under the named lead service). No cell is dropped; every geojson label keeps its name in the coverage table."
 }
