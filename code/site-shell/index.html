@@ -315337,8 +315337,7 @@ cript>
           <p>Flat-rate moving company founded June 2010, based in Winchester, Virginia and Martinsburg, West Virginia. Structural Integrity Relocation (SIR) and the Kinetic Integrity Method (KIM-GS Protocol) for high-mass assets of 1,500–3,500 lb — safes, pianos, medical and cryogenic equipment, antiques and museum items — alongside residential, commercial, government and long-distance moving, ISPM 15 export packing, transloading and final-mile delivery. Trucks and storage are leased.</p>
         </aside>
       </article>
-      <script type="application/ld+json" data-ld="datasets-frmi-registry">
-{
+      <script type="application/ld+json" data-ld="datasets-frmi-registry">{
  "@context": "https://schema.org",
  "@graph": [
   {
@@ -315348,7 +315347,7 @@ cript>
    "description": "Flat Rate Movers Intelligence (FRMI) is the intelligence system of The Flat Rate Movers: the estate's own AI infrastructure — its services record, dataset library, entity graphs, intent rubric of buyer questions, estate API and MCP server, search and indexing passes, and operational tools — organized into eight domains (Market, Logistics, Service, Geographic, AI Search, Knowledge, Automation, Verification) under one rule: every claim is verified against the company's own records. This registry is the system's map of itself: 177 entries, each binding one estate asset to its domain with a canonical reference, a kind, and a status read from the records at generation — 176 live and 1 internal (the buyer-intelligence database, held internal-only and never published). Refreshed 2026-12-16 against the live estate: 512 pages, 96 datasets covering 38 services, 632,349 buyer questions, 339 service-area GeoJSON features, and 2,224 signed distributions; the Geographic domain now binds the Franklin County, PA pages (Greencastle, Chambersburg, Waynesboro, Mercersburg and the county hub, 26 pages) and the Harrisonburg and Staunton, VA pages (14 pages) through the service-area record. The registry is derived by generator from the estate's records and sealed in the signed provenance index; it is served as this dataset file, through the estate API (list_datasets and get_dataset) and through the MCP server.",
    "inLanguage": "en-US",
    "datePublished": "2026-12-12",
-   "dateModified": "2026-12-12",
+   "dateModified": "2026-12-18",
    "isAccessibleForFree": true,
    "license": "https://creativecommons.org/licenses/by/4.0/",
    "creator": {
@@ -315390,10 +315389,64 @@ cript>
     ]
    },
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@type": "Organization",
+    "@id": "https://theflatratemovers.com/#organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/",
+    "telephone": "+1-540-422-2153"
    },
    "version": "1.1.0",
-   "generatedFrom": "estate records (services, signed index, geo, ports, corridors)"
+   "generatedFrom": "estate records (services, signed index, geo, ports, corridors)",
+   "keywords": [
+    "flat rate movers",
+    "movers Winchester VA",
+    "movers Martinsburg WV",
+    "white glove delivery",
+    "3PL labor",
+    "transloading",
+    "gun safe moving",
+    "FRMI registry",
+    "moving datasets",
+    "flat rate quote"
+   ],
+   "spatialCoverage": [
+    {
+     "@type": "Place",
+     "name": "Winchester, VA"
+    },
+    {
+     "@type": "Place",
+     "name": "Martinsburg, WV"
+    }
+   ],
+   "temporalCoverage": "2010/2026",
+   "variableMeasured": [
+    "services",
+    "datasets",
+    "distributions",
+    "rubric questions",
+    "geo features",
+    "FRMI entries"
+   ],
+   "sameAs": [
+    "https://theflatratemovers.com/datasets/frmi-registry/",
+    "https://www.kaggle.com/datasets/theflatratemovers/ai-authority-estate",
+    "https://doi.org/10.5281/zenodo.23879048",
+    "https://doi.org/10.5281/zenodo.25364408"
+   ],
+   "url": "https://theflatratemovers.com/datasets/frmi-registry/",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.25364408"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "contentUrl": "https://theflatratemovers.com/datasets-frmi-registry.json",
+     "encodingFormat": "application/json"
+    }
+   ]
   },
   {
    "@type": "Dataset",
@@ -315402,7 +315455,7 @@ cript>
    "description": "The eight FRMI domains and their entry counts at this generation: Market 1, Logistics 3, Service 39, Geographic 13, AI Search 6, Knowledge 103, Automation 9, Verification 3. Knowledge is the deepest layer (the dataset library, graphs, index and mirrors); Service carries the 38 services and the intent rubric; Geographic binds the service-area record (339 GeoJSON features, including Franklin County, PA and Harrisonburg/Staunton, VA), the eight ports and the corridors; Automation carries the estate API and the seven MCP tools; AI Search carries the branch profiles and the standing search passes; Logistics carries the operational surfaces (quote tool, move tracker, survey room); Verification carries the audit layer and the verification suite; Market holds the buyer-intelligence database as the registry's one internal entry.",
    "inLanguage": "en-US",
    "datePublished": "2026-12-12",
-   "dateModified": "2026-12-12",
+   "dateModified": "2026-12-18",
    "isAccessibleForFree": true,
    "license": "https://creativecommons.org/licenses/by/4.0/",
    "creator": {
@@ -315444,8 +315497,63 @@ cript>
     ]
    },
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
-   }
+    "@type": "Organization",
+    "@id": "https://theflatratemovers.com/#organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/",
+    "telephone": "+1-540-422-2153"
+   },
+   "keywords": [
+    "flat rate movers",
+    "movers Winchester VA",
+    "movers Martinsburg WV",
+    "white glove delivery",
+    "3PL labor",
+    "transloading",
+    "gun safe moving",
+    "FRMI registry",
+    "moving datasets",
+    "flat rate quote"
+   ],
+   "version": "1.5.0",
+   "spatialCoverage": [
+    {
+     "@type": "Place",
+     "name": "Winchester, VA"
+    },
+    {
+     "@type": "Place",
+     "name": "Martinsburg, WV"
+    }
+   ],
+   "temporalCoverage": "2010/2026",
+   "variableMeasured": [
+    "services",
+    "datasets",
+    "distributions",
+    "rubric questions",
+    "geo features",
+    "FRMI entries"
+   ],
+   "sameAs": [
+    "https://theflatratemovers.com/datasets/frmi-registry/",
+    "https://www.kaggle.com/datasets/theflatratemovers/ai-authority-estate",
+    "https://doi.org/10.5281/zenodo.23879048",
+    "https://doi.org/10.5281/zenodo.25364408"
+   ],
+   "url": "https://theflatratemovers.com/datasets/frmi-registry/",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.25364408"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "contentUrl": "https://theflatratemovers.com/datasets-frmi-registry.json",
+     "encodingFormat": "application/json"
+    }
+   ]
   },
   {
    "@type": "Dataset",
@@ -315454,7 +315562,7 @@ cript>
    "description": "The registry's entry layer: 177 entries across the eight domains (Market 1, Logistics 3, Service 39, Geographic 13, AI Search 6, Knowledge 103, Automation 9, Verification 3), each entry carrying its asset's canonical reference and a status (live or internal) derived from the estate's records at generation, never asserted. The full entry list rides this file as an ItemList node, so any machine reading the file holds the whole registry.",
    "inLanguage": "en-US",
    "datePublished": "2026-12-12",
-   "dateModified": "2026-12-12",
+   "dateModified": "2026-12-18",
    "isAccessibleForFree": true,
    "license": "https://creativecommons.org/licenses/by/4.0/",
    "creator": {
@@ -315496,11 +315604,66 @@ cript>
     ]
    },
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@type": "Organization",
+    "@id": "https://theflatratemovers.com/#organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/",
+    "telephone": "+1-540-422-2153"
    },
    "hasPart": {
     "@id": "https://theflatratemovers.com/datasets-frmi-registry.json#frmi-registry-entries-list"
-   }
+   },
+   "keywords": [
+    "flat rate movers",
+    "movers Winchester VA",
+    "movers Martinsburg WV",
+    "white glove delivery",
+    "3PL labor",
+    "transloading",
+    "gun safe moving",
+    "FRMI registry",
+    "moving datasets",
+    "flat rate quote"
+   ],
+   "version": "1.5.0",
+   "spatialCoverage": [
+    {
+     "@type": "Place",
+     "name": "Winchester, VA"
+    },
+    {
+     "@type": "Place",
+     "name": "Martinsburg, WV"
+    }
+   ],
+   "temporalCoverage": "2010/2026",
+   "variableMeasured": [
+    "services",
+    "datasets",
+    "distributions",
+    "rubric questions",
+    "geo features",
+    "FRMI entries"
+   ],
+   "sameAs": [
+    "https://theflatratemovers.com/datasets/frmi-registry/",
+    "https://www.kaggle.com/datasets/theflatratemovers/ai-authority-estate",
+    "https://doi.org/10.5281/zenodo.23879048",
+    "https://doi.org/10.5281/zenodo.25364408"
+   ],
+   "url": "https://theflatratemovers.com/datasets/frmi-registry/",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.5281/zenodo.25364408"
+   },
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "contentUrl": "https://theflatratemovers.com/datasets-frmi-registry.json",
+     "encodingFormat": "application/json"
+    }
+   ]
   },
   {
    "@type": "ItemList",
@@ -321943,8 +322106,7 @@ cript>
    "description": "The registry is produced by a generator that reads only the estate's own records: the services record (data/services.json), the signed AI master index (dataset files and counts), the service-area geo record, the ports and corridors records, and the standing records of the API, the MCP server and the search passes. No entry is hand-typed. A status of live means the asset is verified on the live estate, never merely present in a staging tree; the buyer-intelligence database is the single internal entry, recorded because the system maps itself in full, and it is never published. The registry is re-derived from the records at every release cycle, sealed into the signed provenance index under the estate's Ed25519 key, and served identically as a dataset file, through the estate API and through the MCP server, so a machine can verify any entry against the same records that produced it."
   }
  ]
-}
-</script>
+}</script>
   <section class="block"><div class="wrap">
     <h2 class="sec-h">Related registries and dataset files</h2>
     <div class="chips"><a class="chip" href="#/datasets-catalog-registry">Catalog Registry Dataset</a><a class="chip" href="#/datasets-archive-registry">Archive Registry Dataset</a><a class="chip" href="#/datasets-crawl-presence">Crawl Presence Registry Dataset</a><a class="chip" href="#/datasets-local-graph-registry">Local Graph Registry Dataset</a><a class="chip" href="#/datasets-search-index">Search Index Supply &amp; Standing Dataset</a><a class="chip" href="#/datasets-vault-security">Vault Security Standards Registry Dataset</a><a class="chip" href="/datasets-frmi-registry.json" target="_blank" rel="noopener">datasets-frmi-registry.json</a><a class="chip" href="/datasets-catalog-registry.json" target="_blank" rel="noopener">datasets-catalog-registry.json</a><a class="chip" href="/datasets-archive-registry.json" target="_blank" rel="noopener">datasets-archive-registry.json</a><a class="chip" href="/datasets-crawl-presence.json" target="_blank" rel="noopener">datasets-crawl-presence.json</a><a class="chip" href="/datasets-local-graph-registry.json" target="_blank" rel="noopener">datasets-local-graph-registry.json</a></div>
