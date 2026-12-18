@@ -12773,7 +12773,7 @@
    "to": "Martinsburg full footprint, 35 areas"
   }
  ],
- "dateModified": "2026-11-02",
+ "dateModified": "2026-12-18",
  "description": "Machine-readable entity graph for The Flat Rate Movers LLC. Every node has a stable @id, every Service and Place chains to the Organization by @id, every service area chains to its branch Place, and every fact carries a named source and verification date. Per-branch Google ratings live on each Place node, distinct, never blended. License details are private and are not published in this graph.",
  "name": "The Flat Rate Movers — Entity Graph, Nodes and Chains",
  "rubric": {
@@ -12790,7 +12790,6 @@
  },
  "version": "2026-10-28",
  "url": "https://theflatratemovers.com/entity-graph.json",
- "sameAs": "https://theflatratemovers.com/entity-graph.json",
  "identifier": "https://theflatratemovers.com/entity-graph.json",
  "isAccessibleForFree": true,
  "distribution": [
@@ -12829,5 +12828,37 @@
    "https://medium.com/@ratemovers",
    "https://www.wikidata.org/wiki/Q141969215"
   ]
+ },
+ "keywords": [
+  "The Flat Rate Movers — Entity Graph, Nodes and Chains",
+  "flat rate movers",
+  "movers Winchester VA",
+  "movers Martinsburg WV",
+  "flat rate quote"
+ ],
+ "datePublished": "2026-11-02",
+ "inLanguage": "en-US",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "spatialCoverage": [
+  {
+   "@type": "Place",
+   "name": "Winchester, VA"
+  },
+  {
+   "@type": "Place",
+   "name": "Martinsburg, WV"
+  }
+ ],
+ "temporalCoverage": "2010/2026",
+ "variableMeasured": [
+  "The Flat Rate Movers — Entity Graph, Nodes and Chains",
+  "coverage",
+  "distributions"
+ ],
+ "includedInDataCatalog": {
+  "@type": "DataCatalog",
+  "@id": "https://theflatratemovers.com/datasets/#collection",
+  "name": "The Flat Rate Movers — AI Authority Estate Datasets",
+  "url": "https://theflatratemovers.com/datasets/"
  }
 }
