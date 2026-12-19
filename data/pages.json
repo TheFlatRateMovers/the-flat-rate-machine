@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 658,
+ "count": 659,
  "dataset": "pages",
  "generated": "2026-12-19",
  "pages": [
@@ -8754,6 +8754,18 @@
    "title": "FRMI registry gets dedicated Zenodo and Kaggle records — DOI 10.5281/zenodo.25421331 live December 19, 2026",
    "type": "page",
    "url": "https://theflatratemovers.com/frmi-registry-zenodo-kaggle-live/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "pageClass": "announcement",
+   "services": [],
+   "slug": "movers-near-martinsburg-wv",
+   "source": "Henry LLM article published 2026-12-19 — movers near Martinsburg WV news article with FRMI Zenodo/Kaggle fact",
+   "status": "live",
+   "title": "Movers Near Martinsburg WV: Flat Rate in Writing",
+   "type": "page",
+   "url": "https://theflatratemovers.com/movers-near-martinsburg-wv/"
   }
  ],
  "source": "https://theflatratemovers.com/sitemap.xml joined to pageMeta in ../the-flat-rate-movers-pages/public/index.html",

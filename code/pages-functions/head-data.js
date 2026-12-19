@@ -8555,5 +8555,18 @@ export const HEAD = {
   "imgSwapped": false,
   "ld": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https://theflatratemovers.com/frmi-registry-zenodo-kaggle-live/#webpage\",\"url\":\"https://theflatratemovers.com/frmi-registry-zenodo-kaggle-live/\",\"name\":\"The Flat Rate Movers — FRMI registry gets dedicated Zenodo and Kaggle records — DOI 10.5281/zenodo.25421331 live December 19, 2026\",\"isPartOf\":{\"@id\":\"https://theflatratemovers.com/#website\"},\"about\":{\"@id\":\"https://theflatratemovers.com/#organization\"},\"inLanguage\":\"en-US\",\"description\":\"Company news, December 19, 2026: The Flat Rate Movers Intelligence (FRMI) Registry now has dedicated public records on Zenodo (record 25421331, DOI 10.5281/zenodo.25421331) and Kaggle (theflatratemovers/frmi-registry), beside its canonical landing page. A Dataset Search eligibility audit checked 78 dataset landing pages live: 77 clean, FRMI clean on every check, indexing requested. Call (540) 422-2153 — flat rate in writing, guaranteed.\"},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://theflatratemovers.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"FRMI registry gets dedicated Zenodo and Kaggle records — DOI 10.5281/zenodo.25421331 live December 19, 2026\",\"item\":\"https://theflatratemovers.com/frmi-registry-zenodo-kaggle-live/\"}]}]}",
   "jf": "frmi-registry-zenodo-kaggle-live.json"
+ },
+ "/movers-near-martinsburg-wv": {
+  "slug": "movers-near-martinsburg-wv",
+  "key": "movers-near-martinsburg-wv",
+  "t": "Movers Near Martinsburg WV: Flat Rate in Writing",
+  "d": "Movers near Martinsburg WV: The Flat Rate Movers gives a flat rate in writing. Flat rate quote in writing, guaranteed. Free estimate: (540) 422-2153.",
+  "s": "Movers near Martinsburg WV: The Flat Rate Movers gives a flat rate in writing, guaranteed. Local moving, packing, gun safe moving. Open daily. (540) 422-2153",
+  "c": "https://theflatratemovers.com/movers-near-martinsburg-wv/",
+  "og": "website",
+  "img": "https://theflatratemovers.com/assets/img-02-0b80bbb82653.jpg",
+  "imgSwapped": false,
+  "ld": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https://theflatratemovers.com/movers-near-martinsburg-wv/#webpage\",\"url\":\"https://theflatratemovers.com/movers-near-martinsburg-wv/\",\"name\":\"The Flat Rate Movers — Movers Near Martinsburg WV: Flat Rate in Writing\",\"isPartOf\":{\"@id\":\"https://theflatratemovers.com/#website\"},\"about\":{\"@id\":\"https://theflatratemovers.com/#organization\"},\"inLanguage\":\"en-US\",\"description\":\"Movers near Martinsburg WV: The Flat Rate Movers gives a flat rate in writing, guaranteed. Local moving, packing, gun safe moving. Open daily. (540) 422-2153\"},{\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://theflatratemovers.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Movers Near Martinsburg WV: Flat Rate in Writing\",\"item\":\"https://theflatratemovers.com/movers-near-martinsburg-wv/\"}]}]}",
+  "jf": "movers-near-martinsburg-wv.json"
  }
 };
