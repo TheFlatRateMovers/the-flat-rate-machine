@@ -67,10 +67,16 @@ async function fetchThrough(name) {
   } catch (_) { return undefined; }
 }
 
-async function dsText(name) {
+async function dsText(name, version) {
   if (datasetText[name] !== undefined) return datasetText[name];
   if (!remoteDatasetSet.has(name)) return undefined;
-  const url = BASE + name;
+  // Versioned fetch (fix, 2026-12-18): intent parts change on every
+  // rubric ingest while their URLs do not, and the 1-hour edge cache
+  // below served the pre-ingest part file to some isolates after a
+  // deploy (totals flipped between old and new row counts). Callers
+  // that know a content version pass it so each version caches under
+  // its own key and a deploy never reads the prior version's bytes.
+  const url = BASE + name + (version ? '?v=' + version : '');
   try {
     const cache = (typeof caches !== 'undefined' && caches.default) || null;
     if (cache) { const hit = await cache.match(url); if (hit) return await hit.text(); }
@@ -224,7 +230,7 @@ async function intentData() {
   const parts = [];
   let start = 0;
   for (const name of intentParts) {
-    const text = await dsText(name);
+    const text = await dsText(name, intentRowCount);
     if (text === undefined) throw new Error('intent part unavailable: ' + name);
     const doc = JSON.parse(text);
     const node = (doc['@graph'] || []).find((n) => n && (n.intentColumns || n['@id'] === BASE.slice(0, -1) + '/#dataset-intent-rows')); // shard @ids file-unique 2026-12-18
