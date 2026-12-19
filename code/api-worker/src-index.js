@@ -212,9 +212,17 @@ function normalizeDatasetName(name) {
 let _intent = null;
 async function intentData() {
   if (_intent) return _intent;
+  // Per-part decode (fix, 2026-12-18): each part file carries its OWN
+  // lookup tables, and later parts' tables are append-only extensions
+  // of earlier ones. Concatenating every part's column indices and
+  // decoding them all with part 1's tables dropped bound fields
+  // (target_url/target_json/dataset_ids/certs/source/area) on every
+  // row whose index ran past part 1's table length — thousands of
+  // part-5 rows served with those fields undefined. Rows now decode
+  // with the tables of the part they came from.
   let keyOrder = null;
-  let tables = null;
-  const columns = {};
+  const parts = [];
+  let start = 0;
   for (const name of intentParts) {
     const text = await dsText(name);
     if (text === undefined) throw new Error('intent part unavailable: ' + name);
@@ -222,30 +230,39 @@ async function intentData() {
     const node = (doc['@graph'] || []).find((n) => n && (n.intentColumns || n['@id'] === BASE.slice(0, -1) + '/#dataset-intent-rows')); // shard @ids file-unique 2026-12-18
     if (!node || !node.intentColumns) throw new Error('intent part carries no intentColumns: ' + name);
     const part = node.intentColumns;
-    if (!keyOrder) {
-      keyOrder = part.keyOrder;
-      tables = part.tables;
-      for (const k of keyOrder) columns[k] = [];
-    }
-    for (const k of keyOrder) columns[k] = columns[k].concat(part.columns[k]);
+    if (!keyOrder) keyOrder = part.keyOrder;
+    const count = part.columns[keyOrder[0]].length;
+    parts.push({ start, count, columns: part.columns, tables: part.tables });
+    start += count;
   }
+  const partAt = (i) => {
+    for (let p = parts.length - 1; p >= 0; p--) {
+      if (i >= parts[p].start) return parts[p];
+    }
+    return parts[0];
+  };
   const rowAt = (i) => {
+    const part = partAt(i);
+    const j = i - part.start;
     const r = {};
-    for (const k of keyOrder) r[k] = columns[k][i];
-    for (const f of Object.keys(tables)) {
-      if (typeof r[f] === 'number') r[f] = tables[f][r[f]];
+    for (const k of keyOrder) r[k] = part.columns[k][j];
+    for (const f of Object.keys(part.tables)) {
+      if (typeof r[f] === 'number') r[f] = part.tables[f][r[f]];
     }
     return r;
   };
   const filterIndices = (f) => {
     const out = [];
     const q = f.q ? String(f.q).toLowerCase() : null;
-    for (let i = 0; i < intentRowCount; i++) {
-      if (f.service && tables.service_id[columns.service_id[i]] !== f.service) continue;
-      if (f.area && (tables.area[columns.area[i]] || '') !== f.area) continue;
-      if (f.intentClass && tables.intent_class[columns.intent_class[i]] !== f.intentClass) continue;
-      if (q !== null && !columns.query_text[i].toLowerCase().includes(q)) continue;
-      out.push(i);
+    for (const part of parts) {
+      const { columns, tables } = part;
+      for (let j = 0; j < part.count; j++) {
+        if (f.service && tables.service_id[columns.service_id[j]] !== f.service) continue;
+        if (f.area && (tables.area[columns.area[j]] || '') !== f.area) continue;
+        if (f.intentClass && tables.intent_class[columns.intent_class[j]] !== f.intentClass) continue;
+        if (q !== null && !columns.query_text[j].toLowerCase().includes(q)) continue;
+        out.push(part.start + j);
+      }
     }
     return out;
   };
@@ -400,7 +417,7 @@ const TOOLS = [
       properties: {
         service: { type: 'string' },
         area: { type: 'string' },
-        intent_class: { type: 'string', enum: ['navigational-local', 'cost', 'how-process', 'best-choice', 'ai-question'] },
+        intent_class: { type: 'string', enum: ['navigational-local', 'cost', 'how-process', 'best-choice', 'ai-question', 'research'] },
         q: { type: 'string' },
         limit: { type: 'integer' },
         offset: { type: 'integer' },
@@ -793,7 +810,7 @@ const OPENAPI = {
         parameters: [
           { name: 'service', in: 'query', required: false, schema: { type: 'string' }, description: 'Service id, e.g. service-commercial.' },
           { name: 'area', in: 'query', required: false, schema: { type: 'string' }, description: 'Exact area value carried on the row.' },
-          { name: 'intent_class', in: 'query', required: false, schema: { type: 'string', enum: ['navigational-local', 'cost', 'how-process', 'best-choice', 'ai-question'] } },
+          { name: 'intent_class', in: 'query', required: false, schema: { type: 'string', enum: ['navigational-local', 'cost', 'how-process', 'best-choice', 'ai-question', 'research'] } },
           { name: 'q', in: 'query', required: false, schema: { type: 'string' }, description: 'Case-insensitive substring match on the query text.' },
           { name: 'limit', in: 'query', required: false, schema: { type: 'integer', default: 50, maximum: 200 } },
           { name: 'offset', in: 'query', required: false, schema: { type: 'integer', default: 0, minimum: 0 } },
