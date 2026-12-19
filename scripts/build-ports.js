@@ -181,7 +181,7 @@ function portDescription(p) {
     parts.push('Volume (' + v.period + ', ' + v.fiscalOrCalendar + '): ' + Number(v.value).toLocaleString('en-US') + ' ' + v.unit + ' — ' + v.scope + ' (source: ' + v.source + ').');
   }
   const b = p.branchBinding;
-  parts.push('Branch binding: this port is served from the ' + (b.branch === 'winchester' ? 'Winchester, VA' : 'Martinsburg, WV') +
+  parts.push('Branch binding: this port is proudly served from the ' + (b.branch === 'winchester' ? 'Winchester, VA' : 'Martinsburg, WV') +
     ' branch of The Flat Rate Movers — about ' + b.milesFromWinchester + ' road miles from Winchester and ' + b.milesFromMartinsburg +
     ' from Martinsburg; bound to ' + (b.branch === 'winchester' ? 'Winchester' : 'Martinsburg') + ' on ' + b.bindingBasis + '. ' + b.marginNote + '.');
   return parts.join(' ');

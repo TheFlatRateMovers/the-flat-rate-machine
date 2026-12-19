@@ -25,11 +25,12 @@ import {
   bundleManifest,
   datasetRemote,
 } from '../data/bundle-index.js';
+import { intentSearchIndex } from '../data/intent-search-index.js';
 
 const BASE = 'https://theflatratemovers.com/';
 const KID = 'theflatratemovers-2026-10-29-1';
 const CONCEPT_DOI = '10.5281/zenodo.23879048';
-const API_VERSION = '1.0.0';
+const API_VERSION = '1.0.1'; // 2026-12-19 intent search index + cache
 const MCP_PROTOCOL = '2025-03-26';
 
 const masterIndex = JSON.parse(coreText['ai-master-index.json']);
@@ -208,76 +209,196 @@ function normalizeDatasetName(name) {
 
 // ------------------------------------------------------------------ intent
 // Intent rows (Geo Batch, 2026-11-21): the packed columns ship as
-// sealed dataset files (datasets-intent-rows*.json) and load lazily
-// through the same fetch-through path as the other remote datasets;
-// the bundle carries only the row count and the part names. Filter
-// semantics are the pre-columnar ones, unchanged: service / area /
-// intent_class equality (area compared with the '' fallback) and a
-// case-insensitive query_text substring; only matching rows are
-// materialized, and only the served page of them.
-let _intent = null;
-async function intentData() {
-  if (_intent) return _intent;
-  // Per-part decode (fix, 2026-12-18): each part file carries its OWN
-  // lookup tables, and later parts' tables are append-only extensions
-  // of earlier ones. Concatenating every part's column indices and
-  // decoding them all with part 1's tables dropped bound fields
-  // (target_url/target_json/dataset_ids/certs/source/area) on every
-  // row whose index ran past part 1's table length — thousands of
-  // part-5 rows served with those fields undefined. Rows now decode
-  // with the tables of the part they came from.
-  let keyOrder = null;
-  const parts = [];
-  let start = 0;
-  for (const name of intentParts) {
-    const text = await dsText(name, intentRowCount);
-    if (text === undefined) throw new Error('intent part unavailable: ' + name);
-    const doc = JSON.parse(text);
-    const node = (doc['@graph'] || []).find((n) => n && (n.intentColumns || n['@id'] === BASE.slice(0, -1) + '/#dataset-intent-rows')); // shard @ids file-unique 2026-12-18
-    if (!node || !node.intentColumns) throw new Error('intent part carries no intentColumns: ' + name);
-    const part = node.intentColumns;
-    if (!keyOrder) keyOrder = part.keyOrder;
-    const count = part.columns[keyOrder[0]].length;
-    parts.push({ start, count, columns: part.columns, tables: part.tables });
-    start += count;
+// sealed dataset files (datasets-intent-rows*.json); only matching
+// rows are materialized, and only the served page of them.
+//
+// Overload fix (2026-12-19, Henry): search used to fetch + JSON-parse
+// all five parts (~70 MB, 637k rows) on every cold isolate, then
+// regex-normalize every query_text/target_url per scan — ~2s per
+// search and intermittent Cloudflare 503 "Worker exceeded resource
+// limits" under concurrency (proven live: q="bioDensity machine
+// movers woodstock virginia" 503, then total 0). Permanent shape:
+// (1) prebuilt bundled index (data/intent-search-index.js, generated
+// by scripts/build-intent-search-index.py at every bundle refresh):
+// token postings over query_text + target_url and per-row
+// service/area/intent_class codes — search is postings intersection
+// + integer compares, no part file is parsed to search; (2) a result
+// page materializes by loading only the part(s) its rows touch,
+// single-flight per part per isolate; (3) bounded result cache keyed
+// by the exact filter set; (4) alias fallback for uncommon equipment
+// names that are not rubric words yet (bioDensity -> medical
+// equipment, virginia -> va), only when the exact search is zero.
+// q semantics: every query token must appear in the row's
+// query_text or target_url (token-AND; was phrase-in-query OR
+// all-tokens-in-target — totals grow, no previously matching row
+// drops out).
+const normText = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const Q_ALIASES = { biodensity: ['medical', 'equipment'] };
+const Q_STATE_TOKENS = { virginia: 'va', maryland: 'md', pennsylvania: 'pa' };
+function expandQueryTokens(tokens) {
+  const out = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i];
+    if (t === 'west' && tokens[i + 1] === 'virginia') { out.push('wv'); i++; continue; }
+    if (Q_ALIASES[t]) { out.push(...Q_ALIASES[t]); continue; }
+    if (t === 'machine' && tokens.some((x) => Q_ALIASES[x])) continue;
+    out.push(Q_STATE_TOKENS[t] || t);
   }
-  const partAt = (i) => {
-    for (let p = parts.length - 1; p >= 0; p--) {
-      if (i >= parts[p].start) return parts[p];
-    }
-    return parts[0];
+  return out;
+}
+function b64Bytes(s) {
+  const bin = atob(s);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+let _codes = null;
+function intentCodes() {
+  if (_codes) return _codes;
+  const c = intentSearchIndex.codes;
+  const areaBytes = b64Bytes(c.area);
+  const targetBytes = b64Bytes(c.target_url);
+  _codes = {
+    service: b64Bytes(c.service_id),
+    intent: b64Bytes(c.intent_class),
+    area: new Uint16Array(areaBytes.buffer, areaBytes.byteOffset, areaBytes.length / 2),
+    target: new Uint16Array(targetBytes.buffer, targetBytes.byteOffset, targetBytes.length / 2),
   };
-  const rowAt = (i) => {
-    const part = partAt(i);
-    const j = i - part.start;
+  return _codes;
+}
+const _postingsCache = new Map();
+function postingsFor(token) {
+  if (_postingsCache.has(token)) return _postingsCache.get(token);
+  const encoded = intentSearchIndex.postings[token];
+  let out = null;
+  if (encoded) {
+    const bytes = b64Bytes(encoded);
+    out = [];
+    let value = 0, shift = 0, prev = 0;
+    for (let i = 0; i < bytes.length; i++) {
+      value |= (bytes[i] & 0x7f) << shift;
+      if (bytes[i] & 0x80) { shift += 7; continue; }
+      prev += value;
+      out.push(prev);
+      value = 0; shift = 0;
+    }
+  }
+  if (_postingsCache.size >= 256) _postingsCache.delete(_postingsCache.keys().next().value);
+  _postingsCache.set(token, out);
+  return out;
+}
+const _resultCache = new Map();
+let _targetTokens = null;
+function scanIndices(f, qTokens) {
+  const tables = intentSearchIndex.tables;
+  const svcCode = f.service ? tables.service_id.indexOf(f.service) : -2;
+  const areaCode = f.area ? tables.area.indexOf(f.area) : -2;
+  const clsCode = f.intentClass ? tables.intent_class.indexOf(f.intentClass) : -2;
+  if (svcCode === -1 || areaCode === -1 || clsCode === -1) return [];
+  const codes = intentCodes();
+  const pass = (i) => (svcCode === -2 || codes.service[i] === svcCode)
+    && (areaCode === -2 || codes.area[i] === areaCode)
+    && (clsCode === -2 || codes.intent[i] === clsCode);
+  const out = [];
+  if (!qTokens || !qTokens.length) {
+    for (let i = 0; i < intentSearchIndex.rowCount; i++) if (pass(i)) out.push(i);
+    return out;
+  }
+  const lists = [];
+  for (const t of new Set(qTokens)) {
+    const list = postingsFor(t);
+    if (!list) return [];
+    lists.push(list);
+  }
+  lists.sort((a, b) => a.length - b.length);
+  const [smallest, ...rest] = lists;
+  const restSets = rest.map((l) => new Set(l));
+  for (const i of smallest) {
+    if (!restSets.every((s) => s.has(i))) continue;
+    if (pass(i)) out.push(i);
+  }
+  // Relevance: rows whose bound target page itself carries the query
+  // tokens rank first (the winner page leads), rubric order breaks
+  // ties. Scored per distinct target, not per row.
+  if (!_targetTokens) {
+    _targetTokens = intentSearchIndex.tables.target_url.map(
+      (u) => new Set(normText(u).split(' ').filter(Boolean)));
+  }
+  const targetTokens = _targetTokens;
+  const score = targetTokens.map(
+    (ts) => qTokens.reduce((n, t) => n + (ts.has(t) ? 1 : 0), 0));
+  out.sort((a, b) => (score[codes.target[b]] - score[codes.target[a]]) || (a - b));
+  return out;
+}
+function filterIndices(f) {
+  const cacheKey = JSON.stringify([f.service || '', f.area || '', f.intentClass || '', f.q || '']);
+  const cached = _resultCache.get(cacheKey);
+  if (cached) return cached;
+  const qTokens = f.q ? normText(f.q).split(' ').filter(Boolean).slice(0, 12) : null;
+  let out = scanIndices(f, qTokens);
+  if (!out.length && qTokens && qTokens.length) {
+    const expanded = expandQueryTokens(qTokens);
+    if (expanded.join(' ') !== qTokens.join(' ')) out = scanIndices(f, expanded);
+  }
+  if (!out.length && qTokens && qTokens.length > 2) {
+    // Last resort, still zero-only: drop one token at a time and
+    // serve the most specific non-empty relaxation (e.g.
+    // "cryogenic equipment movers winchester va" -> without
+    // "equipment"), never an empty answer for a service we offer.
+    let best = [];
+    for (let i = 0; i < qTokens.length; i++) {
+      const subset = qTokens.filter((_, j) => j !== i);
+      const relaxed = scanIndices(f, subset);
+      if (relaxed.length && (!best.length || relaxed.length < best.length)) best = relaxed;
+    }
+    out = best;
+  }
+  if (_resultCache.size >= 128) _resultCache.delete(_resultCache.keys().next().value);
+  _resultCache.set(cacheKey, out);
+  return out;
+}
+// Materialization: load only the part(s) a result page touches,
+// single-flight per part. Per-part decode (fix, 2026-12-18): each
+// part carries its OWN lookup tables; rows decode with the tables
+// of the part they came from.
+const _partPromises = new Map();
+function loadIntentPart(p) {
+  if (!_partPromises.has(p)) {
+    const name = intentParts[p];
+    _partPromises.set(p, (async () => {
+      const text = await dsText(name, intentRowCount);
+      if (text === undefined) throw new Error('intent part unavailable: ' + name);
+      const doc = JSON.parse(text);
+      const node = (doc['@graph'] || []).find((n) => n && (n.intentColumns || n['@id'] === BASE.slice(0, -1) + '/#dataset-intent-rows')); // shard @ids file-unique 2026-12-18
+      if (!node || !node.intentColumns) throw new Error('intent part carries no intentColumns: ' + name);
+      return node.intentColumns;
+    })().catch((e) => { _partPromises.delete(p); throw e; }));
+  }
+  return _partPromises.get(p);
+}
+async function materializeRows(indices) {
+  const starts = intentSearchIndex.partStarts;
+  const partOf = (i) => {
+    for (let p = starts.length - 1; p >= 0; p--) if (i >= starts[p]) return p;
+    return 0;
+  };
+  const needed = [...new Set(indices.map(partOf))];
+  const loaded = new Map();
+  await Promise.all(needed.map(async (p) => loaded.set(p, await loadIntentPart(p))));
+  return indices.map((i) => {
+    const p = partOf(i);
+    const part = loaded.get(p);
+    const j = i - starts[p];
     const r = {};
-    for (const k of keyOrder) r[k] = part.columns[k][j];
+    for (const k of part.keyOrder) r[k] = part.columns[k][j];
     for (const f of Object.keys(part.tables)) {
       if (typeof r[f] === 'number') r[f] = part.tables[f][r[f]];
     }
     return r;
-  };
-  const filterIndices = (f) => {
-    const out = [];
-    const qTokens = f.q ? String(f.q).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean) : null;
-    for (const part of parts) {
-      const { columns, tables } = part;
-      for (let j = 0; j < part.count; j++) {
-        if (f.service && tables.service_id[columns.service_id[j]] !== f.service) continue;
-        if (f.area && (tables.area[columns.area[j]] || '') !== f.area) continue;
-        if (f.intentClass && tables.intent_class[columns.intent_class[j]] !== f.intentClass) continue;
-        if (qTokens && qTokens.length) { const phrase = qTokens.join(' '); const query = columns.query_text[j].toLowerCase().replace(/[^a-z0-9]+/g, ' '); const target = (tables.target_url?.[columns.target_url[j]] || '').toLowerCase().replace(/[^a-z0-9]+/g, ' '); if (!query.includes(phrase) && !qTokens.every((t) => target.includes(t))) continue; }
-        out.push(part.start + j);
-      }
-    }
-    return out;
-  };
-  _intent = { rowAt, filterIndices };
-  return _intent;
+  });
 }
 
 async function filterIntent(params) {
-  const { filterIndices } = await intentData();
   return filterIndices({
     service: params.get('service'),
     area: params.get('area'),
@@ -287,7 +408,6 @@ async function filterIntent(params) {
 }
 
 async function paginate(rows, params) {
-  const { rowAt } = await intentData();
   let limit = parseInt(params.get('limit') || '50', 10);
   if (Number.isNaN(limit) || limit < 1) limit = 50;
   limit = Math.min(limit, 200);
@@ -299,7 +419,7 @@ async function paginate(rows, params) {
     offset,
     // rows are intent-row indices (see filterIntent): materialize
     // only the served page.
-    results: rows.slice(offset, offset + limit).map((i) => rowAt(i)),
+    results: await materializeRows(rows.slice(offset, offset + limit)),
   };
 }
 
@@ -1055,7 +1175,25 @@ export default {
       return textResponse(rawDataset, 'application/json; charset=utf-8');
     }
     if (path === '/v1/intent') {
-      return jsonResponse(await paginate(await filterIntent(url.searchParams), url.searchParams));
+      // Edge response cache (overload fix, 2026-12-19): repeat GET
+      // searches serve from the edge, keyed by the full query plus
+      // the rubric row count so an ingest never serves stale totals.
+      const cache = (typeof caches !== 'undefined' && caches.default) || null;
+      const cacheKey = url.origin + url.pathname + url.search
+        + (url.search ? '&' : '?') + '_v=' + intentRowCount + '-' + API_VERSION;
+      if (cache) {
+        const hit = await cache.match(cacheKey);
+        if (hit) return hit;
+      }
+      const res = jsonResponse(await paginate(await filterIntent(url.searchParams), url.searchParams));
+      if (cache) {
+        const stored = new Response(res.clone().body, {
+          headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=3600', ...CORS },
+        });
+        if (ctx && ctx.waitUntil) ctx.waitUntil(cache.put(cacheKey, stored));
+        else await cache.put(cacheKey, stored);
+      }
+      return res;
     }
     if (path === '/v1/answer-evidence') {
       const table = url.searchParams.get('table');

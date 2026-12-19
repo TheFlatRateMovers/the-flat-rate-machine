@@ -463,6 +463,12 @@ def preflight(probe_push=True, batch_dir=None):
                      f"transport) — then publish again.")
             print(f"    push route {repo}: answers "
                   f"({(p.stdout or '').split()[0][:8]} HEAD)")
+    rc, out, _ = run([sys.executable, os.path.join(
+        ROOT, "scripts", "census-gate.py")], label="census-gate")
+    print("\n".join(out.strip().splitlines()[-3:]))
+    if rc != 0:
+        fail("preflight: census gate red — one-source census seats "
+             "disagree (named above). Nothing deployed.")
     print("    preflight OK", flush=True)
 
 
@@ -770,6 +776,16 @@ def main():
         if rc != 0:
             fail(f"pulse exited {rc}")
 
+    # 6. Census gate close (2026-12-19): live must equal staged census;
+    # records deployed-ledger.json, the only ledger drift compares to.
+    if not args.skip_deploy and not args.skip_verify:
+        rc, out, _ = run([sys.executable, os.path.join(
+            ROOT, "scripts", "census-gate.py"), "--record-deployed"],
+            label="census-gate record-deployed")
+        print("\n".join(out.strip().splitlines()[-3:]))
+        if rc != 0:
+            fail("census gate: live census != staged census — "
+                 "deploy did not land; drift would follow.")
     total = time.time() - t0
     print(f"\nPUBLISH OK — {total:.1f}s total; timings: " +
           ", ".join(f"{k} {v:.1f}s" for k, v in timings.items()))

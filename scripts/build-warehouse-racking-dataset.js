@@ -101,7 +101,7 @@ const coverage = {
   '@type': 'Dataset',
   '@id': LANDING + '#coverage',
   'name': 'Warehouse Racking Coverage Matrix — 6 Areas x 11 Doors (66 Cells)',
-  'description': 'The coverage matrix of the Warehouse Racking + Distribution-Center Decommissioning program: six I-81 corridor distribution markets by the eleven service doors of the category — 66 cells, every cell offered, each bound to the dedicated page that owns the market and dispatched from its corridor branch on contract runs. The matrix is generated from data/warehouse-racking.json by scripts/build-warehouse-racking-dataset.js; it is the same matrix the program pages and the intent-rubric lane R42 are built from.',
+  'description': 'The coverage matrix of the Warehouse Racking + Distribution-Center Decommissioning program: six I-81 corridor distribution markets by the eleven service doors of the category — 66 cells, every cell offered, each bound to the dedicated page that owns the market and proudly served from its corridor branch on contract runs. The matrix is generated from data/warehouse-racking.json by scripts/build-warehouse-racking-dataset.js; it is the same matrix the program pages and the intent-rubric lane R42 are built from.',
   'url': LANDING,
   'sameAs': LANDING,
   'identifier': LANDING,

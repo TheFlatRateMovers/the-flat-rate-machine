@@ -141,7 +141,7 @@ const corridorOutlines = {
       {
         section: 'What it includes',
         status: 'verified',
-        content: 'Local and regional moves along the I-81, I-66 and I-70 corridors (service-local-regional description, head graph); flat-rate long-distance moving from Winchester, VA and Martinsburg, WV (service-long-distance description); I-81, I-66 & I-70 dispatch from Winchester and Martinsburg (live Route 81 page card).',
+        content: 'Local and regional moves along the I-81, I-66 and I-70 corridors (service-local-regional description, head graph); flat-rate long-distance moving from Winchester, VA and Martinsburg, WV (service-long-distance description); I-81, I-66 & I-70 proudly serve from Winchester and Martinsburg (live Route 81 page card).',
         source: 'data/services.json + live site source (Route 81 page)',
       },
       {
@@ -184,7 +184,7 @@ const corridorOutlines = {
       {
         section: 'What it includes',
         status: 'verified',
-        content: 'Local and regional moves along the I-81, I-66 and I-70 corridors (service-local-regional description, head graph); flat-rate long-distance moving from Winchester, VA and Martinsburg, WV (service-long-distance description); I-81, I-66 & I-70 dispatch from Winchester and Martinsburg (live Route 81 page card).',
+        content: 'Local and regional moves along the I-81, I-66 and I-70 corridors (service-local-regional description, head graph); flat-rate long-distance moving from Winchester, VA and Martinsburg, WV (service-long-distance description); I-81, I-66 & I-70 proudly serve from Winchester and Martinsburg (live Route 81 page card).',
         source: 'data/services.json + live site source (Route 81 page)',
       },
       {

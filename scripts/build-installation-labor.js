@@ -109,7 +109,7 @@ const STORE = {
     founded: 'The Flat Rate Movers, founded June 2010 — 16+ years in business',
   },
   process: [
-    { step: 'Crew dispatch and coverage', detail: 'Crews are dispatched from the Winchester VA and Martinsburg WV branches for scheduled installation work and for coverage work — last-minute and same-day coverage, surge and seasonal volume, and after-hours, weekend and holiday coverage — with 24/7 dispatch for coverage work.' },
+    { step: 'Crew dispatch and coverage', detail: 'Crews are proudly served from the Winchester VA and Martinsburg WV branches for scheduled installation work and for coverage work — last-minute and same-day coverage, surge and seasonal volume, and after-hours, weekend and holiday coverage — with 24/7 dispatch for coverage work.' },
     { step: 'Site placement', detail: 'Equipment, workstations, fixtures and displays are placed where the client directs on site, in the sequence the site plan or program schedule calls for.' },
     { step: 'Uncrating', detail: 'Crated and packed items are opened and uncrated on site, and packing material is gathered as the work proceeds so the placed area is left clear.' },
     { step: 'Assembly', detail: 'Placed items are assembled as part of the installation engagement, following the program or site instructions supplied for the job.' },

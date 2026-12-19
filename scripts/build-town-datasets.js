@@ -116,8 +116,8 @@ function buildTown(t) {
   const branchPhrase = t.branch === 'both'
     ? 'served by both branches — the Winchester branch (The Flat Rate Movers) and the Martinsburg branch (Flat Rate Movers Martinsburg WV) — with branch binding \'both\' in the Territory Matrix'
     : t.branch === 'winchester'
-      ? 'served from the Winchester branch (The Flat Rate Movers, Winchester VA)'
-      : 'served from the Martinsburg branch (Flat Rate Movers Martinsburg WV)';
+      ? 'proudly served from the Winchester branch (The Flat Rate Movers, Winchester VA)'
+      : 'proudly served from the Martinsburg branch (Flat Rate Movers Martinsburg WV)';
   // All 34 registry services: researched top-6 first, the rest in registry order.
   const orderedIds = [...t.topServices, ...registry.filter((s) => !t.topServices.includes(s.id)).map((s) => s.id)];
   if (orderedIds.length !== 34 || new Set(orderedIds).size !== 34) fail(stem + ': ordered service list is not 34 distinct');

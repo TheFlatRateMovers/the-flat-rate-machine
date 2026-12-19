@@ -530,9 +530,9 @@ for (const p of pagesReg.pages) {
   const words = text.split(/\s+/).filter(Boolean).length;
   // inlinks: href="#/<router-slug>" occurrences across the whole shell.
   const routerSlug = slug === 'home' ? '' : divSlug;
-  const linkRe = new RegExp('href="#/' + routerSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=["/])', 'g');
+  const linkRe = new RegExp('href="(?:#)?/' + routerSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=["/])', 'g');
   const inlinks = (shell.match(linkRe) || []).length;
-  const anchorRe = new RegExp('<a[^>]+href="#/' + routerSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[^"]*"[^>]*>([\\s\\S]*?)</a>', 'g');
+  const anchorRe = new RegExp('<a[^>]+href="(?:#)?/' + routerSlug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[^"]*"[^>]*>([\\s\\S]*?)</a>', 'g');
   const anchors = new Map();
   let am;
   while ((am = anchorRe.exec(shell)) !== null) {

@@ -95,7 +95,7 @@ const coverage = {
   '@type': 'Dataset',
   '@id': LANDING + '#dataset-office-decommissioning-coverage',
   'name': 'Office Decommissioning Area × Door Coverage Matrix Dataset',
-  'description': 'The coverage matrix of the Office Decommissioning & Liquidation program: six high-volume office markets by the ten service doors of the category — 60 cells, every cell offered, each bound to the dedicated page that owns the market and dispatched from the Winchester, VA branch on contract runs. The matrix is generated from data/office-decom.json by scripts/build-office-decom-dataset.js; it is the same matrix the program pages and the intent-rubric lane R41 are built from.',
+  'description': 'The coverage matrix of the Office Decommissioning & Liquidation program: six high-volume office markets by the ten service doors of the category — 60 cells, every cell offered, each bound to the dedicated page that owns the market and proudly served from the Winchester, VA branch on contract runs. The matrix is generated from data/office-decom.json by scripts/build-office-decom-dataset.js; it is the same matrix the program pages and the intent-rubric lane R41 are built from.',
   'url': LANDING,
   'sameAs': LANDING,
   'identifier': LANDING,

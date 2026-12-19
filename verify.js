@@ -3729,7 +3729,7 @@ async function main() {
           const doc = await fetchText(NF_SITE + '/' + p.slug + '/');
           const m = doc.match(/<p class="post-byline">[\s\S]*?<time datetime="([^"]+)"/);
           if (!m) { bad.push(p.slug + ':no-byline'); continue; }
-          if (!doc.includes('By <a href="#/author-henry-pitts-jr">Henry Pitts Jr.</a>')) bad.push(p.slug + ':byline-link');
+          if (!doc.includes('By <a href="/author/henry-pitts-jr/">Henry Pitts Jr.</a>')) bad.push(p.slug + ':byline-link');
           if (m[1] !== (p.instant || p.ledgerDate)) bad.push(p.slug + ':datetime=' + m[1]);
           const h1At = doc.indexOf('</h1>');
           if (!(doc.indexOf('<p class="post-byline">') > h1At && doc.indexOf('<p class="post-byline">') < h1At + 400)) bad.push(p.slug + ':not-under-h1');
@@ -3746,7 +3746,7 @@ async function main() {
     } else {
       try {
         const doc = await fetchText(NF_SITE + '/author/henry-pitts-jr/');
-        const missing = nfPosts.filter((p) => !doc.includes('href="#/' + p.slug + '"')).map((p) => p.slug);
+        const missing = nfPosts.filter((p) => !doc.includes('href="/' + p.slug + '/"')).map((p) => p.slug);
         check('NF-2 author page serves 200 with ProfilePage markup and links every live post',
           doc.length > 0 && doc.includes('ProfilePage') && missing.length === 0,
           'len=' + doc.length + ', missingLinks=' + (missing.join(',') || '0'));
@@ -5060,7 +5060,7 @@ async function main() {
         let doc = '';
         try { doc = treeDocPD(u); } catch (e) { bad.push(u + ': no tree document'); continue; }
         if (!doc.includes('<h2 class="sec-h">Related categories</h2>')) bad.push(u + ': no Related categories section');
-        else if (parent && !doc.includes('href="#/' + dashedPD(parent) + '"')) bad.push(u + ': no dashed parent chip to ' + parent);
+        else if (parent && !doc.includes('href="/' + parent + '/"')) bad.push(u + ': no dashed parent chip to ' + parent);
       }
       check('PD-1 every page in the FB-4 category tree carries its family block (Related categories section; dashed parent chip when it has a parent)',
         bad.length === 0, bad.slice(0, 4).join('; ') || (Object.keys(PD_TREE).length + ' family blocks present'));
