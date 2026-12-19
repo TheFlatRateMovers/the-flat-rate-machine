@@ -27,8 +27,8 @@ const FILE = path.join(PUB, 'datasets-luxury-estate-relocation.json');
 const DB = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'theflatratemovers', 'wv-luxury-program', 'wv-luxury-database.json'), 'utf8'));
 const LANDING = 'https://theflatratemovers.com/datasets/luxury-estate-relocation/';
 const BRANCH_PLACES = [
-  { '@type': ['MovingCompany','LocalBusiness'], '@id': 'https://theflatratemovers.com/#winchester', name: 'The Flat Rate Movers \u2014 Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 } },
-  { '@type': ['MovingCompany','LocalBusiness'], '@id': 'https://theflatratemovers.com/#martinsburg', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 } },
+  { '@type': 'Place', name: 'The Flat Rate Movers — Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 }, address: { '@type': 'PostalAddress', streetAddress: '116 W Piccadilly St', addressLocality: 'Winchester', addressRegion: 'VA', postalCode: '22601' } },
+  { '@type': 'Place', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 }, address: { '@type': 'PostalAddress', streetAddress: '736 Williamsport Pike Suite 2', addressLocality: 'Martinsburg', addressRegion: 'WV', postalCode: '25404' } },
 ];
 const BASE = LANDING + '#dataset-luxury-estate-';
 const PAGE = 'https://theflatratemovers.com/luxury-estate-relocation-west-virginia/';

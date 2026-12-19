@@ -694,8 +694,8 @@ shaDistributions(nodes, FILE_URL);
 // datasets only, per the enrichment table) and spatialCoverage
 // strengthening (bare Place @id refs -> full Place objects with geo).
 const ENRICH_PLACES = {
-  'https://theflatratemovers.com/#winchester': { '@type': ['MovingCompany','LocalBusiness'], '@id': 'https://theflatratemovers.com/#winchester', name: 'The Flat Rate Movers \u2014 Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 } },
-  'https://theflatratemovers.com/#martinsburg': { '@type': ['MovingCompany','LocalBusiness'], '@id': 'https://theflatratemovers.com/#martinsburg', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 } },
+  'https://theflatratemovers.com/#winchester': { '@type': 'Place', name: 'The Flat Rate Movers — Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 }, address: { '@type': 'PostalAddress', streetAddress: '116 W Piccadilly St', addressLocality: 'Winchester', addressRegion: 'VA', postalCode: '22601' } },
+  'https://theflatratemovers.com/#martinsburg': { '@type': 'Place', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 }, address: { '@type': 'PostalAddress', streetAddress: '736 Williamsport Pike Suite 2', addressLocality: 'Martinsburg', addressRegion: 'WV', postalCode: '25404' } },
 };
 function enrichDatasetNodes(nodes, datePublished, variableMeasured, strengthenSC) {
   for (const n of nodes) {

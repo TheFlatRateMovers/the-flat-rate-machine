@@ -1312,7 +1312,7 @@ function baseNode(id, type, name, description) {
     '@id': id, '@type': type, name, description,
     keywords: ['answer engines', 'citation evidence', 'answer fragments', 'prompt panel', 'AI Overviews', 'retrieval machine'],
     about: [{ '@id': SITE + '/#organization' }],
-    spatialCoverage: [{ '@id': SITE + '/#winchester' }, { '@id': SITE + '/#martinsburg' }],
+    spatialCoverage: [{ '@type': 'Place', name: 'The Flat Rate Movers — Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 }, address: { '@type': 'PostalAddress', streetAddress: '116 W Piccadilly St', addressLocality: 'Winchester', addressRegion: 'VA', postalCode: '22601' } }, { '@type': 'Place', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 }, address: { '@type': 'PostalAddress', streetAddress: '736 Williamsport Pike Suite 2', addressLocality: 'Martinsburg', addressRegion: 'WV', postalCode: '25404' } }],
     temporalCoverage: '2010/2026', dateModified: FILE_DM,
     creator: CREATOR, publisher: CREATOR, license: LICENSE,
     distribution: [
@@ -1353,7 +1353,7 @@ const graph = [
     ...baseNode(SITE + '/#dataset-answer-evidence-operations', 'Service', 'Answer-Engine Evidence Operations', D1_DESC),
     about: [{ '@id': SITE + '/#organization' }],
     provider: { '@id': SITE + '/#organization' },
-    areaServed: [{ '@id': SITE + '/#winchester' }, { '@id': SITE + '/#martinsburg' }],
+    areaServed: [{ '@type': 'Place', name: 'The Flat Rate Movers — Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 }, address: { '@type': 'PostalAddress', streetAddress: '116 W Piccadilly St', addressLocality: 'Winchester', addressRegion: 'VA', postalCode: '22601' } }, { '@type': 'Place', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 }, address: { '@type': 'PostalAddress', streetAddress: '736 Williamsport Pike Suite 2', addressLocality: 'Martinsburg', addressRegion: 'WV', postalCode: '25404' } }],
     serviceType: 'Answer-engine evidence, fragment binding and citation measurement operations',
     identifier: [
       { '@type': 'PropertyValue', propertyID: 'X-Provenance-SHA256', name: 'Certificate of the signed AI master index (Ed25519, kid theflatratemovers-2026-10-29-1). The digest of THIS distribution is recorded in ai-master-index.json; verify any copy against that index and its detached signature.', value: 'see ai-master-index.json distribution entry for ' + FILE_URL },
@@ -1484,8 +1484,8 @@ const graph = [
 // datasets only, per the enrichment table) and spatialCoverage
 // strengthening (bare Place @id refs -> full Place objects with geo).
 const ENRICH_PLACES = {
-  'https://theflatratemovers.com/#winchester': { '@type': ['MovingCompany','LocalBusiness'], '@id': 'https://theflatratemovers.com/#winchester', name: 'The Flat Rate Movers \u2014 Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 } },
-  'https://theflatratemovers.com/#martinsburg': { '@type': ['MovingCompany','LocalBusiness'], '@id': 'https://theflatratemovers.com/#martinsburg', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 } },
+  'https://theflatratemovers.com/#winchester': { '@type': 'Place', name: 'The Flat Rate Movers — Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 }, address: { '@type': 'PostalAddress', streetAddress: '116 W Piccadilly St', addressLocality: 'Winchester', addressRegion: 'VA', postalCode: '22601' } },
+  'https://theflatratemovers.com/#martinsburg': { '@type': 'Place', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 }, address: { '@type': 'PostalAddress', streetAddress: '736 Williamsport Pike Suite 2', addressLocality: 'Martinsburg', addressRegion: 'WV', postalCode: '25404' } },
 };
 function enrichDatasetNodes(nodes, datePublished, variableMeasured, strengthenSC) {
   for (const n of nodes) {

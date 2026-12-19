@@ -4530,6 +4530,47 @@ async function main() {
         bad.length === 0, bad.slice(0, 4).join('; ') || '96 files enriched per table');
     }
 
+    // SC-1 (2026-12-19, GSC Datasets "Invalid object type for field
+    // spatialCoverage"): Google Dataset accepts spatialCoverage Text or
+    // Place only. Every spatialCoverage value in every PUB root JSON
+    // (dataset files + per-page jf + graphs + index) must be Text or an
+    // exact Place object — never MovingCompany/LocalBusiness branch
+    // objects, bare @id refs, PostalCodeRangeSpecification, or
+    // AdministrativeArea. Route/shell embeds copy these seats.
+    {
+      const bad = [];
+      let occ = 0;
+      for (const f of fs.readdirSync(PUB).filter((x) => x.endsWith('.json'))) {
+        const text = fs.readFileSync(pathx.join(PUB, f), 'utf8');
+        if (!text.includes('"spatialCoverage"')) continue;
+        const re = /"spatialCoverage"\s*:\s*/g;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          let i = m.index + m[0].length, depth = 0, inStr = false, esc = false;
+          const start = i;
+          for (; i < text.length; i++) {
+            const c = text[i];
+            if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+            if (c === '"') inStr = true;
+            else if (c === '[' || c === '{') depth++;
+            else if (c === ']' || c === '}') { depth--; if (depth === 0) { i++; break; } }
+            else if (depth === 0 && (c === ',' )) break;
+          }
+          let val;
+          try { val = JSON.parse(text.slice(start, i)); } catch (e) { bad.push(f + ' unparseable spatialCoverage'); continue; }
+          occ++;
+          for (const v of (Array.isArray(val) ? val : [val])) {
+            if (typeof v === 'string') continue;
+            if (!v || v['@type'] !== 'Place') bad.push(f + ' spatialCoverage ' + (v && v['@type'] ? v['@type'] : 'bare-ref'));
+          }
+          if (bad.length > 6) break;
+        }
+        if (bad.length > 6) break;
+      }
+      check('SC-1 spatialCoverage values are Text or exact Place in all PUB root JSON (GSC Datasets invalid-object-type gate)',
+        bad.length === 0, bad.slice(0, 4).join('; ') || (occ + ' spatialCoverage occurrences, all Place/Text'));
+    }
+
     // CV-7 + CV-8: local-graph registry totals and the backlink tier.
     {
       const lg = readJ(pathx.join(PUB, 'datasets-local-graph-registry.json'));
