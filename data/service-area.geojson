@@ -3480,7 +3480,7 @@
     "postal_code": null,
     "branch": "both",
     "gbp_service_area": false,
-    "description": "Region served from Winchester, along I-81.",
+    "description": "Region proudly served from Winchester, along I-81.",
     "audiences": [
      "industrial",
      "commercial",
@@ -3529,7 +3529,7 @@
     "gbp_branches": [
      "martinsburg"
     ],
-    "description": "Region served from Martinsburg, along I-81 and I-70.",
+    "description": "Region proudly served from Martinsburg, along I-81 and I-70.",
     "audiences": [
      "industrial",
      "commercial",
