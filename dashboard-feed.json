@@ -17,7 +17,7 @@
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-19T17:16:51Z",
+  "as_of": "2026-12-19T19:20:43Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -52,10 +52,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-19T17:16:51Z",
+  "generated_at": "2026-12-19T19:20:43Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "fb64a125dde926aab35ca2af71e4f63d1935a848368d884f382412d3c6d93315",
+  "snapshot_id": "5d98ee7c3a686883efe78096d357d176853d76b6079ff30003687a41e0928b59",
   "version": 1
  },
  "geo": {
@@ -136,29 +136,29 @@
    "value": 38
   },
   "api_wrong_winners": {
-   "as_of": "2026-12-19T15:22:20.928Z",
-   "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 11
-  },
-  "api_zero_cells": {
-   "as_of": "2026-12-19T15:22:20.928Z",
+   "as_of": "2026-12-19T19:19:16.244Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
    "value": 1
   },
+  "api_zero_cells": {
+   "as_of": "2026-12-19T19:19:16.244Z",
+   "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
+   "value": 0
+  },
   "attachment_bound_cells": {
-   "as_of": "2026-12-19T14:44:30Z",
+   "as_of": "2026-12-19T18:47:45Z",
    "source": "quantum-speed/attachment-engine-2026-12-19/attachment-summary.json",
    "value": 78
   },
   "attachment_defect_cells": {
-   "as_of": "2026-12-19T14:44:30Z",
+   "as_of": "2026-12-19T18:47:45Z",
    "source": "quantum-speed/attachment-engine-2026-12-19/attachment-summary.json",
-   "value": 78
+   "value": 0
   },
   "attachment_mean_score": {
-   "as_of": "2026-12-19T14:44:30Z",
+   "as_of": "2026-12-19T18:47:45Z",
    "source": "quantum-speed/attachment-engine-2026-12-19/attachment-summary.json",
-   "value": 79.1
+   "value": 100.0
   },
   "clicks_baseline_28d": {
    "as_of": "2026-12-19",
@@ -173,12 +173,12 @@
    "value": 2000
   },
   "datasets": {
-   "as_of": "2026-12-19T17:16:51Z",
+   "as_of": "2026-12-19T19:20:43Z",
    "source": "the-flat-rate-movers-pages/public/datasets-*.json",
    "value": 96
   },
   "distributions": {
-   "as_of": "2026-12-19T17:16:51Z",
+   "as_of": "2026-12-19T19:20:43Z",
    "source": "the-flat-rate-movers-pages/public/ai-master-index.json",
    "value": 2824
   },
@@ -188,19 +188,19 @@
    "value": 340
   },
   "frmi_entries": {
-   "as_of": "2026-12-19T17:16:51Z",
+   "as_of": "2026-12-19T19:20:43Z",
    "note": "176 live, 1 internal",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (registry description entries)",
    "value": 177
   },
   "gbp_cards": {
-   "as_of": "2026-12-19T15:22:20.928Z",
+   "as_of": "2026-12-19T19:19:16.244Z",
    "note": "39 Winchester + 39 Martinsburg read back",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
    "value": 78
   },
   "geo_features_covered": {
-   "as_of": "2026-12-19T17:16:51Z",
+   "as_of": "2026-12-19T19:20:43Z",
    "note": "of 340 geo features, branch-bound coverage nodes",
    "source": "the-flat-rate-movers-pages/public/datasets-coverage.json (branchBinding place nodes)",
    "value": 340
@@ -222,7 +222,7 @@
    "value": 654
   },
   "intent_questions": {
-   "as_of": "2026-12-19T17:16:51Z",
+   "as_of": "2026-12-19T19:20:43Z",
    "source": "the-flat-rate-movers-pages/public/datasets-intent-coverage.json (Dataset description generated rows)",
    "value": 638739
   },
@@ -239,7 +239,7 @@
    "value": 55
   },
   "pages": {
-   "as_of": "2026-12-19T17:16:51Z",
+   "as_of": "2026-12-19T19:20:43Z",
    "source": "the-flat-rate-machine/data/pages.json",
    "value": 659
   },
@@ -256,41 +256,41 @@
    "value": 40
   },
   "seize_queue_rows": {
-   "as_of": "2026-12-19T14:44:30Z",
+   "as_of": "2026-12-19T18:47:45Z",
    "note": "40/day full seize queue",
    "source": "quantum-speed/attachment-engine-2026-12-19/queue-40-per-day.csv",
    "value": 400
   },
   "services": {
-   "as_of": "2026-12-19T17:16:51Z",
+   "as_of": "2026-12-19T19:20:43Z",
    "source": "the-flat-rate-machine/data/services.json",
    "value": 38
   },
   "states_worked": {
-   "as_of": "2026-12-19T17:16:51Z",
+   "as_of": "2026-12-19T19:20:43Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
   },
   "zero_gate_bad_urls": {
-   "as_of": "2026-12-19T15:22:20.928Z",
+   "as_of": "2026-12-19T19:19:16.244Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 7
+   "value": 6
   },
   "zero_gate_dead_links": {
-   "as_of": "2026-12-19T15:22:20.928Z",
+   "as_of": "2026-12-19T19:19:16.244Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 19
+   "value": 0
   },
   "zero_gate_defects": {
-   "as_of": "2026-12-19T15:22:20.928Z",
+   "as_of": "2026-12-19T19:19:16.244Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 38
+   "value": 9
   },
   "zero_gate_live_urls": {
-   "as_of": "2026-12-19T15:22:20.928Z",
+   "as_of": "2026-12-19T19:19:16.244Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 2769
+   "value": 2776
   }
  },
  "process": [
@@ -714,7 +714,7 @@
     "value": 340
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-19T17:16:51Z",
+    "as_of": "2026-12-19T19:20:43Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
@@ -1168,29 +1168,29 @@
  },
  "tools": {
   "api_wrong_winners": {
-   "as_of": "2026-12-19T15:22:20.928Z",
-   "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 11
-  },
-  "api_zero_cells": {
-   "as_of": "2026-12-19T15:22:20.928Z",
+   "as_of": "2026-12-19T19:19:16.244Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
    "value": 1
   },
+  "api_zero_cells": {
+   "as_of": "2026-12-19T19:19:16.244Z",
+   "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
+   "value": 0
+  },
   "attachment_bound_cells": {
-   "as_of": "2026-12-19T14:44:30Z",
+   "as_of": "2026-12-19T18:47:45Z",
    "source": "quantum-speed/attachment-engine-2026-12-19/attachment-summary.json",
    "value": 78
   },
   "attachment_defect_cells": {
-   "as_of": "2026-12-19T14:44:30Z",
+   "as_of": "2026-12-19T18:47:45Z",
    "source": "quantum-speed/attachment-engine-2026-12-19/attachment-summary.json",
-   "value": 78
+   "value": 0
   },
   "attachment_mean_score": {
-   "as_of": "2026-12-19T14:44:30Z",
+   "as_of": "2026-12-19T18:47:45Z",
    "source": "quantum-speed/attachment-engine-2026-12-19/attachment-summary.json",
-   "value": 79.1
+   "value": 100.0
   },
   "clicks_baseline_28d": {
    "as_of": "2026-12-19",
@@ -1205,7 +1205,7 @@
    "value": 2000
   },
   "gbp_cards": {
-   "as_of": "2026-12-19T15:22:20.928Z",
+   "as_of": "2026-12-19T19:19:16.244Z",
    "note": "39 Winchester + 39 Martinsburg read back",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
    "value": 78
@@ -1223,30 +1223,30 @@
    "value": 40
   },
   "seize_queue_rows": {
-   "as_of": "2026-12-19T14:44:30Z",
+   "as_of": "2026-12-19T18:47:45Z",
    "note": "40/day full seize queue",
    "source": "quantum-speed/attachment-engine-2026-12-19/queue-40-per-day.csv",
    "value": 400
   },
   "zero_gate_bad_urls": {
-   "as_of": "2026-12-19T15:22:20.928Z",
+   "as_of": "2026-12-19T19:19:16.244Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 7
+   "value": 6
   },
   "zero_gate_dead_links": {
-   "as_of": "2026-12-19T15:22:20.928Z",
+   "as_of": "2026-12-19T19:19:16.244Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 19
+   "value": 0
   },
   "zero_gate_defects": {
-   "as_of": "2026-12-19T15:22:20.928Z",
+   "as_of": "2026-12-19T19:19:16.244Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 38
+   "value": 9
   },
   "zero_gate_live_urls": {
-   "as_of": "2026-12-19T15:22:20.928Z",
+   "as_of": "2026-12-19T19:19:16.244Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 2769
+   "value": 2776
   }
  },
  "tracks": [
