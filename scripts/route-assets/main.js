@@ -583,7 +583,51 @@
     mandatoryChecks.forEach(function(c){ var el=document.getElementById(c[0]); if(el) el.addEventListener('input', function(){ if(c[1](el.value.trim())){ el.classList.remove('field-missing'); var eb=document.getElementById('qError'); if(eb && !document.querySelector('#quoteForm .field-missing')) eb.style.display='none'; } }); });
   }
 
+  /* EMAIL-FIRST lead safety (2026-12-18): queue on-device before sending,
+     remove only on confirmed ok, retry on load/online. The survey room
+     (KV) is created after the lead email, never before it. */
+  var FRM_LEAD_QUEUE_KEY='frm-pending-leads-v1';
+  function frmLeadId(){ var a=new Uint8Array(6); (window.crypto||{}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function(_,i){a[i]=Math.floor(Math.random()*256);}); return 'lead-'+Date.now().toString(36)+'-'+Array.from(a,function(b){return b.toString(16).padStart(2,'0');}).join(''); }
+  function frmQueueRead(){ try{ var q=JSON.parse(localStorage.getItem(FRM_LEAD_QUEUE_KEY)||'[]'); return Array.isArray(q)?q:[]; }catch(e){ return []; } }
+  function frmQueueWrite(q){ try{ localStorage.setItem(FRM_LEAD_QUEUE_KEY, JSON.stringify(q.slice(-20))); }catch(e){} }
+  function frmQueueKey(p){ return (p.leadId||'')+(p.followUp?':followup':''); }
+  function frmQueueAdd(p){ var q=frmQueueRead().filter(function(x){return frmQueueKey(x)!==frmQueueKey(p);}); q.push(p); frmQueueWrite(q); }
+  function frmQueueRemove(p){ frmQueueWrite(frmQueueRead().filter(function(x){return frmQueueKey(x)!==frmQueueKey(p);})); }
+  function frmSendLead(payload){
+    return fetch('/api/quote', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload), keepalive:true })
+      .then(function(r){ return r.json().catch(function(){ return {ok:false}; }); })
+      .catch(function(){ return {ok:false}; });
+  }
+  var frmFlushing=false;
+  function frmFlushLeadQueue(){
+    if(frmFlushing) return; var q=frmQueueRead(); if(!q.length) return; frmFlushing=true;
+    var chain=Promise.resolve();
+    q.forEach(function(p){ chain=chain.then(function(){ return frmSendLead(p).then(function(res){ if(res && res.ok) frmQueueRemove(p); }); }); });
+    chain.then(function(){ frmFlushing=false; }, function(){ frmFlushing=false; });
+  }
+  function frmCreateWalkRoom(payload){
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},8000):null;
+    fetch('https://flat-rate-survey-api.ratemovers.workers.dev/room', {method:'POST', headers:{'Content-Type':'application/json'}, signal:ctrl?ctrl.signal:undefined, body:JSON.stringify({name:payload.name, from:payload.from, to:payload.to, moving:payload.moving||payload.type})})
+      .then(function(r){ return r.json().catch(function(){ return {ok:false}; }); })
+      .then(function(roomData){
+        if(timer) clearTimeout(timer);
+        if(roomData && roomData.ok && roomData.code){
+          var walkLink='https://flat-rate-survey-room.pages.dev/?room='+encodeURIComponent(roomData.code);
+          var wp=document.getElementById('qWalkPanel');
+          if(wp){ wp.style.display='block'; var wl=document.getElementById('qWalkLink'); if(wl){ wl.href=walkLink; wl.textContent=walkLink; } }
+          var follow=Object.assign({}, payload, {followUp:true, walkthrough:{requested:true, code:roomData.code, url:walkLink}});
+          frmQueueAdd(follow);
+          frmSendLead(follow).then(function(res){ if(res && res.ok) frmQueueRemove(follow); });
+        } else {
+          toast('Your quote request is sent. The walkthrough room could not start just now — we will call you to arrange one.');
+        }
+      })
+      .catch(function(){ if(timer) clearTimeout(timer); toast('Your quote request is sent. The walkthrough room could not start just now — we will call you to arrange one.'); });
+  }
+
   function initQuoteSubmit(){
+  frmFlushLeadQueue(); window.addEventListener('online', frmFlushLeadQueue);
   /* Quote form -> summary (Detailed summary includes every detailed field) */
   document.getElementById('quoteForm').addEventListener('submit', async function(e){
     e.preventDefault();
@@ -631,21 +675,20 @@
     if(showFreight){ if(g('qFreightSituation')) extraNotes.push('Freight situation: '+g('qFreightSituation')); if(g('qFreightLoad')) extraNotes.push('The load: '+g('qFreightLoad')); }
     var walkLink='', walkCode='';
     var walkChecked=document.getElementById('qWalk') && document.getElementById('qWalk').checked;
-    if(walkChecked){
-      try{
-        var roomRes=await fetch('https://flat-rate-survey-api.ratemovers.workers.dev/room', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name:g('qName'), from:g('qFrom'), to:g('qTo'), moving:g('qMoving')||document.getElementById('qType').value})});
-        var roomData=await roomRes.json();
-        if(roomData && roomData.ok && roomData.code){ walkCode=roomData.code; walkLink='https://flat-rate-survey-room.pages.dev/?room='+encodeURIComponent(walkCode); }
-      }catch(err){}
-    }
+    var leadId=frmLeadId();
+    /* EMAIL-FIRST: the survey room (KV) is created only after the lead
+       email succeeds (frmCreateWalkRoom); its link follows by email with
+       this Lead ID. A KV cap can never delay or lose the lead. */
     var lines=[
       'FLAT RATE QUOTE REQUEST — The Flat Rate Movers',
+      'Lead ID: '+leadId,
       'Form: '+(quoteMode==='detailed'?'Detailed Project':'Quick Quote (Short)'),
       'From: '+g('qFrom'), 'To: '+g('qTo'),
       'What\u2019s moving: '+(g('qMoving')||'—'),
       'Type: '+document.getElementById('qType').value,
       'Heavy / high-value: '+pickText('heavyPick')
     ];
+    if(quoteMode!=='detailed'){ lines.push('--- CONTACT ---', 'Contact name: '+(g('qName')||'—'), 'Phone: '+(g('qPhone')||'—'), 'Email: '+(g('qEmail')||'—'), 'Best way to reach: '+(selVal('qReach')||'—')); }
     if(quoteMode==='detailed'){
       var dLines=[
         '--- DETAILED PROJECT ---',
@@ -663,21 +706,27 @@
       dLines.push('Services needed: '+pickText('servicesPick'), 'Project notes / inventory: '+(g('qNotes')||'—'));
       lines.push.apply(lines, dLines);
     }
-    if(walkChecked){ lines.push('--- VIDEO WALKTHROUGH ---'); if(walkLink){ lines.push('Walkthrough requested: yes', 'Room code: '+walkCode, 'Room link: '+walkLink); } else { lines.push('Walkthrough requested: yes (room link could not be created — we will call you to arrange one)'); } }
+    if(walkChecked){ lines.push('--- VIDEO WALKTHROUGH ---', 'Walkthrough requested: yes (room link follows by email — or we will call you to arrange one)'); }
     document.getElementById('qSummary').textContent=lines.join('\n');
     document.getElementById('mailBtn').href='mailto:ratemovers@gmail.com?subject='+encodeURIComponent('Flat Rate Quote Request — The Flat Rate Movers')+'&body='+encodeURIComponent(lines.join('\n'));
     // Send the same summary to The Flat Rate Movers by email via the Pages Function.
     // The mail button below remains as a fallback if this automatic send fails.
-    try {
-      var payloadNotes=[g('qNotes')].concat(extraNotes).filter(function(x){ return !!x; }).join('\n');
-      var payload = { mode: quoteMode, from: g('qFrom'), to: g('qTo'), moving: g('qMoving'), type: document.getElementById('qType').value, heavy: pickList('heavyPick'), name: g('qName'), phone: g('qPhone'), email: g('qEmail'), reach: selVal('qReach'), project: pickList('projectPick'), fromFull: g('qFromFull'), toFull: g('qToFull'), date: g('qDate'), dateEnd: g('qDateEnd'), flex: selVal('qFlex'), size: g('qSize'), heavyList: showHeavy?g('qHeavyList'):'', heavyWeight: showHeavy?g('qHeavyWeight'):'', heavyDims: showHeavy?g('qHeavyDims'):'', originAccess: showAccess?accessString('qOrigin'):'', destAccess: showAccess?accessString('qDest'):'', services: pickList('servicesPick'), notes: payloadNotes, website: '', walkthrough: walkChecked?{requested:true, code:walkCode, url:walkLink}:{requested:false} };
-      fetch('/api/quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).then(function(r){ return r.json().catch(function(){ return { ok: false }; }); }).then(function(res){ if (res && res.ok) { toast('Submitted — we\'ll get back in touch within 24 hours with your flat rate.'); } else { document.getElementById('copyBtn').style.display=''; document.getElementById('mailBtn').style.display=''; toast('Automatic send didn\'t go through — please tap Email below to send it, or call +1-540-422-2153.'); } }).catch(function(){ document.getElementById('copyBtn').style.display=''; document.getElementById('mailBtn').style.display=''; toast('Automatic send didn\'t go through — please tap Email below to send it, or call +1-540-422-2153.'); });
-    } catch (err) { document.getElementById('copyBtn').style.display=''; document.getElementById('mailBtn').style.display=''; toast('Automatic send didn\'t go through — please tap Email below to send it, or call +1-540-422-2153.'); }
+    var payloadNotes=[g('qNotes')].concat(extraNotes).filter(function(x){ return !!x; }).join('\n');
+    var payload = { mode: quoteMode, leadId: leadId, from: g('qFrom'), to: g('qTo'), moving: g('qMoving'), type: document.getElementById('qType').value, heavy: pickList('heavyPick'), name: g('qName'), phone: g('qPhone'), email: g('qEmail'), reach: selVal('qReach'), project: pickList('projectPick'), fromFull: g('qFromFull'), toFull: g('qToFull'), date: g('qDate'), dateEnd: g('qDateEnd'), flex: selVal('qFlex'), size: g('qSize'), heavyList: showHeavy?g('qHeavyList'):'', heavyWeight: showHeavy?g('qHeavyWeight'):'', heavyDims: showHeavy?g('qHeavyDims'):'', originAccess: showAccess?accessString('qOrigin'):'', destAccess: showAccess?accessString('qDest'):'', services: pickList('servicesPick'), notes: payloadNotes, website: '', walkthrough: walkChecked?{requested:true, pending:true}:{requested:false} };
+    frmQueueAdd(payload);
+    frmSendLead(payload).then(function(res){
+      if(res && res.ok){
+        frmQueueRemove(payload);
+        toast('Submitted — we\'ll get back in touch within 24 hours with your flat rate.');
+        if(walkChecked) frmCreateWalkRoom(payload);
+      } else {
+        document.getElementById('copyBtn').style.display=''; document.getElementById('mailBtn').style.display='';
+        toast('Automatic send didn\'t go through — your request is saved on this device and will retry, or tap Email below to send it now, or call +1-540-422-2153.');
+      }
+    });
     document.getElementById('qResult').style.display='block';
-    var wp=document.getElementById('qWalkPanel');
-    if(wp){ if(walkLink){ wp.style.display='block'; var wl=document.getElementById('qWalkLink'); wl.href=walkLink; wl.textContent=walkLink; } else { wp.style.display='none'; } }
+    var wp=document.getElementById('qWalkPanel'); if(wp) wp.style.display='none';
     document.getElementById('qResult').scrollIntoView({behavior:'smooth',block:'start'});
-    toast('Submitted ✓ — we\'ll be in touch within 24 hours');
   });
   document.getElementById('copyBtn').addEventListener('click', function(){
     var txt=document.getElementById('qSummary').textContent;
