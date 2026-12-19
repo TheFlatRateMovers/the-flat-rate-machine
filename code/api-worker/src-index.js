@@ -289,6 +289,7 @@ function postingsFor(token) {
 }
 const _resultCache = new Map();
 let _targetTokens = null;
+let _targetIdf = null;
 function scanIndices(f, qTokens) {
   const tables = intentSearchIndex.tables;
   const svcCode = f.service ? tables.service_id.indexOf(f.service) : -2;
@@ -321,14 +322,34 @@ function scanIndices(f, qTokens) {
   // tokens rank first (the winner page leads), rubric order breaks
   // ties. Scored per distinct target, not per row.
   if (!_targetTokens) {
+    // Split letter/digit boundaries (ispm15 -> ispm 15) so exact
+    // service tokens match; IDF weights rare tokens (dulles, piano)
+    // over common ones (movers, winchester); shorter target slugs
+    // (exact bound page) beat longer near-duplicates on ties.
+    // Defects-zero fix 2026-12-19: 11 wrong winners.
     _targetTokens = intentSearchIndex.tables.target_url.map(
-      (u) => new Set(normText(u).split(' ').filter(Boolean)));
+      (u) => new Set(normText(u).replace(/([a-z])(\d)/g, '$1 $2')
+        .replace(/(\d)([a-z])/g, '$1 $2').split(' ').filter(Boolean)));
+    _targetIdf = new Map();
+    for (const ts of _targetTokens) for (const t of ts) {
+      _targetIdf.set(t, (_targetIdf.get(t) || 0) + 1);
+    }
+    const n = _targetTokens.length;
+    for (const [t, c] of _targetIdf) _targetIdf.set(t, Math.log(1 + n / c));
   }
   const targetTokens = _targetTokens;
   const score = targetTokens.map(
-    (ts) => qTokens.reduce((n, t) => n + (ts.has(t) ? 1 : 0), 0));
+    (ts) => qTokens.reduce((n, t) => n + (ts.has(t) ? (_targetIdf.get(t) || 1) : 0), 0)
+      - 0.05 * ts.size);
   out.sort((a, b) => (score[codes.target[b]] - score[codes.target[a]]) || (a - b));
-  return out;
+  // Distinct targets first: five rows for one page must not bury the
+  // bound page; first row per target leads, repeats follow in order.
+  const seen = new Set(); const firsts = []; const repeats = [];
+  for (const i of out) {
+    const t = codes.target[i];
+    if (seen.has(t)) repeats.push(i); else { seen.add(t); firsts.push(i); }
+  }
+  return firsts.concat(repeats);
 }
 function filterIndices(f) {
   const cacheKey = JSON.stringify([f.service || '', f.area || '', f.intentClass || '', f.q || '']);
