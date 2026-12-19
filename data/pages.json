@@ -1,8 +1,8 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 641,
+ "count": 649,
  "dataset": "pages",
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "pages": [
   {
    "attested": "2026-11-03",
@@ -1299,6 +1299,45 @@
    "title": "Crating Movers \u2014 Potomac MD",
    "type": "service",
    "url": "https://theflatratemovers.com/crating-movers-potomac-md/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-long-distance"
+   ],
+   "slug": "cross-country-movers-martinsburg-wv",
+   "source": "Cross-country seizure 2026-12-19 \u2014 Cross-Country Movers \u2014 Martinsburg WV, exact Cross-Country Movers bound",
+   "status": "live",
+   "title": "Cross-Country Movers \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-country-movers-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-long-distance"
+   ],
+   "slug": "cross-country-movers-winchester-va",
+   "source": "Cross-country seizure 2026-12-19 \u2014 Cross-Country Movers \u2014 Winchester VA, exact Cross-Country Movers bound",
+   "status": "live",
+   "title": "Cross-Country Movers \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-country-movers-winchester-va/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-long-distance"
+   ],
+   "slug": "cross-country-moving-cost",
+   "source": "Cross-country seizure 2026-12-19 \u2014 Cross-Country Moving Cost, exact Cross-Country Movers bound",
+   "status": "live",
+   "title": "Cross-Country Moving Cost",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-country-moving-cost/"
   },
   {
    "attested": "2026-12-16",
@@ -8135,6 +8174,71 @@
    "title": "Warehouse Relocation \u2014 Winchester VA",
    "type": "service",
    "url": "https://theflatratemovers.com/warehouse-relocation-winchester-va/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-long-distance"
+   ],
+   "slug": "west-virginia-to-california-movers",
+   "source": "Cross-country seizure 2026-12-19 \u2014 West Virginia to California Movers, exact Cross-Country Movers bound",
+   "status": "live",
+   "title": "West Virginia to California Movers",
+   "type": "service",
+   "url": "https://theflatratemovers.com/west-virginia-to-california-movers/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-long-distance"
+   ],
+   "slug": "west-virginia-to-florida-movers",
+   "source": "Cross-country seizure 2026-12-19 \u2014 West Virginia to Florida Movers, exact Cross-Country Movers bound",
+   "status": "live",
+   "title": "West Virginia to Florida Movers",
+   "type": "service",
+   "url": "https://theflatratemovers.com/west-virginia-to-florida-movers/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-long-distance"
+   ],
+   "slug": "west-virginia-to-new-york-movers",
+   "source": "Cross-country seizure 2026-12-19 \u2014 West Virginia to New York Movers, exact Cross-Country Movers bound",
+   "status": "live",
+   "title": "West Virginia to New York Movers",
+   "type": "service",
+   "url": "https://theflatratemovers.com/west-virginia-to-new-york-movers/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-long-distance"
+   ],
+   "slug": "west-virginia-to-north-carolina-movers",
+   "source": "Cross-country seizure 2026-12-19 \u2014 West Virginia to North Carolina Movers, exact Cross-Country Movers bound",
+   "status": "live",
+   "title": "West Virginia to North Carolina Movers",
+   "type": "service",
+   "url": "https://theflatratemovers.com/west-virginia-to-north-carolina-movers/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-long-distance"
+   ],
+   "slug": "west-virginia-to-texas-movers",
+   "source": "Cross-country seizure 2026-12-19 \u2014 West Virginia to Texas Movers, exact Cross-Country Movers bound",
+   "status": "live",
+   "title": "West Virginia to Texas Movers",
+   "type": "service",
+   "url": "https://theflatratemovers.com/west-virginia-to-texas-movers/"
   },
   {
    "attested": "2026-10-31",
