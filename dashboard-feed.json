@@ -55,7 +55,7 @@
   "generated_at": "2026-12-19T19:20:43Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "5d98ee7c3a686883efe78096d357d176853d76b6079ff30003687a41e0928b59",
+  "snapshot_id": "5006c0e9d8d5fdc91f23b38dff15c12918b56a8b4ebd522de639546d6d2ca216",
   "version": 1
  },
  "geo": {
@@ -136,12 +136,12 @@
    "value": 38
   },
   "api_wrong_winners": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 1
+   "value": 0
   },
   "api_zero_cells": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
    "value": 0
   },
@@ -194,7 +194,7 @@
    "value": 177
   },
   "gbp_cards": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "note": "39 Winchester + 39 Martinsburg read back",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
    "value": 78
@@ -273,22 +273,22 @@
    "value": 49
   },
   "zero_gate_bad_urls": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 6
+   "value": 0
   },
   "zero_gate_dead_links": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
    "value": 0
   },
   "zero_gate_defects": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 9
+   "value": 0
   },
   "zero_gate_live_urls": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
    "value": 2776
   }
@@ -1168,12 +1168,12 @@
  },
  "tools": {
   "api_wrong_winners": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 1
+   "value": 0
   },
   "api_zero_cells": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
    "value": 0
   },
@@ -1205,7 +1205,7 @@
    "value": 2000
   },
   "gbp_cards": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "note": "39 Winchester + 39 Martinsburg read back",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
    "value": 78
@@ -1229,22 +1229,22 @@
    "value": 400
   },
   "zero_gate_bad_urls": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 6
+   "value": 0
   },
   "zero_gate_dead_links": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
    "value": 0
   },
   "zero_gate_defects": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
-   "value": 9
+   "value": 0
   },
   "zero_gate_live_urls": {
-   "as_of": "2026-12-19T19:19:16.244Z",
+   "as_of": "2026-12-19T19:40:17.039Z",
    "source": "quantum-speed/zero-404-bulk-gate-2026-12-19/summary.json",
    "value": 2776
   }
