@@ -15123,14 +15123,20 @@
   {
    "@type": "Dataset",
    "@id": "https://theflatratemovers.com/datasets/frmi-registry/#dataset",
-   "name": "FRMI Registry Dataset",
+   "name": "Flat Rate Movers Intelligence (FRMI) Registry",
    "description": "The standing registry of Flat Rate Movers Intelligence (FRMI), the intelligence system of The Flat Rate Movers: 177 entries binding every asset of the estate's AI infrastructure to one of its eight domains — Knowledge 103, Service 39, Geographic 13, Automation 9, AI Search 6, Logistics 3, Verification 3, Market 1 — each entry with its canonical reference, its kind, and a status read from the estate's own records at generation (176 live; 1 internal, the buyer-intelligence database, never published). Derived by generator from the services record, the signed AI master index, the service-area geo record and the ports and corridors records — nothing hand-typed — and sealed in the signed provenance index; served as the dataset file, through the estate API (list_datasets, get_dataset) and the MCP server, so any machine can verify the registry against the same records that produced it.",
    "url": "https://theflatratemovers.com/datasets/frmi-registry/",
-   "sameAs": "https://theflatratemovers.com/datasets-frmi-registry.json",
+   "sameAs": [
+    "https://theflatratemovers.com/datasets-frmi-registry.json",
+    "https://www.kaggle.com/datasets/theflatratemovers/frmi-registry",
+    "https://doi.org/10.5281/zenodo.25421330",
+    "https://doi.org/10.5281/zenodo.25421331",
+    "https://zenodo.org/records/25421331"
+   ],
    "identifier": {
     "@type": "PropertyValue",
     "propertyID": "DOI",
-    "value": "10.5281/zenodo.25364408"
+    "value": "10.5281/zenodo.25421331"
    },
    "license": "https://creativecommons.org/licenses/by/4.0/",
    "isAccessibleForFree": true,
@@ -15304,7 +15310,16 @@
    "citation": "Pitts, H. (2026). The Flat Rate Movers — AI Authority Estate Datasets (FRMI Registry). Zenodo. https://doi.org/10.5281/zenodo.25364408",
    "measurementTechnique": "Compiled from The Flat Rate Movers estate records and verified against the signed master index (SHA-256) at https://theflatratemovers.com/ai-master-index.json.",
    "version": "2026-12-18",
-   "temporalCoverage": "2010/2026"
+   "temporalCoverage": "2010/2026",
+   "alternateName": [
+    "Flat Rate Movers Intelligence Registry",
+    "FRMI Registry Dataset"
+   ],
+   "isPartOf": {
+    "@type": "DataCatalog",
+    "@id": "https://doi.org/10.5281/zenodo.23879048",
+    "name": "The Flat Rate Movers AI Authority Estate Datasets"
+   }
   },
   {
    "@type": "Place",

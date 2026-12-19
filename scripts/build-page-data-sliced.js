@@ -916,6 +916,7 @@ function computePageSlice(page) {
     isAccessibleForFree: true, identifier: url + '#page-data-dataset',
     license: 'https://creativecommons.org/licenses/by/4.0/',
     publisher: { '@id': SITE + '/#organization' },
+    creator: { '@id': SITE + '/#organization' },
     distribution: [
       { '@type': 'DataDownload', contentUrl: jsonUrl, encodingFormat: 'application/json' },
       { '@type': 'DataDownload', contentUrl: txtUrl, encodingFormat: 'text/plain' },
