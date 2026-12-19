@@ -17,14 +17,14 @@
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-19T19:41:58Z",
+  "as_of": "2026-12-19T20:24:03Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
    "source": "the-flat-rate-machine/out/vaulted-storage-batch-2026-11-25/close-state.json (index_sha256)",
    "value": "c95623f2a1ce9c3314b0efe51a7647a12906dc3496cc377c3e8782078fa12041"
   },
-  "pages_count_field": 659,
+  "pages_count_field": 684,
   "place_areas_per_service": [
    316,
    317
@@ -52,30 +52,30 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-19T19:41:58Z",
+  "generated_at": "2026-12-19T20:24:03Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "0bd64c44551e960b806447fbb7f9133d57ec454f690d1ae958db0e8fbbde2da1",
+  "snapshot_id": "4fbdfe946074e9b3612b123a89470b767f683fa4dacc6f705d63b7c8e9710854",
   "version": 1
  },
  "geo": {
   "places": {
-   "as_of": "2026-12-19T13:50:29Z",
+   "as_of": "2026-12-19T20:20:34Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 340
   },
   "pub_places": {
-   "as_of": "2026-12-19T13:50:29Z",
+   "as_of": "2026-12-19T20:20:34Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 340
   },
   "zip_assignments": {
-   "as_of": "2026-12-19T13:50:29Z",
+   "as_of": "2026-12-19T20:20:34Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 730
   },
   "zip_distinct": {
-   "as_of": "2026-12-19T13:50:29Z",
+   "as_of": "2026-12-19T20:20:34Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 550
   }
@@ -173,22 +173,22 @@
    "value": 2000
   },
   "datasets": {
-   "as_of": "2026-12-19T19:41:58Z",
+   "as_of": "2026-12-19T20:24:03Z",
    "source": "the-flat-rate-movers-pages/public/datasets-*.json",
    "value": 96
   },
   "distributions": {
-   "as_of": "2026-12-19T19:41:58Z",
+   "as_of": "2026-12-19T20:24:03Z",
    "source": "the-flat-rate-movers-pages/public/ai-master-index.json",
-   "value": 2824
+   "value": 2924
   },
   "footprint_places": {
-   "as_of": "2026-12-19T13:50:29Z",
+   "as_of": "2026-12-19T20:20:34Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 340
   },
   "frmi_entries": {
-   "as_of": "2026-12-19T19:41:58Z",
+   "as_of": "2026-12-19T20:24:03Z",
    "note": "176 live, 1 internal",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (registry description entries)",
    "value": 177
@@ -200,7 +200,7 @@
    "value": 78
   },
   "geo_features_covered": {
-   "as_of": "2026-12-19T19:41:58Z",
+   "as_of": "2026-12-19T20:24:03Z",
    "note": "of 340 geo features, branch-bound coverage nodes",
    "source": "the-flat-rate-movers-pages/public/datasets-coverage.json (branchBinding place nodes)",
    "value": 340
@@ -222,7 +222,7 @@
    "value": 654
   },
   "intent_questions": {
-   "as_of": "2026-12-19T19:41:58Z",
+   "as_of": "2026-12-19T20:24:03Z",
    "source": "the-flat-rate-movers-pages/public/datasets-intent-coverage.json (Dataset description generated rows)",
    "value": 638878
   },
@@ -239,9 +239,9 @@
    "value": 55
   },
   "pages": {
-   "as_of": "2026-12-19T19:41:58Z",
+   "as_of": "2026-12-19T20:24:03Z",
    "source": "the-flat-rate-machine/data/pages.json",
-   "value": 659
+   "value": 684
   },
   "seize_matrix_cells": {
    "as_of": "2026-12-19T13:54:29Z",
@@ -262,12 +262,12 @@
    "value": 400
   },
   "services": {
-   "as_of": "2026-12-19T19:41:58Z",
+   "as_of": "2026-12-19T20:24:03Z",
    "source": "the-flat-rate-machine/data/services.json",
    "value": 38
   },
   "states_worked": {
-   "as_of": "2026-12-19T19:41:58Z",
+   "as_of": "2026-12-19T20:24:03Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -714,7 +714,7 @@
     "value": 340
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-19T19:41:58Z",
+    "as_of": "2026-12-19T20:24:03Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
