@@ -199,6 +199,7 @@ function main() {
   const rows = parseCsv(fs.readFileSync(LEDGER, 'utf8'));
   const header = rows[0];
   const slugIx = header.indexOf('slug');
+  const catIx = header.indexOf('category');
   const statusIx = header.indexOf('status');
   if (slugIx < 0 || statusIx < 0) fail('ledger header lacks slug/status columns');
 
@@ -222,7 +223,8 @@ function main() {
     items.push({
       slug, url: page.url, title: bp.headline, description: bp.description,
       instant: toInstant(bp.datePublished),
-      section: bp.articleSection || null,
+      section: bp.articleSection || (catIx >= 0 ? (row[catIx] || '').trim() : null) || 'Company News',
+      image: (typeof bp.image === 'string' ? bp.image : (bp.image && bp.image.url)) || 'https://theflatratemovers.com/assets/img-01-9c77693ba66b.png',
       content,
     });
   }
@@ -253,6 +255,7 @@ function main() {
     lines.push(`      <pubDate>${new Date(it.instant).toUTCString()}</pubDate>`);
     lines.push(`      <author>${AUTHOR}</author>`);
     if (it.section) lines.push(`      <category>${xmlEscape(it.section)}</category>`);
+    if (it.image) lines.push(`      <enclosure url="${xmlEscape(it.image)}" type="image/png" length="0"/>`);
     lines.push(`      <description>${xmlEscape(it.description)}</description>`);
     lines.push(`      <content:encoded>${cdata(it.content)}</content:encoded>`);
     lines.push('    </item>');

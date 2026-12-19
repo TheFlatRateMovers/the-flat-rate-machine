@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 657,
+ "count": 658,
  "dataset": "pages",
  "generated": "2026-12-19",
  "pages": [
@@ -8742,6 +8742,18 @@
    "title": "Wooden Storage Vault Supply & Contract Crews",
    "type": "service",
    "url": "https://theflatratemovers.com/wooden-storage-vault-supply/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "pageClass": "announcement",
+   "services": [],
+   "slug": "frmi-registry-zenodo-kaggle-live",
+   "source": "FRMI dedicated Zenodo/Kaggle records announcement published 2026-12-19 — company blog news article",
+   "status": "live",
+   "title": "FRMI registry gets dedicated Zenodo and Kaggle records — DOI 10.5281/zenodo.25421331 live December 19, 2026",
+   "type": "page",
+   "url": "https://theflatratemovers.com/frmi-registry-zenodo-kaggle-live/"
   }
  ],
  "source": "https://theflatratemovers.com/sitemap.xml joined to pageMeta in ../the-flat-rate-movers-pages/public/index.html",
