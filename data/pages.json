@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 649,
+ "count": 654,
  "dataset": "pages",
  "generated": "2026-12-19",
  "pages": [
@@ -825,6 +825,19 @@
    "url": "https://theflatratemovers.com/commercial-freight-handling-white-glove-final-mile-services/"
   },
   {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-commercial"
+   ],
+   "slug": "commercial-movers-martinsburg-wv",
+   "source": "Cards-100 2026-12-19 (Henry well do it) \u2014 Commercial Movers \u2014 Martinsburg WV missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Commercial Movers \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/commercial-movers-martinsburg-wv/"
+  },
+  {
    "attested": "2026-10-28",
    "lastmod": "2026-12-13",
    "services": [
@@ -1100,6 +1113,19 @@
    "title": "Container Unloading Labor \u2014 Jessup MD",
    "type": "service",
    "url": "https://theflatratemovers.com/container-unloading-labor-jessup-md/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "container-unloading-labor-martinsburg-wv",
+   "source": "Cards-100 2026-12-19 (Henry well do it) \u2014 Container Unloading \u2014 Martinsburg WV missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Container Unloading \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-labor-martinsburg-wv/"
   },
   {
    "attested": "2026-11-14",
@@ -5849,6 +5875,19 @@
    "url": "https://theflatratemovers.com/moving-and-storage-potomac-md/"
   },
   {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-vaulted-storage"
+   ],
+   "slug": "moving-and-storage-winchester-va",
+   "source": "Cards-100 2026-12-19 (Henry well do it) \u2014 Moving and Storage \u2014 Winchester VA missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Moving and Storage \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/moving-and-storage-winchester-va/"
+  },
+  {
    "attested": "2026-11-04",
    "lastmod": "2026-12-13",
    "services": [
@@ -6759,6 +6798,32 @@
    "title": "Relocation Engineering Standards Portal",
    "type": "service",
    "url": "https://theflatratemovers.com/relocation-engineering-standards-portal/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-local-regional"
+   ],
+   "slug": "residential-movers-martinsburg-wv",
+   "source": "Cards-100 2026-12-19 (Henry well do it) \u2014 Residential Movers \u2014 Martinsburg WV missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Residential Movers \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/residential-movers-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-local-regional"
+   ],
+   "slug": "residential-movers-winchester-va",
+   "source": "Cards-100 2026-12-19 (Henry well do it) \u2014 Residential Movers \u2014 Winchester VA missing town page, exact GBP + authoritative card bound",
+   "status": "live",
+   "title": "Residential Movers \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/residential-movers-winchester-va/"
   },
   {
    "attested": "2026-10-28",
