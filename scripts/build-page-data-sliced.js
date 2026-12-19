@@ -523,7 +523,7 @@ function computePageSlice(page) {
   const primary = declared[0] || (ownRows[0] && ownRows[0].service_id) || null;
   const dm = (STAMPS.pages[url] || {}).dm || page.lastmod || SEAL_DATE;
   const title = entry ? entry.t : page.title;
-  const summary = entry ? entry.d : page.title;
+  const summary = entry ? (entry.s || entry.d) : page.title;
   const pathPart = url.replace(SITE, ''); // "/" or "/slug/"
   const jsonUrl = url + 'data.json';
   const txtUrl = url + 'data.txt';

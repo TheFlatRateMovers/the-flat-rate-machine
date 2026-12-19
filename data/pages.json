@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 654,
+ "count": 657,
  "dataset": "pages",
  "generated": "2026-12-19",
  "pages": [
@@ -410,6 +410,32 @@
    "url": "https://theflatratemovers.com/ai-license/"
   },
   {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "air-cargo-hampton-roads",
+   "source": "Hampton cargo seizure 2026-12-19 \u2014 Air Cargo Services \u2014 Hampton Roads, exact Air Cargo Services bound",
+   "status": "live",
+   "title": "Air Cargo Services \u2014 Hampton Roads",
+   "type": "service",
+   "url": "https://theflatratemovers.com/air-cargo-hampton-roads/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "air-cargo-norfolk-va",
+   "source": "Hampton cargo seizure 2026-12-19 \u2014 Air Cargo Services \u2014 Norfolk VA, exact Air Cargo Services bound",
+   "status": "live",
+   "title": "Air Cargo Services \u2014 Norfolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/air-cargo-norfolk-va/"
+  },
+  {
    "attested": "2026-10-28",
    "lastmod": "2026-12-13",
    "services": [],
@@ -476,6 +502,19 @@
    "title": "Calibration-Safe Moving",
    "type": "service",
    "url": "https://theflatratemovers.com/calibration-safe-moving/"
+  },
+  {
+   "attested": "2026-12-19",
+   "lastmod": "2026-12-19",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-services-hampton-roads",
+   "source": "Hampton cargo seizure 2026-12-19 \u2014 Cargo Services \u2014 Hampton Roads, exact Cargo Services bound",
+   "status": "live",
+   "title": "Cargo Services \u2014 Hampton Roads",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-services-hampton-roads/"
   },
   {
    "attested": "2026-10-28",
