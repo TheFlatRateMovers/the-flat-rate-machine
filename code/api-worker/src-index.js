@@ -259,14 +259,14 @@ async function intentData() {
   };
   const filterIndices = (f) => {
     const out = [];
-    const q = f.q ? String(f.q).toLowerCase() : null;
+    const qTokens = f.q ? String(f.q).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean) : null;
     for (const part of parts) {
       const { columns, tables } = part;
       for (let j = 0; j < part.count; j++) {
         if (f.service && tables.service_id[columns.service_id[j]] !== f.service) continue;
         if (f.area && (tables.area[columns.area[j]] || '') !== f.area) continue;
         if (f.intentClass && tables.intent_class[columns.intent_class[j]] !== f.intentClass) continue;
-        if (q !== null && !columns.query_text[j].toLowerCase().includes(q)) continue;
+        if (qTokens && qTokens.length) { const phrase = qTokens.join(' '); const query = columns.query_text[j].toLowerCase().replace(/[^a-z0-9]+/g, ' '); const target = (tables.target_url?.[columns.target_url[j]] || '').toLowerCase().replace(/[^a-z0-9]+/g, ' '); if (!query.includes(phrase) && !qTokens.every((t) => target.includes(t))) continue; }
         out.push(part.start + j);
       }
     }
