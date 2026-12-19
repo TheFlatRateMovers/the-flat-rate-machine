@@ -7,17 +7,17 @@
    "browser": 29,
    "cohere": 1,
    "node": 8,
-   "other": 343,
+   "other": 349,
    "python": 6
   },
   "mcp_counting": "live",
   "mcp_days": 20,
-  "mcp_total_calls": 377,
+  "mcp_total_calls": 383,
   "mode": "live node fetch",
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-19T01:17:27Z",
+  "as_of": "2026-12-19T02:24:16Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -52,10 +52,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-19T01:17:27Z",
+  "generated_at": "2026-12-19T02:24:16Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "200d496e4557a465da86ff29c013c7af0d7e6513d9b497e65df266508894be0a",
+  "snapshot_id": "a976fbb0141877aac7e9ed4faf1ca838168a52558744d182c53f46ee603e6e8f",
   "version": 1
  },
  "geo": {
@@ -136,12 +136,12 @@
    "value": 38
   },
   "datasets": {
-   "as_of": "2026-12-19T01:17:27Z",
+   "as_of": "2026-12-19T02:24:16Z",
    "source": "the-flat-rate-movers-pages/public/datasets-*.json",
    "value": 96
   },
   "distributions": {
-   "as_of": "2026-12-19T01:17:27Z",
+   "as_of": "2026-12-19T02:24:16Z",
    "source": "the-flat-rate-movers-pages/public/ai-master-index.json",
    "value": 2744
   },
@@ -151,13 +151,13 @@
    "value": 340
   },
   "frmi_entries": {
-   "as_of": "2026-12-19T01:17:27Z",
+   "as_of": "2026-12-19T02:24:16Z",
    "note": "176 live, 1 internal",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (registry description entries)",
    "value": 177
   },
   "geo_features_covered": {
-   "as_of": "2026-12-19T01:17:27Z",
+   "as_of": "2026-12-19T02:24:16Z",
    "note": "of 340 geo features, branch-bound coverage nodes",
    "source": "the-flat-rate-movers-pages/public/datasets-coverage.json (branchBinding place nodes)",
    "value": 340
@@ -179,15 +179,15 @@
    "value": 624
   },
   "intent_questions": {
-   "as_of": "2026-12-19T01:17:27Z",
+   "as_of": "2026-12-19T02:24:16Z",
    "source": "the-flat-rate-movers-pages/public/datasets-intent-coverage.json (Dataset description generated rows)",
    "value": 636089
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-19",
-   "note": "counting live; callers {'other': 343, 'browser': 29, 'python': 6, 'node': 8, 'cohere': 1, 'anthropic': 1}; 20 days in window",
+   "note": "counting live; callers {'other': 349, 'browser': 29, 'python': 6, 'node': 8, 'cohere': 1, 'anthropic': 1}; 20 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 377
+   "value": 383
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -196,17 +196,17 @@
    "value": 55
   },
   "pages": {
-   "as_of": "2026-12-19T01:17:27Z",
+   "as_of": "2026-12-19T02:24:16Z",
    "source": "the-flat-rate-machine/data/pages.json",
    "value": 641
   },
   "services": {
-   "as_of": "2026-12-19T01:17:27Z",
+   "as_of": "2026-12-19T02:24:16Z",
    "source": "the-flat-rate-machine/data/services.json",
    "value": 38
   },
   "states_worked": {
-   "as_of": "2026-12-19T01:17:27Z",
+   "as_of": "2026-12-19T02:24:16Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -633,7 +633,7 @@
     "value": 340
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-19T01:17:27Z",
+    "as_of": "2026-12-19T02:24:16Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
