@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 685,
+ "count": 711,
  "dataset": "pages",
  "generated": "2026-12-20",
  "pages": [
@@ -298,6 +298,19 @@
    "url": "https://theflatratemovers.com/3pl-support-norfolk-va/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "3pl-support-philadelphia-pa",
+   "source": "Ports enhance 2026-12-20 \u2014 3PL Support \u2014 Philadelphia PA, exact 3PL Support bound",
+   "status": "live",
+   "title": "3PL Support \u2014 Philadelphia PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-philadelphia-pa/"
+  },
+  {
    "attested": "2026-11-03",
    "lastmod": "2026-12-13",
    "services": [
@@ -475,6 +488,19 @@
    "url": "https://theflatratemovers.com/air-cargo-norfolk-va/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "air-cargo-philadelphia-pa",
+   "source": "Ports enhance 2026-12-20 \u2014 Air Cargo Services \u2014 Philadelphia PA, exact Air Cargo Services bound",
+   "status": "live",
+   "title": "Air Cargo Services \u2014 Philadelphia PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/air-cargo-philadelphia-pa/"
+  },
+  {
    "attested": "2026-10-28",
    "lastmod": "2026-12-13",
    "services": [],
@@ -569,6 +595,19 @@
    "url": "https://theflatratemovers.com/cargo-rework-bwi-md/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-chesapeake-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Chesapeake VA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Chesapeake VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-chesapeake-va/"
+  },
+  {
    "attested": "2026-12-19",
    "lastmod": "2026-12-19",
    "services": [
@@ -621,6 +660,97 @@
    "url": "https://theflatratemovers.com/cargo-rework-middle-river-md/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-newport-news-marine-terminal-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Newport News Marine Terminal VA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Newport News Marine Terminal VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-newport-news-marine-terminal-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-norfolk-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Norfolk VA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Norfolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-norfolk-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-packer-avenue-philadelphia-pa",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Packer Avenue Philadelphia PA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Packer Avenue Philadelphia PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-packer-avenue-philadelphia-pa/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-philadelphia-pa",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Philadelphia PA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Philadelphia PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-philadelphia-pa/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-portsmouth-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Portsmouth VA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Portsmouth VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-portsmouth-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-southport-philadelphia-pa",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Southport Philadelphia PA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Southport Philadelphia PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-southport-philadelphia-pa/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-tioga-terminal-philadelphia-pa",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Tioga Terminal Philadelphia PA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Tioga Terminal Philadelphia PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-tioga-terminal-philadelphia-pa/"
+  },
+  {
    "attested": "2026-12-19",
    "lastmod": "2026-12-19",
    "services": [
@@ -632,6 +762,19 @@
    "title": "Cargo Rework \u2014 Tradepoint Atlantic MD",
    "type": "service",
    "url": "https://theflatratemovers.com/cargo-rework-tradepoint-atlantic-md/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-virginia-international-gateway-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Virginia International Gateway VA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Virginia International Gateway VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-virginia-international-gateway-va/"
   },
   {
    "attested": "2026-12-19",
@@ -3928,6 +4071,32 @@
    "url": "https://theflatratemovers.com/freight-rework-martinsburg-wv/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "freight-rework-norfolk-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Freight Rework \u2014 Norfolk VA, exact Freight Rework bound",
+   "status": "live",
+   "title": "Freight Rework \u2014 Norfolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/freight-rework-norfolk-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "freight-rework-philadelphia-pa",
+   "source": "Ports enhance 2026-12-20 \u2014 Freight Rework \u2014 Philadelphia PA, exact Freight Rework bound",
+   "status": "live",
+   "title": "Freight Rework \u2014 Philadelphia PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/freight-rework-philadelphia-pa/"
+  },
+  {
    "attested": "2026-11-01",
    "lastmod": "2026-12-15",
    "services": [
@@ -6776,6 +6945,19 @@
    "url": "https://theflatratemovers.com/pallet-restacking-bwi-md/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-chesapeake-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Chesapeake VA, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Chesapeake VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-chesapeake-va/"
+  },
+  {
    "attested": "2026-12-19",
    "lastmod": "2026-12-19",
    "services": [
@@ -6828,6 +7010,19 @@
    "url": "https://theflatratemovers.com/pallet-restacking-glen-burnie-md/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-hampton-roads-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Hampton Roads VA, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Hampton Roads VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-hampton-roads-va/"
+  },
+  {
    "attested": "2026-12-19",
    "lastmod": "2026-12-19",
    "services": [
@@ -6841,6 +7036,71 @@
    "url": "https://theflatratemovers.com/pallet-restacking-jessup-md/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-norfolk-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Norfolk VA, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Norfolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-norfolk-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-packer-avenue-philadelphia-pa",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Packer Avenue Philadelphia PA, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Packer Avenue Philadelphia PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-packer-avenue-philadelphia-pa/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-philadelphia-pa",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Philadelphia PA, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Philadelphia PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-philadelphia-pa/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-portsmouth-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Portsmouth VA, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Portsmouth VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-portsmouth-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-tioga-terminal-philadelphia-pa",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Tioga Terminal Philadelphia PA, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Tioga Terminal Philadelphia PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-tioga-terminal-philadelphia-pa/"
+  },
+  {
    "attested": "2026-12-19",
    "lastmod": "2026-12-19",
    "services": [
@@ -6852,6 +7112,19 @@
    "title": "Pallet Restacking \u2014 Tradepoint Atlantic MD",
    "type": "service",
    "url": "https://theflatratemovers.com/pallet-restacking-tradepoint-atlantic-md/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "philaport-cargo-services",
+   "source": "Ports enhance 2026-12-20 \u2014 PhilaPort Cargo Services \u2014 PhilaPort PA, exact PhilaPort Cargo Services bound",
+   "status": "live",
+   "title": "PhilaPort Cargo Services \u2014 PhilaPort PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/philaport-cargo-services/"
   },
   {
    "attested": "2026-11-10",
@@ -7008,6 +7281,19 @@
    "title": "Port of New York and New Jersey Logistics",
    "type": "service",
    "url": "https://theflatratemovers.com/port-of-new-york-new-jersey-logistics/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "port-of-virginia-cargo-services",
+   "source": "Ports enhance 2026-12-20 \u2014 Port of Virginia Cargo Services \u2014 Port of Virginia VA, exact Port of Virginia Cargo Services bound",
+   "status": "live",
+   "title": "Port of Virginia Cargo Services \u2014 Port of Virginia VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/port-of-virginia-cargo-services/"
   },
   {
    "attested": "2026-10-28",
@@ -7865,6 +8151,32 @@
    "url": "https://theflatratemovers.com/transloading-movers-waynesboro-pa/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "transloading-norfolk-international-terminals-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Transloading \u2014 Norfolk International Terminals VA, exact Transloading bound",
+   "status": "live",
+   "title": "Transloading \u2014 Norfolk International Terminals VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-norfolk-international-terminals-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "transloading-packer-avenue-philadelphia-pa",
+   "source": "Ports enhance 2026-12-20 \u2014 Transloading \u2014 Packer Avenue Philadelphia PA, exact Transloading bound",
+   "status": "live",
+   "title": "Transloading \u2014 Packer Avenue Philadelphia PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-packer-avenue-philadelphia-pa/"
+  },
+  {
    "attested": "2026-12-19",
    "lastmod": "2026-12-19",
    "services": [
@@ -8419,6 +8731,32 @@
    "title": "Warehouse Labor \u2014 Baltimore MD",
    "type": "service",
    "url": "https://theflatratemovers.com/warehouse-labor-baltimore-md/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "warehouse-labor-norfolk-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Warehouse Labor \u2014 Norfolk VA, exact Warehouse Labor bound",
+   "status": "live",
+   "title": "Warehouse Labor \u2014 Norfolk VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/warehouse-labor-norfolk-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "warehouse-labor-philadelphia-pa",
+   "source": "Ports enhance 2026-12-20 \u2014 Warehouse Labor \u2014 Philadelphia PA, exact Warehouse Labor bound",
+   "status": "live",
+   "title": "Warehouse Labor \u2014 Philadelphia PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/warehouse-labor-philadelphia-pa/"
   },
   {
    "attested": "2026-10-30",
