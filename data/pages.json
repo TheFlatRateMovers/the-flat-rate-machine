@@ -1,8 +1,8 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 684,
+ "count": 685,
  "dataset": "pages",
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "pages": [
   {
    "attested": "2026-11-03",
@@ -42,6 +42,19 @@
    "title": "A 1,650 lb gun safe, delivered and installed in a Moorefield basement",
    "type": "page",
    "url": "https://theflatratemovers.com/1650-lb-gun-safe-delivered-and-installed-moorefield-wv/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "3pl-pallet-restacking-cargo-rework-baltimore-hampton-roads",
+   "source": "Dynamic news RSS 3PL 2026-12-20 \u2014 genuine article Baltimore/Hampton restack rework air cargo port, Henry advertise every way",
+   "status": "live",
+   "title": "3PL Pallet Restacking & Cargo Rework Baltimore Hampton Roads",
+   "type": "page",
+   "url": "https://theflatratemovers.com/3pl-pallet-restacking-cargo-rework-baltimore-hampton-roads/"
   },
   {
    "attested": "2026-11-23",
