@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 711,
+ "count": 753,
  "dataset": "pages",
  "generated": "2026-12-20",
  "pages": [
@@ -156,6 +156,19 @@
    "url": "https://theflatratemovers.com/3pl-support-dulles-va/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "3pl-support-front-royal-va",
+   "source": "Ports enhance 2026-12-20 \u2014 3PL Support \u2014 Front Royal VA, exact 3PL Support bound",
+   "status": "live",
+   "title": "3PL Support \u2014 Front Royal VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-front-royal-va/"
+  },
+  {
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
@@ -225,6 +238,19 @@
    "title": "3PL Support Services \u2014 Henrico VA",
    "type": "service",
    "url": "https://theflatratemovers.com/3pl-support-henrico-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "3pl-support-huntington-wv",
+   "source": "Ports enhance 2026-12-20 \u2014 3PL Support \u2014 Huntington WV, exact 3PL Support bound",
+   "status": "live",
+   "title": "3PL Support \u2014 Huntington WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-huntington-wv/"
   },
   {
    "attested": "2026-12-16",
@@ -309,6 +335,19 @@
    "title": "3PL Support \u2014 Philadelphia PA",
    "type": "service",
    "url": "https://theflatratemovers.com/3pl-support-philadelphia-pa/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "3pl-support-richmond-va",
+   "source": "Ports enhance 2026-12-20 \u2014 3PL Support \u2014 Richmond VA, exact 3PL Support bound",
+   "status": "live",
+   "title": "3PL Support \u2014 Richmond VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-richmond-va/"
   },
   {
    "attested": "2026-11-03",
@@ -412,6 +451,19 @@
    "url": "https://theflatratemovers.com/3pl-support-waynesboro-pa/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "3pl-support-wilmington-de",
+   "source": "Ports enhance 2026-12-20 \u2014 3PL Support \u2014 Wilmington DE, exact 3PL Support bound",
+   "status": "live",
+   "title": "3PL Support \u2014 Wilmington DE",
+   "type": "service",
+   "url": "https://theflatratemovers.com/3pl-support-wilmington-de/"
+  },
+  {
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
@@ -473,6 +525,19 @@
    "title": "Air Cargo Services \u2014 Hampton Roads",
    "type": "service",
    "url": "https://theflatratemovers.com/air-cargo-hampton-roads/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "air-cargo-newark-nj",
+   "source": "Ports enhance 2026-12-20 \u2014 Air Cargo Services \u2014 Newark NJ, exact Air Cargo Services bound",
+   "status": "live",
+   "title": "Air Cargo Services \u2014 Newark NJ",
+   "type": "service",
+   "url": "https://theflatratemovers.com/air-cargo-newark-nj/"
   },
   {
    "attested": "2026-12-19",
@@ -582,6 +647,19 @@
    "url": "https://theflatratemovers.com/cargo-rework-baltimore-md/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-bayonne-nj",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Bayonne NJ, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Bayonne NJ",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-bayonne-nj/"
+  },
+  {
    "attested": "2026-12-19",
    "lastmod": "2026-12-19",
    "services": [
@@ -634,6 +712,45 @@
    "url": "https://theflatratemovers.com/cargo-rework-dundalk-md/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-elizabeth-nj",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Elizabeth NJ, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Elizabeth NJ",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-elizabeth-nj/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-front-royal-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Front Royal VA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Front Royal VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-front-royal-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-huntington-wv",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Huntington WV, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Huntington WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-huntington-wv/"
+  },
+  {
    "attested": "2026-12-19",
    "lastmod": "2026-12-19",
    "services": [
@@ -658,6 +775,19 @@
    "title": "Cargo Rework \u2014 Middle River MD",
    "type": "service",
    "url": "https://theflatratemovers.com/cargo-rework-middle-river-md/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-newark-nj",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Newark NJ, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Newark NJ",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-newark-nj/"
   },
   {
    "attested": "2026-12-20",
@@ -717,12 +847,51 @@
    "services": [
     "service-transloading"
    ],
+   "slug": "cargo-rework-port-of-wilmington-de",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Port of Wilmington DE, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Port of Wilmington DE",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-port-of-wilmington-de/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
    "slug": "cargo-rework-portsmouth-va",
    "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Portsmouth VA, exact Cargo Rework bound",
    "status": "live",
    "title": "Cargo Rework \u2014 Portsmouth VA",
    "type": "service",
    "url": "https://theflatratemovers.com/cargo-rework-portsmouth-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-richmond-marine-terminal-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Richmond Marine Terminal VA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Richmond Marine Terminal VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-richmond-marine-terminal-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-richmond-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Richmond VA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Richmond VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-richmond-va/"
   },
   {
    "attested": "2026-12-20",
@@ -769,12 +938,38 @@
    "services": [
     "service-transloading"
    ],
+   "slug": "cargo-rework-virginia-inland-port-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Virginia Inland Port VA, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Virginia Inland Port VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-virginia-inland-port-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
    "slug": "cargo-rework-virginia-international-gateway-va",
    "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Virginia International Gateway VA, exact Cargo Rework bound",
    "status": "live",
    "title": "Cargo Rework \u2014 Virginia International Gateway VA",
    "type": "service",
    "url": "https://theflatratemovers.com/cargo-rework-virginia-international-gateway-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "cargo-rework-wilmington-de",
+   "source": "Ports enhance 2026-12-20 \u2014 Cargo Rework \u2014 Wilmington DE, exact Cargo Rework bound",
+   "status": "live",
+   "title": "Cargo Rework \u2014 Wilmington DE",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-wilmington-de/"
   },
   {
    "attested": "2026-12-19",
@@ -4058,6 +4253,32 @@
    "url": "https://theflatratemovers.com/freight-rework-baltimore-md/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "freight-rework-front-royal-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Freight Rework \u2014 Front Royal VA, exact Freight Rework bound",
+   "status": "live",
+   "title": "Freight Rework \u2014 Front Royal VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/freight-rework-front-royal-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "freight-rework-huntington-wv",
+   "source": "Ports enhance 2026-12-20 \u2014 Freight Rework \u2014 Huntington WV, exact Freight Rework bound",
+   "status": "live",
+   "title": "Freight Rework \u2014 Huntington WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/freight-rework-huntington-wv/"
+  },
+  {
    "attested": "2026-12-18",
    "lastmod": "2026-12-18",
    "services": [
@@ -4069,6 +4290,19 @@
    "title": "Freight Rework \u2014 Martinsburg WV",
    "type": "service",
    "url": "https://theflatratemovers.com/freight-rework-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "freight-rework-newark-nj",
+   "source": "Ports enhance 2026-12-20 \u2014 Freight Rework \u2014 Newark NJ, exact Freight Rework bound",
+   "status": "live",
+   "title": "Freight Rework \u2014 Newark NJ",
+   "type": "service",
+   "url": "https://theflatratemovers.com/freight-rework-newark-nj/"
   },
   {
    "attested": "2026-12-20",
@@ -4097,6 +4331,19 @@
    "url": "https://theflatratemovers.com/freight-rework-philadelphia-pa/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "freight-rework-richmond-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Freight Rework \u2014 Richmond VA, exact Freight Rework bound",
+   "status": "live",
+   "title": "Freight Rework \u2014 Richmond VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/freight-rework-richmond-va/"
+  },
+  {
    "attested": "2026-11-01",
    "lastmod": "2026-12-15",
    "services": [
@@ -4108,6 +4355,19 @@
    "title": "Freight Rework & Transloading",
    "type": "service",
    "url": "https://theflatratemovers.com/freight-rework-transloading/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "freight-rework-wilmington-de",
+   "source": "Ports enhance 2026-12-20 \u2014 Freight Rework \u2014 Wilmington DE, exact Freight Rework bound",
+   "status": "live",
+   "title": "Freight Rework \u2014 Wilmington DE",
+   "type": "service",
+   "url": "https://theflatratemovers.com/freight-rework-wilmington-de/"
   },
   {
    "attested": "2026-12-16",
@@ -6932,6 +7192,19 @@
    "url": "https://theflatratemovers.com/pallet-restacking-baltimore-md/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-bayonne-nj",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Bayonne NJ, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Bayonne NJ",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-bayonne-nj/"
+  },
+  {
    "attested": "2026-12-19",
    "lastmod": "2026-12-19",
    "services": [
@@ -6984,6 +7257,19 @@
    "url": "https://theflatratemovers.com/pallet-restacking-dundalk-md/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-elizabeth-nj",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Elizabeth NJ, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Elizabeth NJ",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-elizabeth-nj/"
+  },
+  {
    "attested": "2026-12-19",
    "lastmod": "2026-12-19",
    "services": [
@@ -6995,6 +7281,19 @@
    "title": "Pallet Restacking \u2014 Elkridge MD",
    "type": "service",
    "url": "https://theflatratemovers.com/pallet-restacking-elkridge-md/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-front-royal-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Front Royal VA, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Front Royal VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-front-royal-va/"
   },
   {
    "attested": "2026-12-19",
@@ -7023,6 +7322,19 @@
    "url": "https://theflatratemovers.com/pallet-restacking-hampton-roads-va/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-huntington-wv",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Huntington WV, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Huntington WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-huntington-wv/"
+  },
+  {
    "attested": "2026-12-19",
    "lastmod": "2026-12-19",
    "services": [
@@ -7034,6 +7346,19 @@
    "title": "Pallet Restacking \u2014 Jessup MD",
    "type": "service",
    "url": "https://theflatratemovers.com/pallet-restacking-jessup-md/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-newark-nj",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Newark NJ, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Newark NJ",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-newark-nj/"
   },
   {
    "attested": "2026-12-20",
@@ -7080,12 +7405,64 @@
    "services": [
     "service-transloading"
    ],
+   "slug": "pallet-restacking-port-of-huntington-wv",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Port of Huntington WV, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Port of Huntington WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-port-of-huntington-wv/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-port-of-wilmington-de",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Port of Wilmington DE, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Port of Wilmington DE",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-port-of-wilmington-de/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
    "slug": "pallet-restacking-portsmouth-va",
    "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Portsmouth VA, exact Pallet Restacking bound",
    "status": "live",
    "title": "Pallet Restacking \u2014 Portsmouth VA",
    "type": "service",
    "url": "https://theflatratemovers.com/pallet-restacking-portsmouth-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-richmond-marine-terminal-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Richmond Marine Terminal VA, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Richmond Marine Terminal VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-richmond-marine-terminal-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-richmond-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Richmond VA, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Richmond VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-richmond-va/"
   },
   {
    "attested": "2026-12-20",
@@ -7112,6 +7489,32 @@
    "title": "Pallet Restacking \u2014 Tradepoint Atlantic MD",
    "type": "service",
    "url": "https://theflatratemovers.com/pallet-restacking-tradepoint-atlantic-md/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-virginia-inland-port-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Virginia Inland Port VA, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Virginia Inland Port VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-virginia-inland-port-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "pallet-restacking-wilmington-de",
+   "source": "Ports enhance 2026-12-20 \u2014 Pallet Restacking \u2014 Wilmington DE, exact Pallet Restacking bound",
+   "status": "live",
+   "title": "Pallet Restacking \u2014 Wilmington DE",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-restacking-wilmington-de/"
   },
   {
    "attested": "2026-12-20",
@@ -7253,6 +7656,19 @@
    "url": "https://theflatratemovers.com/port-of-baltimore-logistics/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "port-of-huntington-cargo-services",
+   "source": "Ports enhance 2026-12-20 \u2014 Port of Huntington Cargo Services \u2014 Port of Huntington WV, exact Port of Huntington Cargo Services bound",
+   "status": "live",
+   "title": "Port of Huntington Cargo Services \u2014 Port of Huntington WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/port-of-huntington-cargo-services/"
+  },
+  {
    "attested": "2026-11-07",
    "lastmod": "2026-12-13",
    "services": [
@@ -7266,6 +7682,19 @@
    "title": "Port of Huntington Tri-State Logistics",
    "type": "service",
    "url": "https://theflatratemovers.com/port-of-huntington-logistics/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "port-of-new-york-new-jersey-cargo-services",
+   "source": "Ports enhance 2026-12-20 \u2014 Port of New York and New Jersey Cargo Services \u2014 Port of New York and New Jersey, exact Port of New York and New Jersey Cargo Services bound",
+   "status": "live",
+   "title": "Port of New York and New Jersey Cargo Services \u2014 Port of New York and New Jersey",
+   "type": "service",
+   "url": "https://theflatratemovers.com/port-of-new-york-new-jersey-cargo-services/"
   },
   {
    "attested": "2026-11-10",
@@ -7322,6 +7751,19 @@
    "title": "Port of Virginia Logistics",
    "type": "service",
    "url": "https://theflatratemovers.com/port-of-virginia-logistics/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "port-of-wilmington-cargo-services",
+   "source": "Ports enhance 2026-12-20 \u2014 Port of Wilmington Cargo Services \u2014 Port of Wilmington DE, exact Port of Wilmington Cargo Services bound",
+   "status": "live",
+   "title": "Port of Wilmington Cargo Services \u2014 Port of Wilmington DE",
+   "type": "service",
+   "url": "https://theflatratemovers.com/port-of-wilmington-cargo-services/"
   },
   {
    "attested": "2026-11-10",
@@ -7485,6 +7927,19 @@
    "title": "Residential Moving",
    "type": "service",
    "url": "https://theflatratemovers.com/residential-moving/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "richmond-marine-terminal-cargo-services",
+   "source": "Ports enhance 2026-12-20 \u2014 Richmond Marine Terminal Cargo Services \u2014 Richmond Marine Terminal VA, exact Richmond Marine Terminal Cargo Services bound",
+   "status": "live",
+   "title": "Richmond Marine Terminal Cargo Services \u2014 Richmond Marine Terminal VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/richmond-marine-terminal-cargo-services/"
   },
   {
    "attested": "2026-11-10",
@@ -7857,6 +8312,19 @@
    "title": "Transloading \u2014 Dundalk MD",
    "type": "service",
    "url": "https://theflatratemovers.com/transloading-dundalk-md/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "transloading-huntington-wv",
+   "source": "Ports enhance 2026-12-20 \u2014 Transloading \u2014 Huntington WV, exact Transloading bound",
+   "status": "live",
+   "title": "Transloading \u2014 Huntington WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-huntington-wv/"
   },
   {
    "attested": "2026-12-16",
@@ -8517,6 +8985,19 @@
    "url": "https://theflatratemovers.com/virginia-inland-port-3pl-project-support/"
   },
   {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "virginia-inland-port-cargo-services",
+   "source": "Ports enhance 2026-12-20 \u2014 Virginia Inland Port Cargo Services \u2014 Virginia Inland Port VA, exact Virginia Inland Port Cargo Services bound",
+   "status": "live",
+   "title": "Virginia Inland Port Cargo Services \u2014 Virginia Inland Port VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/virginia-inland-port-cargo-services/"
+  },
+  {
    "attested": "2026-10-28",
    "lastmod": "2026-12-13",
    "services": [
@@ -8738,6 +9219,45 @@
    "services": [
     "service-transloading"
    ],
+   "slug": "warehouse-labor-front-royal-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Warehouse Labor \u2014 Front Royal VA, exact Warehouse Labor bound",
+   "status": "live",
+   "title": "Warehouse Labor \u2014 Front Royal VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/warehouse-labor-front-royal-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "warehouse-labor-huntington-wv",
+   "source": "Ports enhance 2026-12-20 \u2014 Warehouse Labor \u2014 Huntington WV, exact Warehouse Labor bound",
+   "status": "live",
+   "title": "Warehouse Labor \u2014 Huntington WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/warehouse-labor-huntington-wv/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "warehouse-labor-newark-nj",
+   "source": "Ports enhance 2026-12-20 \u2014 Warehouse Labor \u2014 Newark NJ, exact Warehouse Labor bound",
+   "status": "live",
+   "title": "Warehouse Labor \u2014 Newark NJ",
+   "type": "service",
+   "url": "https://theflatratemovers.com/warehouse-labor-newark-nj/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
    "slug": "warehouse-labor-norfolk-va",
    "source": "Ports enhance 2026-12-20 \u2014 Warehouse Labor \u2014 Norfolk VA, exact Warehouse Labor bound",
    "status": "live",
@@ -8757,6 +9277,32 @@
    "title": "Warehouse Labor \u2014 Philadelphia PA",
    "type": "service",
    "url": "https://theflatratemovers.com/warehouse-labor-philadelphia-pa/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "warehouse-labor-richmond-va",
+   "source": "Ports enhance 2026-12-20 \u2014 Warehouse Labor \u2014 Richmond VA, exact Warehouse Labor bound",
+   "status": "live",
+   "title": "Warehouse Labor \u2014 Richmond VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/warehouse-labor-richmond-va/"
+  },
+  {
+   "attested": "2026-12-20",
+   "lastmod": "2026-12-20",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "warehouse-labor-wilmington-de",
+   "source": "Ports enhance 2026-12-20 \u2014 Warehouse Labor \u2014 Wilmington DE, exact Warehouse Labor bound",
+   "status": "live",
+   "title": "Warehouse Labor \u2014 Wilmington DE",
+   "type": "service",
+   "url": "https://theflatratemovers.com/warehouse-labor-wilmington-de/"
   },
   {
    "attested": "2026-10-30",
