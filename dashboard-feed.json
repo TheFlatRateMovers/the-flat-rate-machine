@@ -55,8 +55,57 @@
   "generated_at": "2026-12-19T21:16:05Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "6bc4e7526f0832c93d89582173c1203c3d211fa71a28b63ffd5c5e10584ae999",
+  "snapshot_id": "b2c55fb6c9917a2dcd3a40b3ca65265ad98fcb80ad33e1303a113f8f7a1bcdb0",
   "version": 1
+ },
+ "frmi": {
+  "census_datasets": {
+   "as_of": "2026-12-19T21:16:05Z",
+   "source": "the-flat-rate-movers-pages/public/datasets-*.json",
+   "value": 96
+  },
+  "census_pages": {
+   "as_of": "2026-12-19T21:16:05Z",
+   "source": "the-flat-rate-machine/data/pages.json",
+   "value": 684
+  },
+  "census_rubric_questions": {
+   "as_of": "2026-12-19T21:16:05Z",
+   "source": "the-flat-rate-movers-pages/public/datasets-intent-coverage.json (Dataset description generated rows)",
+   "value": 638878
+  },
+  "dataset_search_indexed": {
+   "as_of": "2026-12-19",
+   "note": "re-probe 2026-12-21/25; never conflate with site/API/Zenodo/Kaggle live",
+   "source": "Google Dataset Search probe 2026-12-19 (landing indexed in web search; Dataset Search index separate surface)",
+   "value": 0
+  },
+  "entries": {
+   "as_of": "2026-12-19T20:27:17Z",
+   "note": "176 live + 1 internal (buyer-intelligence, never published)",
+   "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
+   "value": 177
+  },
+  "surface_api": {
+   "as_of": "2026-12-20",
+   "source": "api.theflatratemovers.com (MCP com.theflatratemovers/estate-api)",
+   "value": "live"
+  },
+  "surface_kaggle": {
+   "as_of": "2026-12-19",
+   "source": "kaggle.com/datasets/theflatratemovers/frmi-registry (CC BY 4.0)",
+   "value": "live"
+  },
+  "surface_site": {
+   "as_of": "2026-12-20",
+   "source": "https://theflatratemovers.com/datasets/frmi-registry/ + datasets-frmi-registry.json",
+   "value": "live"
+  },
+  "surface_zenodo": {
+   "as_of": "2026-12-19",
+   "source": "Zenodo record 25421331, DOI 10.5281/zenodo.25421331 (dedicated FRMI record, published 2026-12-19)",
+   "value": "live"
+  }
  },
  "geo": {
   "places": {
@@ -187,10 +236,16 @@
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 340
   },
+  "frmi_dataset_search_indexed": {
+   "as_of": "2026-12-19",
+   "note": "re-probe 2026-12-21/25; never conflate with site/API/Zenodo/Kaggle live",
+   "source": "Google Dataset Search probe 2026-12-19 (landing indexed in web search; Dataset Search index separate surface)",
+   "value": 0
+  },
   "frmi_entries": {
-   "as_of": "2026-12-19T21:16:05Z",
-   "note": "176 live, 1 internal",
-   "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (registry description entries)",
+   "as_of": "2026-12-19T20:27:17Z",
+   "note": "176 live + 1 internal (buyer-intelligence, never published)",
+   "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
   },
   "gbp_cards": {
@@ -265,6 +320,29 @@
    "as_of": "2026-12-19T21:16:05Z",
    "source": "the-flat-rate-machine/data/services.json",
    "value": 38
+  },
+  "spatial_coverage_files": {
+   "as_of": "2026-12-20",
+   "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
+   "value": 408
+  },
+  "spatial_coverage_gate_pass": {
+   "as_of": "2026-12-20",
+   "note": "required close-gate seat spatial_sc1 on every project",
+   "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
+   "value": true
+  },
+  "spatial_coverage_invalid": {
+   "as_of": "2026-12-20",
+   "note": "SC-1 gate: spatialCoverage Text-or-exact-Place, must read 0; Google validated 2026-12-20, 19 pages",
+   "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
+   "value": 0
+  },
+  "spatial_coverage_occurrences": {
+   "as_of": "2026-12-20",
+   "note": "PUB root JSON scan, same scope as verify.js SC-1",
+   "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
+   "value": 1147
   },
   "states_worked": {
    "as_of": "2026-12-19T21:16:05Z",
@@ -1166,6 +1244,31 @@
   ],
   "src": "theflatratemovers/takeover-scorecard-2026-11-25.md"
  },
+ "spatial_coverage": {
+  "spatial_coverage_files": {
+   "as_of": "2026-12-20",
+   "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
+   "value": 408
+  },
+  "spatial_coverage_gate_pass": {
+   "as_of": "2026-12-20",
+   "note": "required close-gate seat spatial_sc1 on every project",
+   "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
+   "value": true
+  },
+  "spatial_coverage_invalid": {
+   "as_of": "2026-12-20",
+   "note": "SC-1 gate: spatialCoverage Text-or-exact-Place, must read 0; Google validated 2026-12-20, 19 pages",
+   "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
+   "value": 0
+  },
+  "spatial_coverage_occurrences": {
+   "as_of": "2026-12-20",
+   "note": "PUB root JSON scan, same scope as verify.js SC-1",
+   "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
+   "value": 1147
+  }
+ },
  "tools": {
   "api_wrong_winners": {
    "as_of": "2026-12-19T19:40:17.039Z",
@@ -1227,6 +1330,29 @@
    "note": "40/day full seize queue",
    "source": "quantum-speed/attachment-engine-2026-12-19/queue-40-per-day.csv",
    "value": 400
+  },
+  "spatial_coverage_files": {
+   "as_of": "2026-12-20",
+   "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
+   "value": 408
+  },
+  "spatial_coverage_gate_pass": {
+   "as_of": "2026-12-20",
+   "note": "required close-gate seat spatial_sc1 on every project",
+   "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
+   "value": true
+  },
+  "spatial_coverage_invalid": {
+   "as_of": "2026-12-20",
+   "note": "SC-1 gate: spatialCoverage Text-or-exact-Place, must read 0; Google validated 2026-12-20, 19 pages",
+   "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
+   "value": 0
+  },
+  "spatial_coverage_occurrences": {
+   "as_of": "2026-12-20",
+   "note": "PUB root JSON scan, same scope as verify.js SC-1",
+   "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
+   "value": 1147
   },
   "zero_gate_bad_urls": {
    "as_of": "2026-12-19T19:40:17.039Z",
