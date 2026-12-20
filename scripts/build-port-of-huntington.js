@@ -74,7 +74,7 @@ const rootDataset = {
   'keywords': 'Port of Huntington Tri-State, Huntington West Virginia, inland river port, Port Statistical Area, Huntington District Waterways Association, Ohio River, Kanawha River, Big Sandy River, Kenova, Catlettsburg Kentucky, South Point Ohio, Marathon Catlettsburg refinery, barge freight, coal, petroleum, transloading, freight rework, Winchester VA',
   'about': [{ '@id': SITE + '/#service-transloading' }, { '@id': SITE + '/#service-freight-rework-transloading' }],
   'distribution': [selfDownload],
-  'isPartOf': { '@id': SITE + '/datasets/ports/#dataset-ports' },
+  'isPartOf': SITE + '/datasets/ports/',
 };
 
 const coverageDataset = {

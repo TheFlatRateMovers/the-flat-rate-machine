@@ -69,7 +69,7 @@ const rootDataset = {
   'keywords': 'PhilaPort, Port of Philadelphia, Philadelphia Regional Port Authority, Packer Avenue Marine Terminal, Greenwich Terminals, Tioga Marine Terminal, Southport Auto Terminal, reefer cargo, refrigerated imports, Conrail Shared Assets, container terminal, transloading, freight rework, Martinsburg WV',
   'about': [{ '@id': SITE + '/#service-transloading' }, { '@id': SITE + '/#service-freight-rework-transloading' }],
   'distribution': [selfDownload],
-  'isPartOf': { '@id': SITE + '/datasets/ports/#dataset-ports' },
+  'isPartOf': SITE + '/datasets/ports/',
 };
 
 const coverageDataset = {

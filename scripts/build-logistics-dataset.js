@@ -159,7 +159,7 @@ const coverage = {
   'distribution': [
     { '@type': 'DataDownload', 'name': 'datasets-logistics-project-management.json — this file', 'contentUrl': FILE_URL, 'encodingFormat': 'application/json' },
   ],
-  'isPartOf': { '@id': LANDING + '#dataset-logistics-project-management' },
+  'isPartOf': LANDING,
 };
 
 const categoryService = {

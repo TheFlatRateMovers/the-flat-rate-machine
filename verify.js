@@ -4571,6 +4571,47 @@ async function main() {
         bad.length === 0, bad.slice(0, 4).join('; ') || (occ + ' spatialCoverage occurrences, all Place/Text'));
     }
 
+    // IP-1 (2026-12-20, GSC Datasets "Invalid object type for field
+    // isPartOf"): Google Dataset isPartOf must be a URL string or a full
+    // Dataset instance — never a bare @id ref, never a DataCatalog
+    // (catalog belongs in includedInDataCatalog). Text scan of PUB root
+    // JSON; route/shell embeds copy these seats.
+    {
+      const bad = [];
+      for (const f of fs.readdirSync(PUB).filter((x) => x.endsWith('.json'))) {
+        const text = fs.readFileSync(pathx.join(PUB, f), 'utf8');
+        if (/"isPartOf"\s*:\s*\{\s*"@id"\s*:\s*"https:\/\/theflatratemovers\.com\/datasets\//.test(text)) bad.push(f + ' bare-@id Dataset isPartOf');
+        if (/"isPartOf"\s*:\s*\{\s*"@type"\s*:\s*"DataCatalog"/.test(text)) bad.push(f + ' DataCatalog in isPartOf');
+      }
+      check('IP-1 Dataset isPartOf is URL-or-full-Dataset in all PUB root JSON (GSC Datasets invalid-object-type gate)',
+        bad.length === 0, bad.slice(0, 4).join('; ') || 'no bare-@id/DataCatalog Dataset isPartOf');
+    }
+
+    // SC-2 (2026-12-20, Henry): EVERY page carries spatialCoverage.
+    // Audit truth that day: route docs 322/684, per-page jf 309/684 —
+    // SC-1 checked shape only, presence was never gated. Every
+    // registry page's route document AND per-page JSON must carry
+    // spatialCoverage (exact Place/Text per SC-1). A new page
+    // without it fails the close.
+    {
+      const bad = [];
+      const slugFile = JSON.parse(fs.readFileSync(path.join(ROOT,
+        'out/batch-dataset-discoverability/work/slug-file-map.json'), 'utf8'));
+      for (const p of pages.pages) {
+        const rel = p.url.replace('https://theflatratemovers.com', '').replace(/^\/|\/$/g, '');
+        const route = rel ? path.join(PUB, rel, 'index.html') : path.join(PUB, 'index.html');
+        let t = '';
+        try { t = fs.readFileSync(route, 'utf8'); } catch (_) { bad.push(p.slug + ' route missing'); }
+        if (t && !t.includes('spatialCoverage')) bad.push(p.slug + ' route spatialCoverage missing');
+        const jf = slugFile[p.slug];
+        let jt = '';
+        try { jt = fs.readFileSync(path.join(PUB, jf), 'utf8'); } catch (_) { bad.push(p.slug + ' jf missing'); }
+        if (jt && !jt.includes('spatialCoverage')) bad.push(p.slug + ' jf spatialCoverage missing');
+      }
+      check('SC-2 every page carries spatialCoverage in route document and per-page JSON (Henry 2026-12-20)',
+        bad.length === 0, bad.slice(0, 4).join('; ') || (pages.pages.length + '/' + pages.pages.length + ' pages carry spatialCoverage'));
+    }
+
     // CV-7 + CV-8: local-graph registry totals and the backlink tier.
     {
       const lg = readJ(pathx.join(PUB, 'datasets-local-graph-registry.json'));

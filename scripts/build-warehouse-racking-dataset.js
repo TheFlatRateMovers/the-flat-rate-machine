@@ -121,7 +121,7 @@ const coverage = {
   'distribution': [
     { '@type': 'DataDownload', 'name': 'datasets-warehouse-racking.json — this file', 'contentUrl': FILE_URL, 'encodingFormat': 'application/json' },
   ],
-  'isPartOf': { '@id': LANDING + '#dataset' },
+  'isPartOf': LANDING,
 };
 
 const categoryService = {

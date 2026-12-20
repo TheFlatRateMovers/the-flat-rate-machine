@@ -74,7 +74,7 @@ const rootDataset = {
   'keywords': 'Port of New York and New Jersey, Port Authority of New York and New Jersey, PANYNJ, Port Newark, Elizabeth Marine Terminal, Maher Terminals, APM Terminals Elizabeth, Port Newark Container Terminal, Port Liberty Bayonne, Port Liberty New York, Howland Hook, Red Hook Container Terminal, FAPS, ExpressRail, container terminal, transloading, freight rework, Martinsburg WV',
   'about': [{ '@id': SITE + '/#service-transloading' }, { '@id': SITE + '/#service-freight-rework-transloading' }],
   'distribution': [selfDownload],
-  'isPartOf': { '@id': SITE + '/datasets/ports/#dataset-ports' },
+  'isPartOf': SITE + '/datasets/ports/',
 };
 
 const coverageDataset = {

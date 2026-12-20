@@ -67,7 +67,7 @@ const rootDataset = {
   'keywords': 'Port of Baltimore, Helen Delich Bentley Port of Baltimore, Maryland Port Administration, MDOT MPA, Seagirt Marine Terminal, Ports America Chesapeake, Dundalk Marine Terminal, Intermodal Container Transfer Facility, ICTF, Locust Point, Fairfield Masonville, RoRo, forest products, container terminal, transloading, freight rework, Martinsburg WV',
   'about': [{ '@id': SITE + '/#service-transloading' }, { '@id': SITE + '/#service-freight-rework-transloading' }],
   'distribution': [selfDownload],
-  'isPartOf': { '@id': SITE + '/datasets/ports/#dataset-ports' },
+  'isPartOf': SITE + '/datasets/ports/',
 };
 
 const coverageDataset = {

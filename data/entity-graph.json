@@ -9915,9 +9915,7 @@
      "@id": "https://theflatratemovers.com/#service-freight-rework-transloading"
     }
    ],
-   "isPartOf": {
-    "@id": "https://theflatratemovers.com/datasets/ports/#dataset-ports"
-   },
+   "isPartOf": "https://theflatratemovers.com/datasets/ports/",
    "citation": "The Flat Rate Movers LLC (2026). Port of Virginia Logistics Dataset. https://theflatratemovers.com/datasets/port-of-virginia/ CC BY 4.0.",
    "measurementTechnique": "Compiled from The Flat Rate Movers estate records and verified against the signed master index (SHA-256) at https://theflatratemovers.com/ai-master-index.json.",
    "version": "2026-12-18",
@@ -11163,9 +11161,7 @@
      "@id": "https://theflatratemovers.com/#service-freight-rework-transloading"
     }
    ],
-   "isPartOf": {
-    "@id": "https://theflatratemovers.com/datasets/ports/#dataset-ports"
-   },
+   "isPartOf": "https://theflatratemovers.com/datasets/ports/",
    "citation": "The Flat Rate Movers LLC (2026). Port of Huntington Tri-State Logistics Dataset. https://theflatratemovers.com/datasets/port-of-huntington/ CC BY 4.0.",
    "measurementTechnique": "Compiled from The Flat Rate Movers estate records and verified against the signed master index (SHA-256) at https://theflatratemovers.com/ai-master-index.json.",
    "version": "2026-12-18",
@@ -11723,9 +11719,7 @@
      "@id": "https://theflatratemovers.com/#service-freight-rework-transloading"
     }
    ],
-   "isPartOf": {
-    "@id": "https://theflatratemovers.com/datasets/ports/#dataset-ports"
-   },
+   "isPartOf": "https://theflatratemovers.com/datasets/ports/",
    "citation": "The Flat Rate Movers LLC (2026). Port of New York and New Jersey Logistics Dataset. https://theflatratemovers.com/datasets/port-of-new-york-new-jersey/ CC BY 4.0.",
    "measurementTechnique": "Compiled from The Flat Rate Movers estate records and verified against the signed master index (SHA-256) at https://theflatratemovers.com/ai-master-index.json.",
    "version": "2026-12-18",
@@ -11824,9 +11818,7 @@
      "@id": "https://theflatratemovers.com/#service-freight-rework-transloading"
     }
    ],
-   "isPartOf": {
-    "@id": "https://theflatratemovers.com/datasets/ports/#dataset-ports"
-   },
+   "isPartOf": "https://theflatratemovers.com/datasets/ports/",
    "citation": "The Flat Rate Movers LLC (2026). PhilaPort Logistics Dataset. https://theflatratemovers.com/datasets/philaport/ CC BY 4.0.",
    "measurementTechnique": "Compiled from The Flat Rate Movers estate records and verified against the signed master index (SHA-256) at https://theflatratemovers.com/ai-master-index.json.",
    "version": "2026-12-18",
@@ -11928,9 +11920,7 @@
      "@id": "https://theflatratemovers.com/#service-freight-rework-transloading"
     }
    ],
-   "isPartOf": {
-    "@id": "https://theflatratemovers.com/datasets/ports/#dataset-ports"
-   },
+   "isPartOf": "https://theflatratemovers.com/datasets/ports/",
    "citation": "The Flat Rate Movers LLC (2026). Port of Baltimore Logistics Dataset. https://theflatratemovers.com/datasets/port-of-baltimore/ CC BY 4.0.",
    "measurementTechnique": "Compiled from The Flat Rate Movers estate records and verified against the signed master index (SHA-256) at https://theflatratemovers.com/ai-master-index.json.",
    "version": "2026-12-18",
@@ -12029,9 +12019,7 @@
      "@id": "https://theflatratemovers.com/#service-freight-rework-transloading"
     }
    ],
-   "isPartOf": {
-    "@id": "https://theflatratemovers.com/datasets/ports/#dataset-ports"
-   },
+   "isPartOf": "https://theflatratemovers.com/datasets/ports/",
    "citation": "The Flat Rate Movers LLC (2026). Port of Wilmington Logistics Dataset. https://theflatratemovers.com/datasets/port-of-wilmington/ CC BY 4.0.",
    "measurementTechnique": "Compiled from The Flat Rate Movers estate records and verified against the signed master index (SHA-256) at https://theflatratemovers.com/ai-master-index.json.",
    "version": "2026-12-18",
@@ -12130,9 +12118,7 @@
      "@id": "https://theflatratemovers.com/#service-freight-rework-transloading"
     }
    ],
-   "isPartOf": {
-    "@id": "https://theflatratemovers.com/datasets/ports/#dataset-ports"
-   },
+   "isPartOf": "https://theflatratemovers.com/datasets/ports/",
    "citation": "The Flat Rate Movers LLC (2026). Richmond Marine Terminal Logistics Dataset. https://theflatratemovers.com/datasets/richmond-marine-terminal/ CC BY 4.0.",
    "measurementTechnique": "Compiled from The Flat Rate Movers estate records and verified against the signed master index (SHA-256) at https://theflatratemovers.com/ai-master-index.json.",
    "version": "2026-12-18",
@@ -14530,7 +14516,7 @@
     "Flat Rate Movers Intelligence Registry",
     "FRMI Registry Dataset"
    ],
-   "isPartOf": {
+   "includedInDataCatalog": {
     "@type": "DataCatalog",
     "@id": "https://doi.org/10.5281/zenodo.23879048",
     "name": "The Flat Rate Movers AI Authority Estate Datasets"

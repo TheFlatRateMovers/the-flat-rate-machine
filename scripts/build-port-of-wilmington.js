@@ -69,7 +69,7 @@ const rootDataset = {
   'keywords': 'Port of Wilmington, Wilmington Delaware, Diamond State Port Corporation, Enstructure, fruit port, bananas, juice concentrate, reefer cargo, Edgemoor, Delaware Container Terminal, breakbulk, transloading, freight rework, Martinsburg WV',
   'about': [{ '@id': SITE + '/#service-transloading' }, { '@id': SITE + '/#service-freight-rework-transloading' }],
   'distribution': [selfDownload],
-  'isPartOf': { '@id': SITE + '/datasets/ports/#dataset-ports' },
+  'isPartOf': SITE + '/datasets/ports/',
 };
 
 const coverageDataset = {

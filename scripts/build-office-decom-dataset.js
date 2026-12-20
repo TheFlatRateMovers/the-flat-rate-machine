@@ -115,7 +115,7 @@ const coverage = {
   'distribution': [
     { '@type': 'DataDownload', 'name': 'datasets-office-decommissioning.json — this file', 'contentUrl': FILE_URL, 'encodingFormat': 'application/json' },
   ],
-  'isPartOf': { '@id': LANDING + '#dataset-office-decommissioning' },
+  'isPartOf': LANDING,
 };
 
 const categoryService = {

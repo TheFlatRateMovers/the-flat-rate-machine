@@ -69,7 +69,7 @@ const rootDataset = {
   'keywords': 'Richmond Marine Terminal, RMT, Port of Virginia, Virginia Port Authority, Virginia International Terminals, Richmond Express, 64 Express, James River barge, Deepwater Terminal, barge containers, transloading, cross-docking, freight rework, Winchester VA',
   'about': [{ '@id': SITE + '/#service-transloading' }, { '@id': SITE + '/#service-freight-rework-transloading' }],
   'distribution': [selfDownload],
-  'isPartOf': { '@id': SITE + '/datasets/ports/#dataset-ports' },
+  'isPartOf': SITE + '/datasets/ports/',
 };
 
 const coverageDataset = {

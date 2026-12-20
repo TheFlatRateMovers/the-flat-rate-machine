@@ -912,6 +912,26 @@ for (const page of registry) {
     license: 'https://creativecommons.org/licenses/by/4.0/',
     publisher: { '@id': SITE + '/#organization' },
     creator: { '@id': SITE + '/#organization' },
+    // SC-2 (2026-12-20, Henry): EVERY page carries spatialCoverage,
+    // exact Place only (SC-1 shape). Source: the page jf Dataset
+    // spatialCoverage / Service areaServed Places, else page geo.
+    spatialCoverage: (() => {
+      const out = [], seen = new Set();
+      const take = (name) => { if (name && !seen.has(name)) { seen.add(name); out.push({ '@type': 'Place', name }); } };
+      for (const n of [ppj, ...((ppj && ppj['@graph']) || [])]) {
+        if (!n || typeof n !== 'object') continue;
+        if (n['@type'] === 'Dataset' && Array.isArray(n.spatialCoverage))
+          for (const v of n.spatialCoverage) take(typeof v === 'string' ? v : v && v.name);
+      }
+      if (!out.length) for (const n of [ppj, ...((ppj && ppj['@graph']) || [])]) {
+        if (!n || typeof n !== 'object') continue;
+        const t = n['@type'];
+        if (t === 'Service' || (Array.isArray(t) && t.includes('Service')))
+          for (const e of (n.areaServed || [])) take(e && e.name);
+      }
+      if (!out.length) for (const g of geo) take(g.name);
+      return out.slice(0, 12);
+    })(),
     distribution: [
       { '@type': 'DataDownload', contentUrl: jsonUrl, encodingFormat: 'application/json' },
       { '@type': 'DataDownload', contentUrl: txtUrl, encodingFormat: 'text/plain' },
