@@ -17,7 +17,7 @@
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-20T17:07:38Z",
+  "as_of": "2026-12-20T17:59:12Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -52,10 +52,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-20T17:07:38Z",
+  "generated_at": "2026-12-20T17:59:12Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "95f5a316f6f1644cb2f0d8d2c1f79383208357edbc27f8f89f3f61d70c02cade",
+  "snapshot_id": "9fe07091cccdb84b87ef15fc6c347ffbbb6abc8acbe6e401a7ee7e67ec1d1592",
   "version": 1
  },
  "freeze_green": {
@@ -330,7 +330,7 @@
    "value": 78
   },
   "geo_features_covered": {
-   "as_of": "2026-12-20T17:07:38Z",
+   "as_of": "2026-12-20T17:59:12Z",
    "note": "of 340 geo features, branch-bound coverage nodes",
    "source": "the-flat-rate-movers-pages/public/datasets-coverage.json (branchBinding place nodes)",
    "value": 340
@@ -399,7 +399,7 @@
   "spatial_coverage_files": {
    "as_of": "2026-12-20",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 784
+   "value": 810
   },
   "spatial_coverage_gate_pass": {
    "as_of": "2026-12-20",
@@ -417,7 +417,7 @@
    "as_of": "2026-12-20",
    "note": "PUB root JSON scan, same scope as verify.js SC-1",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 1526
+   "value": 1552
   },
   "spatial_coverage_pages_missing": {
    "as_of": "2026-12-20",
@@ -429,10 +429,10 @@
    "as_of": "2026-12-20",
    "note": "SC-2: every page carries spatialCoverage route+jf, Henry 2026-12-20",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 685
+   "value": 711
   },
   "states_worked": {
-   "as_of": "2026-12-20T17:07:38Z",
+   "as_of": "2026-12-20T17:59:12Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -879,7 +879,7 @@
     "value": 340
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-20T17:07:38Z",
+    "as_of": "2026-12-20T17:59:12Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
@@ -1335,7 +1335,7 @@
   "spatial_coverage_files": {
    "as_of": "2026-12-20",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 784
+   "value": 810
   },
   "spatial_coverage_gate_pass": {
    "as_of": "2026-12-20",
@@ -1353,7 +1353,7 @@
    "as_of": "2026-12-20",
    "note": "PUB root JSON scan, same scope as verify.js SC-1",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 1526
+   "value": 1552
   },
   "spatial_coverage_pages_missing": {
    "as_of": "2026-12-20",
@@ -1365,7 +1365,7 @@
    "as_of": "2026-12-20",
    "note": "SC-2: every page carries spatialCoverage route+jf, Henry 2026-12-20",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 685
+   "value": 711
   }
  },
  "tools": {
@@ -1433,7 +1433,7 @@
   "spatial_coverage_files": {
    "as_of": "2026-12-20",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 784
+   "value": 810
   },
   "spatial_coverage_gate_pass": {
    "as_of": "2026-12-20",
@@ -1451,7 +1451,7 @@
    "as_of": "2026-12-20",
    "note": "PUB root JSON scan, same scope as verify.js SC-1",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 1526
+   "value": 1552
   },
   "spatial_coverage_pages_missing": {
    "as_of": "2026-12-20",
@@ -1463,7 +1463,7 @@
    "as_of": "2026-12-20",
    "note": "SC-2: every page carries spatialCoverage route+jf, Henry 2026-12-20",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 685
+   "value": 711
   },
   "zero_gate_bad_urls": {
    "as_of": "2026-12-19T19:40:17.039Z",
