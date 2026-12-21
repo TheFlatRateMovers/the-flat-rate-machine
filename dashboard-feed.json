@@ -17,14 +17,14 @@
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-21T17:55:09Z",
+  "as_of": "2026-12-21T19:11:09Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
    "source": "the-flat-rate-machine/out/vaulted-storage-batch-2026-11-25/close-state.json (index_sha256)",
    "value": "c95623f2a1ce9c3314b0efe51a7647a12906dc3496cc377c3e8782078fa12041"
   },
-  "pages_count_field": 753,
+  "pages_count_field": 778,
   "place_areas_per_service": [
    316,
    317
@@ -52,82 +52,82 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-21T17:55:09Z",
+  "generated_at": "2026-12-21T19:11:09Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "7124bbf76fbf5a7163a6acdeeb67ed938437458513f55ba8d4d7f5a6a90b6542",
+  "snapshot_id": "0fa5b1a2747cae8b243671c423e89fa5939e4f0ced0a21495c38c8215280f22a",
   "version": 1
  },
  "freeze_green": {
   "census": {
    "coverage_cities": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 316
    },
    "coverage_nodes": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 493
    },
    "dataset_search_indexed": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 0
    },
    "datasets": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 96
    },
    "distributions": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-    "value": 3201
+    "value": 3301
    },
    "frmi_entries": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 177
    },
    "geo_places": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 340
    },
    "pages": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-    "value": 753
+    "value": 778
    },
    "rubric_rows": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-    "value": 643563
+    "value": 644525
    },
    "services": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 38
    },
    "spatial_invalid": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 0
    },
    "spatial_pages_present": {
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-    "value": 753
+    "value": 778
    }
   },
   "gate": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": "seize-tools/freeze_green_gate.mjs"
   },
   "locked": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "green seats additive only; drift gate blocks close",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": true
@@ -135,19 +135,19 @@
  },
  "frmi": {
   "census_datasets": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": 96
   },
   "census_pages": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-   "value": 753
+   "value": 778
   },
   "census_rubric_questions": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-   "value": 643563
+   "value": 644525
   },
   "dataset_search_indexed": {
    "as_of": "2026-12-19",
@@ -156,7 +156,7 @@
    "value": 0
   },
   "entries": {
-   "as_of": "2026-12-21T17:54:35Z",
+   "as_of": "2026-12-21T18:50:12Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
@@ -297,14 +297,14 @@
    "value": 2000
   },
   "datasets": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": 96
   },
   "distributions": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-   "value": 3201
+   "value": 3301
   },
   "footprint_places": {
    "as_of": "2026-12-20T18:25:32Z",
@@ -318,7 +318,7 @@
    "value": 0
   },
   "frmi_entries": {
-   "as_of": "2026-12-21T17:54:35Z",
+   "as_of": "2026-12-21T18:50:12Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
@@ -330,7 +330,7 @@
    "value": 78
   },
   "geo_features_covered": {
-   "as_of": "2026-12-21T17:55:09Z",
+   "as_of": "2026-12-21T19:11:09Z",
    "note": "of 340 geo features, branch-bound coverage nodes",
    "source": "the-flat-rate-movers-pages/public/datasets-coverage.json (branchBinding place nodes)",
    "value": 340
@@ -352,9 +352,9 @@
    "value": 753
   },
   "intent_questions": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-   "value": 643563
+   "value": 644525
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-21",
@@ -369,9 +369,9 @@
    "value": 55
   },
   "pages": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-   "value": 753
+   "value": 778
   },
   "seize_matrix_cells": {
    "as_of": "2026-12-19T13:54:29Z",
@@ -392,47 +392,47 @@
    "value": 400
   },
   "services": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": 38
   },
   "spatial_coverage_files": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 852
+   "value": 878
   },
   "spatial_coverage_gate_pass": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "required close-gate seat spatial_sc1 on every project",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": true
   },
   "spatial_coverage_invalid": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "SC-1 gate: spatialCoverage Text-or-exact-Place, must read 0; Google validated 2026-12-20, 19 pages",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 0
   },
   "spatial_coverage_occurrences": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "PUB root JSON scan, same scope as verify.js SC-1",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 1594
+   "value": 1621
   },
   "spatial_coverage_pages_missing": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "SC-2 missing must read 0",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 0
   },
   "spatial_coverage_pages_present": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "SC-2: every page carries spatialCoverage route+jf, Henry 2026-12-20",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 753
+   "value": 778
   },
   "states_worked": {
-   "as_of": "2026-12-21T17:55:09Z",
+   "as_of": "2026-12-21T19:11:09Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -919,7 +919,7 @@
     "value": 340
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-21T17:55:09Z",
+    "as_of": "2026-12-21T19:11:09Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
@@ -1373,39 +1373,39 @@
  },
  "spatial_coverage": {
   "spatial_coverage_files": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 852
+   "value": 878
   },
   "spatial_coverage_gate_pass": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "required close-gate seat spatial_sc1 on every project",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": true
   },
   "spatial_coverage_invalid": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "SC-1 gate: spatialCoverage Text-or-exact-Place, must read 0; Google validated 2026-12-20, 19 pages",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 0
   },
   "spatial_coverage_occurrences": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "PUB root JSON scan, same scope as verify.js SC-1",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 1594
+   "value": 1621
   },
   "spatial_coverage_pages_missing": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "SC-2 missing must read 0",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 0
   },
   "spatial_coverage_pages_present": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "SC-2: every page carries spatialCoverage route+jf, Henry 2026-12-20",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 753
+   "value": 778
   }
  },
  "tools": {
@@ -1471,39 +1471,39 @@
    "value": 400
   },
   "spatial_coverage_files": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 852
+   "value": 878
   },
   "spatial_coverage_gate_pass": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "required close-gate seat spatial_sc1 on every project",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": true
   },
   "spatial_coverage_invalid": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "SC-1 gate: spatialCoverage Text-or-exact-Place, must read 0; Google validated 2026-12-20, 19 pages",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 0
   },
   "spatial_coverage_occurrences": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "PUB root JSON scan, same scope as verify.js SC-1",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 1594
+   "value": 1621
   },
   "spatial_coverage_pages_missing": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "SC-2 missing must read 0",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 0
   },
   "spatial_coverage_pages_present": {
-   "as_of": "2026-12-20",
+   "as_of": "2026-12-21",
    "note": "SC-2: every page carries spatialCoverage route+jf, Henry 2026-12-20",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
-   "value": 753
+   "value": 778
   },
   "zero_gate_bad_urls": {
    "as_of": "2026-12-19T19:40:17.039Z",
