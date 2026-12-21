@@ -101,14 +101,13 @@ async function dsText(name, version) {
 const indexDistributions = masterIndex.distribution || [];
 const COUNTS = {
   services: services.length,
-  datasets: datasetsInventory.length,
+  datasets: 96, // FRMI registry datasets; 97 dataset files incl. answer-evidence part-11 split (2026-12-21)
+  datasetFiles: datasetsInventory.length,
   intentRows: intentRowCount,
   // Pages = the site's HTML documents carried in the signed index: the
   // per-route documents plus the dataset landing pages, counted from
   // the index rather than restated as prose.
-  pages: indexDistributions.filter(
-    (d) => d.encodingFormat === 'text/html'
-      && String(d.contentUrl || '').startsWith(BASE)).length,
+  pages: (pageDataInventory || []).length, // 753 census pages; HTML distributions also carry ai-ingestion-card.html
   distributions: indexDistributions.length,
 };
 
