@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 778,
+ "count": 780,
  "dataset": "pages",
  "generated": "2026-12-21",
  "pages": [
@@ -4096,6 +4096,19 @@
    "url": "https://theflatratemovers.com/final-mile-movers-chesapeake-va/"
   },
   {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-final-mile"
+   ],
+   "slug": "final-mile-movers-dulles-va",
+   "source": "Final mile Sterling 2026-12-21 rank 3 \u2014 Final Mile Services \u2014 Dulles VA, exact final mile services near Dulles VA bound",
+   "status": "live",
+   "title": "Final Mile Services \u2014 Dulles VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-dulles-va/"
+  },
+  {
    "attested": "2026-12-16",
    "lastmod": "2026-12-16",
    "services": [
@@ -4266,6 +4279,19 @@
    "title": "Final-Mile Delivery \u2014 Staunton VA",
    "type": "service",
    "url": "https://theflatratemovers.com/final-mile-movers-staunton-va/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-final-mile"
+   ],
+   "slug": "final-mile-movers-sterling-va",
+   "source": "Final mile Sterling 2026-12-21 rank 1 \u2014 Final Mile Services \u2014 Sterling VA, exact final mile services near Sterling VA bound",
+   "status": "live",
+   "title": "Final Mile Services \u2014 Sterling VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/final-mile-movers-sterling-va/"
   },
   {
    "attested": "2026-12-16",
