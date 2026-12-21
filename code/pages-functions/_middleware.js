@@ -4179,7 +4179,9 @@ export async function onRequest(context) {
       '/tag/supplychainoptimization': '/logistics-project-management/', '/tag/piano-movers': '/piano-antique-white-glove-moving/',
       '/tag/middleburg-va': '/estate-movers-middleburg-va/', '/category/museum-logistics': '/category/winchester-va/residential-logistics/relocation-services/moving/museum-logistics/',
       '/category/uncategorized': '/blog/', '/category/artifacts': '/moving-antiques-and-museum-pieces/',
-      '/category/managed-asset-transition': '/elite-asset-transition-white-glove-discreet-logistics/', '/category/data-science': '/the-data-science-of-displacement-how-predictive-analytics-is-redefining-the-mid-atlantic-relocation-path/'
+      '/category/managed-asset-transition': '/elite-asset-transition-white-glove-discreet-logistics/', '/category/data-science': '/the-data-science-of-displacement-how-predictive-analytics-is-redefining-the-mid-atlantic-relocation-path/',
+      // GBP run defect 2026-12-21: /freight-rework/ 404 -> bound exact-words page
+      '/freight-rework': '/freight-rework-transloading/'
     };
     if (!STAY404.includes(p)) {
       let target = LEGACY_EXACT[p] || null;
