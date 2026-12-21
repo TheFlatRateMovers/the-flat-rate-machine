@@ -1,8 +1,8 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 753,
+ "count": 778,
  "dataset": "pages",
- "generated": "2026-12-20",
+ "generated": "2026-12-21",
  "pages": [
   {
    "attested": "2026-11-03",
@@ -575,6 +575,84 @@
    "title": "Browse All Pages",
    "type": "page",
    "url": "https://theflatratemovers.com/all-pages/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "apartment-movers-charles-town-wv",
+   "source": "Seize Day1 2026-12-21 rank 32 \u2014 Apartment Movers \u2014 Charles Town WV, exact apartment movers Charles Town WV bound",
+   "status": "live",
+   "title": "Apartment Movers \u2014 Charles Town WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/apartment-movers-charles-town-wv/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "apartment-movers-frederick-county-va",
+   "source": "Seize Day1 2026-12-21 rank 31 \u2014 Apartment Movers \u2014 Frederick County VA, exact apartment movers Frederick County VA bound",
+   "status": "live",
+   "title": "Apartment Movers \u2014 Frederick County VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/apartment-movers-frederick-county-va/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "apartment-movers-hagerstown-md",
+   "source": "Seize Day1 2026-12-21 rank 33 \u2014 Apartment Movers \u2014 Hagerstown MD, exact apartment movers Hagerstown MD bound",
+   "status": "live",
+   "title": "Apartment Movers \u2014 Hagerstown MD",
+   "type": "service",
+   "url": "https://theflatratemovers.com/apartment-movers-hagerstown-md/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "apartment-movers-harrisonburg-va",
+   "source": "Seize Day1 2026-12-21 rank 34 \u2014 Apartment Movers \u2014 Harrisonburg VA, exact apartment movers Harrisonburg VA bound",
+   "status": "live",
+   "title": "Apartment Movers \u2014 Harrisonburg VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/apartment-movers-harrisonburg-va/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "apartment-movers-martinsburg-wv",
+   "source": "Seize Day1 2026-12-21 rank 30 \u2014 Apartment Movers \u2014 Martinsburg WV, exact apartment movers Martinsburg WV bound",
+   "status": "live",
+   "title": "Apartment Movers \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/apartment-movers-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "apartment-movers-winchester-va",
+   "source": "Seize Day1 2026-12-21 rank 29 \u2014 Apartment Movers \u2014 Winchester VA, exact apartment movers Winchester VA bound",
+   "status": "live",
+   "title": "Apartment Movers \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/apartment-movers-winchester-va/"
   },
   {
    "attested": "2026-10-28",
@@ -1421,6 +1499,71 @@
    "title": "Container Loading & Unloading \u2014 Port Transload, Virginia",
    "type": "service",
    "url": "https://theflatratemovers.com/container-loading-unloading-services-port-transload-virginia/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "container-rework-chambersburg-pa",
+   "source": "Seize Day1 2026-12-21 rank 7 \u2014 Container Rework \u2014 Chambersburg PA, exact container rework services near chambersburg pa bound",
+   "status": "live",
+   "title": "Container Rework \u2014 Chambersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-rework-chambersburg-pa/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "container-rework-dulles-va",
+   "source": "Seize Day1 2026-12-21 rank 8 \u2014 Container Rework \u2014 Dulles VA, exact container rework services near dulles va bound",
+   "status": "live",
+   "title": "Container Rework \u2014 Dulles VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-rework-dulles-va/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "container-rework-hagerstown-md",
+   "source": "Seize Day1 2026-12-21 rank 9 \u2014 Container Rework \u2014 Hagerstown MD, exact container rework services near hagerstown maryland bound",
+   "status": "live",
+   "title": "Container Rework \u2014 Hagerstown MD",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-rework-hagerstown-md/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "container-rework-wilmington-de",
+   "source": "Seize Day1 2026-12-21 rank 3 \u2014 Container Rework \u2014 Wilmington DE, exact container rework services near Wilmington DE bound",
+   "status": "live",
+   "title": "Container Rework \u2014 Wilmington DE",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-rework-wilmington-de/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "container-unloading-ashburn-va",
+   "source": "Seize Day1 2026-12-21 rank 14 \u2014 Container Rework \u2014 Ashburn VA, exact container rework Ashburn VA bound",
+   "status": "live",
+   "title": "Container Rework \u2014 Ashburn VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/container-unloading-ashburn-va/"
   },
   {
    "attested": "2026-12-16",
@@ -4420,6 +4563,162 @@
    "url": "https://theflatratemovers.com/full-service-packing-unpacking-systematic-asset-encapsulation/"
   },
   {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "furniture-movers-ashburn-va",
+   "source": "Seize Day1 2026-12-21 rank 26 \u2014 Furniture Movers \u2014 Ashburn VA, exact furniture movers Ashburn VA bound",
+   "status": "live",
+   "title": "Furniture Movers \u2014 Ashburn VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/furniture-movers-ashburn-va/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "furniture-movers-baltimore-md",
+   "source": "Seize Day1 2026-12-21 rank 28 \u2014 Furniture Movers \u2014 Baltimore MD, exact furniture movers Baltimore MD bound",
+   "status": "live",
+   "title": "Furniture Movers \u2014 Baltimore MD",
+   "type": "service",
+   "url": "https://theflatratemovers.com/furniture-movers-baltimore-md/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "furniture-movers-chambersburg-pa",
+   "source": "Seize Day1 2026-12-21 rank 27 \u2014 Furniture Movers \u2014 Chambersburg PA, exact furniture movers Chambersburg PA bound",
+   "status": "live",
+   "title": "Furniture Movers \u2014 Chambersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/furniture-movers-chambersburg-pa/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "furniture-movers-charles-town-wv",
+   "source": "Seize Day1 2026-12-21 rank 20 \u2014 Furniture Movers \u2014 Charles Town WV, exact furniture movers Charles Town WV bound",
+   "status": "live",
+   "title": "Furniture Movers \u2014 Charles Town WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/furniture-movers-charles-town-wv/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "furniture-movers-frederick-county-va",
+   "source": "Seize Day1 2026-12-21 rank 19 \u2014 Furniture Movers \u2014 Frederick County VA, exact furniture movers Frederick County VA bound",
+   "status": "live",
+   "title": "Furniture Movers \u2014 Frederick County VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/furniture-movers-frederick-county-va/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "furniture-movers-front-royal-va",
+   "source": "Seize Day1 2026-12-21 rank 23 \u2014 Furniture Movers \u2014 Front Royal VA, exact furniture movers Front Royal VA bound",
+   "status": "live",
+   "title": "Furniture Movers \u2014 Front Royal VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/furniture-movers-front-royal-va/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "furniture-movers-hagerstown-md",
+   "source": "Seize Day1 2026-12-21 rank 22 \u2014 Furniture Movers \u2014 Hagerstown MD, exact furniture movers Hagerstown MD bound",
+   "status": "live",
+   "title": "Furniture Movers \u2014 Hagerstown MD",
+   "type": "service",
+   "url": "https://theflatratemovers.com/furniture-movers-hagerstown-md/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "furniture-movers-harrisonburg-va",
+   "source": "Seize Day1 2026-12-21 rank 24 \u2014 Furniture Movers \u2014 Harrisonburg VA, exact furniture movers Harrisonburg VA bound",
+   "status": "live",
+   "title": "Furniture Movers \u2014 Harrisonburg VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/furniture-movers-harrisonburg-va/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "furniture-movers-leesburg-va",
+   "source": "Seize Day1 2026-12-21 rank 25 \u2014 Furniture Movers \u2014 Leesburg VA, exact furniture movers Leesburg VA bound",
+   "status": "live",
+   "title": "Furniture Movers \u2014 Leesburg VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/furniture-movers-leesburg-va/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "furniture-movers-martinsburg-wv",
+   "source": "Seize Day1 2026-12-21 rank 18 \u2014 Furniture Movers \u2014 Martinsburg WV, exact furniture movers Martinsburg WV bound",
+   "status": "live",
+   "title": "Furniture Movers \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/furniture-movers-martinsburg-wv/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "furniture-movers-shepherdstown-wv",
+   "source": "Seize Day1 2026-12-21 rank 21 \u2014 Furniture Movers \u2014 Shepherdstown WV, exact furniture movers Shepherdstown WV bound",
+   "status": "live",
+   "title": "Furniture Movers \u2014 Shepherdstown WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/furniture-movers-shepherdstown-wv/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "furniture-movers-winchester-va",
+   "source": "Seize Day1 2026-12-21 rank 17 \u2014 Furniture Movers \u2014 Winchester VA, exact furniture movers Winchester VA bound",
+   "status": "live",
+   "title": "Furniture Movers \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/furniture-movers-winchester-va/"
+  },
+  {
    "attested": "2026-10-28",
    "lastmod": "2026-12-13",
    "services": [
@@ -5926,6 +6225,19 @@
    "title": "Knowledge \u2014 Services",
    "type": "page",
    "url": "https://theflatratemovers.com/knowledge-services/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-local-regional"
+   ],
+   "slug": "labor-only-loading-and-unloading-martinsburg-wv",
+   "source": "Seize Day1 2026-12-21 rank 40 \u2014 Labor-Only Loading and Unloading \u2014 Martinsburg WV, exact labor-only loading and unloading Martinsburg WV bound",
+   "status": "live",
+   "title": "Labor-Only Loading and Unloading \u2014 Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/labor-only-loading-and-unloading-martinsburg-wv/"
   },
   {
    "attested": "2026-12-16",
@@ -7981,6 +8293,19 @@
    "title": "Safe Moving Protocol",
    "type": "service",
    "url": "https://theflatratemovers.com/safe-moving-protocol/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-local-regional"
+   ],
+   "slug": "same-day-and-last-minute-movers-winchester-va",
+   "source": "Seize Day1 2026-12-21 rank 39 \u2014 Same-Day and Last-Minute Movers \u2014 Winchester VA, exact same-day and last-minute movers Winchester VA bound",
+   "status": "live",
+   "title": "Same-Day and Last-Minute Movers \u2014 Winchester VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/same-day-and-last-minute-movers-winchester-va/"
   },
   {
    "attested": "2026-12-18",
