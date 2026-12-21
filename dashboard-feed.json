@@ -7,17 +7,17 @@
    "browser": 30,
    "cohere": 1,
    "node": 8,
-   "other": 390,
+   "other": 391,
    "python": 6
   },
   "mcp_counting": "live",
   "mcp_days": 22,
-  "mcp_total_calls": 425,
+  "mcp_total_calls": 426,
   "mode": "live node fetch",
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-21T15:13:32Z",
+  "as_of": "2026-12-21T15:53:28Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -52,10 +52,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-21T15:24:24Z",
+  "generated_at": "2026-12-21T15:53:28Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "40cf8b3cab1bb3933b1cb5bba4d340b0c223cd0092c1eed3dbcb88e4eb0f2856",
+  "snapshot_id": "e38f03d88b0654587330e667f6da565544a7f01d6d16f4384ca8f681be973639",
   "version": 1
  },
  "freeze_green": {
@@ -103,7 +103,7 @@
    "rubric_rows": {
     "as_of": "2026-12-20",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-    "value": 643372
+    "value": 643411
    },
    "services": {
     "as_of": "2026-12-20",
@@ -147,7 +147,7 @@
   "census_rubric_questions": {
    "as_of": "2026-12-20",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-   "value": 643372
+   "value": 643411
   },
   "dataset_search_indexed": {
    "as_of": "2026-12-19",
@@ -156,7 +156,7 @@
    "value": 0
   },
   "entries": {
-   "as_of": "2026-12-21T14:29:29Z",
+   "as_of": "2026-12-21T15:52:39Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
@@ -318,7 +318,7 @@
    "value": 0
   },
   "frmi_entries": {
-   "as_of": "2026-12-21T14:29:29Z",
+   "as_of": "2026-12-21T15:52:39Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
@@ -330,7 +330,7 @@
    "value": 78
   },
   "geo_features_covered": {
-   "as_of": "2026-12-21T15:13:32Z",
+   "as_of": "2026-12-21T15:53:28Z",
    "note": "of 340 geo features, branch-bound coverage nodes",
    "source": "the-flat-rate-movers-pages/public/datasets-coverage.json (branchBinding place nodes)",
    "value": 340
@@ -354,13 +354,13 @@
   "intent_questions": {
    "as_of": "2026-12-20",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-   "value": 643372
+   "value": 643411
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-21",
-   "note": "counting live; callers {'other': 390, 'browser': 30, 'python': 6, 'node': 8, 'cohere': 1, 'anthropic': 1}; 22 days in window",
+   "note": "counting live; callers {'other': 391, 'browser': 30, 'python': 6, 'node': 8, 'cohere': 1, 'anthropic': 1}; 22 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 425
+   "value": 426
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -432,7 +432,7 @@
    "value": 753
   },
   "states_worked": {
-   "as_of": "2026-12-21T15:13:32Z",
+   "as_of": "2026-12-21T15:53:28Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -621,7 +621,7 @@
   }
  ],
  "rankings": {
-  "as_of": "2026-12-16T14:47:59Z",
+  "as_of": "2026-12-21T15:46:01Z",
   "date": "2026-11-24",
   "s187": "every term above stays OPEN while its pack is rival-held \u2014 0 of 6 terms fully closed this read; 3 of 6 won organic + AIO.",
   "src": "theflatratemovers/retrieval-machine/aio-reprobe-log.md",
@@ -815,6 +815,46 @@
     "term": "3PL support services Martinsburg WV",
     "verdict": "",
     "won": false
+   },
+   {
+    "term": "transloading services Winchester VA",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "transloading services martinsburg wv",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "gun safe installation near berkeley county wv",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "ocean container rework near front royal va",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "ocean container rework near martinsburg west virginia",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "pallet restacking Baltimore MD",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "air cargo handling Hampton Roads VA",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "movers near Martinsburg WV",
+    "verdict": "",
+    "won": false
    }
   ]
  },
@@ -879,7 +919,7 @@
     "value": 340
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-21T15:13:32Z",
+    "as_of": "2026-12-21T15:53:28Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
