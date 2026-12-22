@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 780,
+ "count": 781,
  "dataset": "pages",
  "generated": "2026-12-21",
  "pages": [
@@ -4511,6 +4511,20 @@
    "title": "Freight Rework \u2014 Richmond VA",
    "type": "service",
    "url": "https://theflatratemovers.com/freight-rework-richmond-va/"
+  },
+  {
+   "attested": "2026-12-21",
+   "lastmod": "2026-12-21",
+   "services": [
+    "service-freight-rework-transloading",
+    "service-transloading"
+   ],
+   "slug": "freight-rework-sterling-va",
+   "source": "Freight Sterling 2026-12-21 \u2014 Freight Rework \u2014 Sterling VA, exact freight rework near Sterling VA bound",
+   "status": "live",
+   "title": "Freight Rework \u2014 Sterling VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/freight-rework-sterling-va/"
   },
   {
    "attested": "2026-11-01",

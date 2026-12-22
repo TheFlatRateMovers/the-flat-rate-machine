@@ -2568,6 +2568,14 @@ const PLACE_SERVICE_PAGE = {
   'service-decommissioning|place-bethesda-md': 'office-decommissioning-bethesda-md',
   'service-decommissioning|place-crystal-city-va': 'office-decommissioning-crystal-city-va',
   'service-decommissioning|place-tysons-va': 'office-decommissioning-tysons-va',
+  // Sterling/Ashburn/Dulles final-mile + freight Sterling (2026-12-21):
+  // town bound pages own their cells; fixes branch-fallback drift
+  // (final-mile Sterling rows bound white-glove Winchester).
+  'service-final-mile|place-sterling-va': 'final-mile-movers-sterling-va',
+  'service-final-mile|place-ashburn-va': 'final-mile-movers-ashburn-va',
+  'service-final-mile|place-dulles-va': 'final-mile-movers-dulles-va',
+  'service-freight-rework-transloading|place-sterling-va': 'freight-rework-sterling-va',
+  'service-transloading|place-sterling-va': 'freight-rework-sterling-va',
 };
 function placeServicePage(V, serviceId, placeId) {
   const slug = PLACE_SERVICE_PAGE[serviceId + '|' + placeId];
@@ -8950,6 +8958,55 @@ function generate() {
           r.outcome.outcome_basis = 'awaiting observation — target page has no presence in the ' +
             (evidenceStats.windowStart || 'historical') + ' to ' + (evidenceStats.windowEnd || '') +
             ' evidence window; it belongs to the current era and has no search history yet';
+        }
+      }
+    }
+  }
+  // R-TAX Taxonomy lane: 38 services x footprint places x buyer families.
+  {
+    const TAX_TEMPLATES = [
+      ['navigational-local', (ph, pl, place) => ph + ' ' + place, 'R-TAX-exact'],
+      ['navigational-local', (ph, pl, place) => ph + ' near ' + place, 'R-TAX-near'],
+      ['cost', (ph, pl, place) => ph + ' cost in ' + place, 'R-TAX-cost'],
+      ['cost', (ph, pl, place) => 'how much ' + (pl ? 'do' : 'does') + ' ' + ph + ' cost in ' + place, 'R-TAX-cost-question'],
+      ['best-choice', (ph, pl, place) => 'best ' + ph + ' in ' + place, 'R-TAX-best'],
+      ['navigational-local', (ph, pl, place) => 'same-day ' + ph + ' ' + place, 'R-TAX-same-day'],
+      ['navigational-local', (ph, pl, place) => 'licensed and insured ' + ph + ' ' + place, 'R-TAX-licensed'],
+      ['cost', (ph, pl, place) => 'flat rate ' + ph + ' quote ' + place, 'R-TAX-flat-rate'],
+      ['navigational-local', (ph, pl, place) => ph + ' proudly serving ' + place, 'R-TAX-relation'],
+      ['ai-question', (ph, pl, place) => 'companies that provide ' + ph + ' in ' + place, 'R-TAX-ai-companies'],
+      ['ai-question', (ph, pl, place) => 'who provides ' + ph + ' near ' + place, 'R-TAX-ai-who'],
+      ['how-process', (ph, pl, place) => 'how to hire ' + ph + ' in ' + place, 'R-TAX-how'],
+    ];
+    const taxNorm = (q) => q.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
+    const taxSeenNorm = new Set(rows.map((r) => r.service_id + '|' + taxNorm(r.query_text)));
+    const placeSlugOf = (name) => name.toLowerCase().replace(/, /g, '-').replace(/ /g, '-').replace(/[^a-z0-9-]/g, '');
+    for (const svc of R.services.services) {
+      const id = svc.id;
+      const [phrase, plural] = PHRASE[id];
+      const bp = { winchester: branchPage(R, V, id, 'winchester'), martinsburg: branchPage(R, V, id, 'martinsburg') };
+      for (const f of footprint.get(id)) {
+        const p = f.properties;
+        // bound: exact place page > slug-ends-place town page > branch > hub
+        let target = placeServicePage(V, id, p.id);
+        if (!target) {
+          const suffix = '-' + placeSlugOf(p.name);
+          const town = (V.svcPages.get(id) || []).filter((s) => s.endsWith(suffix))
+            .sort((a, b) => a.length - b.length || (a < b ? -1 : 1));
+          target = town[0] || ((p.branch === 'winchester' || p.branch === 'martinsburg')
+            ? (bp[p.branch] || HUB[id]) : HUB[id]);
+        }
+        for (const [intentClass, make, pattern] of TAX_TEMPLATES) {
+          const q = make(phrase, plural, p.name);
+          const nk = id + '|' + taxNorm(q);
+          if (taxSeenNorm.has(nk)) continue; // normalized guard: existing binding wins
+          if (emit(id, intentClass, q, p.id, target, pattern)) taxSeenNorm.add(nk);
+        }
+        const zip = geoZipPrimary(p.id);
+        if (zip) {
+          const q = phrase + ' ' + zip;
+          const nk = id + '|' + taxNorm(q);
+          if (!taxSeenNorm.has(nk) && emit(id, 'navigational-local', q, p.id, target, 'R-TAX-zip')) taxSeenNorm.add(nk);
         }
       }
     }
