@@ -1,8 +1,8 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 781,
+ "count": 784,
  "dataset": "pages",
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "pages": [
   {
    "attested": "2026-11-03",
@@ -918,6 +918,19 @@
    "title": "Cargo Rework \u2014 Philadelphia PA",
    "type": "service",
    "url": "https://theflatratemovers.com/cargo-rework-philadelphia-pa/"
+  },
+  {
+   "attested": "2026-12-22",
+   "lastmod": "2026-12-22",
+   "services": [
+    "service-freight-rework-transloading"
+   ],
+   "slug": "cargo-rework-philaport",
+   "source": "Port exact fix4 2026-12-22 \u2014 Cargo Rework PhilaPort, exact cargo rework PhilaPort bound (slug was 404)",
+   "status": "live",
+   "title": "Cargo Rework PhilaPort",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-philaport/"
   },
   {
    "attested": "2026-12-20",
@@ -2027,6 +2040,19 @@
    "title": "Cross-Country Moving Cost",
    "type": "service",
    "url": "https://theflatratemovers.com/cross-country-moving-cost/"
+  },
+  {
+   "attested": "2026-12-22",
+   "lastmod": "2026-12-22",
+   "services": [
+    "service-freight-rework-transloading"
+   ],
+   "slug": "cross-dock-richmond-marine-terminal",
+   "source": "Port exact fix4 2026-12-22 \u2014 Cross Dock Richmond Marine Terminal, exact cross dock Richmond Marine Terminal bound (slug was 404)",
+   "status": "live",
+   "title": "Cross Dock Richmond Marine Terminal",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cross-dock-richmond-marine-terminal/"
   },
   {
    "attested": "2026-12-16",
@@ -9008,6 +9034,19 @@
    "title": "Transloading \u2014 Packer Avenue Philadelphia PA",
    "type": "service",
    "url": "https://theflatratemovers.com/transloading-packer-avenue-philadelphia-pa/"
+  },
+  {
+   "attested": "2026-12-22",
+   "lastmod": "2026-12-22",
+   "services": [
+    "service-transloading"
+   ],
+   "slug": "transloading-port-of-wilmington-de",
+   "source": "Port exact fix4 2026-12-22 \u2014 Transloading Port of Wilmington DE, exact transloading Port of Wilmington DE bound (slug was 404)",
+   "status": "live",
+   "title": "Transloading Port of Wilmington DE",
+   "type": "service",
+   "url": "https://theflatratemovers.com/transloading-port-of-wilmington-de/"
   },
   {
    "attested": "2026-12-19",
