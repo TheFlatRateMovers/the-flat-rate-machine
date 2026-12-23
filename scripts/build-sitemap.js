@@ -175,6 +175,15 @@ function loadShellDivs(shell) {
   }
   return { metaKeyByUrl, divs };
 }
+let skippedInvalidImages = 0;
+function validImageSrc(src) {
+  // A sitemap image:loc must be a real URL. Card blocks have shipped
+  // <img src="Flat Rate Movers Martinsburg WV, 736 ..."> (branch-card
+  // text in the src seat); prefixing SITE to that minted the 2 malformed
+  // image entries GSC flagged in pages.xml (2026-12-23). Only absolute
+  // http(s) URLs and root-relative paths with no whitespace are images.
+  return /^https?:\/\/[^\s"'<>]+$/.test(src) || /^\/[^\s"'<>]*$/.test(src);
+}
 function imagesInDiv(div) {
   const out = []; const figSpans = [];
   for (const fm of div.matchAll(/<figure.*?<\/figure>/gs)) {
@@ -182,12 +191,14 @@ function imagesInDiv(div) {
     const im = fm[0].match(/<img [^>]*>/);
     if (!im) continue;
     const src = attrOf(im[0], 'src'); if (!src || src.startsWith('data:')) continue;
+    if (!validImageSrc(src)) { skippedInvalidImages++; continue; }
     const cap = fm[0].match(/<figcaption[^>]*>(.*?)<\/figcaption>/s);
     out.push({ src, alt: cleanText(attrOf(im[0], 'alt')), caption: cap ? cleanText(cap[1]) : '' });
   }
   for (const im of div.matchAll(/<img [^>]*>/g)) {
     if (figSpans.some(([s, e]) => im.index >= s && im.index < e)) continue;
     const src = attrOf(im[0], 'src'); if (!src || src.startsWith('data:')) continue;
+    if (!validImageSrc(src)) { skippedInvalidImages++; continue; }
     if (attrOf(im[0], 'class').includes('logo-img') || src.includes('img-01-9c77693ba66b')) continue;
     out.push({ src, alt: cleanText(attrOf(im[0], 'alt')), caption: '' });
   }
@@ -241,6 +252,7 @@ function urlsetXml(entries) {
   for (const e of entries) {
     const kids = [];
     for (const im of e.images || []) {
+      if (!/^https:\/\/[^\s"'<>]+$/.test(im.loc)) fail('malformed image:loc for ' + e.url + ': ' + im.loc);
       kids.push('    <image:image>');
       kids.push(`      <image:loc>${xmlEscape(im.loc)}</image:loc>`);
       if (im.caption) kids.push(`      <image:caption>${xmlEscape(im.caption)}</image:caption>`);
@@ -379,7 +391,7 @@ function main() {
   console.log(JSON.stringify({
     sections: { pages: sections.pages.length, datasets: sections.datasets.length, blog: sections.blog.length },
     union: seen.size, expected: expected.size,
-    extensions: { images: imageTotal, videos: videoTotal },
+    extensions: { images: imageTotal, videos: videoTotal, skippedInvalidImages },
     index: ['sitemaps/pages.xml', 'sitemaps/datasets.xml', 'sitemaps/blog.xml', 'news-sitemap.xml'],
   }, null, 1));
 }
