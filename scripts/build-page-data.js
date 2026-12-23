@@ -902,7 +902,7 @@ for (const page of registry) {
   const webPage = {
     '@context': 'https://schema.org', '@type': 'WebPage', '@id': url, url, name: title,
     description: summary, inLanguage: 'en-US', dateModified: dm,
-    isPartOf: { '@id': SITE + '/#website' }, publisher: { '@id': SITE + '/#organization' },
+    isPartOf: { '@id': SITE + '/#website' }, publisher: { '@type': 'Organization', '@id': SITE + '/#organization', name: 'The Flat Rate Movers LLC', url: SITE + '/' },
     about: svcRef, areaServed, hasPart: [{ '@id': url + '#page-data-dataset' }],
   };
   const dataset = {
@@ -910,8 +910,8 @@ for (const page of registry) {
     name: title + ' — page data', description: summary, url, inLanguage: 'en-US', dateModified: dm,
     isAccessibleForFree: true, identifier: url + '#page-data-dataset',
     license: 'https://creativecommons.org/licenses/by/4.0/',
-    publisher: { '@id': SITE + '/#organization' },
-    creator: { '@id': SITE + '/#organization' },
+    publisher: { '@type': 'Organization', '@id': SITE + '/#organization', name: 'The Flat Rate Movers LLC', url: SITE + '/' },
+    creator: { '@type': 'Organization', '@id': SITE + '/#organization', name: 'The Flat Rate Movers LLC', url: SITE + '/' },
     // SC-2 (2026-12-20, Henry): EVERY page carries spatialCoverage,
     // exact Place only (SC-1 shape). Source: the page jf Dataset
     // spatialCoverage / Service areaServed Places, else page geo.

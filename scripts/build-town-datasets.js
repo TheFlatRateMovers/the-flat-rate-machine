@@ -76,7 +76,7 @@ const jfPlaces = jfLR['@graph'].filter((n) => n['@type'] === 'Place');
 const jfSummary = jfLR['@graph'].find((n) => n['@type'] === 'Dataset');
 if (!jfOrg || jfPlaces.length !== 2 || !jfSummary) fail('local-regional jf template nodes missing');
 const creatorFull = clone(template.creator);
-const creatorShort = { '@id': ORG, 'sameAs': clone(template.creator.sameAs) };
+const creatorShort = { '@id': ORG, '@type': 'Organization', name: 'The Flat Rate Movers', 'sameAs': clone(template.creator.sameAs) };
 const branchPlacesFull = clone(template.spatialCoverage); // exactly the two full branch Places (CV-6)
 const branchRefs = [{ '@type': 'Place', name: 'The Flat Rate Movers — Winchester', geo: { '@type': 'GeoCoordinates', latitude: 39.18711576, longitude: -78.1668352 }, address: { '@type': 'PostalAddress', streetAddress: '116 W Piccadilly St', addressLocality: 'Winchester', addressRegion: 'VA', postalCode: '22601' } }, { '@type': 'Place', name: 'Flat Rate Movers Martinsburg WV', geo: { '@type': 'GeoCoordinates', latitude: 39.48319665, longitude: -77.94760443 }, address: { '@type': 'PostalAddress', streetAddress: '736 Williamsport Pike Suite 2', addressLocality: 'Martinsburg', addressRegion: 'WV', postalCode: '25404' } }];
 

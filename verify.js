@@ -3004,8 +3004,41 @@ async function main() {
     check('DC-5 the Zenodo concept DOI appears in URL form (https://doi.org/10.5281/zenodo.23879048) on exactly its holder nodes and nowhere else',
       bad5.length === 0,
       'holders: 4 intent collection nodes + intent landing node + master-index root, ' + holderInstancesC + ' holder instances incl. route copies' + (bad5.length ? ', bad: ' + bad5.slice(0, 4).join('; ') : ''));
+    // DC-6 (2026-12-23, GSC 'Invalid object type for field
+    // "creator"'): DC-4's corpus excludes baked page scripts and
+    // per-page <slug>.json files, where bare {"@id":...} creator/
+    // publisher lived (1,430 Dataset creators). Scan EVERY seat:
+    // all root JSONs + all route-document ld+json (baked included),
+    // Dataset nodes at any depth; creator/publisher when present
+    // must be typed exactly Organization/Person with a name.
+    const bad6 = [];
+    let nDs6 = 0, nAgent6 = 0;
+    const agentOk6 = (a) => !!a && typeof a === 'object' && !Array.isArray(a) &&
+      (a['@type'] === 'Organization' || a['@type'] === 'Person') && !!a.name;
+    const walk6 = (o, label) => {
+      if (Array.isArray(o)) { o.forEach((v) => walk6(v, label)); return; }
+      if (!o || typeof o !== 'object') return;
+      if (typeHasC(o, 'Dataset')) {
+        nDs6++;
+        for (const f of ['creator', 'publisher']) {
+          if (f in o) { nAgent6++; if (!agentOk6(o[f])) bad6.push(label + ' ' + (o['@id'] || '?') + ' ' + f); }
+        }
+      }
+      Object.values(o).forEach((v) => walk6(v, label));
+    };
+    for (const f of fs.readdirSync(PAGES_PUBLIC).filter((x) => x.endsWith('.json')).sort()) {
+      try { walk6(JSON.parse(fs.readFileSync(path.join(PAGES_PUBLIC, f), 'utf8')), f); } catch (_) { /* parse seats gated elsewhere */ }
+    }
+    for (const rel of routeFilesC) {
+      for (const m of routeHtmlC[rel].matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+        try { walk6(JSON.parse(m[1]), rel); } catch (_) { /* not a JSON-LD doc */ }
+      }
+    }
+    check('DC-6 every Dataset creator/publisher in every seat (per-page JSONs + baked page scripts included) is typed exactly Organization/Person with a name — no bare @id reference',
+      bad6.length === 0 && nDs6 > 0,
+      nDs6 + ' Dataset nodes, ' + nAgent6 + ' agent fields' + (bad6.length ? ', bad: ' + bad6.slice(0, 4).join('; ') : ''));
   } catch (e) {
-    check('dataset catalog checks (DC-1..DC-5) evaluated', false, e.message);
+    check('dataset catalog checks (DC-1..DC-6) evaluated', false, e.message);
   }
 
   // --- 22. Crawl-presence registry dataset — Retrieval Machine Build E5-B1 (2026-10-31; checks CP-1..CP-5) ---

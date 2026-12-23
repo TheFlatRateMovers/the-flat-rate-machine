@@ -69,7 +69,7 @@ try {
 } catch (e) { /* stamps are a seal-time input; generation date stands */ }
 
 const ORG = {
-  '@type': ['Organization', 'MovingCompany', 'LocalBusiness'], '@id': SITE + '/#organization',
+  '@type': 'Organization', '@id': SITE + '/#organization',
   name: 'The Flat Rate Movers', legalName: 'The Flat Rate Movers LLC',
   url: SITE + '/', foundingDate: '2010-06', email: 'ratemovers@gmail.com', telephone: '+1-540-422-2153',
   priceRange: '$$',

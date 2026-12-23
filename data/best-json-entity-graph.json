@@ -715,7 +715,10 @@
    "url": "https://theflatratemovers.com/",
    "name": "The Flat Rate Movers",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    },
    "inLanguage": "en-US"
   },
@@ -2222,7 +2225,10 @@
    "name": "The Flat Rate Movers — AI Authority Estate Datasets",
    "url": "https://theflatratemovers.com/datasets/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    },
    "license": "https://creativecommons.org/licenses/by/4.0/",
    "isAccessibleForFree": true,
@@ -2992,7 +2998,10 @@
    "inLanguage": "en-US",
    "name": "The Flat Rate Movers Blog",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    },
    "url": "https://theflatratemovers.com/blog/"
   },
@@ -3050,7 +3059,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/do-movers-pack-for-you/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -3087,7 +3099,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/reading-an-ispm-15-mark/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -3144,7 +3159,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/moving-a-piano/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -3201,7 +3219,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/curbside-vs-inside-vs-white-glove-delivery/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -3267,7 +3288,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/when-an-item-needs-a-custom-crate/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -3333,7 +3357,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/i-81-shenandoah-valley-move-timing/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -3399,7 +3426,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/transloading-vs-cross-docking-vs-deconsolidation/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -3456,7 +3486,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/moving-an-office-inside-a-plant-or-warehouse/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -3550,7 +3583,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/1650-lb-gun-safe-delivered-and-installed-moorefield-wv/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    },
    "isAccessibleForFree": true,
    "articleSection": "Job stories"
@@ -3625,7 +3661,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/transloading-at-the-virginia-inland-port/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -3690,7 +3729,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/long-distance-moving-for-high-value-items/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -3760,7 +3802,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/who-unloads-containers-at-the-virginia-inland-port/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -7753,7 +7798,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/1475-lb-vault-door-freight-recovery-manassas-va/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    },
    "isAccessibleForFree": true,
    "articleSection": "Job stories"
@@ -10146,7 +10194,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/flat-rate-movers-dataset-estate-citable-doi/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -10212,7 +10263,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/how-a-gun-safe-is-moved/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -10278,7 +10332,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/how-a-piano-is-moved/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -11156,7 +11213,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/moving-antiques-and-museum-pieces/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -11215,7 +11275,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/white-glove-delivery-step-by-step/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -11274,7 +11337,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/vault-door-classes-ul-608-gsa-class-5-v-explained/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -12223,7 +12289,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/how-a-commercial-move-is-planned/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -12282,7 +12351,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/how-an-office-move-is-sequenced/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -12346,7 +12418,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/fire-safe-white-glove-delivery-haslet-tx/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
@@ -12410,7 +12485,10 @@
    },
    "mainEntityOfPage": "https://theflatratemovers.com/540-lb-dining-table-freight-terminal-delivery-martinsburg-wv/",
    "publisher": {
-    "@id": "https://theflatratemovers.com/#organization"
+    "@id": "https://theflatratemovers.com/#organization",
+    "@type": "Organization",
+    "name": "The Flat Rate Movers LLC",
+    "url": "https://theflatratemovers.com/"
    }
   },
   {
