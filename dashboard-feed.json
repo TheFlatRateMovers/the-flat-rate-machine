@@ -7,12 +7,12 @@
    "browser": 30,
    "cohere": 1,
    "node": 9,
-   "other": 415,
+   "other": 416,
    "python": 6
   },
   "mcp_counting": "live",
   "mcp_days": 25,
-  "mcp_total_calls": 451,
+  "mcp_total_calls": 452,
   "mode": "live node fetch",
   "services": 38
  },
@@ -55,7 +55,7 @@
   "generated_at": "2026-12-24T15:18:27Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "0801f625976fcb162f664c71712e78c943399968ef040e3c67da64849060480d",
+  "snapshot_id": "4536caf98c2f953b70f4a8c8d4b4ad5901097d81e1214443de2b10c24b23f552",
   "version": 1
  },
  "freeze_green": {
@@ -108,7 +108,7 @@
    "rubric_rows": {
     "as_of": "2026-12-24",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-    "value": 715807
+    "value": 715819
    },
    "services": {
     "as_of": "2026-12-24",
@@ -152,7 +152,7 @@
   "census_rubric_questions": {
    "as_of": "2026-12-24",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-   "value": 715807
+   "value": 715819
   },
   "dataset_search_indexed": {
    "as_of": "2026-12-19",
@@ -161,7 +161,7 @@
    "value": 0
   },
   "entries": {
-   "as_of": "2026-12-24T12:52:04Z",
+   "as_of": "2026-12-24T16:25:05Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
@@ -323,7 +323,7 @@
    "value": 0
   },
   "frmi_entries": {
-   "as_of": "2026-12-24T12:52:04Z",
+   "as_of": "2026-12-24T16:25:05Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
@@ -359,13 +359,13 @@
   "intent_questions": {
    "as_of": "2026-12-24",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-   "value": 715807
+   "value": 715819
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-24",
-   "note": "counting live; callers {'other': 415, 'node': 9, 'browser': 30, 'python': 6, 'cohere': 1, 'anthropic': 1}; 25 days in window",
+   "note": "counting live; callers {'other': 416, 'node': 9, 'browser': 30, 'python': 6, 'cohere': 1, 'anthropic': 1}; 25 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 451
+   "value": 452
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
