@@ -7,17 +7,17 @@
    "browser": 30,
    "cohere": 1,
    "node": 9,
-   "other": 406,
+   "other": 407,
    "python": 6
   },
   "mcp_counting": "live",
-  "mcp_days": 24,
-  "mcp_total_calls": 442,
+  "mcp_days": 25,
+  "mcp_total_calls": 443,
   "mode": "live node fetch",
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-23T12:47:40Z",
+  "as_of": "2026-12-24T09:17:35Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -52,10 +52,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-23T15:15:18Z",
+  "generated_at": "2026-12-24T09:17:35Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "c83847ea580e59d4dd09b06e99701e2d0b2d2c19e833c3b7076c21d7542d06ef",
+  "snapshot_id": "fa4ba3761aeed834142a8359dc9f36cf13f680bacc62bd42270f9f761f9604f4",
   "version": 1
  },
  "freeze_green": {
@@ -335,7 +335,7 @@
    "value": 78
   },
   "geo_features_covered": {
-   "as_of": "2026-12-23T12:47:40Z",
+   "as_of": "2026-12-24T09:17:35Z",
    "note": "of 340 geo features, branch-bound coverage nodes",
    "source": "the-flat-rate-movers-pages/public/datasets-coverage.json (branchBinding place nodes)",
    "value": 340
@@ -363,9 +363,9 @@
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-24",
-   "note": "counting live; callers {'other': 406, 'node': 9, 'browser': 30, 'python': 6, 'cohere': 1, 'anthropic': 1}; 24 days in window",
+   "note": "counting live; callers {'other': 407, 'node': 9, 'browser': 30, 'python': 6, 'cohere': 1, 'anthropic': 1}; 25 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 442
+   "value": 443
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -402,42 +402,42 @@
    "value": 38
   },
   "spatial_coverage_files": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 884
   },
   "spatial_coverage_gate_pass": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "required close-gate seat spatial_sc1 on every project",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": true
   },
   "spatial_coverage_invalid": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "SC-1 gate: spatialCoverage Text-or-exact-Place, must read 0; Google validated 2026-12-20, 19 pages",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 0
   },
   "spatial_coverage_occurrences": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "PUB root JSON scan, same scope as verify.js SC-1",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 1630
   },
   "spatial_coverage_pages_missing": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "SC-2 missing must read 0",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 0
   },
   "spatial_coverage_pages_present": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "SC-2: every page carries spatialCoverage route+jf, Henry 2026-12-20",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 784
   },
   "states_worked": {
-   "as_of": "2026-12-23T12:47:40Z",
+   "as_of": "2026-12-24T09:17:35Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -924,7 +924,7 @@
     "value": 340
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-23T12:47:40Z",
+    "as_of": "2026-12-24T09:17:35Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
@@ -1378,36 +1378,36 @@
  },
  "spatial_coverage": {
   "spatial_coverage_files": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 884
   },
   "spatial_coverage_gate_pass": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "required close-gate seat spatial_sc1 on every project",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": true
   },
   "spatial_coverage_invalid": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "SC-1 gate: spatialCoverage Text-or-exact-Place, must read 0; Google validated 2026-12-20, 19 pages",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 0
   },
   "spatial_coverage_occurrences": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "PUB root JSON scan, same scope as verify.js SC-1",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 1630
   },
   "spatial_coverage_pages_missing": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "SC-2 missing must read 0",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 0
   },
   "spatial_coverage_pages_present": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "SC-2: every page carries spatialCoverage route+jf, Henry 2026-12-20",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 784
@@ -1476,36 +1476,36 @@
    "value": 400
   },
   "spatial_coverage_files": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 884
   },
   "spatial_coverage_gate_pass": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "required close-gate seat spatial_sc1 on every project",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": true
   },
   "spatial_coverage_invalid": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "SC-1 gate: spatialCoverage Text-or-exact-Place, must read 0; Google validated 2026-12-20, 19 pages",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 0
   },
   "spatial_coverage_occurrences": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "PUB root JSON scan, same scope as verify.js SC-1",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 1630
   },
   "spatial_coverage_pages_missing": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "SC-2 missing must read 0",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 0
   },
   "spatial_coverage_pages_present": {
-   "as_of": "2026-12-23",
+   "as_of": "2026-12-24",
    "note": "SC-2: every page carries spatialCoverage route+jf, Henry 2026-12-20",
    "source": "quantum-speed/seize-tools/out/spatial-coverage-sc1.json",
    "value": 784
