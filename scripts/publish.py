@@ -778,7 +778,11 @@ def main():
 
     # 6. Census gate close (2026-12-19): live must equal staged census;
     # records deployed-ledger.json, the only ledger drift compares to.
-    if not args.skip_deploy and not args.skip_verify:
+    # 2026-12-24: runs whenever a deploy happened, even --skip-verify
+    # slice publishes — skipping it froze deployed-ledger at Dec 21
+    # and caused recurring false drift Dec 22/23/24. census-gate
+    # itself verifies live == staged before recording.
+    if not args.skip_deploy:
         rc, out, _ = run([sys.executable, os.path.join(
             ROOT, "scripts", "census-gate.py"), "--record-deployed"],
             label="census-gate record-deployed")
