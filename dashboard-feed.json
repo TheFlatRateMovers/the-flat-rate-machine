@@ -17,7 +17,7 @@
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-24T12:55:02Z",
+  "as_of": "2026-12-24T16:59:01Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -52,10 +52,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-24T15:18:27Z",
+  "generated_at": "2026-12-24T16:59:01Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "4536caf98c2f953b70f4a8c8d4b4ad5901097d81e1214443de2b10c24b23f552",
+  "snapshot_id": "cc35f6bb246b87dc278dab7738d0b844eb345732cad8f907138f9f65de9d5e26",
   "version": 1
  },
  "freeze_green": {
@@ -108,7 +108,7 @@
    "rubric_rows": {
     "as_of": "2026-12-24",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-    "value": 715819
+    "value": 724393
    },
    "services": {
     "as_of": "2026-12-24",
@@ -152,7 +152,7 @@
   "census_rubric_questions": {
    "as_of": "2026-12-24",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-   "value": 715819
+   "value": 724393
   },
   "dataset_search_indexed": {
    "as_of": "2026-12-19",
@@ -161,7 +161,7 @@
    "value": 0
   },
   "entries": {
-   "as_of": "2026-12-24T16:25:05Z",
+   "as_of": "2026-12-24T16:42:07Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
@@ -323,7 +323,7 @@
    "value": 0
   },
   "frmi_entries": {
-   "as_of": "2026-12-24T16:25:05Z",
+   "as_of": "2026-12-24T16:42:07Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
@@ -335,7 +335,7 @@
    "value": 78
   },
   "geo_features_covered": {
-   "as_of": "2026-12-24T12:55:02Z",
+   "as_of": "2026-12-24T16:59:01Z",
    "note": "of 340 geo features, branch-bound coverage nodes",
    "source": "the-flat-rate-movers-pages/public/datasets-coverage.json (branchBinding place nodes)",
    "value": 340
@@ -359,7 +359,7 @@
   "intent_questions": {
    "as_of": "2026-12-24",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-   "value": 715819
+   "value": 724393
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-24",
@@ -437,7 +437,7 @@
    "value": 784
   },
   "states_worked": {
-   "as_of": "2026-12-24T12:55:02Z",
+   "as_of": "2026-12-24T16:59:01Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -924,7 +924,7 @@
     "value": 340
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-24T12:55:02Z",
+    "as_of": "2026-12-24T16:59:01Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
