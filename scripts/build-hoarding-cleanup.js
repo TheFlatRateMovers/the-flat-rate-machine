@@ -67,7 +67,7 @@ const serviceNode = {
   '@id': BASE + '/#dataset-hoarding-cleanup-operations',
   '@type': 'Service',
   name: 'Hoarding Cleanup & Cleanout — Operations',
-  description: 'Hoarding cleanup and whole-property cleanout from Winchester, VA and Martinsburg, WV — surveyed in advance and quoted at one flat rate in writing before work begins. The crew sorts with the client or family (keep, donate, discard), handles heavy contents — furniture, appliances, safes — as heavy work, and performs credentialed scope (biohazard conditions and other regulated work) through the credentialed contractors the company engages. Emergency response is offered, and every cleanout is worked discreetly.',
+  description: 'Hoarding cleanup and whole-property cleanout from Winchester, VA and Martinsburg, WV — surveyed in advance and quoted at one flat rate in writing before work begins. The crew sorts with the client or family (keep, donate, discard), handles heavy contents — furniture, appliances, safes — as heavy work, and performs credentialed scope (biohazard conditions and other regulated work) through the credentialed contractors the company engages. Emergency response is provided by the dedicated crew, and every cleanout is worked discreetly.',
   provider: { '@id': ORG_ID },
   serviceType: 'Hoarding Cleanup & Cleanout',
   areaServed: placesFull(),

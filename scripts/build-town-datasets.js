@@ -199,8 +199,8 @@ function buildTown(t) {
       pv('marketNote', { 'note': t.marketNote, 'basis': t.topServicesBasis }),
     ], false);
 
-  const services = datasetNode('services', 'Services Offered in ' + t.placeName,
-    'The full service offer in ' + t.placeName + ': all 34 services in the company registry, ordered for this town from the researched top six — ' + topNames.join(', ') + ' — followed by the remaining 28 registry services in registry order: ' + ordered.slice(6).map((s) => s.name).join(', ') + '. The ordering is the town\'s showcase order from the 2026-11-12 top-services research (basis: ' + t.topServicesBasis + '); it ranks presentation, not availability — every listed service is offered in the town, ' + branchPhrase + '.', [
+  const services = datasetNode('services', 'Services Provided in ' + t.placeName,
+    'All services provided in ' + t.placeName + ': all 34 services in the company registry, ordered for this town from the researched top six — ' + topNames.join(', ') + ' — followed by the remaining 28 registry services in registry order: ' + ordered.slice(6).map((s) => s.name).join(', ') + '. The ordering is the town\'s showcase order from the 2026-11-12 top-services research (basis: ' + t.topServicesBasis + '); it ranks presentation, not availability — every service named here is provided in the town by the dedicated crew, ' + branchPhrase + '.', [
       pv('servicesOffered', ordered),
       pv('topServices', t.topServices),
     ], false);
@@ -261,7 +261,7 @@ function buildTown(t) {
   const summaryDesc =
     title + ' — the published datasets-' + stem + '.json dataset from The Flat Rate Movers (CC BY 4.0): the moving market, service offer, coverage binding and intent rubric of ' + t.placeName + ' (' + t.county + '), ' + branchPhrase + '. ' +
     'Researched market note: ' + t.marketNote + ' ' +
-    'All 34 registry services are offered in ' + t.placeName + '; the town\'s researched showcase order leads with ' + topNames.join(', ') + ', and the full 34-service offer is enumerated, in that order, in the dataset file\'s services node and in the operations node\'s servicesOffered payload. ' +
+    'All 34 registry services are provided in ' + t.placeName + '; the town\'s researched showcase order leads with ' + topNames.join(', ') + ', and all 34 services provided are enumerated, in that order, in the dataset file\'s services node and in the operations node\'s servicesOffered payload. ' +
     'The town\'s intent-rubric family carries ' + t.rubricRows + ' rows covering 34 of 34 services, counted live from the ' + t.rubricBankTotal + '-row rubric bank; its coverage binding rides the Territory Matrix place node ' + SITE + '/#' + t.placeId + ' with branchBinding \'' + t.coverageBranchBinding + '\'. ' +
     'Every job in the town is surveyed in full and priced at one flat rate in writing before work begins. The dataset\'s five Dataset nodes, three Service nodes and three Article nodes are published in the file linked below; the town page is ' + t.pageUrl + '.';
   const summary = {

@@ -85,7 +85,7 @@
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return out(await r.json());
         } catch (e) {
-          return fail('Service pages are listed at ' + SITE + '/services/');
+          return fail('Dedicated service pages are provided at ' + SITE + '/services/');
         }
       }
     },
