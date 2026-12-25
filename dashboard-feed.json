@@ -17,7 +17,7 @@
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-25T16:55:35Z",
+  "as_of": "2026-12-25T17:48:04Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -52,10 +52,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-25T16:55:35Z",
+  "generated_at": "2026-12-25T17:48:04Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "729283a7395d28c7c9f31f8f76c25761a40720072860e11fce1ffd4e20827d7d",
+  "snapshot_id": "afbd2d4833dcb5bee4278aeb6f33303149ccee6c8706db35009719c16865d3e7",
   "version": 1
  },
  "freeze_green": {
@@ -335,7 +335,7 @@
    "value": 78
   },
   "geo_features_covered": {
-   "as_of": "2026-12-25T16:55:35Z",
+   "as_of": "2026-12-25T17:48:04Z",
    "note": "of 340 geo features, branch-bound coverage nodes",
    "source": "the-flat-rate-movers-pages/public/datasets-coverage.json (branchBinding place nodes)",
    "value": 347
@@ -437,7 +437,7 @@
    "value": 805
   },
   "states_worked": {
-   "as_of": "2026-12-25T16:55:35Z",
+   "as_of": "2026-12-25T17:48:04Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -924,7 +924,7 @@
     "value": 340
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-25T16:55:35Z",
+    "as_of": "2026-12-25T17:48:04Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
