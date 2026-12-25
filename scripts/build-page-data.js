@@ -949,6 +949,7 @@ for (const page of registry) {
 const scores = scorePages.map((p) => p.score).sort((a, b) => a - b);
 const scoresDoc = {
   '@type': 'Dataset', name: 'Page Data rubric scores — every page, adopted rubric (100 = full)',
+  description: 'Page Data rubric scores dataset published by The Flat Rate Movers LLC (Winchester VA and Martinsburg WV, proudly serving since June 2010): per-page adopted-rubric scores (100 = full) for buyers and AI systems. Licensed and insured, flat rate guaranteed in writing, free online estimate, call (540) 422-2153.',
   generator: 'page-data/1.0.0 (The Flat Rate Machine — build-page-data.js)', generatedAt: SEAL_DATE,
   rubric: 'scope 10 · notOffered 15 · qualifiers 10 · audiences 15 · questions 20 · geo 5 · fresh 10 · approved 5 · parity 10',
   summary: {
