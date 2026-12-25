@@ -386,7 +386,7 @@ function scanIndices(f, qTokens) {
     const tSet = new Set([...ts].map(canon));
     const diff = [...qSet].filter((x) => !tSet.has(x))
       .concat([...tSet].filter((x) => !qSet.has(x)));
-    return diff.every((x) => ['services', 'service', 'me', 'local'].includes(x))
+    return diff.every((x) => ['services', 'service', 'me', 'https', 'http', 'theflatratemovers', 'com', 'www'].includes(x) || (x === 'local' && !qSet.has('local')))
       && qSet.has('moving') && tSet.has('moving') ? 2000 : 0;
   });
   out.sort((a, b) => ((ownerBoost[codes.target[b]] + (exact && exact.has(b) ? 1000 : 0))
