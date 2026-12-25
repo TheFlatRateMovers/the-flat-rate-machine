@@ -30,7 +30,7 @@ import { intentSearchIndex } from '../data/intent-search-index.js';
 const BASE = 'https://theflatratemovers.com/';
 const KID = 'theflatratemovers-2026-10-29-1';
 const CONCEPT_DOI = '10.5281/zenodo.23879048';
-const API_VERSION = '1.0.1'; // 2026-12-19 intent search index + cache
+const API_VERSION = '1.0.2'; // 2026-12-25 exact-winner boost + cache bust
 const MCP_PROTOCOL = '2025-03-26';
 
 const masterIndex = JSON.parse(coreText['ai-master-index.json']);
@@ -286,6 +286,32 @@ function postingsFor(token) {
   _postingsCache.set(token, out);
   return out;
 }
+let _exact = null;
+function exactRowsFor(qTokens) {
+  // Exact-winner boost (2026-12-25 core-movers re-probe): a row whose
+  // query_text exactly equals the query outranks every token-AND row;
+  // target-slug IDF alone let guide/hub/category/sister pages win
+  // cells whose exact bound row existed. Index carries FNV-1a hashes
+  // of normalized query_text sorted with row ids; binary search.
+  if (!intentSearchIndex.exactHashes) return null;
+  if (!_exact) {
+    const hb = b64Bytes(intentSearchIndex.exactHashes);
+    const rb = b64Bytes(intentSearchIndex.exactRows);
+    _exact = {
+      hashes: new Uint32Array(hb.buffer, hb.byteOffset, hb.length / 4),
+      rows: new Uint32Array(rb.buffer, rb.byteOffset, rb.length / 4),
+    };
+  }
+  let h = 2166136261;
+  const norm = qTokens.join(' ');
+  for (let i = 0; i < norm.length; i++) h = Math.imul(h ^ norm.charCodeAt(i), 16777619) >>> 0;
+  const { hashes, rows } = _exact;
+  let lo = 0, hi = hashes.length;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (hashes[mid] < h) lo = mid + 1; else hi = mid; }
+  const out = new Set();
+  for (let i = lo; i < hashes.length && hashes[i] === h; i++) out.add(rows[i]);
+  return out.size ? out : null;
+}
 const _resultCache = new Map();
 let _targetTokens = null;
 let _targetIdf = null;
@@ -337,10 +363,35 @@ function scanIndices(f, qTokens) {
     for (const [t, c] of _targetIdf) _targetIdf.set(t, Math.log(1 + n / c));
   }
   const targetTokens = _targetTokens;
+  // Superlative synonyms score as 'best' so top/recommended exact
+  // rows bound to best-movers-<town> beat near/movers sister targets
+  // on ties (Martinsburg Day7: top movers martinsburg wv).
+  const scoreTokens = [...qTokens];
+  if (qTokens.some((t) => ['top', 'recommended', 'rated'].includes(t)) && !scoreTokens.includes('best')) scoreTokens.push('best');
   const score = targetTokens.map(
-    (ts) => qTokens.reduce((n, t) => n + (ts.has(t) ? (_targetIdf.get(t) || 1) : 0), 0)
-      - 0.05 * ts.size);
-  out.sort((a, b) => (score[codes.target[b]] - score[codes.target[a]]) || (a - b));
+    (ts, ti) => scoreTokens.reduce((n, t) => n + (ts.has(t) ? (_targetIdf.get(t) || 1) : 0), 0)
+      - 0.05 * ts.size
+      // Category/guide pages corroborate, never own a head term.
+      - (/\/category\/|guide/.test(intentSearchIndex.tables.target_url[ti] || '') ? 50 : 0));
+  const exact = exactRowsFor(qTokens);
+  // Slug-owner boost (Martinsburg Day7): head exact rows exist under
+  // all 38 services bound to sister pages, so no new exact row can
+  // bind the exact owner. A target whose slug tokens canonically
+  // equal the query (movers~moving, top/recommended/rated~best,
+  // optional local/services/me) IS the bound owner and wins.
+  const canon = (tok) => (tok === 'movers' ? 'moving'
+    : ['top', 'recommended', 'rated'].includes(tok) ? 'best' : tok);
+  const qSet = new Set(qTokens.map(canon));
+  const ownerBoost = targetTokens.map((ts) => {
+    const tSet = new Set([...ts].map(canon));
+    const diff = [...qSet].filter((x) => !tSet.has(x))
+      .concat([...tSet].filter((x) => !qSet.has(x)));
+    return diff.every((x) => ['services', 'service', 'me', 'local'].includes(x))
+      && qSet.has('moving') && tSet.has('moving') ? 2000 : 0;
+  });
+  out.sort((a, b) => ((ownerBoost[codes.target[b]] + (exact && exact.has(b) ? 1000 : 0))
+      - (ownerBoost[codes.target[a]] + (exact && exact.has(a) ? 1000 : 0)))
+    || (score[codes.target[b]] - score[codes.target[a]]) || (a - b));
   // Distinct targets first: five rows for one page must not bury the
   // bound page; first row per target leads, repeats follow in order.
   const seen = new Set(); const firsts = []; const repeats = [];
@@ -359,6 +410,18 @@ function filterIndices(f) {
   if (!out.length && qTokens && qTokens.length) {
     const expanded = expandQueryTokens(qTokens);
     if (expanded.join(' ') !== qTokens.join(' ')) out = scanIndices(f, expanded);
+  }
+  if (!out.length && qTokens && qTokens.length > 2) {
+    // Stopword relaxation (2026-12-25): "in my area" cells returned
+    // total 0 — drop in/my/area (and state-expand) before drop-one.
+    const core = qTokens.filter((t) => !['in', 'my', 'area'].includes(t));
+    if (core.length && core.length !== qTokens.length) {
+      out = scanIndices(f, core);
+      if (!out.length) {
+        const ex = expandQueryTokens(core);
+        if (ex.join(' ') !== core.join(' ')) out = scanIndices(f, ex);
+      }
+    }
   }
   if (!out.length && qTokens && qTokens.length > 2) {
     // Last resort, still zero-only: drop one token at a time and

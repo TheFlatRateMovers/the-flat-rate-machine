@@ -1,6 +1,6 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 803,
+ "count": 805,
  "dataset": "pages",
  "generated": "2026-12-25",
  "pages": [
@@ -699,6 +699,19 @@
    "title": "Author \u2014 The Flat Rate Movers",
    "type": "page",
    "url": "https://theflatratemovers.com/author/ratemoversgmail-com/"
+  },
+  {
+   "attested": "2026-12-25",
+   "lastmod": "2026-12-25",
+   "services": [
+    "service-residential"
+   ],
+   "slug": "best-movers-martinsburg-wv",
+   "source": "Martinsburg Day7 attack 2026-12-25 \u2014 Best Movers Martinsburg WV exact owner, 404 defect, GBP decipher breadth",
+   "status": "live",
+   "title": "Best Movers Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/best-movers-martinsburg-wv/"
   },
   {
    "attested": "2026-10-28",
@@ -6395,6 +6408,19 @@
    "title": "Local Movers \u2014 Winchester VA",
    "type": "service",
    "url": "https://theflatratemovers.com/local-movers-winchester-va/"
+  },
+  {
+   "attested": "2026-12-25",
+   "lastmod": "2026-12-25",
+   "services": [
+    "service-local-regional"
+   ],
+   "slug": "local-moving-services-martinsburg-wv",
+   "source": "Martinsburg Day7 attack 2026-12-25 \u2014 Local Moving Services Martinsburg WV exact owner, 404 defect, GBP decipher breadth",
+   "status": "live",
+   "title": "Local Moving Services Martinsburg WV",
+   "type": "service",
+   "url": "https://theflatratemovers.com/local-moving-services-martinsburg-wv/"
   },
   {
    "attested": "2026-10-28",
