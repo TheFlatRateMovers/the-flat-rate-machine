@@ -268,12 +268,20 @@ def mirror_proof():
         pin = (f"https://raw.githubusercontent.com/"
                f"{parts[0]}/{owner_repo}/{heads[repo]}/{path}")
         try:
-            req = urllib.request.Request(pin, headers={
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; "
-                "Win64; x64) AppleWebKit/537.36 (KHTML, like "
-                "Gecko) Chrome/126.0 Safari/537.36"})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                served = r.read()
+            served = None
+            for _try in range(6):
+                try:
+                    req = urllib.request.Request(pin, headers={
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; "
+                        "Win64; x64) AppleWebKit/537.36 (KHTML, like "
+                        "Gecko) Chrome/126.0 Safari/537.36"})
+                    with urllib.request.urlopen(req, timeout=60) as r:
+                        served = r.read()
+                    break
+                except Exception as _ex:
+                    if "503" not in str(_ex) or _try == 5:
+                        raise
+                    time.sleep(5 * (_try + 1))
             if hashlib.sha256(served).hexdigest() != want_sha \
                     or len(served) != want_size:
                 problems.append(
