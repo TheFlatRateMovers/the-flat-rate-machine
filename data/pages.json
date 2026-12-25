@@ -1,8 +1,8 @@
 {
  "attestation": "Every URL below was fetched from the live sitemap on 2026-10-28; titles and service links come from pageMeta in the live site source. No URL was hand-typed.",
- "count": 784,
+ "count": 791,
  "dataset": "pages",
- "generated": "2026-12-22",
+ "generated": "2026-12-25",
  "pages": [
   {
    "attested": "2026-11-03",
@@ -983,6 +983,19 @@
    "title": "Cargo Rework \u2014 Richmond VA",
    "type": "service",
    "url": "https://theflatratemovers.com/cargo-rework-richmond-va/"
+  },
+  {
+   "attested": "2026-12-25",
+   "lastmod": "2026-12-25",
+   "services": [
+    "service-freight-rework"
+   ],
+   "slug": "cargo-rework-services-philadelphia-port",
+   "source": "Pallet/cargo rework seize 2026-12-25 (Henry aggressive) \u2014 Cargo Rework Services Philadelphia Port exact owner, AIO absent/thin to bullet 1",
+   "status": "live",
+   "title": "Cargo Rework Services Philadelphia Port",
+   "type": "service",
+   "url": "https://theflatratemovers.com/cargo-rework-services-philadelphia-port/"
   },
   {
    "attested": "2026-12-20",
@@ -7893,6 +7906,84 @@
    "title": "Pallet Restacking \u2014 Wilmington DE",
    "type": "service",
    "url": "https://theflatratemovers.com/pallet-restacking-wilmington-de/"
+  },
+  {
+   "attested": "2026-12-25",
+   "lastmod": "2026-12-25",
+   "services": [
+    "service-freight-rework"
+   ],
+   "slug": "pallet-rework-services-carlisle-pa",
+   "source": "Pallet/cargo rework seize 2026-12-25 (Henry aggressive) \u2014 Pallet Rework Services Carlisle PA exact owner, AIO absent/thin to bullet 1",
+   "status": "live",
+   "title": "Pallet Rework Services Carlisle PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-rework-services-carlisle-pa/"
+  },
+  {
+   "attested": "2026-12-25",
+   "lastmod": "2026-12-25",
+   "services": [
+    "service-freight-rework"
+   ],
+   "slug": "pallet-rework-services-chambersburg-pa",
+   "source": "Pallet/cargo rework seize 2026-12-25 (Henry aggressive) \u2014 Pallet Rework Services Chambersburg PA exact owner, AIO absent/thin to bullet 1",
+   "status": "live",
+   "title": "Pallet Rework Services Chambersburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-rework-services-chambersburg-pa/"
+  },
+  {
+   "attested": "2026-12-25",
+   "lastmod": "2026-12-25",
+   "services": [
+    "service-freight-rework"
+   ],
+   "slug": "pallet-rework-services-charlottesville-va",
+   "source": "Pallet/cargo rework seize 2026-12-25 (Henry aggressive) \u2014 Pallet Rework Services Charlottesville VA exact owner, AIO absent/thin to bullet 1",
+   "status": "live",
+   "title": "Pallet Rework Services Charlottesville VA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-rework-services-charlottesville-va/"
+  },
+  {
+   "attested": "2026-12-25",
+   "lastmod": "2026-12-25",
+   "services": [
+    "service-freight-rework"
+   ],
+   "slug": "pallet-rework-services-harrisburg-pa",
+   "source": "Pallet/cargo rework seize 2026-12-25 (Henry aggressive) \u2014 Pallet Rework Services Harrisburg PA exact owner, AIO absent/thin to bullet 1",
+   "status": "live",
+   "title": "Pallet Rework Services Harrisburg PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-rework-services-harrisburg-pa/"
+  },
+  {
+   "attested": "2026-12-25",
+   "lastmod": "2026-12-25",
+   "services": [
+    "service-freight-rework"
+   ],
+   "slug": "pallet-rework-services-philadelphia-port",
+   "source": "Pallet/cargo rework seize 2026-12-25 (Henry aggressive) \u2014 Pallet Rework Services Philadelphia Port exact owner, AIO absent/thin to bullet 1",
+   "status": "live",
+   "title": "Pallet Rework Services Philadelphia Port",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-rework-services-philadelphia-port/"
+  },
+  {
+   "attested": "2026-12-25",
+   "lastmod": "2026-12-25",
+   "services": [
+    "service-freight-rework"
+   ],
+   "slug": "pallet-rework-services-york-pa",
+   "source": "Pallet/cargo rework seize 2026-12-25 (Henry aggressive) \u2014 Pallet Rework Services York PA exact owner, AIO absent/thin to bullet 1",
+   "status": "live",
+   "title": "Pallet Rework Services York PA",
+   "type": "service",
+   "url": "https://theflatratemovers.com/pallet-rework-services-york-pa/"
   },
   {
    "attested": "2026-12-20",
