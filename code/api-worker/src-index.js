@@ -337,12 +337,20 @@ function scanIndices(f, qTokens) {
     lists.push(list);
   }
   lists.sort((a, b) => a.length - b.length);
-  const [smallest, ...rest] = lists;
-  const restSets = rest.map((l) => new Set(l));
-  for (const i of smallest) {
-    if (!restSets.every((s) => s.has(i))) continue;
-    if (pass(i)) out.push(i);
+  // Audit-engine-12 Dec 26: broad core-mover queries 503'd building Sets
+  // from huge postings (movers/martinsburg/wv). Sorted two-pointer
+  // intersection: O(n) time, O(1) extra memory, same result order.
+  let cand = lists[0];
+  for (let li = 1; li < lists.length && cand.length; li++) {
+    const other = lists[li]; const merged = [];
+    let a = 0, b = 0;
+    while (a < cand.length && b < other.length) {
+      if (cand[a] === other[b]) { merged.push(cand[a]); a++; b++; }
+      else if (cand[a] < other[b]) a++; else b++;
+    }
+    cand = merged;
   }
+  for (const i of cand) if (pass(i)) out.push(i);
   // Relevance: rows whose bound target page itself carries the query
   // tokens rank first (the winner page leads), rubric order breaks
   // ties. Scored per distinct target, not per row.
