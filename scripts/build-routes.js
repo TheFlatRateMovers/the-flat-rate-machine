@@ -384,6 +384,23 @@ let footerTemplate;
     footerSeg.slice(spans[1][1], spans[2][0]) + '<script>' + webmcpAsset + '</script>' +
     footerSeg.slice(spans[2][1]);
   const bodyClose = footerTemplate.lastIndexOf('</body>');
+  // Anchor template (2026-12-26, gate 44 lane): footer/chip anchors to
+  // core owners carry the exact buyer phrase, never town-only or
+  // sister-service labels (anchor dilution gate). Seat-only rewrite.
+  const ANCHOR_EXACT = [
+    ['movers-winchester-va', 'Moving Company — Winchester, VA', 'Movers Winchester VA'],
+    ['movers-martinsburg-wv', 'Moving Company — Martinsburg, WV', 'Movers Martinsburg WV'],
+    ['commercial-movers-winchester-va', 'Commercial Movers in Winchester, VA', 'Commercial Movers Winchester VA'],
+    ['movers-in-front-royal-va', 'Front Royal, VA', 'Movers in Front Royal VA'],
+    ['movers-in-woodstock-va', 'Woodstock, VA', 'Movers in Woodstock VA'],
+    ['movers-leesburg-va', 'Leesburg, VA', 'Movers Leesburg VA'],
+  ];
+  for (const [slug, from, to] of ANCHOR_EXACT) {
+    footerTemplate = footerTemplate
+      .split('<a href="/' + slug + '/">' + from + '</a>').join('<a href="/' + slug + '/">' + to + '</a>')
+      .split('<a href="/' + slug + '/"><b>' + from + '</b></a>').join('<a href="/' + slug + '/"><b>' + to + '</b></a>')
+      .split('<a class="chip" href="/' + slug + '/">' + from + '</a>').join('<a class="chip" href="/' + slug + '/">' + to + '</a>');
+  }
   footerTemplate = footerTemplate.slice(0, bodyClose) + CF_BEACON + '\n' + footerTemplate.slice(bodyClose);
   if (!footerTemplate.includes('</footer>') || !footerTemplate.includes('</body>')) fail('footer template incomplete');
   if ((footerTemplate.match(/cloudflareinsights/g) || []).length !== 1) fail('footer template must carry exactly one baked Web Analytics beacon');

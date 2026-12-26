@@ -2918,6 +2918,13 @@ function generate() {
     'moving companies martinsburg wv': 'moving-company-martinsburg-wv',
     'moving company martinsburg wv': 'moving-company-martinsburg-wv',
     'residential movers martinsburg wv': 'residential-movers-martinsburg-wv',
+    // Winchester exact-owner binding (2026-12-26, gate 44 lane): same
+    // 38-to-1 dilution class against movers/local/residential owners.
+    'movers winchester va': 'movers-winchester-va',
+    'local movers winchester va': 'local-movers-winchester-va',
+    'residential movers winchester va': 'residential-movers-winchester-va',
+    'moving company winchester va': 'moving-company-winchester-va',
+    'moving companies winchester va': 'moving-company-winchester-va',
   };
   function emit(serviceId, intentClass, queryText, area, targetSlug, pattern, opts) {
     opts = opts || {};
