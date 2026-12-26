@@ -30,7 +30,7 @@
    317
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-26T12:23:30.961096+00:00",
+   "as_of": "2026-12-26T13:11:56.305540+00:00",
    "note": "mode incremental; arm batch elite-cell-2026-12-26 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
@@ -55,7 +55,7 @@
   "generated_at": "2026-12-26T11:28:18Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "38780b4b541034c68ea05bbdbe726dcdc528ceb72a9853f719949e8e59936dd9",
+  "snapshot_id": "76615a498242f9f09189d035d9995feb2030c53fd294fb121d270a6fbdd9d4ef",
   "version": 1
  },
  "freeze_green": {
@@ -68,12 +68,12 @@
    "coverage_nodes": {
     "as_of": "2026-12-26",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-    "value": 493
+    "value": 500
    },
    "dataset_files_api": {
     "as_of": "2026-12-26",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-    "value": 97
+    "value": 99
    },
    "dataset_search_indexed": {
     "as_of": "2026-12-26",
@@ -161,7 +161,7 @@
    "value": 0
   },
   "entries": {
-   "as_of": "2026-12-26T12:23:41Z",
+   "as_of": "2026-12-26T12:41:44Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
@@ -323,7 +323,7 @@
    "value": 0
   },
   "frmi_entries": {
-   "as_of": "2026-12-26T12:23:41Z",
+   "as_of": "2026-12-26T12:41:44Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
