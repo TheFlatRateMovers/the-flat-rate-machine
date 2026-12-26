@@ -1959,7 +1959,7 @@ function generate() {
   for (const s of R.services.services) {
     const caps = Object.keys(GEO_MAP).filter((g) => GEO_MAP[g] === s.id);
     if (caps.length) {
-      footprint.set(s.id, placeFeatures.filter((f) => (f.properties.services || []).some((c) => caps.includes(c))));
+      footprint.set(s.id, placeFeatures.filter((f) => (Array.isArray(f.properties.services)?f.properties.services:[]).some((c) => caps.includes(c))));
     } else {
       const base = BASE_ONLY[s.id];
       footprint.set(s.id, placeFeatures.filter((f) =>
@@ -1970,7 +1970,7 @@ function generate() {
   // features, mapped to services, plus the three named services.
   const corridorCaps = new Set();
   for (const f of features.filter((x) => x.properties.type === 'corridor')) {
-    for (const c of f.properties.services || []) corridorCaps.add(c);
+    for (const c of Array.isArray(f.properties.services)?f.properties.services:[]) corridorCaps.add(c);
   }
   const corridorServices = new Set([...corridorCaps].map((c) => GEO_MAP[c]).filter(Boolean));
 

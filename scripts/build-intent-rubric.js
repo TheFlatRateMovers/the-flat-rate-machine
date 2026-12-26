@@ -2829,7 +2829,7 @@ function loadPriorOutcomes() {
 // between the recorded build and the live table.
 function loadEvidenceLogCount() {
   if (!fs.existsSync(DB_PATH)) return 0;
-  const rows = sqliteJson('SELECT COUNT(*) AS n FROM intent_outcome_evidence;');
+  const rows = sqliteJson('SELECT COALESCE(MAX(rowid),0) AS n FROM intent_outcome_evidence; -- append-only log: max rowid = count, O(1) vs full scan on 8.9G db (elite-cell stall fix)');
   return rows && rows[0] ? rows[0].n : 0;
 }
 function outcomeRollup(rows) {
@@ -2862,7 +2862,7 @@ function generate() {
   for (const s of R.services.services) {
     const caps = Object.keys(GEO_MAP).filter((g) => GEO_MAP[g] === s.id);
     if (caps.length) {
-      footprint.set(s.id, placeFeatures.filter((f) => (f.properties.services || []).some((c) => caps.includes(c))));
+      footprint.set(s.id, placeFeatures.filter((f) => (Array.isArray(f.properties.services)?f.properties.services:[]).some((c) => caps.includes(c))));
     } else {
       const base = BASE_ONLY[s.id];
       footprint.set(s.id, placeFeatures.filter((f) =>
@@ -2873,7 +2873,7 @@ function generate() {
   // features, mapped to services, plus the three named services.
   const corridorCaps = new Set();
   for (const f of features.filter((x) => x.properties.type === 'corridor')) {
-    for (const c of f.properties.services || []) corridorCaps.add(c);
+    for (const c of Array.isArray(f.properties.services)?f.properties.services:[]) corridorCaps.add(c);
   }
   const corridorServices = new Set([...corridorCaps].map((c) => GEO_MAP[c]).filter(Boolean));
 

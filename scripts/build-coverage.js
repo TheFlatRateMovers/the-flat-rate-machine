@@ -93,7 +93,7 @@ for (const f of feats) {
     lat, lon, rubric_score: p.rubric_score ?? null,
     gbp_service_area: p.gbp_service_area ?? null,
     verified: p.verified || null, source: p.source || null,
-    services_count: (p.services || []).length,
+    services_count: Array.isArray(p.services) ? p.services.length : (typeof p.services==='string' ? [...p.services.matchAll(/'(service-[a-z0-9-]+)'/g)].length : 0),
   });
 
   const chain = [];
@@ -186,9 +186,14 @@ const coverage = [];
 const unresolved = [];
 for (const f of feats) {
   const p = f.properties;
-  for (const label of p.services || []) {
+  const svcLabels = Array.isArray(p.services) ? p.services : (typeof p.services==='string' ? [...p.services.matchAll(/'(service-[a-z0-9-]+)'/g)].map(m=>m[1].slice(8)) : []);
+  for (const label of svcLabels) {
     let registryId = null, mappingClass = null;
     if (regIds.has('service-' + label)) { registryId = 'service-' + label; mappingClass = 'direct'; }
+    else if (/^(pallet-restacking|cargo-rework|freight-rework)-/.test(label)) { registryId='service-freight-rework-transloading'; mappingClass='work-type'; }
+    else if (/^(warehouse-labor|3pl-support|port-of-)/.test(label)) { registryId='service-3pl-support'; mappingClass='work-type'; }
+    else if (/^(transloading|container-unloading|cross-docking)-/.test(label)) { registryId='service-transloading'; mappingClass='work-type'; }
+    else if (/^air-cargo-/.test(label)) { registryId='service-logistics-project-management'; mappingClass='work-type'; }
     else if (aliases[label] && regIds.has(aliases[label].registry)) {
       registryId = aliases[label].registry; mappingClass = aliases[label].class;
     }
@@ -325,7 +330,7 @@ T('T1 features in == features out (derived)', features.length === feats.length &
 T('T2 typed nodes == features (derived)', nodes.length === feats.length);
 T('T3 every node carries GeoCoordinates', nodes.every(n => n.geo && n.geo['@type'] === 'GeoCoordinates'));
 T('T4 coverage cells == sum of feature services lists',
-  coverage.length === feats.reduce((s, f) => s + (f.properties.services || []).length, 0));
+  coverage.length === feats.reduce((s, f) => s + (Array.isArray(f.properties.services) ? f.properties.services.length : (typeof f.properties.services==='string' ? [...f.properties.services.matchAll(/'(service-[a-z0-9-]+)'/g)].length : 0)), 0));
 T('T5 pairs == n*(n-1) derived', pairs.length === feats.length*(feats.length-1));
 T('T6 every pair distance labeled computed-centroid', pairs.every(p => p.distance_basis === 'computed-centroid'));
 const definedIds = new Set(datasetFile['@graph'].map(n => n['@id']));
