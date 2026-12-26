@@ -2908,8 +2908,21 @@ function generate() {
   const seen = new Set();
   const svcById = new Map(R.services.services.map((s) => [s.id, s]));
 
+  // Martinsburg exact-owner binding (2026-12-26): exact head-term rows
+  // bind their exact owner page, never the moving-company sister page
+  // (38-to-1 dilution defect). Count preserved; target seat only.
+  const EXACT_OWNER = {
+    'movers martinsburg wv': 'movers-martinsburg-wv',
+    'movers near martinsburg wv': 'movers-near-martinsburg-wv',
+    'best movers martinsburg wv': 'best-movers-martinsburg-wv',
+    'moving companies martinsburg wv': 'moving-company-martinsburg-wv',
+    'moving company martinsburg wv': 'moving-company-martinsburg-wv',
+    'residential movers martinsburg wv': 'residential-movers-martinsburg-wv',
+  };
   function emit(serviceId, intentClass, queryText, area, targetSlug, pattern, opts) {
     opts = opts || {};
+    const exactOwner = EXACT_OWNER[String(queryText).toLowerCase().replace(/,/g, '')];
+    if (exactOwner && V.pageBySlug.has(exactOwner)) targetSlug = exactOwner;
     const svc = svcById.get(serviceId);
     const key = serviceId + '|' + queryText;
     if (seen.has(key)) { excluded.push({ reason: 'duplicate', serviceId, queryText, pattern }); return false; }

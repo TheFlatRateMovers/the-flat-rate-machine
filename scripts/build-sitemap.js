@@ -322,7 +322,10 @@ function main() {
     const entry = { url: p.url, lastmod: ledgerDate(p.url) };
     const urlPath = new URL(p.url).pathname;
     if (urlPath.startsWith('/datasets/')) sections.datasets.push(entry);
-    else if (p.slug === 'blog' || blogSlugs.has(p.slug)) sections.blog.push(entry);
+    // Martinsburg 2026-12-26: core money owners are pages, never blog
+    // (movers-near-martinsburg-wv was blog-seated, absent from pages.xml).
+    else if (p.slug === 'blog' || (blogSlugs.has(p.slug) &&
+      !/^(movers|best-movers|movers-near|moving-company|local-moving-services|residential-movers|commercial-movers|long-distance-movers)-/.test(p.slug))) sections.blog.push(entry);
     else sections.pages.push(entry);
   }
   for (const f of datasetFiles) {
