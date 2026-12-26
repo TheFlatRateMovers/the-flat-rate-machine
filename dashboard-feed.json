@@ -7,12 +7,12 @@
    "browser": 32,
    "cohere": 1,
    "node": 9,
-   "other": 437,
+   "other": 438,
    "python": 6
   },
   "mcp_counting": "live",
   "mcp_days": 27,
-  "mcp_total_calls": 475,
+  "mcp_total_calls": 476,
   "mode": "live node fetch",
   "services": 38
  },
@@ -52,10 +52,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-26T11:28:18Z",
+  "generated_at": "2026-12-26T16:15:37Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "14d07ffef9fc8b134369b626872322518828b604583f9063ae0616720cb14819",
+  "snapshot_id": "4d0520c7fe04e7719a5d33db9fc1e3e4df852426ec0ce7ad49905a9a01bdcc0c",
   "version": 1
  },
  "freeze_green": {
@@ -210,46 +210,46 @@
   }
  },
  "indexing": {
-  "as_of": "2026-12-25T15:17:22Z",
+  "as_of": "2026-12-26T16:15:37Z",
   "crawled_not_indexed": {
-   "as_of": "2026-12-25",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-25.md",
+   "as_of": "2026-12-26",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-26.md",
    "value": 0
   },
   "delta_from": {
-   "as_of": "2026-12-25",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-25.md",
-   "value": 542
+   "as_of": "2026-12-26",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-26.md",
+   "value": 544
   },
   "discovered_not_indexed": {
-   "as_of": "2026-12-25",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-25.md",
+   "as_of": "2026-12-26",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-26.md",
    "value": 0
   },
   "indexed": {
-   "as_of": "2026-12-25",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-25.md",
+   "as_of": "2026-12-26",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-26.md",
    "value": 0
   },
   "inspected": {
-   "as_of": "2026-12-25",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-25.md",
-   "value": 791
+   "as_of": "2026-12-26",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-26.md",
+   "value": 805
   },
   "noindex": {
-   "as_of": "2026-12-25",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-25.md",
+   "as_of": "2026-12-26",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-26.md",
    "value": 0
   },
-  "pass_date": "2026-12-25",
+  "pass_date": "2026-12-26",
   "undone": {
-   "as_of": "2026-12-25",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-12-25-undone.txt",
-   "value": 199
+   "as_of": "2026-12-26",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-12-26-undone.txt",
+   "value": 208
   },
   "unknown": {
-   "as_of": "2026-12-25",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-25.md",
+   "as_of": "2026-12-26",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-26.md",
    "value": 0
   }
  },
@@ -341,20 +341,20 @@
    "value": 340
   },
   "indexed": {
-   "as_of": "2026-12-25",
-   "note": "of 791 inspected in the 2026-12-25 pass",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-25.md",
+   "as_of": "2026-12-26",
+   "note": "of 805 inspected in the 2026-12-26 pass",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-26.md",
    "value": 0
   },
   "indexing_undone": {
-   "as_of": "2026-12-25",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-12-25-undone.txt",
-   "value": 199
+   "as_of": "2026-12-26",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-2026-12-26-undone.txt",
+   "value": 208
   },
   "inspected": {
-   "as_of": "2026-12-25",
-   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-25.md",
-   "value": 791
+   "as_of": "2026-12-26",
+   "source": "goals/the-flat-rate-movers-website-migration/hidden_files/gsc-indexing-pass-2026-12-26.md",
+   "value": 805
   },
   "intent_questions": {
    "as_of": "2026-12-26",
@@ -363,9 +363,9 @@
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-26",
-   "note": "counting live; callers {'other': 437, 'browser': 32, 'node': 9, 'python': 6, 'cohere': 1, 'anthropic': 1}; 27 days in window",
+   "note": "counting live; callers {'other': 438, 'browser': 32, 'node': 9, 'python': 6, 'cohere': 1, 'anthropic': 1}; 27 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 475
+   "value": 476
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
