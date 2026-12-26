@@ -2915,6 +2915,8 @@ function generate() {
     'movers martinsburg wv': 'movers-martinsburg-wv',
     'movers near martinsburg wv': 'movers-near-martinsburg-wv',
     'best movers martinsburg wv': 'best-movers-martinsburg-wv',
+    'best movers near martinsburg wv': 'best-movers-martinsburg-wv',
+    'best movers near me in martinsburg wv': 'best-movers-martinsburg-wv',
     'moving companies martinsburg wv': 'moving-company-martinsburg-wv',
     'moving company martinsburg wv': 'moving-company-martinsburg-wv',
     'residential movers martinsburg wv': 'residential-movers-martinsburg-wv',
