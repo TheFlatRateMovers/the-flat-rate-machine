@@ -6,17 +6,17 @@
    "browser": 34,
    "cohere": 1,
    "node": 9,
-   "other": 442,
+   "other": 443,
    "python": 6
   },
   "mcp_counting": "live",
   "mcp_days": 27,
-  "mcp_total_calls": 481,
+  "mcp_total_calls": 482,
   "mode": "live node fetch",
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-26T11:28:18Z",
+  "as_of": "2026-12-27T20:55:45Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -29,8 +29,8 @@
    362
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-27T20:15:52.091076+00:00",
-   "note": "mode incremental; arm batch close-3-opens-2026-12-27 (gave-up)",
+   "as_of": "2026-12-27T21:21:45.944609+00:00",
+   "note": "mode incremental; arm batch close-3-opens-2026-12-27 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
   },
@@ -51,10 +51,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-27T15:23:27Z",
+  "generated_at": "2026-12-27T20:55:45Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "b7dd6515394777de0c118cd42ab5329394a870273877e67b366de5632da1f7a2",
+  "snapshot_id": "fa12251c66772c5a0acd536d8c8c069d51cc9d1595597a9bbf7d8ecceb126f33",
   "version": 1
  },
  "freeze_green": {
@@ -334,7 +334,7 @@
    "value": 78
   },
   "geo_features_covered": {
-   "as_of": "2026-12-26T11:28:18Z",
+   "as_of": "2026-12-27T20:55:45Z",
    "note": "of 340 geo features, branch-bound coverage nodes",
    "source": "the-flat-rate-movers-pages/public/datasets-coverage.json (branchBinding place nodes)",
    "value": 340
@@ -362,9 +362,9 @@
   },
   "mcp_calls_30d": {
    "as_of": "2026-12-27",
-   "note": "counting live; callers {'other': 442, 'browser': 34, 'node': 9, 'python': 6, 'cohere': 1}; 27 days in window",
+   "note": "counting live; callers {'other': 443, 'browser': 34, 'node': 9, 'python': 6, 'cohere': 1}; 27 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 481
+   "value": 482
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -436,7 +436,7 @@
    "value": 805
   },
   "states_worked": {
-   "as_of": "2026-12-26T11:28:18Z",
+   "as_of": "2026-12-27T20:55:45Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -923,7 +923,7 @@
     "value": 340
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-26T11:28:18Z",
+    "as_of": "2026-12-27T20:55:45Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
@@ -978,7 +978,7 @@
     ]
    },
    "generator_version": {
-    "as_of": "2026-12-27T20:20:58Z",
+    "as_of": "2026-12-27T20:47:44Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "3.2.0"
    },
@@ -1019,18 +1019,18 @@
     "value": 2285
    },
    "rows": {
-    "as_of": "2026-12-27T20:20:58Z",
+    "as_of": "2026-12-27T20:47:44Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": 729798
    },
    "rows_digest": {
-    "as_of": "2026-12-27T20:20:58Z",
+    "as_of": "2026-12-27T20:47:44Z",
     "note": "first 12 characters of the manifest rows_digest",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "5c16e2fa5f1f"
    },
    "rubric_date": {
-    "as_of": "2026-12-27T20:20:58Z",
+    "as_of": "2026-12-27T20:47:44Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "2026-12-27"
    },
