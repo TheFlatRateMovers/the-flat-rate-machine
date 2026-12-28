@@ -54,84 +54,84 @@
   "generated_at": "2026-12-28T08:39:35Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "615a82905fde782881d8372222c6deba040f9ae6fd74d70d6233bb6d0f81321e",
+  "snapshot_id": "34c36a449daad3bc51d2f1a7238da5fbb8dfca81968c1a07e4b1b0041512fc4b",
   "version": 1
  },
  "freeze_green": {
   "census": {
    "coverage_cities": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 316
    },
    "coverage_nodes": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
-    "value": 500
+    "value": 493
    },
    "dataset_files_api": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 99
    },
    "dataset_search_indexed": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 0
    },
    "datasets": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 99
    },
    "distributions": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 3411
    },
    "frmi_entries": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 177
    },
    "geo_places": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 340
    },
    "pages": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 805
    },
    "rubric_rows": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 749670
    },
    "services": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 38
    },
    "spatial_invalid": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 0
    },
    "spatial_pages_present": {
-    "as_of": "2026-12-26",
+    "as_of": "2026-12-28",
     "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
     "value": 784
    }
   },
   "gate": {
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-28",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": "seize-tools/freeze_green_gate.mjs"
   },
   "locked": {
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-28",
    "note": "green seats additive only; drift gate blocks close",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": true
@@ -139,17 +139,17 @@
  },
  "frmi": {
   "census_datasets": {
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-28",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": 99
   },
   "census_pages": {
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-28",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": 805
   },
   "census_rubric_questions": {
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-28",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": 749670
   },
@@ -301,12 +301,12 @@
    "value": 2000
   },
   "datasets": {
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-28",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": 99
   },
   "distributions": {
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-28",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": 3411
   },
@@ -356,7 +356,7 @@
    "value": 0
   },
   "intent_questions": {
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-28",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": 749670
   },
@@ -373,7 +373,7 @@
    "value": 55
   },
   "pages": {
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-28",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": 805
   },
@@ -396,7 +396,7 @@
    "value": 400
   },
   "services": {
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-28",
    "source": "quantum-speed/seize-tools/census-lock.json (freeze-green one source)",
    "value": 38
   },
