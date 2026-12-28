@@ -51,10 +51,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-28T15:24:31Z",
+  "generated_at": "2026-12-28T15:45:10Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "304e01879f74f6bbe1e8a52ffaefd553ce18a44da886e0cb2fe58adda520baf6",
+  "snapshot_id": "6f456d5e637c51c938610bd097fa1aaf6b8b8d1387b94e067f6182796b41b300",
   "version": 1
  },
  "freeze_green": {
@@ -625,7 +625,7 @@
   }
  ],
  "rankings": {
-  "as_of": "2026-12-21T15:46:01Z",
+  "as_of": "2026-12-28T15:45:10Z",
   "date": "2026-11-24",
   "s187": "every term above stays OPEN while its pack is rival-held \u2014 0 of 6 terms fully closed this read; 3 of 6 won organic + AIO.",
   "src": "theflatratemovers/retrieval-machine/aio-reprobe-log.md",
@@ -857,6 +857,46 @@
    },
    {
     "term": "movers near Martinsburg WV",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "transloading services Winchester VA",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "transloading services martinsburg wv",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "gun safe installation near berkeley county wv",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "ocean container rework near front royal va",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "ocean container rework near martinsburg west virginia",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "hoarding cleanout Winchester VA",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "cargo rework Frederick MD",
+    "verdict": "",
+    "won": false
+   },
+   {
+    "term": "biohazard cleanup Winchester VA",
     "verdict": "",
     "won": false
    }
