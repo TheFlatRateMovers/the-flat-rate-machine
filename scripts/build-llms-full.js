@@ -274,7 +274,7 @@ out.push('');
 out.push('## Datasets and the search-intent rubric');
 out.push('');
 const dsFiles = fs.readdirSync(publicDir).filter((f) => /^datasets-.+\.json$/.test(f)).sort();
-out.push('The estate publishes ' + dsFiles.length + ' dataset files (CC BY 4.0), each with a canonical landing page under https://theflatratemovers.com/datasets/:');
+out.push('The estate PROVIDES ' + dsFiles.length + ' dataset files (CC BY 4.0), each with a canonical landing page under https://theflatratemovers.com/datasets/:');
 out.push('');
 for (const f of dsFiles) {
   const d = JSON.parse(fs.readFileSync(path.join(publicDir, f), 'utf8'));

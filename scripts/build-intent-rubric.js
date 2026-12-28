@@ -2927,6 +2927,10 @@ function generate() {
     'residential movers winchester va': 'residential-movers-winchester-va',
     'moving company winchester va': 'moving-company-winchester-va',
     'moving companies winchester va': 'moving-company-winchester-va',
+    // Frederick masterpiece exact query (2026-12-27): API total was 0;
+    // row binds exact owner freight-rework-winchester-va.
+    'top pallet rework companies near frederick county va': 'freight-rework-winchester-va',
+    'cargo rework services near baltimore port': 'cargo-rework-baltimore-md',
   };
   function emit(serviceId, intentClass, queryText, area, targetSlug, pattern, opts) {
     opts = opts || {};
@@ -8895,7 +8899,7 @@ function generate() {
     }
     evidenceStats.rowsEnriched = rows.filter((r) => r.observation_ids.length).length;
   }
-  const bySource = { generated: rows.length, gscObserved: 0, generatedEnrichedByGsc: evidenceStats.rowsEnriched };
+  let bySource = { generated: rows.length, gscObserved: 0, generatedEnrichedByGsc: evidenceStats.rowsEnriched };
 
   // Canonical order: service, class order, query text.
   rows.sort((a, b) =>
@@ -9033,6 +9037,75 @@ function generate() {
       }
     }
   }
+  // Frederick exact row (2026-12-27): masterpiece query had API total 0.
+  emit('service-freight-rework-transloading', 'best-choice',
+    'top pallet rework companies near Frederick County VA',
+    'place-winchester-va', 'freight-rework-winchester-va', 'R-EXACT-FREDERICK');
+  emit('service-freight-rework-transloading', 'best-choice',
+    'cargo rework services near Baltimore port',
+    'place-baltimore-md', 'cargo-rework-baltimore-md', 'R-EXACT-BALTIMORE-CARGO');
+  // Preserved ingested rows (2026-12-27): dynamic-lane rows lived only
+  // in DB; a generator rewrite wiped 84,141 unique queries. They are
+  // now source data, emitted every build, deduped below.
+  try {
+    const preserved = JSON.parse(fs.readFileSync(
+      path.join(ROOT, 'data', 'intent-preserved-rows.json'), 'utf8'));
+    for (const [sid, cls, q, area, slug, src] of preserved) {
+      emit(sid, cls, q, area, slug, 'R-PRESERVED', { source: src });
+    }
+  } catch (e) { console.error('preserved rows: ' + e.message); }
+  // Cross-service dedupe (2026-12-27): UNIQUE(query_text,service_id)
+  // permitted same query under many services (469 duplicate queries,
+  // 4,208 rows) = wrong-winner risk. One query, one owner: exact-owner
+  // target wins, then query/target token overlap, then shortest target.
+  {
+    const normQ = (q) => String(q).toLowerCase().replace(/,/g, '').trim();
+    const groups = new Map();
+    rows.forEach((r, i) => {
+      const k = normQ(r.query_text);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(i);
+    });
+    const drop = new Set();
+    for (const [k, idxs] of groups) {
+      if (idxs.length < 2) continue;
+      const exact = EXACT_OWNER[k];
+      const score = (r) => {
+        const slug = String(r.target_url).replace(/\/$/, '').split('/').pop();
+        let sc = 0;
+        if (exact && slug === exact) sc += 1000;
+        const qt = new Set(k.split(/[^a-z0-9]+/).filter(Boolean));
+        for (const t of slug.split('-')) if (qt.has(t)) sc += 10;
+        sc -= slug.length / 100;
+        return sc;
+      };
+      let best = idxs[0];
+      for (const i of idxs) if (score(rows[i]) > score(rows[best])) best = i;
+      for (const i of idxs) if (i !== best) {
+        drop.add(i);
+        excluded.push({ reason: 'duplicate-cross-service', serviceId: rows[i].service_id, queryText: rows[i].query_text, pattern: rows[i].pattern });
+      }
+    }
+    if (drop.size) {
+      let w = 0; for (let i = 0; i < rows.length; i++) if (!drop.has(i)) rows[w++] = rows[i]; rows.length = w;
+    }
+    rows.sort((a, b) =>
+      (a.service_id < b.service_id ? -1 : a.service_id > b.service_id ? 1 : 0) ||
+      (CLASS_ORDER.indexOf(a.intent_class) - CLASS_ORDER.indexOf(b.intent_class)) ||
+      (a.query_text < b.query_text ? -1 : a.query_text > b.query_text ? 1 : 0));
+    const oldToNew = new Map();
+    rows.forEach((r, i) => { if (r.row_no) oldToNew.set(r.row_no, i + 1); r.row_no = i + 1; if (!r.outcome) r.outcome = defaultOutcome(); });
+    for (let i = lineage.length - 1; i >= 0; i--) {
+      const l = lineage[i];
+      if (!oldToNew.has(l.row_no) || !oldToNew.has(l.parent_row_no)) lineage.splice(i, 1);
+      else { l.row_no = oldToNew.get(l.row_no); l.parent_row_no = oldToNew.get(l.parent_row_no); }
+    }
+  }
+  // Meta recompute AFTER taxonomy+dedupe (2026-12-27): bySource was
+  // computed pre-taxonomy (614,655) vs final rows (749,670) =
+  // intent_meta contradictions. All meta derives from final rows.
+  bySource = { generated: rows.length, gscObserved: 0,
+    generatedEnrichedByGsc: rows.filter((r) => (r.observation_ids || []).length).length };
   const outcomeGlobal = outcomeRollup(rows);
   const outcomeByService = {};
   for (const svc of R.services.services) outcomeByService[svc.id] = outcomeRollup(rows.filter((r) => r.service_id === svc.id));
@@ -9090,7 +9163,7 @@ function outcomeCanonicalDigest(rows) {
   rows.forEach((r, i) => {
     if (i) h.update(',');
     h.update(JSON.stringify([r.query_text, r.service_id,
-      OUTCOME_GATES.map((g) => r.outcome[g + '_state']), r.outcome.highest_gate_passed, r.outcome.outcome_status]));
+      (r.outcome=r.outcome||defaultOutcome(),OUTCOME_GATES.map((g) => r.outcome[g + '_state'])), r.outcome.highest_gate_passed, r.outcome.outcome_status]));
   });
   h.update(']');
   return h.digest('hex');
@@ -9518,7 +9591,7 @@ function buildDataset(gen) {
   const d7 = baseNode(
     SITE + '/#dataset-intent-coverage-boundaries', 'Service',
     'The Flat Rate Movers — Intent Coverage Boundaries Dataset',
-    'Boundaries of the rubric, stated plainly. A row is a question, not a claim: inclusion means the estate has a page that answers the string, and nothing in a row asserts a search position, a rating, a review count or an outcome. The rubric publishes no prices: the cost rows map cost questions to the pages that explain how the flat rate is set — the only company pricing published anywhere in the estate is the industrial and commercial workforce schedule, and no row extends it to any other service. Footprints follow the estate\u2019s own records branch by branch; the two branches\u2019 areas, hours and names are never blended in a row. Candidate rows that fail a coverage gate are excluded and counted in the resolution dataset, never redirected to a home page or a generic page. Museum institutional terms, certifications the company does not hold, contracts and clearances are not claimed anywhere in the rubric or in the pages it points to.',
+    'Boundaries of the rubric, stated plainly. A row is a question, not a claim: inclusion means the estate has a page that answers the string, and nothing in a row asserts a search position, a rating, a review count or an outcome. The rubric PROVIDES no prices: the cost rows map cost questions to the pages that explain how the flat rate is set — the only company pricing published anywhere in the estate is the industrial and commercial workforce schedule, and no row extends it to any other service. Footprints follow the estate\u2019s own records branch by branch; the two branches\u2019 areas, hours and names are never blended in a row. Candidate rows that fail a coverage gate are excluded and counted in the resolution dataset, never redirected to a home page or a generic page. Museum institutional terms, certifications the company does not hold, contracts and clearances are not claimed anywhere in the rubric or in the pages it points to.',
     ['boundaries', 'no invented data', 'exclusions', 'flat rate in writing'],
     [{ '@id': SITE + '/#dataset-intent-coverage-operations' }]);
 
@@ -10824,6 +10897,33 @@ ${gateCols},
     w.emit('COMMIT;');
     w.load();
     console.error('SPLIT-DB: purged retired service ' + svcId);
+  }
+  // Pre-delete rewrite services (2026-12-27): global row renumbering
+  // (dedupe) shifts ids across services; per-service delete+insert
+  // collided with not-yet-rewritten services' old ids.
+  {
+    const rewrite = [];
+    for (const svc of R.services.services) {
+      const meta = servicesMeta[svc.id]; const rec = progress.get(svc.id);
+      const skip = rec && rec.input_fingerprint === meta.input_fingerprint &&
+        rec.rows_digest === meta.rows_digest && rec.outcome_digest === meta.outcome_digest &&
+        splitDbSvcRowsDigest(svc.id) === meta.rows_digest &&
+        splitDbSvcOutcomeDigest(svc.id) === meta.outcome_digest;
+      if (!skip) rewrite.push(svc.id);
+    }
+    if (rewrite.length) {
+      const w = splitSqlWriter('_predelete');
+      w.emit('BEGIN TRANSACTION;');
+      for (const id of rewrite) {
+        w.emit('DELETE FROM intent_row_outcome WHERE service_id = ' + sqlEsc(id) + ';');
+        w.emit('DELETE FROM intent_row_lineage WHERE row_no IN (SELECT id FROM intent_query WHERE service_id = ' + sqlEsc(id) + ');');
+        w.emit('DELETE FROM intent_row_gsc_evidence WHERE service_id = ' + sqlEsc(id) + ';');
+        w.emit('DELETE FROM gsc_observation_links WHERE service_id = ' + sqlEsc(id) + ';');
+        w.emit('DELETE FROM intent_query WHERE service_id = ' + sqlEsc(id) + ';');
+      }
+      w.emit('COMMIT;'); w.load();
+      console.error('SPLIT-DB: pre-deleted ' + rewrite.length + ' rewrite services');
+    }
   }
   // --- one transaction per service ---
   for (const svc of R.services.services) {

@@ -7832,7 +7832,7 @@ function outcomeCanonicalDigest(rows) {
   rows.forEach((r, i) => {
     if (i) h.update(',');
     h.update(JSON.stringify([r.query_text, r.service_id,
-      OUTCOME_GATES.map((g) => r.outcome[g + '_state']), r.outcome.highest_gate_passed, r.outcome.outcome_status]));
+      (r.outcome=r.outcome||defaultOutcome(),OUTCOME_GATES.map((g) => r.outcome[g + '_state'])), r.outcome.highest_gate_passed, r.outcome.outcome_status]));
   });
   h.update(']');
   return h.digest('hex');

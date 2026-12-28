@@ -149,7 +149,6 @@ def export_rows(db_path):
             if e["observation_id"] not in seen_ids:
                 bucket.append(e)
                 seen_ids.add(e["observation_id"])
-    rows = []
     for r in con.execute("SELECT * FROM intent_query ORDER BY id"):
         d = dict(r)
         for k in ("dataset_ids", "cert_dataset_digests", "observation_ids"):
@@ -161,9 +160,8 @@ def export_rows(db_path):
         d["gsc_evidence"] = evidence.get(key, []) or evidence_norm.get(
             (_norm(d["query_text"]), d["service_id"]), [])
         d["outcome"] = outcomes.get(key)
-        rows.append(d)
+        yield d
     con.close()
-    return rows
 
 
 def dict_encode(rows, field):
@@ -180,24 +178,23 @@ def dict_encode(rows, field):
 
 
 def pack(rows):
-    if not rows:
-        raise SystemExit("pack-intent-parts: no rows in intent_query")
-    key_order = list(rows[0].keys())
-    key_set = set(key_order)
+    # Streaming (2026-12-27): rows is an iterator; never hold all row
+    # dicts + columns together (OOM at ~750k rows in 6 GiB).
+    key_order=None; tables={f:[] for f in DICT_FIELDS}; idx={f:{} for f in DICT_FIELDS}; columns={}; total=0; first_date=None
     for r in rows:
-        if set(r.keys()) != key_set:
-            raise SystemExit(
-                "columnar packing requires uniform intent-row key sets; "
-                f"row id {r.get('id')} differs")
-    tables, columns = {}, {}
-    for field in DICT_FIELDS:
-        table, cells = dict_encode(rows, field)
-        tables[field] = table
-        columns[field] = cells
-    for k in key_order:
-        if k not in columns:
-            columns[k] = [r[k] for r in rows]
-    return key_order, tables, columns
+        if key_order is None:
+            key_order=list(r.keys()); columns={k:[] for k in key_order}; first_date=r.get("generated_at")
+        if set(r.keys())!=set(key_order): raise SystemExit(f"uniform key sets required; row {r.get('id')} differs")
+        for k in key_order:
+            v=r[k]
+            if k in idx:
+                key=json.dumps(v,sort_keys=True)
+                if key not in idx[k]: idx[k][key]=len(tables[k]); tables[k].append(v)
+                columns[k].append(idx[k][key])
+            else: columns[k].append(v)
+        total+=1
+    if not total: raise SystemExit("pack-intent-parts: no rows")
+    return key_order,tables,columns,total,first_date
 
 
 def part_name(k):
@@ -269,10 +266,8 @@ def main():
     ap.add_argument("--max-part-bytes", type=int, default=MAX_PART_BYTES)
     args = ap.parse_args()
 
-    rows = export_rows(args.db)
-    total = len(rows)
-    rubric_date = args.rubric_date or rows[0]["generated_at"]
-    key_order, tables, columns = pack(rows)
+    key_order, tables, columns, total, first_date = pack(export_rows(args.db))
+    rubric_date = args.rubric_date or first_date
 
     # Per-row serialized cost estimate (cells only; the shared tables
     # and the document envelope are charged to every part in full).

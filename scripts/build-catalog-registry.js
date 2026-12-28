@@ -9,7 +9,7 @@
 //
 // WHAT THIS IS
 // datasets-catalog-registry.json: the standing registry of the
-// Retrieval Machine's dataset-catalog element. The estate publishes
+// Retrieval Machine's dataset-catalog element. The estate PROVIDES
 // its datasets in more than one catalog; this dataset is the one
 // joined view of all of them: every dataset file (including this one)
 // x every applicable catalog seat, with presence and version-sync
@@ -461,7 +461,7 @@ const doc = {
   '@context': 'https://schema.org',
   '@graph': [
     node('Service', 'operations', 'Dataset Catalog Registry \u2014 Operations',
-      'The operations record for the dataset catalog registry of The Flat Rate Movers: what the registry is, the seats it joins, and the gates that verify it. The registry is the dataset-catalog element (Element 4) of the Retrieval Machine, built from Dossier 04 \u00a75: one joined, computed view of every dataset file the company publishes and every catalog that carries it \u2014 the company website, the estate API, the GitHub AI repository, two Hugging Face dataset repositories, the Zenodo DOI deposit, and Google Dataset Search \u2014 plus the channels deliberately not used, recorded with their reasons. Presence and version-sync states are computed from primary reads at every generation and sealed in the signed master index; nothing in the file is asserted without a dated observation behind it.',
+      'The operations record for the dataset catalog registry of The Flat Rate Movers: what the registry is, the seats it joins, and the gates that verify it. The registry is the dataset-catalog element (Element 4) of the Retrieval Machine, built from Dossier 04 \u00a75: one joined, computed view of every dataset file the company PROVIDES and every catalog that carries it \u2014 the company website, the estate API, the GitHub AI repository, two Hugging Face dataset repositories, the Zenodo DOI deposit, and Google Dataset Search \u2014 plus the channels deliberately not used, recorded with their reasons. Presence and version-sync states are computed from primary reads at every generation and sealed in the signed master index; nothing in the file is asserted without a dated observation behind it.',
       { provider: { '@id': SITE + '/#organization' }, serviceType: 'Dataset catalog registry and channel verification', areaServed: 'Worldwide (digital distribution)' }, null),
     node('Dataset', 'scope', 'Dataset Catalog Registry \u2014 Scope Rules',
       'The scope rules of the catalog registry: the join is datasets x seats with exactly one row per dataset per applicable seat; the presence vocabulary (present-verified, absent-observed, present-stale, not-submitted, not-applicable, and unverified-on-read-failure); the sync-computation rule (digests compared, never asserted; an unreadable seat computes stale-unknown); the evidence rule (every present-verified row carries a dated observation with a method); the metadata-completeness encoding in the verify.js DC vocabulary; the DOI discipline (DOIs as data fields only, never as node identifiers); and self-inclusion (the registry joins its own seats with computed states).',
