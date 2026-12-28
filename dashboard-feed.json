@@ -29,8 +29,8 @@
    362
   ],
   "seal_lane_now": {
-   "as_of": "2026-12-28T03:14:57.918804+00:00",
-   "note": "mode incremental; arm batch close-3-opens-2026-12-27 (gave-up)",
+   "as_of": "2026-12-28T05:16:42.916307+00:00",
+   "note": "mode incremental; arm batch close-3-opens-2026-12-27 (running)",
    "source": "the-flat-rate-machine/out/seal-state/seal-state.json",
    "value": "sealing"
   },
@@ -54,7 +54,7 @@
   "generated_at": "2026-12-28T02:51:27Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "9698d57c2693c86affbce4491f510162b061e24f6a5fbeed955df287cbaed74b",
+  "snapshot_id": "87a8450cb73a2ab34a6dc9889fb508a8d3dac67e32a76f6f899a7701a5b771c7",
   "version": 1
  },
  "freeze_green": {
@@ -978,7 +978,7 @@
     ]
    },
    "generator_version": {
-    "as_of": "2026-12-28T04:09:22Z",
+    "as_of": "2026-12-28T05:06:26Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "3.2.0"
    },
@@ -1019,18 +1019,18 @@
     "value": 2285
    },
    "rows": {
-    "as_of": "2026-12-28T04:09:22Z",
+    "as_of": "2026-12-28T05:06:26Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": 729798
    },
    "rows_digest": {
-    "as_of": "2026-12-28T04:09:22Z",
+    "as_of": "2026-12-28T05:06:26Z",
     "note": "first 12 characters of the manifest rows_digest",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "103e67cda4d3"
    },
    "rubric_date": {
-    "as_of": "2026-12-28T04:09:22Z",
+    "as_of": "2026-12-28T05:06:26Z",
     "source": "the-flat-rate-machine/out/batch-intent-rubric/work/intent-manifest.json",
     "value": "2026-12-27"
    },
