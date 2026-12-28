@@ -59,7 +59,7 @@ const summary = {
   '@type': 'Dataset',
   '@id': LANDING + '#dataset-office-decommissioning',
   'name': 'Office Decommissioning & Liquidation Dataset',
-  'description': 'The dedicated dataset of the Office Decommissioning & Liquidation program of The Flat Rate Movers: one engagement — decommissioning, furniture and equipment removal, liquidation and value-recovery coordination, transport, storage, and broom-clean lease-surrender handback — at one flat rate in writing, across the six high-volume office markets of Washington DC and Northern Virginia: Downtown Washington DC, Crystal City / National Landing and Pentagon City in Arlington, Reston and Herndon, Tysons, Alexandria, and Bethesda MD. The dataset carries the six market Places with their office-stock and vacancy evidence, the ten service doors of the category (decommissioning services, liquidation, lease surrender, federal and GSA surrender, conversion cleanout, cubicle removal, cost, process, best-choice, and IT/e-waste coordination), the per-area Service nodes bound to the dedicated pages that own each market, and the coverage matrix of areas by doors. Liquidation in this program means removal plus value-recovery coordination and disposition — resale coordination, donation, recycling, disposal; the company does not buy furniture and does not pay cash for assets. Pricing is per job: one flat rate agreed in writing before work starts; no rate is published in this dataset.',
+  'description': 'The dedicated dataset of the Office Decommissioning & Liquidation program of The Flat Rate Movers: one engagement — decommissioning, furniture and equipment removal, liquidation and value-recovery coordination, transport, storage, and broom-clean lease-surrender handback — at one flat rate in writing, across the six high-volume office service areas of Washington DC and Northern Virginia: Downtown Washington DC, Crystal City / National Landing and Pentagon City in Arlington, Reston and Herndon, Tysons, Alexandria, and Bethesda MD. The dataset carries the six market Places with their office-stock and vacancy evidence, the ten service doors of the category (decommissioning services, liquidation, lease surrender, federal and GSA surrender, conversion cleanout, cubicle removal, cost, process, best-choice, and IT/e-waste coordination), the per-area Service nodes bound to the dedicated pages that own each market, and the coverage matrix of areas by doors. Liquidation in this program means removal plus value-recovery coordination and disposition — resale coordination, donation, recycling, disposal; the company does not buy furniture and does not pay cash for assets. Pricing is per job: one flat rate agreed in writing before work starts; no rate is published in this dataset.',
   'url': LANDING,
   'sameAs': LANDING,
   'identifier': LANDING,
@@ -88,14 +88,14 @@ const matrix = areas.map((a) => ({
   areaName: a.name.replace(' (tier 2)', ''),
   page: SITE + '/' + a.pageSlug + '/',
   branch: a.branch,
-  doors: doors.map((d) => ({ door: d.id, label: d.label, service: d.service, offered: true })),
+  doors: doors.map((d) => ({ door: d.id, label: d.label, service: d.service, provided: true })),
 }));
 
 const coverage = {
   '@type': 'Dataset',
   '@id': LANDING + '#dataset-office-decommissioning-coverage',
   'name': 'Office Decommissioning Area × Door Coverage Matrix Dataset',
-  'description': 'The coverage matrix of the Office Decommissioning & Liquidation program: six high-volume office markets by the ten service doors of the category — 60 cells, every cell offered, each bound to the dedicated page that owns the market and proudly served from the Winchester, VA branch on contract runs. The matrix is generated from data/office-decom.json by scripts/build-office-decom-dataset.js; it is the same matrix the program pages and the intent-rubric lane R41 are built from.',
+  'description': 'The coverage matrix of the Office Decommissioning & Liquidation program: six high-volume office service areas by the ten service doors of the category — 60 cells, every cell provided, each bound to the dedicated page that owns the market and proudly served from the Winchester, VA branch on contract runs. The matrix is generated from data/office-decom.json by scripts/build-office-decom-dataset.js; it is the same matrix the program pages and the intent-rubric lane R41 are built from.',
   'url': LANDING,
   'sameAs': LANDING,
   'identifier': LANDING,

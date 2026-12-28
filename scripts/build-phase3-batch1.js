@@ -1,7 +1,7 @@
 // Flat Rate Machine — Phase 3, batch 1 builder (staged only).
 // Builds the FIRST 5 Martinsburg gap-branch-page rows from
 // out/planner-matrix.json, in planner order, into out/pages/<slug>/ as
-// content.md + meta.json + schema.json. NOTHING here publishes: no edits
+// content.md + meta.json + schema.json. NOTHING here provides: no edits
 // to the live site, no deploys, no pushes. Owner approval per batch is
 // required before any live publish (see out/phase3-batch1-report.md).
 // Deterministic v1: content is assembled from verified facts only —

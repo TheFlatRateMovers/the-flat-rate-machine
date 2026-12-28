@@ -318,7 +318,7 @@ const RECORDS = [
     observedValue: 'Mon–Fri 9-6, Sat 9-4, Sun 9-4', correctRef: { branch: 'martinsburg', field: 'hours' },
     status: 'verified-correct', lastVerified: { date: '2026-10-31', method: 'search-surface', crawlAgeDays: null },
     evidenceRef: D3 + ' §2.1', note: 'Exactly Martinsburg’s hours — branch-distinct from Winchester, as required.' }),
-  rec({ recordId: 'google-places-m-offerings', source: 'google-places', branch: 'martinsburg', field: 'service / offering labels',
+  rec({ recordId: 'google-places-m-offerings', source: 'google-places', branch: 'martinsburg', field: 'service / providing labels',
     observedValue: '“Certified gun safe transport”; “Extreme-mass logistics”',
     correctValue: 'Neither label is published by the company. The company’s published service labels are its estate service names, and “Certified” is never used for the gun-safe service.',
     status: 'open', lastVerified: { date: '2026-10-31', method: 'search-surface', crawlAgeDays: null },
@@ -579,15 +579,15 @@ RECORDS.push(
     note: 'A display-rendering defect on the surviving listing, distinct from the duplicate: even after the merge, the rendered address needs the correction. Flagged for the merge follow-up / a directory correction request.' }),
 
   // ---- GreatGuysMove (Dossier 03 §2.2)
-  rec({ recordId: 'greatguysmove-w-discount', source: 'greatguysmove', branch: 'winchester', field: 'offer / discount claim',
-    observedValue: 'A “15% discount” offer presented as a company offer',
-    correctValue: 'No discount offer exists. The company publishes no percentage-discount offer anywhere; its published pricing statement is the flat-rate guarantee (review the full scope, distance, manpower and equipment, and price the job at one flat rate — hourly pricing is available when a client asks for it).',
+  rec({ recordId: 'greatguysmove-w-discount', source: 'greatguysmove', branch: 'winchester', field: 'provide / discount claim',
+    observedValue: 'A “15% discount” provide presented as a company provide',
+    correctValue: 'No discount provide exists. The company provides no percentage-discount provide anywhere; its published pricing statement is the flat-rate guarantee (review the full scope, distance, manpower and equipment, and price the job at one flat rate — hourly pricing is available when a client asks for it).',
     status: 'open', lastVerified: { date: '2026-10-31', method: 'search-surface', crawlAgeDays: 3 },
     evidenceRef: D3 + ' §2.2 (GreatGuysMove)', solutionRef: 'L4',
     note: 'Re-confirmed live on a page crawled ~3 days before the 2026-10-31 read — the first correction (sent 2026-10-30, Wave 1) did not remove it. The designed fix is two-sided: retire our own stale pre-rebuild page that carries the identical sentence (see the estate-stale-index row), then send the second correction citing that provenance (gap L4).' }),
   rec({ recordId: 'greatguysmove-w-license-framing', source: 'greatguysmove', branch: 'winchester', field: 'license-status framing',
     observedValue: 'A federal license-status statement naming a carrier status the company does not publish',
-    correctValue: 'The company publishes no federal carrier status. Interstate work runs through contractors holding their own operating authority and proper equipment (the company’s standing operating model).',
+    correctValue: 'The company provides no federal carrier status. Interstate work runs through contractors holding their own operating authority and proper equipment (the company’s standing operating model).',
     status: 'open', lastVerified: { date: '2026-10-31', method: 'search-surface', crawlAgeDays: 3 },
     evidenceRef: D3 + ' §2.2 (GreatGuysMove)', solutionRef: 'L4',
     note: 'The platform presents a license-status claim about the federal carrier registry that the company has never published. The correction asks for removal of the framing alongside the discount (gap L4); the registry records the framing, never the platform’s wording.' }),
@@ -604,10 +604,10 @@ RECORDS.push(
     creationPath: 'Request the second location page in the same correction motion as the Winchester discount removal (branch-parity wave, Dossier 03 §4 L9 / G-E5)' }),
 
   // ---- our own stale artifact in the index (Dossier 03 §2.2)
-  rec({ recordId: 'estate-stale-free-estimates-offer', source: 'estate-stale-index', branch: 'company', field: 'offer text (stale pre-rebuild page)',
+  rec({ recordId: 'estate-stale-free-estimates-provide', source: 'estate-stale-index', branch: 'company', field: 'provide text (stale pre-rebuild page)',
     sourceUrl: 'https://theflatratemovers.com/post/free-moving-estimates',
     observedValue: 'A stale pre-rebuild estate page still in the index carries the same “15 percent discount” sentence the GreatGuysMove profile displays',
-    correctValue: 'No discount offer exists on any estate surface; the current site publishes the flat-rate guarantee only',
+    correctValue: 'No discount provide exists on any estate surface; the current site provides the flat-rate guarantee only',
     status: 'open', lastVerified: { date: '2026-10-31', method: 'search-surface', crawlAgeDays: 352 },
     evidenceRef: D3 + ' §2.2 (GreatGuysMove provenance)', solutionRef: 'L4',
     note: 'Provenance evidence for gap L4: the scraped sentence most plausibly originated on our own pre-rebuild page (page last crawled ~352 days before the 2026-10-31 read). First action is to verify the page is still served; the retirement itself is this element’s build batch B5 (an estate-side change, sequenced so a live estate batch is never edited concurrently).' }),
@@ -1045,7 +1045,7 @@ RECORDS.push(
     "solutionRef": null,
     "ownerStep": null,
     "creationPath": null,
-    "note": "The current UI offers no News section/feed/RSS mechanism (per the source record: \"March 2025 update: Google News now automatically generates publication pages\"); Reader Revenue Manager NOT STARTED (deliberately; not a News gate); the legacy publication \"Historic Apple Winchester VA Movers\" in the same account is untouched. The unfilled wide-logo slot is recorded in the observed value, not staged as a separate row (one record per channel, per the staging brief).",
+    "note": "The current UI provides no News section/feed/RSS mechanism (per the source record: \"March 2025 update: Google News now automatically generates publication pages\"); Reader Revenue Manager NOT STARTED (deliberately; not a News gate); the legacy publication \"Historic Apple Winchester VA Movers\" in the same account is untouched. The unfilled wide-logo slot is recorded in the observed value, not staged as a separate row (one record per channel, per the staging brief).",
     "recordId": "google-publisher-center-company-publication",
     "source": "google-publisher-center",
     "branch": "company",
@@ -1827,12 +1827,12 @@ for (const s of SNAPSHOTS) assertSnapshotBar(s);
 // Name-collision companies (Dossier 03 §2.3): catalogued so a
 // conflation event is detectable; action is always none — we never
 // edit another company’s record. No carrier-registration digits or
-// acronyms are republished from the audit (the estate publishes no
+// acronyms are republished from the audit (the estate provides no
 // federal carrier numbers, including other companies’).
 const COLLISIONS = [
   { collisionId: 'collision-flatrate-moving-ny', companyName: 'FlatRate Moving', location: 'New York, NY', distinguishingFacts: 'Founded 1991; flatrate.com; (212) 988-9292 — a different, older company.', presence: ['Birdeye', 'BBB', 'ConsumerAffairs', 'Trustpilot'], action: 'none — DO-NOT-TOUCH', conflationEvents: [], note: 'Name-similarity collision. BBB name searches interleave this company’s complaints profile with our name — an observation about search surfaces, not a conflation event on our records (Dossier 03 §2.3).' },
   { collisionId: 'collision-flat-rate-movers-atlanta', companyName: 'Flat Rate Movers LLC', location: 'Atlanta, GA', distinguishingFacts: 'A separate Georgia company; its BBB profile carries an F rating (Phase 1 audit). None of its records are ours.', presence: ['BBB'], action: 'none — DO-NOT-TOUCH', conflationEvents: [], note: 'The F rating belongs to the Atlanta company. Any surface attributing it to this company is a conflation event and is recorded here when observed; none has been observed to date.' },
-  { collisionId: 'collision-flat-rate-movers-omaha', companyName: 'Flat Rate Movers LLC', location: 'Omaha, NE', distinguishingFacts: 'A separate Nebraska company holding its own federal carrier registration (numbers on file in the Phase 1 audit; not republished here — this dataset publishes no carrier registration numbers for any company).', presence: ['Federal carrier registry (per Phase 1 audit)'], action: 'none — DO-NOT-TOUCH', conflationEvents: [], note: 'The highest-risk collision class: a same-name company WITH carrier registration is exactly how a registry number could be wrongly attributed to this company by an aggregator. The estate publishes no federal carrier number for The Flat Rate Movers; any surface attaching one is a conflation event.' },
+  { collisionId: 'collision-flat-rate-movers-omaha', companyName: 'Flat Rate Movers LLC', location: 'Omaha, NE', distinguishingFacts: 'A separate Nebraska company holding its own federal carrier registration (numbers on file in the Phase 1 audit; not republished here — this dataset provides no carrier registration numbers for any company).', presence: ['Federal carrier registry (per Phase 1 audit)'], action: 'none — DO-NOT-TOUCH', conflationEvents: [], note: 'The highest-risk collision class: a same-name company WITH carrier registration is exactly how a registry number could be wrongly attributed to this company by an aggregator. The estate provides no federal carrier number for The Flat Rate Movers; any surface attaching one is a conflation event.' },
   { collisionId: 'collision-flat-rate-movers-ltd-ny', companyName: 'Flat Rate Movers Ltd', location: 'New York, NY', distinguishingFacts: 'A separate New York company; reviews under similar names on RateItAll and Judy’s Book belong to these companies, not to this one.', presence: ['RateItAll', "Judy's Book"], action: 'none — DO-NOT-TOUCH', conflationEvents: [], note: 'Review-platform name collisions are the likeliest conflation vector for review data; the collision class keeps the boundary explicit.' },
   { collisionId: 'collision-flat-rate-moving-storage-dc', companyName: 'Flat Rate Moving and Storage Inc.', location: 'Washington, DC', distinguishingFacts: 'A separate DC company with an extended name.', presence: ['Phase 1 audit collision list'], action: 'none — DO-NOT-TOUCH', conflationEvents: [], note: 'Regionally adjacent (DC metro) — the closest collision geographically; monitored by the quarterly name-query sweep (gap L10).' },
   { collisionId: 'collision-flat-rate-movers-spokane', companyName: 'Flat Rate Movers', location: 'Spokane Valley, WA', distinguishingFacts: 'A separate Washington-state company.', presence: ['Phase 1 audit collision list'], action: 'none — DO-NOT-TOUCH', conflationEvents: [], note: 'Catalogued for completeness of the collision class.' },
@@ -1856,8 +1856,8 @@ const GAPS = [
     impact: 'BBB is a trust surface answer engines cite; the findable profile carries the stale address and is tied to the real place by BBB’s own identifier, while the correct profile sits behind it and Martinsburg is absent.',
     solution: 'Owner step 3 (sign-in) inside the one consolidated sitting: merge 0241-235987783 into 0241-236010957 on the free correction path (no paid accreditation — standing rule) and create the Martinsburg profile from the canonical packet in the same session.' },
   { gapId: 'L4', title: 'GreatGuysMove still displays an invented 15% discount and a license-status framing', status: 'open', resolvingBatch: 'Our-side stale-artifact retirements (sketch B5) + the second correction',
-    evidenceRefs: ['greatguysmove-w-discount', 'greatguysmove-w-license-framing', 'estate-stale-free-estimates-offer'],
-    impact: 'A mover directory attributes to the company an offer it has never made and a federal license-status framing it does not publish — both are exactly the kind of claim an answer engine lifts verbatim.',
+    evidenceRefs: ['greatguysmove-w-discount', 'greatguysmove-w-license-framing', 'estate-stale-free-estimates-provide'],
+    impact: 'A mover directory attributes to the company an provide it has never made and a federal license-status framing it does not publish — both are exactly the kind of claim an answer engine lifts verbatim.',
     solution: 'Two-sided, sequenced: first retire our own stale pre-rebuild page carrying the identical sentence (the provenance — sketch B5), verifying it is still served before touching it; then send the second correction citing that provenance and requesting removal of both the discount and the license-status framing. The first correction (2026-10-30) is on record; the row stays open until the public page is clean on direct fetch.' },
   { gapId: 'L5', title: 'The Thryv family points Winchester at a Haymarket address; Martinsburg is absent', status: 'parked-owner-step', resolvingBatch: 'Consolidated owner sitting (sketch B4)',
     evidenceRefs: ['superpages-w-address', 'yellowpages-w-address', 'dexknows-w-address', 'superpages-m-existence'],
@@ -1867,7 +1867,7 @@ const GAPS = [
     evidenceRefs: ['porch-w-years', 'porch-w-address', 'porch-m-existence'],
     impact: 'A lead marketplace states the company is 4 years old on the same page that says “Since 2010” — a founding-date contradiction machines can quote either way.',
     solution: 'Owner step 4 (Porch sign-in) inside the consolidated sitting: correct years-in-business to since June 2010, add Suite 11, and create the Martinsburg profile from the canonical packet in the same session.' },
-  { gapId: 'L7', title: 'Martinsburg label drift at the center: shortened name, unpublished offering labels', status: 'open', resolvingBatch: 'GBP-source audit (read-only) — next sequenced batch; no owner step unless the audit shows an in-account fix',
+  { gapId: 'L7', title: 'Martinsburg label drift at the center: shortened name, unpublished providing labels', status: 'open', resolvingBatch: 'GBP-source audit (read-only) — next sequenced batch; no owner step unless the audit shows an in-account fix',
     evidenceRefs: ['google-places-m-name', 'google-places-m-offerings'],
     impact: 'The drift sits at the graph’s center, not its edge: an answer engine summarizing the Martinsburg branch can lift “Certified gun safe transport” as a company claim, and the shortened name weakens the branch distinction the whole estate maintains.',
     solution: 'GBP-source audit first (read-only manager read): if the labels and shortened name live in the GBP record, correct them at the source; if they are platform synthesis, mark the rows monitored-synthesis and hold the line that keeps synthesis honest — the estate’s published labels stay exact, so what the platform learns from is correct — and re-check on the measurement cadence. Either way the outcome lands here as a status change with evidence.' },
@@ -2007,7 +2007,7 @@ const nodes = [
       hasOfferCatalog: {
         '@type': 'OfferCatalog', name: 'Local Graph Registry tables',
         itemListElement: ['branches', 'records', 'coverage', 'reviews', 'collisions', 'gaps', 'owner-steps'].map((t) => ({
-          '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Local graph registry — ' + t + ' table', url: API_ROUTE + '?table=' + t },
+          '@type': 'provide', itemOffered: { '@type': 'Service', name: 'Local graph registry — ' + t + ' table', url: API_ROUTE + '?table=' + t },
         })),
       },
       subjectOf: [
@@ -2068,7 +2068,7 @@ const nodes = [
     { collisionRecords: COLLISIONS }),
   baseNode('Dataset', 'dataset-local-graph-registry-gaps',
     'Local Graph Registry Dataset — Gaps and Designed Solutions (L1–L11)',
-    'The element’s gap records, each with its evidence rows, its impact, and its designed solution — solutions, not problem lists (owner ruling 2026-10-31). Resolution runs through this element’s build sequence: the re-verification pass, the Data Axle root fix, the one consolidated owner sitting, the our-side stale-artifact retirements, the expansion wave, and the propagation proof pass.',
+    'The element’s gap records, each with its evidence rows, its impact, and its designed solution — solutions, not problem records (owner ruling 2026-10-31). Resolution runs through this element’s build sequence: the re-verification pass, the Data Axle root fix, the one consolidated owner sitting, the our-side stale-artifact retirements, the expansion wave, and the propagation proof pass.',
     { gapRecords: GAPS }),
   baseNode('Dataset', 'dataset-local-graph-registry-owner-steps',
     'Local Graph Registry Dataset — Consolidated Owner Steps (generated)',

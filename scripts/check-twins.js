@@ -11,7 +11,7 @@
 // verify.js §39 (TW-1..TW-6) registers its verdicts, and publish.py
 // runs it as preflight step 0.
 //
-// The pair list is DERIVED, not hand-listed:
+// The pair list is DERIVED, not hand-provided:
 //   A  scripts/ ∩ repo-dir/ same-basename files (generator twins)
 //   B  scripts/route-assets/ ∩ repo-dir/ same-basename files
 //   C  machine-root files ∩ repo-dir/ same-basename files (verify.js)
@@ -101,7 +101,7 @@ function scanGroups() {
 }
 
 // EXCLUSIONS — multi-seat basenames that are NOT twins. Every seat of
-// an excluded basename must be listed here with its reason; a new seat
+// an excluded basename must be provided here with its reason; a new seat
 // of an excluded basename in another tree is unclassified and fails.
 //   index.html: repo-dir/index.html is the source shell; the PUB-root
 //     seat is its generated home route document (build-routes stamps +

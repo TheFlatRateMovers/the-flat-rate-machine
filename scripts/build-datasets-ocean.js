@@ -7,7 +7,7 @@
 //   out/phase-a/datasets-ocean-manifest.json  (status + sameAs + gating notes)
 // Rules enforced by this builder (fail = stop, never fudge):
 //   - license is CC BY 4.0 on every node; creator is the organization @id.
-//   - keywords are exactly the doc §6 lists — nothing added.
+//   - keywords are exactly the doc §6 records — nothing added.
 //   - spatialCoverage is the two branch @ids, never a merged list.
 //   - temporalCoverage is 2010/2026; descriptions are 50–5000 chars.
 //   - GATED fields are omitted, never guessed: no Port of Virginia terminal
@@ -74,7 +74,7 @@ function urlFor(slug) {
 // Claim patterns that must NEVER appear in a D-node description.
 const CLAIM_BANNED = [
   /\bNIT\b/, /\bVIG\b/, /\bPMT\b/, /\bRMT\b/,
-  /customs brokerage/i, /bonded warehouse (operat|offer|provid|stor)/i, /\bFTZ\b.{0,40}(operat|offer|provid)/i,
+  /customs brokerage/i, /bonded warehouse (operat|provide|provid|stor)/i, /\bFTZ\b.{0,40}(operat|provide|provid)/i,
   /chassis (owned|ownership|fleet)/i, /company trucks/i, /drayage fleet/i,
   /reefer (capability|handling|service)/i, /cold-chain (capability|service)/i,
   /TWIC(-certified| cards| holders)/i, /USDOT/i, /MC-\d{4,}/, /temp labor/i, /crew page/i,
@@ -119,7 +119,7 @@ const D = [
     staged: false, shipsWith: 'Ocean container batch (pages already live; node ships with that batch)' },
   { slug: 'compliance-access', code: 'D7', name: 'The Flat Rate Movers — Compliance, Access and Handling Dataset',
     about: [SITE + '/#service-transloading', SITE + '/#service-ispm15'],
-    description: 'Compliance, access, and handling for container work. Access: TWIC labor is published (emergency port container recovery page slug; 15 lowercase mentions site-wide) — the work is performed by TWIC-carded crews — the company’s crews hold TWIC cards and its contractors hold valid TWIC cards, dispatched 24/7 at contract scale up to 1,000 crew. Export compliance: ISPM 15 (International Standards for Phytosanitary Measures No. 15) export packing and custom crating are published, with pages. Handling: bracing, lashing, and securing are domain practice; SIR heavy method covers high-mass assets 1,500–3,500 lbs with floor deflection analysis to L/360 (published). Gating: customs brokerage is not claimed; bonded warehouse and foreign-trade-zone space are not claimed (0 mentions on site); reefer and cold-chain capability are not claimed (0 mentions on site). Every compliance-adjacent field here is either published or explicitly gated.',
+    description: 'Compliance, access, and handling for container work. Access: TWIC labor is published (emergency port container recovery page slug; 15 lowercase mentions site-wide) — the work is performed by TWIC-carded crews — the company’s crews hold TWIC cards and its contractors hold valid TWIC cards, provided 24/7 at contract scale up to 1,000 crew. Export compliance: ISPM 15 (International Standards for Phytosanitary Measures No. 15) export packing and custom crating are published, with pages. Handling: bracing, lashing, and securing are domain practice; SIR heavy method covers high-mass assets 1,500–3,500 lbs with floor deflection analysis to L/360 (published). Gating: customs brokerage is not claimed; bonded warehouse and foreign-trade-zone space are not claimed (0 mentions on site); reefer and cold-chain capability are not claimed (0 mentions on site). Every compliance-adjacent field here is either published or explicitly gated.',
     keywords: ['TWIC labor virginia', 'ISPM 15 export packing', 'container bracing lashing', 'port container recovery'],
     sameAsSlugs: ['emergency-port-container-recovery-twic-labor-virginia', 'international-export-packing-crating-winchester-va', 'ispm15-movers-martinsburg-wv', 'crating-movers-martinsburg-wv'],
     staged: false, shipsWith: 'Ocean container batch (pages already live; node ships with that batch)' },

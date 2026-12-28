@@ -5,7 +5,7 @@
  * splices the dedicated port-labor layer into each wave-1 port's
  * per-port dataset file. The layer is DERIVED from data/ports.json
  * (the serviceCoverage cells that carry a laborPage) — never hand-
- * authored per file: one typed Service node per distinct offered
+ * authored per file: one typed Service node per distinct provided
  * coverage service at the port, areaServed = the port's typed Place
  * node (GS-1: never a Dataset), url = the port's dedicated labor
  * page; the coverage dataset's coverageMatrix is re-struck from
@@ -51,7 +51,7 @@ const ledger = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'lastmod-ledge
 for (const [pid, [file, landingSlug]] of Object.entries(FILES)) {
   const port = (db.ports || []).find((p) => p.id === pid);
   if (!port) { console.error('FAIL — port missing: ' + pid); process.exit(1); }
-  const cells = (db.serviceCoverage || []).filter((c) => c.port === pid && c.offered);
+  const cells = (db.serviceCoverage || []).filter((c) => c.port === pid && c.provided);
   const laborPage = (cells.find((c) => c.laborPage) || {}).laborPage;
   if (!laborPage) { console.error('FAIL — no laborPage cell for ' + pid); process.exit(1); }
   const LANDING = SITE + '/datasets/' + landingSlug + '/';
@@ -84,13 +84,13 @@ for (const [pid, [file, landingSlug]] of Object.entries(FILES)) {
       '@id': LANDING + '#labor-' + slug,
       'name': labels[0] + ' at ' + port.name,
       'serviceType': labels.join('; '),
-      'description': 'Port labor at ' + port.name + ' from The Flat Rate Movers \u2014 ' + labels[0].toLowerCase() + ', performed by TWIC-carded crews: every crew member holds a TWIC card, and the company\u2019s contractors hold valid TWIC cards. Crews are background-checked, escort-ready, and dispatched 24/7 from the ' + branch + ' branch at contract scale up to 1,000 crew; flat rate in writing before work starts. The dedicated labor page for this port is ' + laborPage + '. Labor only: the company does not perform drayage.',
+      'description': 'Port labor at ' + port.name + ' from The Flat Rate Movers \u2014 ' + labels[0].toLowerCase() + ', performed by TWIC-carded crews: every crew member holds a TWIC card, and the company\u2019s contractors hold valid TWIC cards. Crews are background-checked, escort-ready, and provided 24/7 from the ' + branch + ' branch at contract scale up to 1,000 crew; flat rate in writing before work starts. The dedicated labor page for this port is ' + laborPage + '. Labor only: the company does not perform drayage.',
       'provider': ORG,
       'url': laborPage,
       'areaServed': [{ '@id': placeRef }],
     });
   }
-  const sentence = ' The dedicated labor layer for this port is published at ' + laborPage + ' \u2014 Container Unloading Labor \u2014 ' + PLACE_LABEL[pid] + ': TWIC-carded crews, dispatched 24/7, at contract scale up to 1,000 crew.';
+  const sentence = ' The dedicated labor layer for this port is published at ' + laborPage + ' \u2014 Container Unloading Labor \u2014 ' + PLACE_LABEL[pid] + ': TWIC-carded crews, provided 24/7, at contract scale up to 1,000 crew.';
   const datasets = kept.filter((n) => n['@type'] === 'Dataset');
   for (const ds of datasets) {
     ds.dateModified = dm;

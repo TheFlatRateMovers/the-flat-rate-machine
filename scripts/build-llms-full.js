@@ -121,7 +121,7 @@ function hoursText(loc) {
 /* The estate's own mapping: the site entity graph's Service nodes
    carry each service's canonical page URL. Fallback (a service with
    no graph URL): the shortest-URL type-"service" registry page that
-   lists the service. */
+   provides the service. */
 const entityGraph = JSON.parse(fs.readFileSync(path.join(publicDir, 'entity-graph.json'), 'utf8'));
 const graphSvcUrl = new Map();
 for (const n of entityGraph['@graph'] || []) {
@@ -266,7 +266,7 @@ for (const p of nfPosts) {
   articleLines.push('- **' + bp.headline + '** — https://theflatratemovers.com/' + p.slug + '/ (published ' + bp.datePublished + ', by ' + ((bp.author && bp.author.name) || 'Henry Pitts Jr.') + ') — ' + String(bp.description).replace(/\s+/g, ' ').trim());
 }
 if (articleLines.length !== nfPosts.length) fail('article enumeration incomplete: ' + articleLines.length + ' of ' + nfPosts.length + ' manifest posts');
-out.push('The blog (https://theflatratemovers.com/blog/) publishes question-led guides and company job stories. All ' + nfPosts.length + ' published articles:');
+out.push('The blog (https://theflatratemovers.com/blog/) provides question-led guides and company job stories. All ' + nfPosts.length + ' published articles:');
 out.push('');
 for (const l of articleLines) out.push(l);
 out.push('');
@@ -317,7 +317,7 @@ if (!rollupNode) fail('intent outcomeRollup node not found');
 out.push('');
 out.push('The search-intent rubric (datasets-intent-coverage.json) maps ' + rollupNode.outcomeRollup.rows.toLocaleString('en-US') + ' buyer-intent queries to the page, per-page JSON, dataset and graph node that answer each one, covering all ' + pages.length + ' pages of the estate.');
 out.push('');
-out.push('Page Data: every one of the ' + pages.length + ' pages also carries two data files beside it — data.json (machine) and data.txt (plain text) — drawn mechanically from the Page Data Pool (datasets-page-data-pool.json) under draw rules DR-1..DR-11: the page\'s scope offered and not offered, sourced qualifiers, audiences, geography, and its buyer questions with alternate phrasings, answers and section evidence. Each page\'s head block names the two files and carries their SHA-256 digests; both files are signed distributions. The API serves the inventory at https://api.theflatratemovers.com/v1/page-data and one page\'s record at /v1/page-data/{slug}. Rubric scores for every page: https://theflatratemovers.com/page-data-scores.json (all pages at 100/100; a page under 100 fails its seal).');
+out.push('Page Data: every one of the ' + pages.length + ' pages also carries two data files beside it — data.json (machine) and data.txt (plain text) — drawn mechanically from the Page Data Pool (datasets-page-data-pool.json) under draw rules DR-1..DR-11: the page\'s scope provided and not provided, sourced qualifiers, audiences, geography, and its buyer questions with alternate phrasings, answers and section evidence. Each page\'s head block names the two files and carries their SHA-256 digests; both files are signed distributions. The API serves the inventory at https://api.theflatratemovers.com/v1/page-data and one page\'s record at /v1/page-data/{slug}. Rubric scores for every page: https://theflatratemovers.com/page-data-scores.json (all pages at 100/100; a page under 100 fails its seal).');
 out.push('');
 out.push('Every file above — and every page of the site — is a sealed distribution in the signed AI master index: ' + distributions + ' distributions in total after the 2026-10-31 per-route batch.');
 out.push('');

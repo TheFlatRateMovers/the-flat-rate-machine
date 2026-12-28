@@ -13,7 +13,7 @@
 // Rules enforced by this builder (fail = stop, never fudge):
 //   - license is CC BY 4.0 on every node (decided 2026-10-29, §1 of the doc).
 //   - descriptions are 50–5000 chars (Google uses only the first 5000).
-//   - keywords are exactly the doc's GSC/SERP query lists — nothing added.
+//   - keywords are exactly the doc's GSC/SERP query records — nothing added.
 //   - spatialCoverage is the two branch @ids, never a merged list.
 //   - staged nodes (no dedicated page yet) carry NO sameAs; the URL is
 //     assigned when the page is built and the node ships with that batch.
@@ -128,7 +128,7 @@ const CATS = [
     variableMeasured: 'Asset weight range 1,500–3,500 lbs; floor deflection L/360',
     sameAsSlugs: ['gun-safe-movers', 'gun-safe-movers-winchester-va', 'gun-safe-movers-martinsburg-wv'], staged: false, shipsWith: 'Phase E gun-safe push (pages already live; node ships with that batch)' },
   { slug: 'commercial-moving', name: 'The Flat Rate Movers — Commercial Moving Dataset',
-    description: 'Commercial relocation from The Flat Rate Movers: commercial moves planned around the operation, flat rate quoted in writing, Structural Integrity Relocation for high-mass assets to 3,500 lbs, dispatched on I-81, I-66, and I-70. Winchester VA and Martinsburg WV.',
+    description: 'Commercial relocation from The Flat Rate Movers: commercial moves planned around the operation, flat rate quoted in writing, Structural Integrity Relocation for high-mass assets to 3,500 lbs, provided on I-81, I-66, and I-70. Winchester VA and Martinsburg WV.',
     keywords: ['commercial moving', 'commercial movers winchester va'],
     sameAsSlugs: ['commercial-moving', 'commercial-movers-winchester-va'], staged: false, shipsWith: 'Phase E commercial depth (pages already live; node ships with that batch)',
     derivation: 'Description formulated from the doc §4 dataset line (commercial relocation planned around the operation, flat rate in writing, SIR to 3,500 lbs, I-81/I-66/I-70) using only verified company facts.' },
@@ -138,7 +138,7 @@ const CATS = [
     sameAsSlugs: ['residential-moving', 'local-regional-moving', 'local-regional-movers-winchester-va', 'local-regional-movers-martinsburg-wv'], staged: false, shipsWith: 'Phase E local/residential depth (pages already live; node ships with that batch)',
     derivation: 'Description formulated from the doc §4 dataset line (residential and local moves, flat rate, both branches, near-me intent) using only verified company facts.' },
   { slug: 'long-distance-moving', name: 'The Flat Rate Movers — Long-Distance Moving Dataset',
-    description: 'Long-distance and interstate moving from The Flat Rate Movers: cross-country and interstate moves on a flat rate agreed in writing before move day, dispatched on I-81, I-66, and I-70 from Winchester VA and Martinsburg WV.',
+    description: 'Long-distance and interstate moving from The Flat Rate Movers: cross-country and interstate moves on a flat rate agreed in writing before move day, provided on I-81, I-66, and I-70 from Winchester VA and Martinsburg WV.',
     keywords: ['cross country movers', 'long distance movers winchester va', 'flat-rate pricing interstate moves'],
     sameAsSlugs: ['long-distance-movers-winchester-va', 'long-distance-movers-martinsburg-wv'], staged: false, shipsWith: 'Phase E long-distance depth (pages already live; node ships with that batch)',
     derivation: 'Description formulated from the doc §4 dataset line (long-distance and interstate moves on a flat rate agreed in writing, I-81/I-66/I-70 corridors) using only verified company facts.' },
@@ -187,7 +187,7 @@ const master = {
   '@type': 'Dataset',
   '@id': SITE + '/developer/#dataset',
   name: 'The Flat Rate Movers — Service, Area, and Authority Datasets',
-  description: 'Machine-readable service, service-area, and entity data for The Flat Rate Movers, a flat-rate moving company founded June 2010, based in Winchester, VA and Martinsburg, WV. Guaranteed Flat Rate or Your Move is Free. Services include residential, commercial, office, long-distance, military and government, packing, ISPM 15 export packing and custom crating, transloading, final-mile delivery, gun-safe, piano, antique, medical, cryogenic, senior, industrial relocation, warehouse relocation, IT relocation, FF&E installation, and supervised workforce deployment, with Structural Integrity Relocation (SIR) for high-mass assets 1,500–3,500 lbs and floor deflection analysis to L/360. Coverage: 52 service areas across the Shenandoah Valley and Eastern Panhandle, dispatched on I-81, I-66, and I-70, with export and port work through the Virginia Inland Port and Port of Virginia chain. Branches are distinct: The Flat Rate Movers, Winchester VA (116 W Piccadilly St Suite 11, Mon-Fri 8-6, Sat 9-4, Sun 9-4, Google 5.0 from 3 reviews) and Flat Rate Movers Martinsburg WV (736 Williamsport Pike Suite 2, Mon-Fri 9-6, Sat 9-4, Sun 9-4, Google 4.7 from 6 reviews). Phone +1-540-422-2153.',
+  description: 'Machine-readable service, service-area, and entity data for The Flat Rate Movers, a flat-rate moving company founded June 2010, based in Winchester, VA and Martinsburg, WV. Guaranteed Flat Rate or Your Move is Free. Services include residential, commercial, office, long-distance, military and government, packing, ISPM 15 export packing and custom crating, transloading, final-mile delivery, gun-safe, piano, antique, medical, cryogenic, senior, industrial relocation, warehouse relocation, IT relocation, FF&E installation, and supervised workforce deployment, with Structural Integrity Relocation (SIR) for high-mass assets 1,500–3,500 lbs and floor deflection analysis to L/360. Coverage: 52 service areas across the Shenandoah Valley and Eastern Panhandle, provided on I-81, I-66, and I-70, with export and port work through the Virginia Inland Port and Port of Virginia chain. Branches are distinct: The Flat Rate Movers, Winchester VA (116 W Piccadilly St Suite 11, Mon-Fri 8-6, Sat 9-4, Sun 9-4, Google 5.0 from 3 reviews) and Flat Rate Movers Martinsburg WV (736 Williamsport Pike Suite 2, Mon-Fri 9-6, Sat 9-4, Sun 9-4, Google 4.7 from 6 reviews). Phone +1-540-422-2153.',
   keywords: ['flat rate movers', 'moving companies winchester va', 'movers martinsburg wv', 'SIR', 'KIM-GS', 'ISPM 15', 'transloading', 'gun safe movers', 'senior moving', 'industrial relocation', 'warehouse relocation'],
   spatialCoverage: SPATIAL,
   temporalCoverage: TEMPORAL,

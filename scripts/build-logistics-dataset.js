@@ -67,7 +67,7 @@ if (!svcById['service-logistics-project-management']) fail('category service mis
 for (const b of BRIDGE) if (!svcById[b.svc]) fail('bridge service missing from services.json: ' + b.svc);
 for (const u of [HUB, ...BRIDGE.map((b) => b.hub)]) if (!pageUrls.has(u)) fail('page missing from pages.json: ' + u);
 const pmRows = coverageRows.filter((r) => r.service === 'service-logistics-project-management');
-if (pmRows.length !== 8 || !pmRows.every((r) => r.offered === true)) fail('PM coverage rows must be 8 and all offered, found ' + pmRows.length);
+if (pmRows.length !== 8 || !pmRows.every((r) => r.provided === true)) fail('PM coverage rows must be 8 and all provided, found ' + pmRows.length);
 if (coverageRows.length !== 64) fail('expected 64 serviceCoverage cells, found ' + coverageRows.length);
 
 const branchCity = (b) => (b === 'martinsburg' ? 'Martinsburg, WV' : 'Winchester, VA');
@@ -99,7 +99,7 @@ const summary = {
   '@type': 'Dataset',
   '@id': LANDING + '#dataset-logistics-project-management',
   'name': 'Logistics Project Management Dataset',
-  'description': 'The dedicated dataset of the Logistics Project Management program of The Flat Rate Movers: scoped project execution for port, warehouse and industrial projects — survey, full scope, crew and sequence planning, supervised execution and closeout — at one flat rate in writing, with a single point of contact at the branch each project binds to. The dataset carries the eight ports of the company\'s port registry as typed Places with their bound branches and road bindings, the per-port Logistics Project Management Service nodes bound to the program hub, the bridge services the program runs on (transloading and container services, freight rework and cross-docking, specialized workforce, and 3PL support), and the 64-cell coverage matrix of ports by service columns generated from data/ports.json. Project types: container programs, warehouse load-outs and resets, surge programs, freight-rework campaigns and port-adjacent staging. Port work runs on TWIC-carded crews — every individual sent onsite holds their own TWIC card and proper ID — dispatched 24/7 at contract scale. Scoped project execution only: the company does not sell transportation management, brokerage or drayage, and no rate is published in this dataset; pricing is per job, one flat rate agreed in writing before work starts.',
+  'description': 'The dedicated dataset of the Logistics Project Management program of The Flat Rate Movers: scoped project execution for port, warehouse and industrial projects — survey, full scope, crew and sequence planning, supervised execution and closeout — at one flat rate in writing, with a single point of contact at the branch each project binds to. The dataset carries the eight ports of the company\'s port registry as typed Places with their bound branches and road bindings, the per-port Logistics Project Management Service nodes bound to the program hub, the bridge services the program runs on (transloading and container services, freight rework and cross-docking, specialized workforce, and 3PL support), and the 64-cell coverage matrix of ports by service columns generated from data/ports.json. Project types: container programs, warehouse load-outs and resets, surge programs, freight-rework campaigns and port-adjacent staging. Port work runs on TWIC-carded crews — every individual sent onsite holds their own TWIC card and proper ID — provided 24/7 at contract scale. Scoped project execution only: the company does not sell transportation management, brokerage or drayage, and no rate is published in this dataset; pricing is per job, one flat rate agreed in writing before work starts.',
   'url': LANDING,
   'sameAs': LANDING,
   'identifier': LANDING,
@@ -129,7 +129,7 @@ const matrix = coverageRows.map((r) => ({
   serviceColumn: r.serviceColumn,
   serviceLabel: r.serviceLabel,
   service: r.service,
-  offered: r.offered === true,
+  provided: r.provided === true,
   boundBranch: r.boundBranch,
   deliveryPoints: r.deliveryPoints || [],
 }));
@@ -138,7 +138,7 @@ const coverage = {
   '@type': 'Dataset',
   '@id': LANDING + '#dataset-logistics-project-management-coverage',
   'name': 'Logistics Project Management Port × Service Coverage Matrix Dataset',
-  'description': 'The coverage matrix of the Logistics Project Management program: the eight ports of the company port registry by the eight service columns of the ports × 3PL bridge — transloading, ocean container packing and unpacking, loading and unloading / container labor, cross-docking, freight rework, specialized workforce, logistics project management, and 3PL support services — 64 cells carrying the offered flag, the bound branch and the delivery points of each cell, generated from data/ports.json by scripts/build-logistics-dataset.js. It is the same matrix the program pages and the intent-rubric rows for this category are built from. Project types run under the program: container programs, warehouse load-outs and resets, surge programs, freight-rework campaigns and port-adjacent staging.',
+  'description': 'The coverage matrix of the Logistics Project Management program: the eight ports of the company port registry by the eight service columns of the ports × 3PL bridge — transloading, ocean container packing and unpacking, loading and unloading / container labor, cross-docking, freight rework, specialized workforce, logistics project management, and 3PL support services — 64 cells carrying the provided flag, the bound branch and the delivery points of each cell, generated from data/ports.json by scripts/build-logistics-dataset.js. It is the same matrix the program pages and the intent-rubric rows for this category are built from. Project types run under the program: container programs, warehouse load-outs and resets, surge programs, freight-rework campaigns and port-adjacent staging.',
   'url': LANDING,
   'sameAs': LANDING,
   'identifier': LANDING,
@@ -193,7 +193,7 @@ const portServices = ports.map((p) => {
     '@id': LANDING + '#pm-' + p.id,
     'name': 'Logistics Project Management — ' + (p.shortName || p.name),
     'serviceType': 'Logistics project management',
-    'description': 'Logistics project management at ' + p.name + ' from The Flat Rate Movers — survey, full scope, crew and sequence planning, supervised execution and closeout for container programs, warehouse load-outs and resets, surge programs, freight-rework campaigns and port-adjacent staging, run from the ' + branchCity(branch) + ' branch (' + (bind.routeFromBindingBranch || 'route per the registry binding map') + '), one flat rate in writing, TWIC-carded crews dispatched 24/7. The dedicated hub for this program is ' + HUB,
+    'description': 'Logistics project management at ' + p.name + ' from The Flat Rate Movers — survey, full scope, crew and sequence planning, supervised execution and closeout for container programs, warehouse load-outs and resets, surge programs, freight-rework campaigns and port-adjacent staging, run from the ' + branchCity(branch) + ' branch (' + (bind.routeFromBindingBranch || 'route per the registry binding map') + '), one flat rate in writing, TWIC-carded crews provided 24/7. The dedicated hub for this program is ' + HUB,
     'provider': { '@id': SITE + '/#organization' },
     'url': HUB,
     'areaServed': [portRef(p)],

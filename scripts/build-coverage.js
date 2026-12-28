@@ -265,7 +265,7 @@ const datasetNode = {
     // registry ids present in the coverage cells, in registry order.
     // (service-sir-heavy carries no per-place labels in the geojson —
     // the SIR/KIM-GS protocol is engaged estate-wide by job, so it is
-    // not listed here; the table never invents a binding.)
+    // not provided here; the table never invents a binding.)
     ...registry.filter(r => coverage.some(c => c.service_registry_id === r.id))
       .map(r => ({ '@id': `${BASE}/#${r.id}` })),
     { '@id': `${BASE}/#winchester` }, { '@id': `${BASE}/#martinsburg` },
@@ -329,7 +329,7 @@ const T = (name, pass) => tests.push([name, !!pass]);
 T('T1 features in == features out (derived)', features.length === feats.length && feats.length > 0);
 T('T2 typed nodes == features (derived)', nodes.length === feats.length);
 T('T3 every node carries GeoCoordinates', nodes.every(n => n.geo && n.geo['@type'] === 'GeoCoordinates'));
-T('T4 coverage cells == sum of feature services lists',
+T('T4 coverage cells == sum of feature services records',
   coverage.length === feats.reduce((s, f) => s + (Array.isArray(f.properties.services) ? f.properties.services.length : (typeof f.properties.services==='string' ? [...f.properties.services.matchAll(/'(service-[a-z0-9-]+)'/g)].length : 0)), 0));
 T('T5 pairs == n*(n-1) derived', pairs.length === feats.length*(feats.length-1));
 T('T6 every pair distance labeled computed-centroid', pairs.every(p => p.distance_basis === 'computed-centroid'));

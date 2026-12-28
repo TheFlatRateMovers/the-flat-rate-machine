@@ -54,10 +54,10 @@
 //        drawn from either.
 //
 // Announcement pages (pageClass 'announcement' in data/pages.json,
-// 2026-12-16): a registry publication, not a service offering. The
+// 2026-12-16): a registry publication, not a service providing. The
 // class page's jf must carry a BlogPosting/NewsArticle node (else
 // the generator throws, naming the slug). Its slice branches:
-// offered = summary + dataset landing/file/API/MCP sentences from
+// provided = summary + dataset landing/file/API/MCP sentences from
 // the jf about @ids (never the generic two-branch fallback);
 // audiences = the three honest announcement audiences (machines via
 // API+MCP, dataset reusers/researchers, customers/partners
@@ -400,7 +400,7 @@ function lintPage(r, pageText) {
   const F = { errors: [], warns: [] };
   const give = (k, frac) => Math.round(frac * { scopeOffered: 10, scopeExcluded: 15, qualifiers: 10, audiences: 15, questions: 20, geo: 5, fresh: 10, approved: 5, parity: 10 }[k]);
   const s = {};
-  s.scopeOffered = (r.scope.offered || []).length >= 2 ? 10 : give('scopeOffered', (r.scope.offered || []).length / 2);
+  s.scopeOffered = (r.scope.provided || []).length >= 2 ? 10 : give('scopeOffered', (r.scope.provided || []).length / 2);
   s.scopeExcluded = (r.scope.notOffered || []).length ? 15 : 0;
   const qs = r.qualifiers || [];
   const qOk = qs.filter((q) => q.label && q.value && q.source).length;
@@ -466,8 +466,8 @@ function dataTxt(r) {
   L.push('Source: ' + r.sourceNote);
   L.push('');
   L.push('SUMMARY'); L.push(r.summary); L.push('');
-  L.push('OFFERED'); for (const x of r.scope.offered) L.push('- ' + x); L.push('');
-  L.push('NOT OFFERED'); for (const x of r.scope.notOffered) L.push('- ' + x); L.push('');
+  L.push('provided'); for (const x of r.scope.provided) L.push('- ' + x); L.push('');
+  L.push('NOT provided'); for (const x of r.scope.notOffered) L.push('- ' + x); L.push('');
   L.push('QUALIFIERS'); for (const q of r.qualifiers) L.push('- ' + q.label + ': ' + q.value + ' (source: ' + q.source + ')'); L.push('');
   L.push('WHO THIS SERVES');
   for (const a of r.audiences) {
@@ -535,29 +535,29 @@ for (const page of registry) {
       ' (' + url + ') jf carries no BlogPosting/NewsArticle node');
   }
 
-  /* scope — offered */
-  const offered = [];
+  /* scope — provided */
+  const provided = [];
   const dsItem = DATASETS.find((d) => d.landing === url);
-  if (dsItem) offered.push(dsItem.name + ' — ' + firstSentence(dsItem.description) + ' Served as a signed JSON file with a SHA-256 digest in the master index.');
+  if (dsItem) provided.push(dsItem.name + ' — ' + firstSentence(dsItem.description) + ' Served as a signed JSON file with a SHA-256 digest in the master index.');
   const offeredServices = [...new Set([primary, ...declared].filter(Boolean))].slice(0, 6);
   if (!dsItem && !(page.services || []).length && offeredServices.length) {
-    offered.push(summary);
+    provided.push(summary);
   }
   for (const sid of offeredServices) {
     const s = SERVICES.get(sid);
-    offered.push(s.name + ' — ' + firstSentence(s.description));
+    provided.push(s.name + ' — ' + firstSentence(s.description));
   }
-  if (offered.length < 3) {
-    offered.push(summary);
-    offered.push('Flat rate moving and logistics services from two branches — Winchester, VA and Martinsburg, WV — every service described in full on its own page of this site.');
+  if (provided.length < 3) {
+    provided.push(summary);
+    provided.push('Flat rate moving and logistics services from two branches — Winchester, VA and Martinsburg, WV — every service described in full on its own page of this site.');
   }
   if (isAnnouncement) {
-    // Announcement offered (2026-12-16): the summary plus the
+    // Announcement provided (2026-12-16): the summary plus the
     // dataset surfaces the jf about @ids name — landing, file,
     // API, MCP. Never the generic two-branch fallback sentence:
-    // this page publishes a registry, it does not offer a move.
-    offered.length = 0;
-    offered.push(summary);
+    // this page provides a registry, it does not provide a move.
+    provided.length = 0;
+    provided.push(summary);
     const aboutUrls = [];
     for (const n of [ppj, ...((ppj && ppj['@graph']) || [])]) {
       if (!n || typeof n !== 'object') continue;
@@ -573,20 +573,20 @@ for (const page of registry) {
     for (const u of aboutUrls) {
       if (/\.json$/.test(u)) {
         datasetAbout = true;
-        offered.push('Dataset file: ' + u + ' — the JSON dataset file named in this announcement.');
+        provided.push('Dataset file: ' + u + ' — the JSON dataset file named in this announcement.');
       } else if (u.includes('/datasets/')) {
         datasetAbout = true;
-        offered.push('Dataset landing page: ' + u + ' — the landing page for the dataset named in this announcement.');
+        provided.push('Dataset landing page: ' + u + ' — the landing page for the dataset named in this announcement.');
       } else {
-        offered.push('Announced subject: ' + u + ' — named in this announcement\'s structured data.');
+        provided.push('Announced subject: ' + u + ' — named in this announcement\'s structured data.');
       }
     }
     if (datasetAbout) {
-      offered.push('Estate API: https://api.theflatratemovers.com/v1/datasets — the announced dataset is served through the estate API alongside every other dataset.');
-      offered.push('MCP server: https://api.theflatratemovers.com/mcp — machines and agents read the announced dataset through the estate MCP server.');
+      provided.push('Estate API: https://api.theflatratemovers.com/v1/datasets — the announced dataset is served through the estate API alongside every other dataset.');
+      provided.push('MCP server: https://api.theflatratemovers.com/mcp — machines and agents read the announced dataset through the estate MCP server.');
     }
-    if (offered.length < 2) {
-      offered.push('Company announcement published at ' + url + ' — a registry publication, not a service offering.');
+    if (provided.length < 2) {
+      provided.push('Company announcement published at ' + url + ' — a registry publication, not a service providing.');
     }
   }
   /* scope — notOffered (DR-5, declared services) */
@@ -596,7 +596,7 @@ for (const page of registry) {
     else if (Array.isArray(b.scope) && b.scope.some((s) => declared.includes(s))) notOffered.push(b.name);
     else if (b.scope === 'page:' + pathPart) notOffered.push(b.name);
   }
-  const scope = { offered: [...new Set(offered)], notOffered: [...new Set(notOffered)] };
+  const scope = { provided: [...new Set(provided)], notOffered: [...new Set(notOffered)] };
 
   /* qualifiers (DR-6) */
   const branchOf = page.slug && page.slug.includes('martinsburg') ? 'martinsburg'
@@ -616,7 +616,7 @@ for (const page of registry) {
   if (isAnnouncement) {
     // Announcement qualifier (2026-12-16): the estate core stands;
     // the page class heads it, sourced to the page itself.
-    quals.unshift({ label: 'Page class', value: 'Company announcement — registry publication, not a service offering', source: url });
+    quals.unshift({ label: 'Page class', value: 'Company announcement — registry publication, not a service providing', source: url });
   }
 
   /* audiences (DR-1/DR-3 draw) */
@@ -678,7 +678,7 @@ for (const page of registry) {
         'Have the service, addresses and timing ready if you go on to request a flat rate quote.',
       ],
       formFields: ['Service needed', 'Origin and destination', 'Timing'],
-      watch: 'This page announces a publication, not a service offering — service scope and pricing live on the service pages and in a written flat rate quote.',
+      watch: 'This page announces a publication, not a service providing — service scope and pricing live on the service pages and in a written flat rate quote.',
     },
   ] : auds.slice(0, 6);
 

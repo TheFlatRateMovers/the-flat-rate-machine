@@ -11,8 +11,8 @@
  * Truth discipline (DOSSIER.md): the three communities are long-distance
  * DESTINATIONS, never service areas; no claim the company has served them;
  * LERSI 302 climate-controlled transit is market-context-only, never
- * offered. LERSI 101 was reconciled 2026-11-07 (owner directive: match the
- * question to offered services via parallels — the pre-move survey is the
+ * provided. LERSI 101 was reconciled 2026-11-07 (owner directive: match the
+ * question to provided services via parallels — the pre-move survey is the
  * company's standard first step on every job) and its position/basis were
  * upgraded in the database before this build ran. Fail-loud.
  */
@@ -39,10 +39,10 @@ const cats = (DB.lersi && DB.lersi.categories) || [];
 if (cats.length !== 6) fail('lersi categories must be 6');
 const services = cats.flatMap((c) => c.services.map((s) => ({ ...s, catCode: c.code, catName: c.name })));
 if (services.length !== 20) fail('lersi services must be 20, got ' + services.length);
-const offered = services.filter((s) => s.companyPosition === 'offered');
+const provided = services.filter((s) => s.companyPosition === 'provided');
 const coordinated = services.filter((s) => s.companyPosition === 'coordinated');
 const market = services.filter((s) => s.companyPosition === 'market-context-only');
-if (offered.length + coordinated.length + market.length !== 20) fail('position tally broken');
+if (provided.length + coordinated.length + market.length !== 20) fail('position tally broken');
 const s302 = services.find((s) => s.code === 302);
 if (!s302 || s302.companyPosition !== 'market-context-only') fail('302 must stay market-context-only');
 const srcByKey = {};
@@ -167,7 +167,7 @@ const lersiNode = {
   '@id': BASE + 'lersi',
   '@type': 'DefinedTermSet',
   name: 'Luxury Estate Relocation Services Index (LERSI)',
-  description: 'The organizing index for luxury estate relocation: six categories, twenty services, each carrying the company\'s true position. Offered services are company services. Coordinated services are arranged through the engagement. Market-context services describe what these relocations involve in the market and are not company offers — LERSI 302, climate-controlled transit, is market context only and is never offered. Positions: ' + offered.length + ' offered, ' + coordinated.length + ' coordinated, ' + market.length + ' market-context-only.',
+  description: 'The organizing index for luxury estate relocation: six categories, twenty services, each carrying the company\'s true position. provided services are company services. Coordinated services are arranged through the engagement. Market-context services describe what these relocations involve in the market and are not company services — LERSI 302, climate-controlled transit, is market context only and is never provided. Positions: ' + provided.length + ' provided, ' + coordinated.length + ' coordinated, ' + market.length + ' market-context-only.',
   url: LANDING,
   hasDefinedTerm: lersiTerms,
 };
@@ -198,7 +198,7 @@ const root = {
   '@id': BASE + 'relocation',
   '@type': 'Dataset',
   name: 'Luxury Estate Relocation Services Index (LERSI) & West Virginia Luxury Communities',
-  description: 'The destination dataset for luxury estate relocation into three gated West Virginia communities — The Greenbrier Sporting Club (White Sulphur Springs), The Resort at Glade Springs (Daniels), and The Retreat at White Rock Mountain (Caldwell) — served as long-distance destination work from The Flat Rate Movers\' Winchester VA and Martinsburg WV branches. The communities are destinations beyond the published service-area footprint; the company claims no past work in them. Each community record carries its sourced operating conditions (credential gates, staffed gatehouse, HOA and architectural-review regimes, mountain terrain, new-construction delivery patterns) and approximate road distances from both branches. The LERSI index states all twenty services with the company\'s position on each: ' + offered.length + ' offered, ' + coordinated.length + ' coordinated, ' + market.length + ' market-context-only (education, never offers).',
+  description: 'The destination dataset for luxury estate relocation into three gated West Virginia communities — The Greenbrier Sporting Club (White Sulphur Springs), The Resort at Glade Springs (Daniels), and The Retreat at White Rock Mountain (Caldwell) — served as long-distance destination work from The Flat Rate Movers\' Winchester VA and Martinsburg WV branches. The communities are destinations beyond the published service-area footprint; the company claims no past work in them. Each community record carries its sourced operating conditions (credential gates, staffed gatehouse, HOA and architectural-review regimes, mountain terrain, new-construction delivery patterns) and approximate road distances from both branches. The LERSI index states all twenty services with the company\'s position on each: ' + provided.length + ' provided, ' + coordinated.length + ' coordinated, ' + market.length + ' market-context-only (education, never provides).',
   keywords: ['luxury estate relocation', 'lersi', 'greenbrier sporting club', 'glade springs', 'white rock mountain', 'gated community movers', 'west virginia', 'white glove', 'estate movers'],
   about: { '@id': 'https://theflatratemovers.com/#service-luxury-estate-relocation' },
   spatialCoverage: BRANCH_PLACES,
@@ -218,7 +218,7 @@ const root = {
     ...DB.communities.map((c) => ({ '@id': BASE + 'community-' + c.id })),
     { '@id': BASE + 'lersi' },
   ],
-  mentions: offered.map((s) => ({ '@id': BASE + 'lersi', name: 'LERSI ' + s.code + ' — ' + s.name })),
+  mentions: provided.map((s) => ({ '@id': BASE + 'lersi', name: 'LERSI ' + s.code + ' — ' + s.name })),
   additionalProperty: [
     ap('destinationCommunities', DB.communities.map((c) => c.name + ' (' + c.town + ', ' + c.county + ', WV ' + c.zip + ')').join('; ')),
     ap('footprintNote', 'These communities are long-distance destinations outside the published service-area footprint (service-area.geojson). They are not service areas, carry no area chips, and add nothing to published area counts.'),
@@ -235,4 +235,4 @@ const doc = {
   '@graph': [root, ...communityNodes, lersiNode, sourcesNode],
 };
 fs.writeFileSync(FILE, JSON.stringify(doc, null, 1) + '\n');
-console.log('WROTE', FILE, '— nodes:', doc['@graph'].length, '| offered:', offered.length, 'coordinated:', coordinated.length, 'market:', market.length, '| sources:', (DB.sources || []).length);
+console.log('WROTE', FILE, '— nodes:', doc['@graph'].length, '| provided:', provided.length, 'coordinated:', coordinated.length, 'market:', market.length, '| sources:', (DB.sources || []).length);

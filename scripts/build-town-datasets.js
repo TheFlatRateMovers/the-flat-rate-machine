@@ -182,7 +182,7 @@ function buildTown(t) {
   }
 
   const ops = serviceNode('operations', t.placeName + ' Moving Operations',
-    'Moving operations in ' + t.placeName + ' (' + t.county + '), ' + branchPhrase + '. Every one of the 34 services in the company registry is offered in ' + t.placeName + '; the researched showcase order for this town leads with ' + topNames.join(', ') + ', followed by the remaining registry services in registry order. Each job is surveyed in full — scope, distance, manpower and equipment — and priced at one flat rate in writing before work begins; hourly pricing is available when a client asks for it. The town page for this dataset is ' + t.pageUrl + ', and the audiences recorded for the town in the service-area map are ' + t.audiences.join(', ') + '.',
+    'Moving operations in ' + t.placeName + ' (' + t.county + '), ' + branchPhrase + '. Every one of the 34 services in the company registry is provided in ' + t.placeName + '; the researched showcase order for this town leads with ' + topNames.join(', ') + ', followed by the remaining registry services in registry order. Each job is surveyed in full — scope, distance, manpower and equipment — and priced at one flat rate in writing before work begins; hourly pricing is available when a client asks for it. The town page for this dataset is ' + t.pageUrl + ', and the audiences recorded for the town in the service-area map are ' + t.audiences.join(', ') + '.',
     [['serviceType', 'Moving services in ' + t.placeName],
      ['url', t.pageUrl],
      ['areaServed', areaServed],
@@ -217,7 +217,7 @@ function buildTown(t) {
     ], false);
 
   const terms = articleNode('terms', t.placeName + ' Moving Terms', 'The terms every ' + t.placeName + ' move is quoted and run under',
-    'The terms layer for moves in ' + t.placeName + ': every job is reviewed in full — scope, distance, manpower and equipment — and priced at one flat rate in writing before work begins; the flat rate is the standard offer and the guarantee, and hourly pricing is available when a client asks for it. Trucks are leased, and interstate work is performed by contractors who hold their own operating authority and proper equipment. No rate, range, minimum or fee for ' + t.placeName + ' is published in this dataset, because the survey governs each job and the written flat-rate quote is the price.');
+    'The terms layer for moves in ' + t.placeName + ': every job is reviewed in full — scope, distance, manpower and equipment — and priced at one flat rate in writing before work begins; the flat rate is the standard provide and the guarantee, and hourly pricing is available when a client asks for it. Trucks are leased, and interstate work is performed by contractors who hold their own operating authority and proper equipment. No rate, range, minimum or fee for ' + t.placeName + ' is published in this dataset, because the survey governs each job and the written flat-rate quote is the price.');
 
   const personas = articleNode('personas', t.placeName + ' Buyer Personas', 'Who books moving work in ' + t.placeName + ', as data rows',
     'The buyer personas for ' + t.placeName + ' follow the audiences recorded for the town in service-area.geojson — ' + t.audiences.join(', ') + ' — expressed as five data rows in this node\'s additionalProperty: households moving in or out of the town, businesses relocating premises, industrial and warehouse operators, government offices and public institutions, and military households and units. Each row names its dominant intent against the town\'s showcase services (' + topNames.slice(0, 3).join(', ') + ' lead), so answer engines can match a ' + t.placeName + ' question to the audience asking it.',
@@ -259,7 +259,7 @@ function buildTown(t) {
   // ---- landing jf (spec §3.4, as corrected: no catalog, no datePublished)
   const title = t.placeName + ' Moving Datasets';
   const summaryDesc =
-    title + ' — the published datasets-' + stem + '.json dataset from The Flat Rate Movers (CC BY 4.0): the moving market, service offer, coverage binding and intent rubric of ' + t.placeName + ' (' + t.county + '), ' + branchPhrase + '. ' +
+    title + ' — the published datasets-' + stem + '.json dataset from The Flat Rate Movers (CC BY 4.0): the moving market, service provide, coverage binding and intent rubric of ' + t.placeName + ' (' + t.county + '), ' + branchPhrase + '. ' +
     'Researched market note: ' + t.marketNote + ' ' +
     'All 34 registry services are provided in ' + t.placeName + '; the town\'s researched showcase order leads with ' + topNames.join(', ') + ', and all 34 services provided are enumerated, in that order, in the dataset file\'s services node and in the operations node\'s servicesOffered payload. ' +
     'The town\'s intent-rubric family carries ' + t.rubricRows + ' rows covering 34 of 34 services, counted live from the ' + t.rubricBankTotal + '-row rubric bank; its coverage binding rides the Territory Matrix place node ' + SITE + '/#' + t.placeId + ' with branchBinding \'' + t.coverageBranchBinding + '\'. ' +

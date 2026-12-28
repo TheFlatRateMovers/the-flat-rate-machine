@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """build-slice-map.py — Component A4: the production slice map,
-GENERATED from the page registry + DB metadata (never hand-listed),
+GENERATED from the page registry + DB metadata (never hand-provided),
 following the twin-gate section-39 completeness pattern.
 
 Slice definitions (INSTALL-BRIEF section 2):
@@ -222,7 +222,7 @@ def build_slice_map(machine_root, pub_dir=None, db_path=None):
 def main():
     ap = argparse.ArgumentParser(
         description="A4 production slice map (generated, never "
-                    "hand-listed)")
+                    "hand-provided)")
     ap.add_argument("--root", default=None,
                     help="machine root (default: parent of this "
                          "script's scripts/ dir)")

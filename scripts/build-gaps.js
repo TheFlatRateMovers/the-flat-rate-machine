@@ -2,7 +2,7 @@
 // Builds the prioritized gap queue from Phase 1 diffs + the planner
 // matrix + questions extractable from the live site source.
 // Deterministic v1: nothing is invented, nothing is applied. Dataset
-// amendments are LISTED for owner approval, never edited in. Staged
+// amendments are provided for owner approval, never edited in. Staged
 // output only: out/gap-queue.json, out/gap-queue.md,
 // out/questions.scaffold.json. Touches nothing else.
 const fs = require('fs');
@@ -176,7 +176,7 @@ for (const branch of ['martinsburg', 'winchester']) {
 }
 
 // (c) Dataset amendment batch — consolidated from graph.diff (12) and
-// ai.diff (13) gaps, deduplicated by field. LISTED, NOT APPLIED.
+// ai.diff (13) gaps, deduplicated by field. provided, NOT APPLIED.
 const amendments = [
   {
     id: 'amend-company-email',
@@ -205,7 +205,7 @@ const amendments = [
   {
     id: 'amend-service-page-mapping',
     field: 'Service → canonical page mapping',
-    missing: 'Pages reference services, but services carry no canonical page, so llms.txt and ai-sitemap service lists carry names + descriptions without links.',
+    missing: 'Pages reference services, but services carry no canonical page, so llms.txt and ai-sitemap service records carry names + descriptions without links.',
     fillsFrom: 'Planner matrix existing pages per service + owner choice of one canonical page per service. The choice is editorial, not derivable — it must be decided, not auto-picked.',
     approval: 'owner-decision',
     fromDiffs: ['ai.diff gaps: llms.txt service page links'],
@@ -268,7 +268,7 @@ add({
   field: '@id migration (legacy aliases vs cutover)',
   title: 'Decision: @id migration if the generated graph ever replaces entity-graph.json',
   missing: 'Generated graph changes branch @ids (#winchester-place → #winchester) and service @ids (page-slug → #service-* fragments). Publishing without a decision breaks existing @id references.',
-  fillsFrom: 'No dataset fact fills this — it is a migration choice: keep legacy @ids as aliases, or cut over. Must be decided before anything publishes.',
+  fillsFrom: 'No dataset fact fills this — it is a migration choice: keep legacy @ids as aliases, or cut over. Must be decided before anything provides.',
   approval: 'owner-decision',
   source: 'out/phase1-report.md item 4',
 });
@@ -327,9 +327,9 @@ const queue = {
   generated: new Date().toISOString().slice(0, 10),
   source: 'out/meta.diff.json + out/graph.diff.json + out/ai.diff.json + out/planner-matrix.json + live site source (questions)',
   attested: '2026-10-28',
-  rule: 'Nothing in this queue auto-publishes. Planned pages go through the Phase 3 rubric gate with owner approval per batch. Dataset amendments are listed for one owner-approval batch and are NOT applied here. A missing fact is flagged, never filled.',
+  rule: 'Nothing in this queue auto-provides. Planned pages go through the Phase 3 rubric gate with owner approval per batch. Dataset amendments are provided for one owner-approval batch and are NOT applied here. A missing fact is flagged, never filled.',
   approvalKey: {
-    'owner-approval-per-batch': 'Phase 3 builds the item through the rubric gate; Henry approves the batch before anything publishes.',
+    'owner-approval-per-batch': 'Phase 3 builds the item through the rubric gate; Henry approves the batch before anything provides.',
     'owner-facts': 'Henry must supply or attest the fact (or the export/access for a pull).',
     'owner-decision': 'Henry decides the policy or choice; no data fills it.',
     'none': 'No action needed (live rows only; not queued).',
@@ -345,7 +345,7 @@ fs.writeFileSync(path.join(OUT, 'questions.scaffold.json'), JSON.stringify(scaff
 // --- Readable markdown rendering ---
 const byP = (p) => items.filter((i) => i.priority === p);
 let md = `# Flat Rate Machine — Gap Queue (Phase 2)\n\n`;
-md += `**Rule: nothing here auto-publishes.** Planned pages go through the Phase 3 rubric gate with owner approval per batch. Dataset amendments are listed for one owner-approval batch and are NOT applied here. A missing fact is flagged, never filled.\n\n`;
+md += `**Rule: nothing here auto-provides.** Planned pages go through the Phase 3 rubric gate with owner approval per batch. Dataset amendments are provided for one owner-approval batch and are NOT applied here. A missing fact is flagged, never filled.\n\n`;
 md += `## Totals\n\n- Total open items: **${items.length}**\n`;
 for (const p of ['P1', 'P2', 'P3']) md += `- ${p}: ${byPriority[p] || 0}\n`;
 md += `\nBy category:\n`;
@@ -373,7 +373,7 @@ md += `- **Branch inference (planner + questions):** a registry page counts as b
 md += `- **Question extraction:** h2–h4 headings ending with '?' in the live site source, split into page chunks at id="page-<slug>" markers, deduplicated by normalized text. ${questions.length} unique questions from 18 headings (one duplicate across two pages). Verbatim only.\n`;
 md += `- **Question intent rule:** commercial if the question mentions price/flat/quote/cost/rate; else navigational if it mentions where/hours/serve/which base/find; else informational.\n`;
 md += `- **Answers:** every scaffolded answer is null. Answer text lives on the source pages and must be transcribed through the Phase 3 rubric gate; auto-pairing from stripped HTML was not attempted. A question with no answer on its source page stays null.\n`;
-md += `- **Corridor outlines:** sections carry verified content with a source, or content null with a missing note. Route paths, exits, stops, and corridor-specific audiences are NOT in any dataset and are flagged missing, never filled from general knowledge. Branch service areas in outlines are branch facts, not claims that a listed town sits on a given corridor.\n`;
+md += `- **Corridor outlines:** sections carry verified content with a source, or content null with a missing note. Route paths, exits, stops, and corridor-specific audiences are NOT in any dataset and are flagged missing, never filled from general knowledge. Branch service areas in outlines are branch facts, not claims that a provided town sits on a given corridor.\n`;
 md += `\n## Appendix B — Phase 1 diff items deliberately NOT queued as data gaps\n\n`;
 md += `- WebSite / WebPage / BreadcrumbList nodes → Phase 3 page builder, not entity data.\n`;
 md += `- Standalone PostalAddress nodes → resolved: branch addresses are inline on LocalBusiness nodes (one copy, not two).\n`;

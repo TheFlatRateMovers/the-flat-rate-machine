@@ -190,7 +190,7 @@ const GENERATOR = 'build-intent-rubric.js';
 // R13 PAGE-DERIVED ROWS (primary): for every page carrying a service
 // association, bounded query rows derived from what the page is for —
 // its slug, its registry title, and the serviceType its per-page JSON
-// publishes — targeting the page itself under the same R10 gates.
+// provides — targeting the page itself under the same R10 gates.
 // R12' EVIDENCE OVERLAY: an imported GSC query's metrics attach to an
 // existing row only on an exact normalized text match AND only when
 // the row's target page appears in the export's Pages aggregate
@@ -672,9 +672,9 @@ const EXTRA_PATTERNS = {
     ['who does cross-docking in Virginia', 'ai-question', 'scope-winchester', 'cross-docking-services'],
     ['who provides cross-docking services near PhilaPort', 'ai-question', 'scope-martinsburg', 'cross-docking-services'],
     // WV Luxury Estate Program (2026-11-07): LERSI families per DOSSIER S6 —
-    // community-direct, place-anchored luxury, service-led (offered LERSI
+    // community-direct, place-anchored luxury, service-led (provided LERSI
     // only), situation-led, FAQ-shaped. Market-context services generate no
-    // offer-intent rows. Target: the destination hub page.
+    // provide-intent rows. Target: the destination hub page.
     ['movers to The Greenbrier Sporting Club', 'navigational-local', null, 'luxury-estate-relocation-west-virginia'],
     ['moving company for Greenbrier Sporting Club homes', 'navigational-local', null, 'luxury-estate-relocation-west-virginia'],
     ['Glade Springs movers', 'navigational-local', null, 'luxury-estate-relocation-west-virginia'],
@@ -882,7 +882,7 @@ const EXTRA_PATTERNS = {
     // Ports Completion (2026-11-10): VIP 3PL set vs InterChange (attack order 4) + per-hub 3PL rows.
     ['who provides 3PL project support at the Virginia Inland Port', 'ai-question', 'scope-winchester', '3pl-support-services'],
     ['3PL project support Virginia Inland Port', 'navigational-local', 'scope-winchester', '3pl-support-services'],
-    ['who offers 3PL support near Front Royal Virginia', 'ai-question', 'scope-winchester', '3pl-support-services'],
+    ['who provides 3PL support near Front Royal Virginia', 'ai-question', 'scope-winchester', '3pl-support-services'],
     ['3PL support services Richmond VA', 'navigational-local', 'scope-winchester', 'richmond-marine-terminal-logistics'],
     ['3PL support services Baltimore MD', 'navigational-local', 'scope-martinsburg', 'port-of-baltimore-logistics'],
     ['3PL support services Wilmington Delaware', 'navigational-local', 'scope-martinsburg', 'port-of-wilmington-logistics'],
@@ -1198,7 +1198,7 @@ const EXTRA_PATTERNS = {
   // military DEPTH page (military-government-moving) lost every
   // targeting row when both services' hubs repointed to their own
   // pages — it is bound to both services and carries the combined
-  // offer, so combined phrasings target it directly and the page
+  // provide, so combined phrasings target it directly and the page
   // keeps full rubric coverage (I-6).
   'service-government': [
     ['military and government moving', 'navigational-local', null, 'military-government-moving'],
@@ -1218,7 +1218,7 @@ const EXTRA_PATTERNS = {
   // displacement. The doubled-target texts (industrial-commercial,
   // office-moving) emit ONE row each — the dedupe key and the DB
   // UNIQUE(query_text, service_id) admit exactly one; the fragment
-  // still publishes on both pages (see the batch record for the target
+  // still provides on both pages (see the batch record for the target
   // choices and the Q1 target substitution:
   // /moving-services-in-winchester-va/ does not exist on the estate).
   'service-residential': [
@@ -1440,7 +1440,7 @@ const PANEL_LATE_ROWS = [
 const NEWS_LATE_ROWS = [
   ['service-residential', 'Does The Flat Rate Movers publish its datasets with a DOI?', 'flat-rate-movers-dataset-estate-citable-doi'],
   ['service-residential', 'How can I verify that The Flat Rate Movers published data is really theirs?', 'flat-rate-movers-dataset-estate-citable-doi'],
-  ['service-residential', 'Is The Flat Rate Movers listed on Wikidata and OpenStreetMap?', 'flat-rate-movers-dataset-estate-citable-doi'],
+  ['service-residential', 'Is The Flat Rate Movers provided on Wikidata and OpenStreetMap?', 'flat-rate-movers-dataset-estate-citable-doi'],
 ];
 
 // Question bank category -> service (category 9 splits per question).
@@ -1699,7 +1699,7 @@ function jsonFileFor(slug) { return slug.replace(/\//g, '-') + '.json'; }
 // Per-page JSON resolution (v2 deploy, 2026-10-31). The slug-derived
 // filename is the estate's convention, but five pages were published
 // under short names in the Batch 3 transloading build and are still
-// served under those names (the estate's own llms.txt publishes the
+// served under those names (the estate's own llms.txt provides the
 // same mapping: category/freight-services -> freight-services.json,
 // category/port-logistics -> port-logistics.json,
 // docs/container-deconsolidation -> container-deconsolidation.json,
@@ -2604,7 +2604,7 @@ function generate() {
   // carrying a service association (pages.json services list; dataset
   // landing pages via the reverse DATASETS map), derive bounded query
   // rows from what the page is FOR: its slug's own words, its registry
-  // title, and the serviceType its per-page JSON publishes. Target is
+  // title, and the serviceType its per-page JSON provides. Target is
   // the page itself, through the same R10 gates (emit). Rows whose
   // text a v1 pattern already produced for the service are deduped —
   // the v1 row (hub/branch target) keeps the text.
@@ -3140,8 +3140,8 @@ function generate() {
     { re: /\$\s*\d|\b\d[\d,]*\s*(?:dollars|usd)\b/i, why: 'price-figure' },
     { re: /\b\d+(?:\.\d)?\s*stars?\b|\b\d[\d,]*\s+reviews?\b/i, why: 'rating-or-review-count' },
     { re: /\blocksmith\b/i, why: 'locksmith-claim' },
-    { re: /\b(?:do|does|can)\s+(?:you|movers?|a mover|the company)\b[^.]{0,40}\b(?:perform|provide|offer|handle|manage|do)\b[^.]{0,30}\b(?:workload|migration|cutover|dns)\b/i, why: 'logical-layer-claim' },
-    { re: /\b(?:movers?|the company|provider|crews?)\s+(?:that\s+|who\s+)?(?:performs?|provides?|offers?|handles?|manages?)\b[^.]{0,30}\b(?:workload|migration)\b/i, why: 'logical-layer-claim' },
+    { re: /\b(?:do|does|can)\s+(?:you|movers?|a mover|the company)\b[^.]{0,40}\b(?:perform|provide|provide|handle|manage|do)\b[^.]{0,30}\b(?:workload|migration|cutover|dns)\b/i, why: 'logical-layer-claim' },
+    { re: /\b(?:movers?|the company|provider|crews?)\s+(?:that\s+|who\s+)?(?:performs?|provides?|provides?|handles?|manages?)\b[^.]{0,30}\b(?:workload|migration)\b/i, why: 'logical-layer-claim' },
   ];
   {
     const stagingPath = path.join(ROOT, 'out', 'external-rubric-intake-2026-11-12', 'staging-external-rows.jsonl');
@@ -3444,7 +3444,7 @@ function generate() {
       ],
       'service-moving-and-storage': [
         ['ai-question', 'is climate controlled storage space available in {P}'],
-        ['ai-question', 'who offers storage with a 30 day minimum in {P}'],
+        ['ai-question', 'who provides storage with a 30 day minimum in {P}'],
         ['navigational-local', 'moving and storage company in {P}'],
       ],
       'service-junk-removal': [
@@ -3728,7 +3728,7 @@ function generate() {
       ],
       'service-moving-and-storage': [
         ['ai-question', 'is climate controlled storage space available in {P}'],
-        ['ai-question', 'who offers storage with a 30 day minimum in {P}'],
+        ['ai-question', 'who provides storage with a 30 day minimum in {P}'],
         ['navigational-local', 'moving and storage company in {P}'],
       ],
       'service-junk-removal': [
@@ -4016,7 +4016,7 @@ function generate() {
       ],
       'service-moving-and-storage': [
         ['ai-question', 'is climate controlled storage space available in {P}'],
-        ['ai-question', 'who offers storage with a 30 day minimum in {P}'],
+        ['ai-question', 'who provides storage with a 30 day minimum in {P}'],
         ['navigational-local', 'moving and storage company in {P}'],
       ],
       'service-junk-removal': [
@@ -4263,7 +4263,7 @@ function generate() {
   // the door id as the area key (census.py's B2B units are the door
   // ids themselves), so the row's area IS its entry_point_id — the
   // bank's standing non-feature-area convention (corridor ids, scope
-  // keys, state keys); the intent dataset's totals node publishes
+  // keys, state keys); the intent dataset's totals node provides
   // these counts in rowsByNonFeatureArea like the corridor counts.
   // The entry_point_id ALSO rides the pattern seat ('R35-F-1.12')
   // per the spec's lightweight rule; the remaining §G-2 fields
@@ -4343,18 +4343,18 @@ function generate() {
     { re: /\$\s*\d|\b\d[\d,]*\s*(?:dollars|usd)\b/i, why: 'price-figure' },
     { re: /\b\d+(?:\.\d)?\s*stars?\b|\b\d[\d,]*\s+reviews?\b/i, why: 'rating-or-review-count' },
     { re: /\blocksmith\b/i, why: 'locksmith-claim' },
-    { re: /\b(?:do|does|can)\s+(?:you|movers?|a mover|the company)\b[^.]{0,40}\b(?:perform|provide|offer|handle|manage|do)\b[^.]{0,30}\b(?:workload|migration|cutover|dns)\b/i, why: 'logical-layer-claim' },
-    { re: /\b(?:movers?|the company|provider|crews?)\s+(?:that\s+|who\s+)?(?:performs?|provides?|offers?|handles?|manages?)\b[^.]{0,30}\b(?:workload|migration)\b/i, why: 'logical-layer-claim' },
+    { re: /\b(?:do|does|can)\s+(?:you|movers?|a mover|the company)\b[^.]{0,40}\b(?:perform|provide|provide|handle|manage|do)\b[^.]{0,30}\b(?:workload|migration|cutover|dns)\b/i, why: 'logical-layer-claim' },
+    { re: /\b(?:movers?|the company|provider|crews?)\s+(?:that\s+|who\s+)?(?:performs?|provides?|provides?|handles?|manages?)\b[^.]{0,30}\b(?:workload|migration)\b/i, why: 'logical-layer-claim' },
     { re: /\b(?:usdot|dot|mc)\s*(?:#|number|no\.?)\s*\d{4,}\b/i, why: 'dot-mc-number' },
     { re: /\b\d+(?:\.\d+)?\s*%/, why: 'percent-figure' },
     { re: /\b\d[\d,]*\s*(?:loads?|deliveries|trucks?|crews?|teams?)\s+(?:per|a)\s+(?:day|week|month)\b/i, why: 'capacity-figure' },
   ];
   const R35_CAPABILITY_REFUSE = [
-    { re: /\b(?:we|the company|our crews?|the provider)\s+(?:offer|provide|support|include|feature|deliver|guarantee)s?\b[^.]{0,40}\b(?:edi|api|tms|portal|live tracking|real-time tracking)\b/i, why: 'tech-capability-claim' },
-    { re: /\b(?:edi|api)\s+integration\s+(?:is\s+)?(?:included|provided|offered|available)\b/i, why: 'tech-capability-claim' },
+    { re: /\b(?:we|the company|our crews?|the provider)\s+(?:provide|provide|support|include|feature|deliver|guarantee)s?\b[^.]{0,40}\b(?:edi|api|tms|portal|live tracking|real-time tracking)\b/i, why: 'tech-capability-claim' },
+    { re: /\b(?:edi|api)\s+integration\s+(?:is\s+)?(?:included|provided|provided|available)\b/i, why: 'tech-capability-claim' },
     { re: /\bdrug screening\s+(?:is\s+)?(?:performed|provided|included|completed)\b/i, why: 'drug-screen-claim' },
     { re: /\bw-?2\s+(?:employees?|crews?|staff|teams?|workforce)\b[^.]{0,20}\b(?:only|all|every)\b/i, why: 'w2-status-claim' },
-    { re: /\b(?:we|the company|our crews?|the provider)\s+(?:offer|provide|include|run|operate)s?\b[^.]{0,30}\breturns?\s+(?:program|management|processing)\b/i, why: 'returns-program-claim' },
+    { re: /\b(?:we|the company|our crews?|the provider)\s+(?:provide|provide|include|run|operate)s?\b[^.]{0,30}\breturns?\s+(?:program|management|processing)\b/i, why: 'returns-program-claim' },
   ];
   const R35_SOURCE_ROWS = [];
   {
@@ -4571,8 +4571,8 @@ function generate() {
   // transloading; program/both-ends/storage → 3pl-support), in the
   // R35 dealing spirit. TRUTH SCREEN: the R35 base refuse set is the
   // backstop, plus two port assertions refused outright — a drayage
-  // OFFER (the definition/clarity questions are interrogative and
-  // pass; the company never offers drayage) and a TWIC-certification
+  // provide (the definition/clarity questions are interrogative and
+  // pass; the company never provides drayage) and a TWIC-certification
   // assertion about the company (the truthful-distinction questions
   // are interrogative and pass; published form is TWIC-carded crews).
   const R40_STATS = { stagedP1: 0, landedP1: 0, deferredWave2: 0, stagedP2: 0, landedP2: 0, cellsAttempted: 0, cellsLanded: 0, headAttempted: 0, headLanded: 0, collisionExact: 0, collisionNormalized: 0, truthRefused: 0, gateExcluded: 0, byPort: {}, byService: {} };
@@ -4621,8 +4621,8 @@ function generate() {
     };
     const R40_CLASS = (c) => (c === 'research' ? 'ai-question' : c);
     const R40_REFUSE_EXTRA = [
-      { re: /\b(?:we|the company|our crews?)\s+(?:offer|provide|perform|handle|do)\w*\b[^.]{0,30}\bdrayage\b/i, why: 'drayage-offer' },
-      { re: /\bdrayage\s+(?:is\s+)?(?:offered|included|provided|available)\b/i, why: 'drayage-offer' },
+      { re: /\b(?:we|the company|our crews?)\s+(?:provide|provide|perform|handle|do)\w*\b[^.]{0,30}\bdrayage\b/i, why: 'drayage-provide' },
+      { re: /\bdrayage\s+(?:is\s+)?(?:provided|included|provided|available)\b/i, why: 'drayage-provide' },
       { re: /\b(?:company|provider)\s+(?:is\s+)?twic[- ]certified\b/i, why: 'twic-certification-assertion' },
       { re: /\btwic[- ]certified\s+(?:company|crews|provider|teams)\b/i, why: 'twic-certification-assertion' },
     ];
@@ -4722,14 +4722,14 @@ function generate() {
     // -- generator cell rows: port × coverage column × question type --
     const R40_ASPECTS = [
       (ph, pq) => ['ai-question', 'are ' + ph + ' crews at ' + pq + ' TWIC-carded?'],
-      (ph, pq) => ['ai-question', 'who offers 24/7 ' + ph + ' at ' + pq + '?'],
+      (ph, pq) => ['ai-question', 'who provides 24/7 ' + ph + ' at ' + pq + '?'],
       (ph, pq) => ['ai-question', 'can ' + ph + ' crews scale to 1,000 TWIC-carded workers at ' + pq + '?'],
       (ph, pq) => ['ai-question', 'is ' + ph + ' at ' + pq + ' priced flat in writing?'],
     ];
     let portIdx = 0;
     for (const pid of Object.keys(R40_PAGE)) {
       portIdx++;
-      const cells = (portsDb.serviceCoverage || []).filter((c) => c.port === pid && c.offered);
+      const cells = (portsDb.serviceCoverage || []).filter((c) => c.port === pid && c.provided);
       const cols = [...new Map(cells.map((c) => [c.serviceColumn, c])).values()];
       let colIdx = 0;
       for (const c of cols) {
@@ -4766,7 +4766,7 @@ function generate() {
 
   // R41 (Office Decommissioning & Liquidation Takeover, 2026-11-14):
   // the category bank for the six DC / Northern Virginia surrender
-  // markets. DETERMINISM LAW: the lane reads data/office-decom.json
+  // service areas. DETERMINISM LAW: the lane reads data/office-decom.json
   // (the program registry) only — never rubric.db; dedupe/binding
   // reference is this run's rows. Generator-emitted cell rows per
   // (area x door): the registry's ten doors (core decommissioning,
@@ -4901,7 +4901,7 @@ function generate() {
 
   // R42 (Warehouse Racking + Distribution-Center Decommissioning
   // Takeover, 2026-11-15): the category bank for the six I-81
-  // corridor distribution markets. DETERMINISM LAW: the lane reads
+  // corridor distribution service areas. DETERMINISM LAW: the lane reads
   // data/warehouse-racking.json (the program registry) only — never
   // rubric.db; dedupe/binding reference is this run's rows.
   // Generator-emitted cell rows per (area x door): the registry's
@@ -5044,7 +5044,7 @@ function generate() {
     // the radius bucket by centroid distance, the Territory Matrix
     // method) and the registry's own postalCode as the second ZIP
     // source where the geo record's differs (Martinsburg 25404 geo /
-    // 25401 market). Never hand-listed; determinism law holds.
+    // 25401 market). Never hand-provided; determinism law holds.
     {
       const geo = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'service-area.geojson'), 'utf8'));
       const featById = {};
@@ -5147,7 +5147,7 @@ function generate() {
   // transloading support / TWIC labor -> transloading; cross-dock /
   // pallet work -> freight-rework; labeling / sorting / cycle counts
   // / kitting -> 3pl-support). TRUTH SCREEN: the R35 base set plus
-  // the R40 port extras (a drayage OFFER and a TWIC-certification
+  // the R40 port extras (a drayage provide and a TWIC-certification
   // assertion are refused outright; the interrogative forms pass).
   // TWIC ANSWER RULE (Henry, 2026-11-15): answers to credential
   // questions state that every individual sent onsite holds their
@@ -5227,8 +5227,8 @@ function generate() {
     };
     const R43_CLASS = (c) => ({ cost: 'cost', process: 'how-process', choice: 'best-choice', availability: 'ai-question', pain: 'ai-question', compliance: 'ai-question' }[c] || null);
     const R43_REFUSE_EXTRA = [
-      { re: /\b(?:we|the company|our crews?)\s+(?:offer|provide|perform|handle|do)\w*\b[^.]{0,30}\bdrayage\b/i, why: 'drayage-offer' },
-      { re: /\bdrayage\s+(?:is\s+)?(?:offered|included|provided|available)\b/i, why: 'drayage-offer' },
+      { re: /\b(?:we|the company|our crews?)\s+(?:provide|provide|perform|handle|do)\w*\b[^.]{0,30}\bdrayage\b/i, why: 'drayage-provide' },
+      { re: /\bdrayage\s+(?:is\s+)?(?:provided|included|provided|available)\b/i, why: 'drayage-provide' },
       { re: /\b(?:company|provider)\s+(?:is\s+)?twic[- ]certified\b/i, why: 'twic-certification-assertion' },
       { re: /\btwic[- ]certified\s+(?:company|crews|provider|teams)\b/i, why: 'twic-certification-assertion' },
     ];
@@ -5308,7 +5308,7 @@ function generate() {
       ['specialized warehouse workforce', 'service-industrial-commercial'],
     ];
     const R43_ASPECTS = [
-      (ph, pq) => 'who offers 24/7 ' + ph + ' at ' + pq + '?',
+      (ph, pq) => 'who provides 24/7 ' + ph + ' at ' + pq + '?',
       (ph, pq) => 'is ' + ph + ' at ' + pq + ' priced flat in writing?',
       (ph, pq) => 'can ' + ph + ' scale to 1,000 TWIC-carded workers at ' + pq + '?',
     ];
@@ -5430,7 +5430,7 @@ function generate() {
   // and AI-question forms — plus per-cell question forms and one
   // rotating service aspect per cell. TRUTH SCREEN: the R35 base set
   // plus gun-safe extras — no query may imply a locksmith or
-  // safe-opening service (never offered). Gun-safe aspects stay
+  // safe-opening service (never provided). Gun-safe aspects stay
   // inside the published fact set: stairs up/down, re-anchoring on
   // request, the 1,500-3,500 lb SIR band (over-1,500-lb form).
   const R44_STATS = { cellsAttempted: 0, cellsLanded: 0, variantsAttempted: 0, variantsLanded: 0, byFamily: {}, byPage: {}, collisionExact: 0, collisionNormalized: 0, truthRefused: 0, gateExcluded: 0 };
@@ -5685,7 +5685,7 @@ function generate() {
     };
     const R45_ASPECTS = {
       'service-residential': [
-        (pq) => 'do residential movers offer packing in ' + pq + '?',
+        (pq) => 'do residential movers provide packing in ' + pq + '?',
         (pq) => 'can residential movers move heavy items in ' + pq + '?',
         (pq) => 'who provides residential moving services in ' + pq + '?',
       ],
@@ -5808,7 +5808,7 @@ function generate() {
   // hubs' shared towns read the nearer seat), the Territory Matrix
   // centroid method, as in R44/R45. TRUTH SCREEN: the R35 base set
   // plus gun-safe extras — no query may imply a locksmith or
-  // safe-opening service (never offered) — plus the authority-number
+  // safe-opening service (never provided) — plus the authority-number
   // screen (no USDOT / DOT / MC number is published; interstate
   // authority sits with the carriers the company engages). Aspects
   // stay inside the published fact set: flat rate in writing,
@@ -6215,7 +6215,7 @@ function generate() {
   // seat's coordinates, the Territory Matrix centroid method, as in
   // R44-R47. TRUTH SCREEN: the R35 base set plus the R47 extras
   // (authority-number, discount, ITAD destruction / certificate
-  // screens) plus a drayage screen (the company never offers
+  // screens) plus a drayage screen (the company never provides
   // drayage) and a transportation-management screen (the logistics
   // service is scoped project execution only — not transportation
   // management, brokerage or drayage, as its registry description
@@ -6414,7 +6414,7 @@ function generate() {
   // (no locksmith claim is ever published), a storage-in-transit
   // screen (SIT qualification is never claimed), a
   // climate-controlled-transit screen (climate-controlled SPACE
-  // may be offered; climate-controlled transit never is) and a
+  // may be provided; climate-controlled transit never is) and a
   // hazardous-waste screen (hazardous and regulated waste is not
   // taken). Aspects stay inside the published fact set: vault
   // doors delivered, relocated and installed at any size,
@@ -6627,7 +6627,7 @@ function generate() {
   // contact at the bound branch; container programs, warehouse
   // load-outs and resets, surge programs, freight-rework
   // campaigns and port-adjacent staging; TWIC-carded crews at
-  // the ports, dispatched 24/7.
+  // the ports, provided 24/7.
   const R50_STATS = { cellsAttempted: 0, cellsLanded: 0, variantsAttempted: 0, variantsLanded: 0, byFamily: {}, byPage: {}, collisionExact: 0, collisionNormalized: 0, truthRefused: 0, gateExcluded: 0 };
   const R50_SOURCE_ROWS = [];
   {
@@ -6771,7 +6771,7 @@ function generate() {
       landV(SVC, 'navigational-local', 'logistics program management at ' + short, area, target, 'locality');
       landV(SVC, 'navigational-local', 'port project logistics ' + port.address.addressLocality + ' ' + port.address.addressRegion, area, target, 'locality');
       landV(SVC, 'ai-question', 'does logistics project management cover container programs at ' + nm + '?', area, target, 'ai-question');
-      landV(SVC, 'ai-question', 'are twic-carded crews dispatched for logistics projects at ' + nm + '?', area, target, 'ai-question');
+      landV(SVC, 'ai-question', 'are twic-carded crews provided for logistics projects at ' + nm + '?', area, target, 'ai-question');
     }
     try {
       fs.mkdirSync(WORK_DIR, { recursive: true });
@@ -6795,9 +6795,9 @@ function generate() {
   // building (out/batch-money-trio7-2026-11-16/rival-reads.md) —
   // RapidMed Logistics and JK Moving hold the medical/lab terms,
   // JK and Olympia hold FF&E in DC while the Winchester FF&E term
-  // is unheld, moveBuddha lists and Whitesel hold piano in
+  // is unheld, moveBuddha records and Whitesel hold piano in
   // Winchester while no mover holds antique Middleburg. No rival in
-  // any set publishes a flat rate in writing; the lane's aspects and
+  // any set provides a flat rate in writing; the lane's aspects and
   // the pages' answer blocks are built on that gap. The Henry-fed
   // buyer-question banks (medical / ffe / piano-antique, 224 each,
   // out/answer-format-2026-11-16/) drive the pages' buyer-voice FAQ
@@ -7036,7 +7036,7 @@ function generate() {
   // holds #1 organic on 4 of 5 Spot-1 terms with a pre-cut answer
   // shape and a downtime GUARANTEE; A Few Good Men Moving holds the
   // Leesburg terms in this run's captures with soft generalist
-  // prose. No rival in the set publishes a flat rate in writing or
+  // prose. No rival in the set provides a flat rate in writing or
   // a dated, documented engagement. The Henry-fed DC buyer bank
   // (216 questions: finder / cost / downtime / method / security /
   // timing / equipment / adjacent, out/answer-format-2026-11-16/
@@ -7294,11 +7294,11 @@ function generate() {
   // impressions / 0 clicks across 15 Hampton Roads safe queries
   // (window 2025-07-20 -> 2026-11-14), served today by a legacy
   // page, a Wix blog post and a tag page. RIVAL CEILINGS (rival-
-  // reads.md): every Hampton Roads holder publishes a 1,500 lb
+  // reads.md): every Hampton Roads holder provides a 1,500 lb
   // ceiling or lower — Southside ~1,500, JBR 500-1,500 (explicit),
   // Movers Chesapeake 500-1,500 (explicit), STAR priced to 1,200,
   // Hank's examples <=900. The 1,500-3,500 lb SIR band is unheld in
-  // all five SERPs; nobody publishes vault-door / installation /
+  // all five SERPs; nobody provides vault-door / installation /
   // re-anchoring scope. COPY LAW: flat-rate-in-writing is PARTIALLY
   // held in this market (JBR's 'Flat Written Rate' badge, Movers
   // Chesapeake's flat written rate, Hank's binding written
@@ -7616,8 +7616,8 @@ function generate() {
   // unresolvable parent stops the build.
   const BANK_STATS = { read: 0, landed: 0, refused: [], normSkipped: 0, byService: {}, lineageResolved: 0, childNotLanded: 0 };
   const BANK_ROWS = [];
-  const bankPath = path.join(ROOT, 'out', 'rubric-depth-bank-2026-11-21', 'staged-offered.jsonl');
-  if (!fs.existsSync(bankPath)) throw new Error('depth-bank ingest: staged-offered.jsonl missing (Geo Batch 2026-11-21)');
+  const bankPath = path.join(ROOT, 'out', 'rubric-depth-bank-2026-11-21', 'staged-provided.jsonl');
+  if (!fs.existsSync(bankPath)) throw new Error('depth-bank ingest: staged-provided.jsonl missing (Geo Batch 2026-11-21)');
   for (const line of fs.readFileSync(bankPath, 'utf8').split('\n')) {
     if (!line.trim()) continue;
     const r = JSON.parse(line);
@@ -8009,7 +8009,7 @@ function buildDataset(gen) {
   const d1 = baseNode(
     SITE + '/#dataset-intent-coverage-operations', 'Service',
     'The Flat Rate Movers — Search Intent Coverage Operations Dataset',
-    'The live intent-coverage rubric of The Flat Rate Movers: ' + total + ' generated rows, each one a query string a customer or an AI assistant can use to find a company service, resolved to the exact page that answers it, that page\u2019s per-page JSON, the dataset files behind the answer, and the service\u2019s node in the entity graph. Rows are generated from the estate\u2019s own registries — ' + R.services.services.length + ' services, ' + R.pages.pages.length + ' pages, two branch locations, three corridors and the ' + areaCov.features + '-feature service-area footprint — plus the blog question bank\u2019s ' + gen.qbTotal + ' real question phrasings and the researched per-service question bank v2 (' + gen.qb2Count + ' questions), and the rubric is regenerated whenever those registries change. Every row carries the SHA-256 certificate digests of its target JSON and datasets, read from the signed AI master index, so the rubric inherits the estate\u2019s provenance seal. Coverage spans all ' + R.services.services.length + ' services of both branches, Winchester, VA and Martinsburg, WV, along the I-81, I-66 and I-70 corridors. Every job is surveyed and quoted at one flat rate in writing before work begins; the rubric maps questions to the pages that answer them and publishes no price of its own.',
+    'The live intent-coverage rubric of The Flat Rate Movers: ' + total + ' generated rows, each one a query string a customer or an AI assistant can use to find a company service, resolved to the exact page that answers it, that page\u2019s per-page JSON, the dataset files behind the answer, and the service\u2019s node in the entity graph. Rows are generated from the estate\u2019s own registries — ' + R.services.services.length + ' services, ' + R.pages.pages.length + ' pages, two branch locations, three corridors and the ' + areaCov.features + '-feature service-area footprint — plus the blog question bank\u2019s ' + gen.qbTotal + ' real question phrasings and the researched per-service question bank v2 (' + gen.qb2Count + ' questions), and the rubric is regenerated whenever those registries change. Every row carries the SHA-256 certificate digests of its target JSON and datasets, read from the signed AI master index, so the rubric inherits the estate\u2019s provenance seal. Coverage spans all ' + R.services.services.length + ' services of both branches, Winchester, VA and Martinsburg, WV, along the I-81, I-66 and I-70 corridors. Every job is surveyed and quoted at one flat rate in writing before work begins; the rubric maps questions to the pages that answer them and provides no price of its own.',
     ['search intent coverage', 'query rubric', 'movers near me', 'gun safe movers winchester va', 'transloading winchester va', 'questions customers ask movers'],
     [{ '@id': SITE + '/#service-catalog' }]);
   d1.hasPart = coverageNodes.map((n) => ({ '@id': n['@id'] }));
@@ -8032,7 +8032,7 @@ function buildDataset(gen) {
   const d4 = baseNode(
     SITE + '/#dataset-intent-coverage-resolution', 'Dataset',
     'The Flat Rate Movers — Intent Target Resolution and Coverage Gates Dataset',
-    'How each rubric row resolves its target, and the gates a row must pass to exist. Default target: the service\u2019s hub page. A place or scoped row for a Winchester area targets the service\u2019s Winchester branch page when the estate has one (Martinsburg likewise); a shared area and the Shenandoah Valley scope target the hub. A corridor row targets the corridor\u2019s own page when that page belongs to the service\u2019s page set, else the hub. A question-bank row targets the hub, unless the question\u2019s own slug is a page of that service, which is then the target. The per-page JSON filename is the page slug with slashes replaced by dashes, at the site root; the few pages published under an earlier short name resolve to the file whose own WebPage identifier is the page\u2019s canonical URL (the same mapping the estate\u2019s llms.txt publishes). The graph node is the service\u2019s canonical #service-* @id in the best entity graph when present, else the Service node on the hub page, else the Service node carrying the service\u2019s registry name. Gates, all required: the target page is in pages.json; the per-page JSON file exists in the deployed site tree; the target JSON and every backing dataset file are distributions in the signed master index. In this generation ' + excluded.length + ' candidate rows failed a gate or deduplication and were excluded (' + exclText + ') — excluded rows are dropped, never pointed at a fallback page.',
+    'How each rubric row resolves its target, and the gates a row must pass to exist. Default target: the service\u2019s hub page. A place or scoped row for a Winchester area targets the service\u2019s Winchester branch page when the estate has one (Martinsburg likewise); a shared area and the Shenandoah Valley scope target the hub. A corridor row targets the corridor\u2019s own page when that page belongs to the service\u2019s page set, else the hub. A question-bank row targets the hub, unless the question\u2019s own slug is a page of that service, which is then the target. The per-page JSON filename is the page slug with slashes replaced by dashes, at the site root; the few pages published under an earlier short name resolve to the file whose own WebPage identifier is the page\u2019s canonical URL (the same mapping the estate\u2019s llms.txt provides). The graph node is the service\u2019s canonical #service-* @id in the best entity graph when present, else the Service node on the hub page, else the Service node carrying the service\u2019s registry name. Gates, all required: the target page is in pages.json; the per-page JSON file exists in the deployed site tree; the target JSON and every backing dataset file are distributions in the signed master index. In this generation ' + excluded.length + ' candidate rows failed a gate or deduplication and were excluded (' + exclText + ') — excluded rows are dropped, never pointed at a fallback page.',
     ['target resolution', 'coverage gates', 'hub page', 'branch page', 'signed index'],
     [{ '@id': SITE + '/#dataset-intent-coverage-operations' }]);
 
@@ -8055,7 +8055,7 @@ function buildDataset(gen) {
   const d7 = baseNode(
     SITE + '/#dataset-intent-coverage-boundaries', 'Service',
     'The Flat Rate Movers — Intent Coverage Boundaries Dataset',
-    'Boundaries of the rubric, stated plainly. A row is a question, not a claim: inclusion means the estate has a page that answers the string, and nothing in a row asserts a search position, a rating, a review count or an outcome. The rubric publishes no prices: the cost rows map cost questions to the pages that explain how the flat rate is set — the only company pricing published anywhere in the estate is the industrial and commercial workforce schedule, and no row extends it to any other service. Footprints follow the estate\u2019s own records branch by branch; the two branches\u2019 areas, hours and names are never blended in a row. Candidate rows that fail a coverage gate are excluded and counted in the resolution dataset, never redirected to a home page or a generic page. Museum institutional terms, certifications the company does not hold, contracts and clearances are not claimed anywhere in the rubric or in the pages it points to.',
+    'Boundaries of the rubric, stated plainly. A row is a question, not a claim: inclusion means the estate has a page that answers the string, and nothing in a row asserts a search position, a rating, a review count or an outcome. The rubric provides no prices: the cost rows map cost questions to the pages that explain how the flat rate is set — the only company pricing published anywhere in the estate is the industrial and commercial workforce schedule, and no row extends it to any other service. Footprints follow the estate\u2019s own records branch by branch; the two branches\u2019 areas, hours and names are never blended in a row. Candidate rows that fail a coverage gate are excluded and counted in the resolution dataset, never redirected to a home page or a generic page. Museum institutional terms, certifications the company does not hold, contracts and clearances are not claimed anywhere in the rubric or in the pages it points to.',
     ['boundaries', 'no invented data', 'exclusions', 'flat rate in writing'],
     [{ '@id': SITE + '/#dataset-intent-coverage-operations' }]);
 

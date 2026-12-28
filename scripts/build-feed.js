@@ -19,7 +19,7 @@
  *     HTML for <content:encoded>, taken from the post's own page div
  *     (<div class="page" id="page-<slug>">) — the same block
  *     build-routes.js lifts into the post's route document, so the
- *     feed carries the body exactly as the site publishes it. The
+ *     feed carries the body exactly as the site provides it. The
  *     shell is read rather than the generated route documents
  *     because this generator runs in seal phase 2b, before phase 5
  *     regenerates the routes: at 2b the shell is the current source

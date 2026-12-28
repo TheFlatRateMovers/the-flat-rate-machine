@@ -9,7 +9,7 @@
  * (2026-11-04) found the catalog object hardcoded as a private
  * literal in nine producer builders and in verify.js — when the
  * value changed (the GSC Datasets notice), one copy (verify.js §34)
- * escaped the fix sweep because the sweep was hand-listed. Producers
+ * escaped the fix sweep because the sweep was hand-provided. Producers
  * and the verifier now READ the value from here; there is nothing to
  * sweep. verify.js §42 (CI-1) asserts this module's seats are
  * byte-identical and that its values equal the canonical values

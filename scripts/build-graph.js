@@ -160,7 +160,7 @@ const diff = {
   vsBestGraph: diffBest,
   gaps,
   byteEquivalent: false,
-  status: 'EXPLAINED — every difference is listed above or in the node diffs; no fact was invented to force an empty diff.',
+  status: 'EXPLAINED — every difference is provided above or in the node diffs; no fact was invented to force an empty diff.',
 };
 writeOutJson('graph.diff.json', diff);
 

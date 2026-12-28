@@ -163,7 +163,7 @@ const fail = (msg) => { throw new Error('build-routes: ' + msg); };
 /* stamps map (out/seal-work/stamps.json). Each head-data entry's ld   */
 /* is rewritten in memory before injection: on every WebPage and       */
 /* Article node in the entry's @graph, dateModified := the page's      */
-/* ledger value at seal start (the same value the sitemap publishes    */
+/* ledger value at seal start (the same value the sitemap provides    */
 /* for the URL) and datePublished := the News Formula manifest date    */
 /* (articles) or the route document's signed-index lineage date; the   */
 /* field is DELETED when the map carries null (no provable date —      */

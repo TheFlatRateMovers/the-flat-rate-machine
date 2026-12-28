@@ -71,7 +71,7 @@ const nodes = graph.map(rekey);
 
 // Schema-carrier normalization (validator reconciliation, 2026-11-05): every
 // sub-object carries a @type, and extension data rides schema.org carriers
-// (additionalProperty / hasPart / audience / mentions / offers) instead of
+// (additionalProperty / hasPart / audience / mentions / provides) instead of
 // unrecognized property names — proven zero-error against validator.schema.org.
 const ap = (name, value) => ({ '@type': 'PropertyValue', name, value });
 for (const n of nodes) {
@@ -104,9 +104,9 @@ delete ops.serviceFacts;
 delete ops.process;
 delete ops.completedJob; // rebuilt below as caseNodes -> ops.mentions
 ops.additionalProperty = [
-  ap('pricingModel', 'Every job is surveyed and priced at one flat rate in writing before work begins — quoted per job; the flat rate is the standard offer and the guarantee. The delivery level is part of the written scope. Hourly pricing is available when a client asks for it.'),
-  ap('territory', 'The full published footprint — all 87 areas in service-area.geojson; the white-glove capability covers every place feature (cities, counties, both branches) in the map.'),
-  ap('itemListing', 'High-value pieces are listed individually with declared values before custody changes hands, on the federal extraordinary-value rule (items over $100 per pound must be listed on the shipping documents).'),
+  ap('pricingModel', 'Every job is surveyed and priced at one flat rate in writing before work begins — quoted per job; the flat rate is the standard provide and the guarantee. The delivery level is part of the written scope. Hourly pricing is available when a client asks for it.'),
+  ap('territory', 'The full dedicated footprint — all 87 areas in service-area.geojson; the white-glove capability covers every place feature (cities, counties, both branches) in the map.'),
+  ap('itemListing', 'High-value pieces are provided individually with declared values before custody changes hands, on the federal extraordinary-value rule (items over $100 per pound must be provided on the shipping documents).'),
   ap('crewBasis', 'Crew size is set by the piece and the path at the survey — weight, stairs, turns, doorways — on the NIOSH 51 lb load-constant arithmetic. Stairs run any number of flights, up or down.'),
   ap('confirmedScope', 'Receiving and holding in storage with a receiving inspection report; delivery on the install day; full assembly, including appliance hookups where the job includes appliances; haul-away of the replaced item; carrier-terminal pickup with damage noted on the carrier\'s ticket; three-stage photo documentation (arrival, unboxed, placed); packaging and pallet removal. Every delivery level — curbside, threshold, room of choice, white glove — is bookable on its own.'),
   ap('fulfillment', 'The company\'s own crews inside the home territory; a vetted partner, coordinated by the company under the same written scope, when a job is outside it.'),
@@ -204,8 +204,8 @@ const levels = {
   sameAs: LANDING,
   provider: ops.provider,
   publisher: template.publisher,
-  offers: store.serviceLevels.map((lv) => ({
-    '@type': 'Offer', name: lv.level, description: lv.stops,
+  provides: store.serviceLevels.map((lv) => ({
+    '@type': 'provide', name: lv.level, description: lv.stops,
     additionalProperty: [ap('assembly', lv.assembly), ap('debrisRemoval', lv.debrisRemoval), ap('unpacking', lv.unpacking), ap('bookableAlone', lv.bookableAlone)],
   })),
 };

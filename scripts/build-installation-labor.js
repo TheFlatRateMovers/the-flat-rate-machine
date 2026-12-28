@@ -155,7 +155,7 @@ assert(Array.isArray(STORE.coveragePagePlaces) && STORE.coveragePagePlaces.lengt
 // Facts discipline (task brief). Forbidden strings are assembled in
 // parts so this script stays clean under the same grep.
 //  - No licensed-trade work claims: appliance hookups are to existing
-//    connections only, so the offered-work forms of the trades are banned.
+//    connections only, so the provided-work forms of the trades are banned.
 //  - Medical is placement and setup support only: the clinical forms are
 //    banned outright in staged copy.
 //  - No prices or dollar figures; no certified-form claims; return

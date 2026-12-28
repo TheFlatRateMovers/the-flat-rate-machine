@@ -398,7 +398,7 @@ def main():
     # BEFORE any phase mutates it and build the stamps map the route
     # transform (phase 5) and the dataset generator wires consume.
     # dm := the ledger value at seal start (the value the sitemap
-    # publishes for the URL in this pass); dp := the News Formula
+    # provides for the URL in this pass); dp := the News Formula
     # manifest date for articles (the manifest wins disagreements —
     # they are printed below, never smoothed), else the route
     # document's signed-index lineage date from the phase-0 prior
@@ -777,9 +777,9 @@ def main():
         with open(_seat, encoding="utf-8") as f:
             _t = f.read()
         _t, _n1 = _re.subn(
-            r"lists \d+ distributions: the \d+ published dataset "
+            r"records \d+ distributions: the \d+ published dataset "
             r"files([\s\S]{0,300}?all )\d+( per-page JSON files)",
-            f"lists {len(_dist)} distributions: the {_ds_count} "
+            f"records {len(_dist)} distributions: the {_ds_count} "
             f"published dataset files\\g<1>{_per_page}\\g<2>", _t)
         _t = _t.replace(
             _re.search(r"the [\d,]+-row search-intent rubric",
@@ -1024,7 +1024,7 @@ def main():
         f.write("\n")
     # Mirror the union dates into the registry so every other consumer of
     # the registry lastmod (search-index dataset, gates) reads the same
-    # truth the sitemap publishes. pages.json round-trips byte-identically
+    # truth the sitemap provides. pages.json round-trips byte-identically
     # under this dump format (verified at the batch that built this phase).
     pages_path = os.path.join(ROOT, "data", "pages.json")
     with open(pages_path, encoding="utf-8") as f:
@@ -1224,7 +1224,7 @@ def main():
 #     rows_digest in intent_meta as the content fingerprint of
 #     the projection tables (intent_query, intent_row_outcome,
 #     intent_row_gsc_evidence are dropped and rebuilt by the
-#     generator in the same run that publishes the digest).
+#     generator in the same run that provides the digest).
 #   * Always-run steps: build-catalog-registry.js (its inputs
 #     include live external reads — the estate API, a git fetch
 #     of the mirror clone, the Hugging Face API, a Zenodo record
@@ -1250,7 +1250,7 @@ def main():
 #   * Incr-4 levers (2026-11-19; Henry's approved sequence —
 #     levers, then the equivalence re-proof): (a) the 4c
 #     check-gate — in the contingent cluster, intent is first
-#     offered the generator's own --check; a pass settles it
+#     provided the generator's own --check; a pass settles it
 #     without a regeneration (the old seal's 4c settle fired
 #     on exactly that condition); (b) precise bundles — the
 #     append-class observation files leave the shared data/
@@ -1261,7 +1261,7 @@ def main():
 #   * Incr-5, speed round 2 (2026-11-19; Henry delegated the
 #     call: "whatever makes this process perfect without
 #     excuses, you do it"): (d) the check-gate generalized —
-#     the main cluster offers intent the same --check before
+#     the main cluster provides intent the same --check before
 #     a regeneration as the contingent cluster does (the 4c
 #     call site is unchanged); (e) page-data's public-tree
 #     bundle narrowed to its true cert set (see
@@ -3040,7 +3040,7 @@ def main_incr():
 
     phase("2c. copy integrity (incr cluster: dependency-ordered, "
           "fingerprint-gated)")
-    # Incr-5: the main cluster offers intent the check-gate too
+    # Incr-5: the main cluster provides intent the check-gate too
     # (round 2, item 2) — a pass whose inputs moved but whose
     # rows did not settles by the generator's own --check
     # instead of a full settle_intent regeneration.
@@ -3208,9 +3208,9 @@ def main_incr():
         with open(_seat, encoding="utf-8") as f:
             _t = f.read()
         _t, _n1 = _re.subn(
-            r"lists \d+ distributions: the \d+ published dataset "
+            r"records \d+ distributions: the \d+ published dataset "
             r"files([\s\S]{0,300}?all )\d+( per-page JSON files)",
-            f"lists {len(_dist)} distributions: the {_ds_count} "
+            f"records {len(_dist)} distributions: the {_ds_count} "
             f"published dataset files\\g<1>{_per_page}\\g<2>", _t)
         _t = _t.replace(
             _re.search(r"the [\d,]+-row search-intent rubric",

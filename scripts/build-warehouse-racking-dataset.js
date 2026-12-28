@@ -65,7 +65,7 @@ const summary = {
   '@type': 'Dataset',
   '@id': LANDING + '#dataset',
   'name': 'Warehouse Racking & Distribution-Center Decommissioning Dataset — I-81 Corridor',
-  'description': 'The dedicated dataset of the Warehouse Racking + Distribution-Center Decommissioning program of The Flat Rate Movers: one engagement — pallet-rack teardown and removal, used-rack buyback with the credit shown as a line item against the fixed flat-rate total, anchor removal and slab patch for a landlord-ready handback, transport between buildings, reinstallation and re-anchoring, inventory and product relay — at one flat rate in writing, across the six distribution markets of the I-81 corridor: Hagerstown and Washington County MD, Winchester and Frederick County VA, Martinsburg and Berkeley County WV, Front Royal and Warren County VA, Harrisonburg and Rockingham County VA, and Staunton and Augusta County VA. The dataset carries the six market Places with their named industrial stock and sources, the eleven service doors of the category (decommissioning, rack teardown, racking relocation, reinstallation and re-anchoring, buyback, lease handback, inventory relay, transport, cost, process, and best-choice), the per-area Service nodes bound to the dedicated pages that own each market, and the coverage matrix of areas by doors. Pricing is per job: one flat rate agreed in writing before work starts; no per-bay or per-beam rate and no resale benchmark is published in this dataset.',
+  'description': 'The dedicated dataset of the Warehouse Racking + Distribution-Center Decommissioning program of The Flat Rate Movers: one engagement — pallet-rack teardown and removal, used-rack buyback with the credit shown as a line item against the fixed flat-rate total, anchor removal and slab patch for a landlord-ready handback, transport between buildings, reinstallation and re-anchoring, inventory and product relay — at one flat rate in writing, across the six distribution service areas of the I-81 corridor: Hagerstown and Washington County MD, Winchester and Frederick County VA, Martinsburg and Berkeley County WV, Front Royal and Warren County VA, Harrisonburg and Rockingham County VA, and Staunton and Augusta County VA. The dataset carries the six market Places with their named industrial stock and sources, the eleven service doors of the category (decommissioning, rack teardown, racking relocation, reinstallation and re-anchoring, buyback, lease handback, inventory relay, transport, cost, process, and best-choice), the per-area Service nodes bound to the dedicated pages that own each market, and the coverage matrix of areas by doors. Pricing is per job: one flat rate agreed in writing before work starts; no per-bay or per-beam rate and no resale benchmark is published in this dataset.',
   'url': LANDING,
   'sameAs': LANDING,
   'identifier': LANDING,
@@ -94,14 +94,14 @@ const matrix = areas.map((a) => ({
   areaName: a.name,
   page: SITE + '/' + a.pageSlug + '/',
   branch: a.branch,
-  doors: doors.map((d) => ({ door: d.id, label: d.label, service: d.service, offered: true })),
+  doors: doors.map((d) => ({ door: d.id, label: d.label, service: d.service, provided: true })),
 }));
 
 const coverage = {
   '@type': 'Dataset',
   '@id': LANDING + '#coverage',
   'name': 'Warehouse Racking Coverage Matrix — 6 Areas x 11 Doors (66 Cells)',
-  'description': 'The coverage matrix of the Warehouse Racking + Distribution-Center Decommissioning program: six I-81 corridor distribution markets by the eleven service doors of the category — 66 cells, every cell offered, each bound to the dedicated page that owns the market and proudly served from its corridor branch on contract runs. The matrix is generated from data/warehouse-racking.json by scripts/build-warehouse-racking-dataset.js; it is the same matrix the program pages and the intent-rubric lane R42 are built from.',
+  'description': 'The coverage matrix of the Warehouse Racking + Distribution-Center Decommissioning program: six I-81 corridor distribution service areas by the eleven service doors of the category — 66 cells, every cell provided, each bound to the dedicated page that owns the market and proudly served from its corridor branch on contract runs. The matrix is generated from data/warehouse-racking.json by scripts/build-warehouse-racking-dataset.js; it is the same matrix the program pages and the intent-rubric lane R42 are built from.',
   'url': LANDING,
   'sameAs': LANDING,
   'identifier': LANDING,

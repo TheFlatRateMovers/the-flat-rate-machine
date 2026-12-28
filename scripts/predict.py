@@ -709,9 +709,9 @@ def check_discovery_freshness(root, pub, repo):
             fail(f"{label}: llms.txt carries no MCP '(tools: …)' "
                  f"list to gate")
         else:
-            listed = [t.strip() for t in m.group(1).split(",")]
+            provided = [t.strip() for t in m.group(1).split(",")]
             for t in tools:
-                if t not in listed:
+                if t not in provided:
                     fail(f"{label}: llms.txt MCP tool list is "
                          f"missing {t} (worker TOOLS in "
                          f"repo-dir/src-index.js: "
@@ -1379,7 +1379,7 @@ def check_new_service_seats(ctx, root, pub, flat, spec):
                     f"rows are BATCH STAGING work, written before the "
                     f"seal, never during it: write them in staging, "
                     f"shaped on the previous service's rows (1 service "
-                    f"row + the offered / Crawlability gate / "
+                    f"row + the provided / Crawlability gate / "
                     f"Provenance & integrity gate attestation rows), "
                     f"then re-run predict")
             else:

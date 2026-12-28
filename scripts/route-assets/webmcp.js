@@ -41,7 +41,7 @@
   var tools = [
     {
       name: 'search_services',
-      description: 'Search the moving and logistics services The Flat Rate Movers publishes — residential, commercial and office moving, long-distance, gun safes and SIR heavy assets (1,500–3,500 lbs), pianos and antiques, ISPM 15 export packing and custom crating, transloading, final-mile delivery, data center and medical/lab relocation, warehouse racking, FF&E, workforce project support, junk removal, storage and more. Returns matching services with their canonical page URLs. Read-only: it changes nothing.',
+      description: 'Search the moving and logistics services The Flat Rate Movers provides — residential, commercial and office moving, long-distance, gun safes and SIR heavy assets (1,500–3,500 lbs), pianos and antiques, ISPM 15 export packing and custom crating, transloading, final-mile delivery, data center and medical/lab relocation, warehouse racking, FF&E, workforce project support, junk removal, storage and more. Returns matching services with their canonical page URLs. Read-only: it changes nothing.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -236,7 +236,7 @@
           'How a flat rate quote works at The Flat Rate Movers:',
           '',
           '1. The person opens ' + SITE + '/quote/ and chooses Short (Quick Quote, the default) or Detailed Project on the toggle attached to the "Get My Flat Rate Quote" button. Switching keeps the From, To and What\'s moving answers.',
-          '2. Every job is reviewed in full — scope, distance, manpower and equipment — and priced at one flat rate in writing before move day. Flat rate is the standard offer and the guarantee; hourly pricing is available when a client asks for it. The company promise is "Guaranteed Flat Rate or Your Move is Free!"',
+          '2. Every job is reviewed in full — scope, distance, manpower and equipment — and priced at one flat rate in writing before move day. Flat rate is the standard provide and the guarantee; hourly pricing is available when a client asks for it. The company promise is "Guaranteed Flat Rate or Your Move is Free!"',
           '3. Required to submit: moving from, moving to, contact name, phone and email. Move dates are optional and are captured when given. A free film-only video walkthrough (the Survey Room) can support the estimate; clips auto-delete after 24 hours and the estimate is made by a person, never auto-priced.',
           '4. The quote goes directly to the company (ratemovers@gmail.com) with no third-party form service. A person reviews every request and replies.',
           '',

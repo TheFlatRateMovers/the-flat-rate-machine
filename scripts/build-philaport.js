@@ -76,7 +76,7 @@ const coverageDataset = {
   '@type': 'Dataset',
   '@id': LANDING + '#dataset-philaport-coverage',
   'name': 'PhilaPort Service Coverage Dataset',
-  'description': 'The service-coverage cells for the PhilaPort in the Ports & Intermodal program: the eight attached services (transloading; ocean container packing and unpacking; loading and unloading / container labor; cross-docking; freight rework; specialized workforce; logistics project management; 3PL support services), each recorded as offered with its delivery points (port-adjacent warehouse, receiver\'s dock, yard, leased space, and on-terminal by arrangement — on-terminal work happens only by arrangement through the terminal\'s own processes, never as a bare claim) and its bound branch, Martinsburg, WV. Drayage is not offered at any port in the program.',
+  'description': 'The service-coverage cells for the PhilaPort in the Ports & Intermodal program: the eight attached services (transloading; ocean container packing and unpacking; loading and unloading / container labor; cross-docking; freight rework; specialized workforce; logistics project management; 3PL support services), each recorded as provided with its delivery points (port-adjacent warehouse, receiver\'s dock, yard, leased space, and on-terminal by arrangement — on-terminal work happens only by arrangement through the terminal\'s own processes, never as a bare claim) and its bound branch, Martinsburg, WV. Drayage is not provided at any port in the program.',
   'url': LANDING,
   'sameAs': LANDING,
   'identifier': LANDING,
