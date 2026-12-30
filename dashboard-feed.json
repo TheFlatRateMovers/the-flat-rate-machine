@@ -1,17 +1,17 @@
 {
  "api": {
   "datasets": 99,
-  "fetched_date": "2026-12-29",
+  "fetched_date": "2026-12-30",
   "mcp_callers": {
-   "browser": 37,
+   "browser": 25,
    "cohere": 1,
    "node": 10,
    "other": 451,
    "python": 6
   },
   "mcp_counting": "live",
-  "mcp_days": 28,
-  "mcp_total_calls": 494,
+  "mcp_days": 27,
+  "mcp_total_calls": 482,
   "mode": "live node fetch",
   "services": 38
  },
@@ -54,7 +54,7 @@
   "generated_at": "2026-12-29T18:49:16Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "eebf399f01fa615eacb21812bbf5b6a155925ad4701a87c7f211a43a14c4432e",
+  "snapshot_id": "8e340b213054513538e9ee69263a6e9ebb7f68bbc76a48aef350ccb2aed41c2d",
   "version": 1
  },
  "freeze_green": {
@@ -254,12 +254,12 @@
  },
  "metrics": {
   "api_datasets": {
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "source": "live API via node fetch (live node fetch)",
    "value": 99
   },
   "api_services": {
-   "as_of": "2026-12-29",
+   "as_of": "2026-12-30",
    "source": "live API via node fetch (live node fetch)",
    "value": 38
   },
@@ -361,10 +361,10 @@
    "value": 749670
   },
   "mcp_calls_30d": {
-   "as_of": "2026-12-29",
-   "note": "counting live; callers {'other': 451, 'browser': 37, 'node': 10, 'python': 6, 'cohere': 1}; 28 days in window",
+   "as_of": "2026-12-30",
+   "note": "counting live; callers {'other': 451, 'browser': 25, 'node': 10, 'python': 6, 'cohere': 1}; 27 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 494
+   "value": 482
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
