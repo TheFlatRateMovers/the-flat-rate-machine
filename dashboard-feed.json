@@ -54,7 +54,7 @@
   "generated_at": "2026-12-31T09:31:16Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "1ae96466d0b057dfe08aaea06a8b60c5e74694fc02e2313e0e0f64f1dc0fdbb5",
+  "snapshot_id": "c0792643e4300ed161d482b29d7ad86ffec1fcd49095266f0ecd11cf5ebcd91c",
   "version": 1
  },
  "freeze_green": {
@@ -160,7 +160,7 @@
    "value": 0
   },
   "entries": {
-   "as_of": "2026-12-31T09:35:29Z",
+   "as_of": "2026-12-31T19:49:43Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
@@ -322,7 +322,7 @@
    "value": 0
   },
   "frmi_entries": {
-   "as_of": "2026-12-31T09:35:29Z",
+   "as_of": "2026-12-31T19:49:43Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
