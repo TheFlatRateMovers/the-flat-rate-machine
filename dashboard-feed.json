@@ -1,17 +1,17 @@
 {
  "api": {
   "datasets": 99,
-  "fetched_date": "2026-12-30",
+  "fetched_date": "2026-12-31",
   "mcp_callers": {
-   "browser": 26,
+   "browser": 24,
    "cohere": 1,
    "node": 10,
-   "other": 458,
+   "other": 473,
    "python": 6
   },
   "mcp_counting": "live",
-  "mcp_days": 28,
-  "mcp_total_calls": 490,
+  "mcp_days": 27,
+  "mcp_total_calls": 503,
   "mode": "live node fetch",
   "services": 38
  },
@@ -23,7 +23,7 @@
    "source": "the-flat-rate-machine/out/vaulted-storage-batch-2026-11-25/close-state.json (index_sha256)",
    "value": "c95623f2a1ce9c3314b0efe51a7647a12906dc3496cc377c3e8782078fa12041"
   },
-  "pages_count_field": 805,
+  "pages_count_field": 1536,
   "place_areas_per_service": [
    317,
    362
@@ -54,7 +54,7 @@
   "generated_at": "2026-12-30T21:55:19Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "1a91ea7856afbe6bcd90a6cb2f54accaea01ddea32d295881d2fc235b7372cc6",
+  "snapshot_id": "66d144fcb2072cffc3ff102bf464078374e1a6cfaf631119e0ea8c9a3ab8a0f1",
   "version": 1
  },
  "freeze_green": {
@@ -254,12 +254,12 @@
  },
  "metrics": {
   "api_datasets": {
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "source": "live API via node fetch (live node fetch)",
    "value": 99
   },
   "api_services": {
-   "as_of": "2026-12-30",
+   "as_of": "2026-12-31",
    "source": "live API via node fetch (live node fetch)",
    "value": 38
   },
@@ -361,10 +361,10 @@
    "value": 749670
   },
   "mcp_calls_30d": {
-   "as_of": "2026-12-30",
-   "note": "counting live; callers {'other': 458, 'browser': 26, 'node': 10, 'python': 6, 'cohere': 1}; 28 days in window",
+   "as_of": "2026-12-31",
+   "note": "counting live; callers {'other': 473, 'browser': 24, 'node': 10, 'python': 6, 'cohere': 1}; 27 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 490
+   "value": 503
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
