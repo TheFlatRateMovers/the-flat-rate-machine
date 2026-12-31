@@ -1,6 +1,6 @@
 {
  "api": {
-  "datasets": 99,
+  "datasets": 108,
   "fetched_date": "2026-12-31",
   "mcp_callers": {
    "browser": 24,
@@ -51,10 +51,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-30T21:55:19Z",
+  "generated_at": "2026-12-31T08:35:32Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "66d144fcb2072cffc3ff102bf464078374e1a6cfaf631119e0ea8c9a3ab8a0f1",
+  "snapshot_id": "c7790e320351bbc054acf3d8645a812c045ae3f32ec9c9c87140db49632c3a00",
   "version": 1
  },
  "freeze_green": {
@@ -188,22 +188,22 @@
  },
  "geo": {
   "places": {
-   "as_of": "2026-12-30T21:55:19Z",
+   "as_of": "2026-12-31T08:35:32Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
-   "value": 346
+   "value": 347
   },
   "pub_places": {
-   "as_of": "2026-12-30T21:55:19Z",
+   "as_of": "2026-12-31T08:35:32Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
-   "value": 346
+   "value": 347
   },
   "zip_assignments": {
-   "as_of": "2026-12-30T21:55:19Z",
+   "as_of": "2026-12-31T08:35:32Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 730
   },
   "zip_distinct": {
-   "as_of": "2026-12-30T21:55:19Z",
+   "as_of": "2026-12-31T08:35:32Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 550
   }
@@ -256,7 +256,7 @@
   "api_datasets": {
    "as_of": "2026-12-31",
    "source": "live API via node fetch (live node fetch)",
-   "value": 99
+   "value": 108
   },
   "api_services": {
    "as_of": "2026-12-31",
@@ -311,9 +311,9 @@
    "value": 3411
   },
   "footprint_places": {
-   "as_of": "2026-12-30T21:55:19Z",
+   "as_of": "2026-12-31T08:35:32Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
-   "value": 346
+   "value": 347
   },
   "frmi_dataset_search_indexed": {
    "as_of": "2026-12-19",
@@ -335,7 +335,7 @@
   },
   "geo_features_covered": {
    "as_of": "2026-12-28T08:39:11Z",
-   "note": "of 346 geo features, branch-bound coverage nodes",
+   "note": "of 347 geo features, branch-bound coverage nodes",
    "source": "the-flat-rate-movers-pages/public/datasets-coverage.json (branchBinding place nodes)",
    "value": 340
   },
@@ -466,7 +466,7 @@
   {
    "date": "2026-11-22",
    "name": "GEO CLEANUP",
-   "proof": "346 places \u00b7 730 place-ZIP assignments \u00b7 550 distinct ZIPs in verified sets \u00b7 corrected ZIPs in the record",
+   "proof": "347 places \u00b7 730 place-ZIP assignments \u00b7 550 distinct ZIPs in verified sets \u00b7 corrected ZIPs in the record",
    "source": "the-flat-rate-machine/data/geo-enriched.json",
    "state": "CLOSED",
    "verified": false
@@ -960,7 +960,7 @@
    "features": {
     "as_of": "2026-11-21T12:02:14Z",
     "source": "the-flat-rate-machine/data/geo-enriched.json",
-    "value": 346
+    "value": 347
    },
    "place_areas_per_service": {
     "as_of": "2026-12-28T08:39:11Z",
