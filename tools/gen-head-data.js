@@ -136,6 +136,27 @@ function deriveMeta(key, name, desc, title, forcePrefix) {
 }
 
 
+
+// Head-data contamination guard (2026-12-31, Henry Jacksonville lock):
+// a pageMeta desc carrying another page's base-template name or the
+// wrong-branch rating template must never bake into head-data again.
+// Proven class: "Pallet Restacking Kansas City MO" + 4.7/5 stamped on
+// 699 other entries. Fail the bake loudly instead.
+function assertNoContamination(slug, name, desc) {
+  const d = String(desc || '');
+  if (slug !== 'pallet-restacking-kansas-city-mo' &&
+      d.includes('Pallet Restacking Kansas City MO'))
+    throw new Error('head-data contamination: ' + slug +
+      ' desc carries base-template name Pallet Restacking Kansas City MO');
+  if (!slug.includes('martinsburg') &&
+      /^Dedicated .+ — proudly serving since 2010, 4\.7\/5/.test(d))
+    throw new Error('head-data contamination: ' + slug +
+      ' desc carries wrong-branch rating template 4.7/5');
+  if (/performs on site/i.test(d))
+    throw new Error('head-data contamination: ' + slug +
+      ' desc carries weak feeder wording performs on site');
+}
+
 const registry = JSON.parse(fs.readFileSync(path.join(HOME_DIR, 'workspace/the-flat-rate-machine/data/pages.json'), 'utf8')).pages;
 const slugFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'work/slug-file-map.json'), 'utf8'));
 const metaByUrl = {};
@@ -156,6 +177,7 @@ for (const p of registry) {
   let ldObj = null;
   try { ldObj = JSON.parse(ld); } catch (e) { report.problems.push(p.slug + ': pageLd does not parse: ' + e.message); }
   if (canonical !== p.url) report.problems.push(p.slug + ': setPageLD canonical ' + canonical + ' != registry ' + p.url);
+  assertNoContamination(p.slug, meta.name, meta.desc);
   const title = deriveTitle(key, meta.name);
   let metaDesc = deriveMeta(key, meta.name, meta.desc, title);
   if (seenMeta.has(metaDesc.toLowerCase())) metaDesc = deriveMeta(key, meta.name, meta.desc, title, true);
