@@ -23,7 +23,7 @@
    "source": "the-flat-rate-machine/out/vaulted-storage-batch-2026-11-25/close-state.json (index_sha256)",
    "value": "c95623f2a1ce9c3314b0efe51a7647a12906dc3496cc377c3e8782078fa12041"
   },
-  "pages_count_field": 1633,
+  "pages_count_field": 1650,
   "place_areas_per_service": [
    317,
    362
@@ -54,7 +54,7 @@
   "generated_at": "2026-12-31T09:31:16Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "672084a50308cda161a833d792e8d02633c7384b0e2032ce1d93cdffaa8d61a1",
+  "snapshot_id": "f021e5a5c219e87809db9e5b8e646277f5466849ec8265fe850a6e28381896d3",
   "version": 1
  },
  "freeze_green": {
