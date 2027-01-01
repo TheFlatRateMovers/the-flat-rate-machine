@@ -3,7 +3,7 @@
   "datasets": 108,
   "fetched_date": "2027-01-01",
   "mcp_callers": {
-   "browser": 25,
+   "browser": 26,
    "cohere": 1,
    "node": 10,
    "other": 482,
@@ -11,12 +11,12 @@
   },
   "mcp_counting": "live",
   "mcp_days": 28,
-  "mcp_total_calls": 513,
+  "mcp_total_calls": 514,
   "mode": "live node fetch",
   "services": 38
  },
  "census": {
-  "as_of": "2026-12-31T09:31:16Z",
+  "as_of": "2027-01-01T17:19:33Z",
   "closing_seal": {
    "as_of": "2026-11-27T21:10:39-0500",
    "note": "batch vaulted-storage-batch-2026-11-25, state CLOSED",
@@ -51,10 +51,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2026-12-31T09:31:16Z",
+  "generated_at": "2027-01-01T17:19:33Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "37685fcdc5eb43b1f7d0cb89abee882a0ac9ec5ba1fb635cfbe99e1b4e106d9d",
+  "snapshot_id": "1c0c435301693e8455e26af36a521130709ba5ad82b348e396c434a7aab070ed",
   "version": 1
  },
  "freeze_green": {
@@ -334,7 +334,7 @@
    "value": 78
   },
   "geo_features_covered": {
-   "as_of": "2026-12-31T09:31:16Z",
+   "as_of": "2027-01-01T17:19:33Z",
    "note": "of 347 geo features, branch-bound coverage nodes",
    "source": "the-flat-rate-movers-pages/public/datasets-coverage.json (branchBinding place nodes)",
    "value": 340
@@ -362,9 +362,9 @@
   },
   "mcp_calls_30d": {
    "as_of": "2027-01-01",
-   "note": "counting live; callers {'other': 482, 'browser': 25, 'node': 10, 'python': 6, 'cohere': 1}; 28 days in window",
+   "note": "counting live; callers {'other': 482, 'browser': 26, 'node': 10, 'python': 6, 'cohere': 1}; 28 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 513
+   "value": 514
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
@@ -436,7 +436,7 @@
    "value": 805
   },
   "states_worked": {
-   "as_of": "2026-12-31T09:31:16Z",
+   "as_of": "2027-01-01T17:19:33Z",
    "note": "every state except Hawaii",
    "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (state-* areas per service)",
    "value": 49
@@ -963,7 +963,7 @@
     "value": 347
    },
    "place_areas_per_service": {
-    "as_of": "2026-12-31T09:31:16Z",
+    "as_of": "2027-01-01T17:19:33Z",
     "note": "[min, max] across services, from the sealed coverage slices",
     "source": "the-flat-rate-machine/out/seal-state/coverage-slices/service-*.json (per-service area counts)",
     "value": [
