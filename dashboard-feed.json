@@ -3,15 +3,15 @@
   "datasets": 108,
   "fetched_date": "2027-01-02",
   "mcp_callers": {
-   "browser": 34,
+   "browser": 35,
    "cohere": 1,
    "node": 10,
-   "other": 506,
+   "other": 521,
    "python": 6
   },
   "mcp_counting": "live",
   "mcp_days": 28,
-  "mcp_total_calls": 546,
+  "mcp_total_calls": 562,
   "mode": "live node fetch",
   "services": 38
  },
@@ -54,7 +54,7 @@
   "generated_at": "2027-01-02T12:51:47Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "67814296de83a44c828ce4d990893f480945a57cdff052b9292660936a1f54cf",
+  "snapshot_id": "40ef75c1811ffc2a4e9bd257a1d57ad6d72c92cf3939308131ba27f86494d179",
   "version": 1
  },
  "freeze_green": {
@@ -160,7 +160,7 @@
    "value": 0
   },
   "entries": {
-   "as_of": "2026-12-31T19:49:43Z",
+   "as_of": "2027-01-02T19:45:32Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
@@ -322,7 +322,7 @@
    "value": 0
   },
   "frmi_entries": {
-   "as_of": "2026-12-31T19:49:43Z",
+   "as_of": "2027-01-02T19:45:32Z",
    "note": "176 live + 1 internal (buyer-intelligence, never published)",
    "source": "the-flat-rate-movers-pages/public/datasets-frmi-registry.json (Full Entry List numberOfItems)",
    "value": 177
@@ -362,9 +362,9 @@
   },
   "mcp_calls_30d": {
    "as_of": "2027-01-02",
-   "note": "counting live; callers {'other': 506, 'browser': 34, 'node': 10, 'python': 6, 'cohere': 1}; 28 days in window",
+   "note": "counting live; callers {'other': 521, 'browser': 35, 'node': 10, 'python': 6, 'cohere': 1}; 28 days in window",
    "source": "/v1/mcp-stats via node fetch",
-   "value": 546
+   "value": 562
   },
   "money_pages": {
    "as_of": "2026-11-28T09:05:22Z",
