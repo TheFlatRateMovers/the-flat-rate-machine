@@ -380,13 +380,24 @@ function main() {
   for (const key of Object.keys(sections)) {
     fs.writeFileSync(path.join(SECTIONS_DIR, key + '.xml'), urlsetXml(sections[key]));
   }
+  // Index lastmod = max entry lastmod per section (news read from its own
+  // generated file) so the index can never carry a stale date again
+  // (sitemaps-api-mcp-verify-2027-01-02: index read 2026-12-31 while
+  // children read 2027-01-02).
+  const sectionMax = (entries) => entries.reduce((m, e) => (e.lastmod > m ? e.lastmod : m), '');
+  let newsMax = '';
+  try {
+    const newsXml = fs.readFileSync(path.join(PUBLIC, 'news-sitemap.xml'), 'utf8');
+    for (const m of newsXml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) if (m[1] > newsMax) newsMax = m[1];
+  } catch (e) { /* news sitemap absent: omit its lastmod */ }
+  const indexEntry = (loc, max) => `  <sitemap><loc>${loc}</loc>${max ? `<lastmod>${max}</lastmod>` : ''}</sitemap>`;
   const indexXml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    `  <sitemap><loc>${SITE}/sitemaps/pages.xml</loc></sitemap>`,
-    `  <sitemap><loc>${SITE}/sitemaps/datasets.xml</loc></sitemap>`,
-    `  <sitemap><loc>${SITE}/sitemaps/blog.xml</loc></sitemap>`,
-    `  <sitemap><loc>${SITE}/news-sitemap.xml</loc></sitemap>`,
+    indexEntry(`${SITE}/sitemaps/pages.xml`, sectionMax(sections.pages)),
+    indexEntry(`${SITE}/sitemaps/datasets.xml`, sectionMax(sections.datasets)),
+    indexEntry(`${SITE}/sitemaps/blog.xml`, sectionMax(sections.blog)),
+    indexEntry(`${SITE}/news-sitemap.xml`, newsMax),
     '</sitemapindex>',
   ].join('\n') + '\n';
   fs.writeFileSync(path.join(PUBLIC, 'sitemap.xml'), indexXml);
