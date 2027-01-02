@@ -23,7 +23,7 @@
    "source": "the-flat-rate-machine/out/vaulted-storage-batch-2026-11-25/close-state.json (index_sha256)",
    "value": "c95623f2a1ce9c3314b0efe51a7647a12906dc3496cc377c3e8782078fa12041"
   },
-  "pages_count_field": 1790,
+  "pages_count_field": 1797,
   "place_areas_per_service": [
    317,
    362
@@ -51,10 +51,10 @@
  "feed": {
   "accuracy": "every figure computed from its named source record at export time; unreadable source = value null + note, never an estimate",
   "exporter": "g-build/feed-export.py (computations: board-export.py load())",
-  "generated_at": "2027-01-02T09:45:21Z",
+  "generated_at": "2027-01-02T12:51:47Z",
   "name": "master-dashboard-feed",
   "raw_url": "https://raw.githubusercontent.com/TheFlatRateMovers/the-flat-rate-machine/main/dashboard-feed.json",
-  "snapshot_id": "ea2d6652b489e04877964d0ae62f9fc61dd619cadfafb361e01493392be6aca4",
+  "snapshot_id": "67814296de83a44c828ce4d990893f480945a57cdff052b9292660936a1f54cf",
   "version": 1
  },
  "freeze_green": {
@@ -188,22 +188,22 @@
  },
  "geo": {
   "places": {
-   "as_of": "2027-01-02T09:04:05Z",
+   "as_of": "2027-01-02T12:51:47Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 347
   },
   "pub_places": {
-   "as_of": "2027-01-02T09:04:05Z",
+   "as_of": "2027-01-02T12:51:47Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 347
   },
   "zip_assignments": {
-   "as_of": "2027-01-02T09:04:05Z",
+   "as_of": "2027-01-02T12:51:47Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 730
   },
   "zip_distinct": {
-   "as_of": "2027-01-02T09:04:05Z",
+   "as_of": "2027-01-02T12:51:47Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 550
   }
@@ -311,7 +311,7 @@
    "value": 3411
   },
   "footprint_places": {
-   "as_of": "2027-01-02T09:04:05Z",
+   "as_of": "2027-01-02T12:51:47Z",
    "source": "the-flat-rate-movers-pages/public/service-area.geojson",
    "value": 347
   },
